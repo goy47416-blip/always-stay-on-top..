@@ -1,0 +1,3454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Always Stay on Top</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f6fb;
+    color:#172033;
+    transition:.25s;
+}
+
+header{
+    background:#172554;
+    color:#fff;
+    text-align:center;
+    padding:25px 15px;
+}
+
+header h1{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+header p{
+    color:#dbeafe;
+}
+
+.top-tools{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:15px;
+}
+
+.top-btn{
+    border:0;
+    background:rgba(255,255,255,.14);
+    color:#fff;
+    padding:10px 15px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.top-btn:hover{
+    background:rgba(255,255,255,.23);
+}
+
+.notification-btn{
+    position:relative;
+    min-width:48px;
+}
+
+#notificationCount{
+    display:none;
+    position:absolute;
+    top:-7px;
+    right:-7px;
+    min-width:20px;
+    height:20px;
+    align-items:center;
+    justify-content:center;
+    background:#ef4444;
+    color:#fff;
+    border-radius:50%;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.container{
+    width:92%;
+    max-width:900px;
+    margin:22px auto;
+}
+
+.welcome,
+.card,
+.form-box,
+.day-box,
+.prayer-day,
+.exercise,
+.study-task,
+.subject-box,
+.diary-box,
+.homework-box,
+.goal-box,
+.progress,
+.achievement-card{
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+}
+
+.welcome{
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.card{
+    border:0;
+    padding:22px 10px;
+    cursor:pointer;
+    text-align:center;
+    color:#172033;
+    font-family:inherit;
+}
+
+.card span{
+    display:block;
+    font-size:35px;
+    margin-bottom:9px;
+}
+
+.card h3{
+    margin-bottom:6px;
+}
+
+.card p{
+    color:#64748b;
+}
+
+.page{
+    display:none;
+}
+
+.back{
+    border:0;
+    background:#172554;
+    color:#fff;
+    padding:11px 18px;
+    border-radius:10px;
+    margin-bottom:18px;
+    cursor:pointer;
+}
+
+.page-title{
+    margin-bottom:18px;
+}
+
+.form-box{
+    padding:18px;
+    margin-bottom:18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    background:#fff;
+    font-family:inherit;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.add-btn{
+    border:0;
+    background:#2563eb;
+    color:#fff;
+    padding:13px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+}
+
+.day-box{
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.day-title{
+    margin-bottom:12px;
+}
+
+.study-task,
+.exercise{
+    padding:15px;
+    margin-top:10px;
+    background:#f8fafc;
+    border-radius:13px;
+}
+
+.completed,
+.done{
+    opacity:.55;
+}
+
+.completed h4,
+.completed p,
+.done h4{
+    text-decoration:line-through;
+}
+
+.small-btn{
+    border:0;
+    padding:8px 10px;
+    border-radius:8px;
+    margin:7px 3px 0 0;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.check-btn{
+    background:#dcfce7;
+}
+
+.edit-btn{
+    background:#dbeafe;
+}
+
+.delete-btn{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.progress{
+    padding:20px;
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.progress strong{
+    display:block;
+    font-size:30px;
+    margin-top:8px;
+}
+
+.prayers{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+}
+
+.prayer-day{
+    padding:15px;
+    margin-bottom:15px;
+}
+
+.prayer-button{
+    border:1px solid #ddd;
+    background:#f8fafc;
+    padding:12px 4px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.prayer-button.checked{
+    background:#dcfce7;
+}
+
+.subject-box{
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.subject-header,
+.diary-header,
+.homework-header,
+.goal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.subject-header{
+    margin-bottom:12px;
+}
+
+.subject-header h3,
+.goal-header h3{
+    flex:1;
+}
+
+.lesson{
+    background:#f8fafc;
+    border-radius:13px;
+    padding:15px;
+    margin-top:10px;
+}
+
+.lesson.done{
+    opacity:.55;
+}
+
+.lesson.done h4{
+    text-decoration:line-through;
+}
+
+.lesson a{
+    display:inline-block;
+    margin-top:8px;
+    color:#2563eb;
+    text-decoration:none;
+}
+
+.empty{
+    color:#64748b;
+    text-align:center;
+    padding:15px;
+}
+
+.diary-box{
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.diary-header{
+    margin-bottom:12px;
+}
+
+.diary-mood{
+    font-size:17px;
+    background:#f8fafc;
+    padding:8px 10px;
+    border-radius:10px;
+}
+
+.diary-section,
+.homework-description{
+    background:#f8fafc;
+    border-radius:12px;
+    padding:12px;
+    margin-top:10px;
+}
+
+.diary-section h4{
+    margin-bottom:7px;
+}
+
+.diary-date{
+    color:#64748b;
+    font-size:14px;
+    margin-top:4px;
+}
+
+label{
+    font-weight:bold;
+    margin-top:5px;
+}
+
+.homework-box{
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.homework-box.done{
+    opacity:.55;
+}
+
+.homework-box.done h3,
+.homework-box.done p{
+    text-decoration:line-through;
+}
+
+.homework-header{
+    align-items:flex-start;
+    margin-bottom:10px;
+}
+
+.homework-subject{
+    color:#2563eb;
+    font-weight:bold;
+}
+
+.homework-date{
+    background:#f8fafc;
+    padding:7px 10px;
+    border-radius:9px;
+    font-size:14px;
+}
+
+.homework-late{
+    color:#dc2626;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.homework-filters{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.goal-box{
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.goal-box.completed-goal{
+    opacity:.65;
+}
+
+.goal-box.completed-goal h3{
+    text-decoration:line-through;
+}
+
+.goal-header{
+    align-items:flex-start;
+    margin-bottom:10px;
+}
+
+.goal-category{
+    color:#2563eb;
+    font-weight:bold;
+}
+
+.goal-priority{
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.priority-normal{
+    background:#e0f2fe;
+}
+
+.priority-important{
+    background:#fef3c7;
+}
+
+.priority-urgent{
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+.goal-description{
+    background:#f8fafc;
+    padding:12px;
+    border-radius:12px;
+    margin:10px 0;
+}
+
+.goal-meta{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:10px;
+}
+
+.goal-meta div{
+    background:#f8fafc;
+    padding:9px;
+    border-radius:9px;
+}
+
+.goal-progress{
+    height:13px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:8px;
+}
+
+.goal-progress-bar{
+    height:100%;
+    background:#2563eb;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.goal-percent{
+    text-align:center;
+    font-weight:bold;
+    margin-top:6px;
+}
+
+.goal-filters{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.goal-status{
+    font-weight:bold;
+    margin-top:8px;
+}
+
+
+/* ============================
+   الإنجاز
+============================ */
+
+.achievement-hero{
+    background:linear-gradient(135deg,#172554,#2563eb);
+    color:#fff;
+    border-radius:22px;
+    padding:25px;
+    text-align:center;
+    margin-bottom:18px;
+    box-shadow:0 8px 25px rgba(37,99,235,.25);
+}
+
+.achievement-hero h2{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.big-percent{
+    font-size:55px;
+    font-weight:bold;
+    margin:8px 0;
+}
+
+.level{
+    display:inline-block;
+    background:rgba(255,255,255,.15);
+    padding:8px 16px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.achievement-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.achievement-card{
+    padding:18px;
+}
+
+.achievement-card h3{
+    margin-bottom:7px;
+}
+
+.achievement-number{
+    font-size:27px;
+    font-weight:bold;
+    margin:5px 0;
+}
+
+.achievement-small{
+    color:#64748b;
+    font-size:14px;
+}
+
+.achievement-progress{
+    height:12px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:12px;
+}
+
+.achievement-progress-bar{
+    height:100%;
+    background:#2563eb;
+    border-radius:20px;
+    transition:.4s;
+}
+
+.streak-card{
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+}
+
+.streak-number{
+    font-size:35px;
+    font-weight:bold;
+    color:#ea580c;
+}
+
+.best-card{
+    background:#f0fdf4;
+    border:1px solid #bbf7d0;
+}
+
+.warning-card{
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    margin-bottom:12px;
+    padding:15px;
+    border-radius:15px;
+}
+
+.warning-card h3{
+    margin-bottom:8px;
+}
+
+.warning-item{
+    padding:10px;
+    background:#fff;
+    border-radius:10px;
+    margin-top:7px;
+}
+
+.section-title{
+    margin:20px 0 12px;
+}
+
+
+/* ============================
+   الإشعارات
+============================ */
+
+.notification-panel{
+    display:none;
+    position:fixed;
+    top:15px;
+    left:15px;
+    width:340px;
+    max-width:calc(100% - 30px);
+    max-height:80vh;
+    overflow:auto;
+    background:#fff;
+    color:#172033;
+    border-radius:18px;
+    box-shadow:0 10px 35px rgba(0,0,0,.25);
+    z-index:9999;
+}
+
+.notification-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    border-bottom:1px solid #eee;
+    position:sticky;
+    top:0;
+    background:inherit;
+}
+
+.notification-head button{
+    border:0;
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:7px 10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.notification-item{
+    padding:13px;
+    border-bottom:1px solid #eee;
+}
+
+.notification-item.unread{
+    background:#eff6ff;
+}
+
+.notification-item strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.notification-time{
+    color:#64748b;
+    font-size:12px;
+    margin-top:5px;
+}
+
+
+/* ============================
+   الوضع الليلي
+============================ */
+
+body.dark-mode{
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+body.dark-mode header{
+    background:#020617;
+}
+
+body.dark-mode .welcome,
+body.dark-mode .card,
+body.dark-mode .form-box,
+body.dark-mode .day-box,
+body.dark-mode .prayer-day,
+body.dark-mode .exercise,
+body.dark-mode .study-task,
+body.dark-mode .subject-box,
+body.dark-mode .diary-box,
+body.dark-mode .homework-box,
+body.dark-mode .goal-box,
+body.dark-mode .progress,
+body.dark-mode .achievement-card{
+    background:#1e293b;
+    color:#e5e7eb;
+}
+
+body.dark-mode .card{
+    color:#e5e7eb;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea{
+    background:#0f172a;
+    color:#e5e7eb;
+    border-color:#475569;
+}
+
+body.dark-mode .study-task,
+body.dark-mode .exercise,
+body.dark-mode .lesson,
+body.dark-mode .diary-section,
+body.dark-mode .homework-description,
+body.dark-mode .goal-description,
+body.dark-mode .goal-meta div,
+body.dark-mode .prayer-button{
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+body.dark-mode .achievement-small,
+body.dark-mode .empty,
+body.dark-mode .diary-date,
+body.dark-mode .card p{
+    color:#94a3b8;
+}
+
+body.dark-mode .notification-panel{
+    background:#1e293b;
+    color:#e5e7eb;
+}
+
+body.dark-mode .notification-head,
+body.dark-mode .notification-item{
+    border-color:#334155;
+}
+
+body.dark-mode .notification-item.unread{
+    background:#172554;
+}
+
+body.dark-mode .notification-time{
+    color:#94a3b8;
+}
+
+body.dark-mode .homework-date{
+    background:#0f172a;
+}
+
+body.dark-mode .goal-progress,
+body.dark-mode .achievement-progress{
+    background:#334155;
+}
+
+
+/* ============================
+   الموبايل
+============================ */
+
+@media(max-width:600px){
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .prayers{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .subject-header,
+    .homework-header,
+    .goal-header{
+        align-items:flex-start;
+    }
+
+    .diary-header{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .homework-header{
+        flex-direction:column;
+    }
+
+    .homework-filters,
+    .goal-filters,
+    .goal-meta,
+    .achievement-grid{
+        grid-template-columns:1fr;
+    }
+
+    .notification-panel{
+        top:10px;
+        left:10px;
+        width:calc(100% - 20px);
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>eng goo, Always Stay on Top.</h1>
+
+    <p>دراستي • صلاتي • الجيم • حياتي</p>
+
+    <div class="top-tools">
+
+        <button
+            class="top-btn"
+            id="darkModeBtn"
+            onclick="toggleDarkMode()">
+            🌙 الوضع الليلي
+        </button>
+
+        <button
+            class="top-btn notification-btn"
+            onclick="toggleNotifications()">
+
+            🔔
+
+            <span id="notificationCount">
+                0
+            </span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<div
+    id="notificationPanel"
+    class="notification-panel">
+
+    <div class="notification-head">
+
+        <h3>🔔 الإشعارات</h3>
+
+        <button onclick="clearNotifications()">
+            مسح الكل
+        </button>
+
+    </div>
+
+    <div id="notificationsList">
+
+        <p class="empty">
+            مفيش إشعارات جديدة.
+        </p>
+
+    </div>
+
+</div>
+
+
+<main class="container">
+
+
+<!-- ============================
+     الرئيسية
+============================ -->
+
+<section id="home">
+
+    <div class="welcome">
+
+        <h2>أهلاً يا يوسف 👋</h2>
+
+        <p>
+            نظم يومك وأنجز أهدافك 💪
+        </p>
+
+    </div>
+
+
+    <div class="dashboard">
+
+
+        <button
+            class="card"
+            onclick="openPage('schedule')">
+
+            <span>📅</span>
+
+            <h3>
+                جدول المذاكرة
+            </h3>
+
+            <p>
+                نظم دراستك
+            </p>
+
+        </button>
+
+
+        <button
+            class="card"
+            onclick="openPage('prayer')">
+
+            <span>🕌</span>
+
+            <h3>
+                صلاتي
+            </h3>
+
+            <p>
+                متابعة الصلوات
+            </p>
+
+        </button>
+
+
+        <button
+            class="card"
+            onclick="openPage('gym')">
+
+            <span>🏋️</span>
+
+            <h3>
+                الجيم
+            </h3>
+
+            <p>
+                تمارينك
+            </p>
+
+        </button>
+
+
+        <button
+            class="card"
+            onclick="openPage('lessons')">
+
+            <span>📚</span>
+
+            <h3>
+                دروسي
+            </h3>
+
+            <p>
+                المواد والدروس
+            </p>
+
+        </button>
+
+
+        <button
+            class="card"
+            onclick="openPage('homework')">
+
+            <span>📝</span>
+
+            <h3>
+                واجباتي
+            </h3>
+
+            <p>
+                واجباتك
+            </p>
+
+        </button>
+
+
+        <button
+            class="card"
+            onclick="openPage('diary')">
+
+            <span>📔</span>
+
+            <h3>
+                يومياتي
+            </h3>
+
+            <p>
+                اكتب يومك
+            </p>
+
+        </button>
+
+
+        <button
+            class="card"
+            onclick="openPage('goals')">
+
+            <span>🎯</span>
+
+            <h3>
+                أهدافي
+            </h3>
+
+            <p>
+                خطط وحقق أهدافك
+            </p>
+
+        </button>
+
+
+        <button
+            class="card"
+            onclick="openPage('achievement')">
+
+            <span>📊</span>
+
+            <h3>
+                إنجازي
+            </h3>
+
+            <p>
+                لوحة تقدمك
+            </p>
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================
+     جدول المذاكرة
+============================ -->
+
+<section
+    id="schedule"
+    class="page">
+
+
+    <button
+        class="back"
+        onclick="openPage('home')">
+
+        ← الرئيسية
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h2>
+            📅 جدول المذاكرة
+        </h2>
+
+        <p id="studyMonth"></p>
+
+    </div>
+
+
+    <div class="form-box">
+
+        <select id="studyDay"></select>
+
+        <input
+            id="studySubject"
+            placeholder="المادة">
+
+        <input
+            id="studyTask"
+            placeholder="هتذاكر إيه؟">
+
+        <input
+            id="studyTime"
+            type="time">
+
+        <button
+            class="add-btn"
+            onclick="addStudy()">
+
+            + إضافة للمذاكرة
+
+        </button>
+
+    </div>
+
+
+    <div id="studyDays"></div>
+
+
+</section>
+
+
+
+<!-- ============================
+     الصلاة
+============================ -->
+
+<section
+    id="prayer"
+    class="page">
+
+
+    <button
+        class="back"
+        onclick="openPage('home')">
+
+        ← الرئيسية
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h2>
+            🕌 صلاتي
+        </h2>
+
+        <p id="prayerMonth"></p>
+
+    </div>
+
+
+    <div class="progress">
+
+        <h3>
+            📊 إنجاز الصلاة
+        </h3>
+
+        <strong id="prayerProgress">
+            0%
+        </strong>
+
+    </div>
+
+
+    <div id="prayerDays"></div>
+
+
+</section>
+
+
+
+<!-- ============================
+     الجيم
+============================ -->
+
+<section
+    id="gym"
+    class="page">
+
+
+    <button
+        class="back"
+        onclick="openPage('home')">
+
+        ← الرئيسية
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h2>
+            🏋️ الجيم
+        </h2>
+
+        <p id="gymMonth"></p>
+
+    </div>
+
+
+    <div class="form-box">
+
+        <select id="gymDay"></select>
+
+        <input
+            id="workout"
+            placeholder="اسم التمرينة">
+
+        <input
+            id="exercise"
+            placeholder="اسم التمرين">
+
+        <input
+            id="sets"
+            type="number"
+            placeholder="عدد المجموعات">
+
+        <input
+            id="reps"
+            type="number"
+            placeholder="عدد التكرارات">
+
+        <input
+            id="weight"
+            placeholder="الوزن - اختياري">
+
+        <button
+            class="add-btn"
+            onclick="addGym()">
+
+            + إضافة تمرين
+
+        </button>
+
+    </div>
+
+
+    <div id="gymDays"></div>
+
+
+</section>
+
+
+
+<!-- ============================
+     دروسي
+============================ -->
+
+<section
+    id="lessons"
+    class="page">
+
+
+    <button
+        class="back"
+        onclick="openPage('home')">
+
+        ← الرئيسية
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h2>
+            📚 دروسي
+        </h2>
+
+        <p>
+            أضف موادك ودروسك
+        </p>
+
+    </div>
+
+
+    <div class="form-box">
+
+        <input
+            id="subjectName"
+            placeholder="اسم المادة">
+
+        <button
+            class="add-btn"
+            onclick="addSubject()">
+
+            + إضافة مادة
+
+        </button>
+
+    </div>
+
+
+    <div id="subjects"></div>
+
+
+</section>
+
+
+
+<!-- ============================
+     الواجبات
+============================ -->
+
+<section
+    id="homework"
+    class="page">
+
+
+    <button
+        class="back"
+        onclick="openPage('home')">
+
+        ← الرئيسية
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h2>
+            📝 واجباتي
+        </h2>
+
+        <p>
+            نظم واجباتك
+        </p>
+
+    </div>
+
+
+    <div class="form-box">
+
+        <input
+            id="homeworkSubject"
+            placeholder="المادة">
+
+        <input
+            id="homeworkTitle"
+            placeholder="اسم الواجب">
+
+        <label>
+            📅 موعد التسليم
+        </label>
+
+        <input
+            id="homeworkDate"
+            type="date">
+
+        <textarea
+            id="homeworkDescription"
+            placeholder="تفاصيل الواجب - اختياري">
+        </textarea>
+
+        <select id="homeworkPriority">
+
+            <option value="normal">
+                عادي
+            </option>
+
+            <option value="important">
+                ⭐ مهم
+            </option>
+
+            <option value="urgent">
+                🔥 عاجل
+            </option>
+
+        </select>
+
+
+        <button
+            class="add-btn"
+            onclick="addHomework()">
+
+            + إضافة واجب
+
+        </button>
+
+    </div>
+
+
+    <div class="progress">
+
+        <h3>
+            📊 إنجاز الواجبات
+        </h3>
+
+        <strong id="homeworkProgress">
+            0%
+        </strong>
+
+        <p id="homeworkStats"></p>
+
+    </div>
+
+
+    <div class="homework-filters">
+
+        <input
+            id="homeworkSearch"
+            oninput="showHomework()"
+            placeholder="🔎 ابحث عن واجب أو مادة">
+
+
+        <select
+            id="homeworkFilter"
+            onchange="showHomework()">
+
+            <option value="all">
+                📋 كل الواجبات
+            </option>
+
+            <option value="today">
+                📅 اليوم
+            </option>
+
+            <option value="late">
+                ⚠️ المتأخر
+            </option>
+
+            <option value="pending">
+                ⏳ غير المكتملة
+            </option>
+
+            <option value="done">
+                ✅ المكتملة
+            </option>
+
+            <option value="urgent">
+                🔥 العاجلة
+            </option>
+
+        </select>
+
+
+        <select
+            id="homeworkSort"
+            onchange="showHomework()">
+
+            <option value="date">
+                📅 حسب الموعد
+            </option>
+
+            <option value="priority">
+                🔥 حسب الأولوية
+            </option>
+
+            <option value="new">
+                🆕 الأحدث
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div id="homeworkList"></div>
+
+
+</section>
+
+
+
+<!-- ============================
+     اليوميات
+============================ -->
+
+<section
+    id="diary"
+    class="page">
+
+
+    <button
+        class="back"
+        onclick="openPage('home')">
+
+        ← الرئيسية
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h2>
+            📔 يومياتي
+        </h2>
+
+        <p>
+            سجل يومك
+        </p>
+
+    </div>
+
+
+    <div class="form-box">
+
+        <label>
+            📅 التاريخ
+        </label>
+
+        <input
+            id="diaryDate"
+            type="date">
+
+
+        <label>
+            😊 مزاجك اليوم
+        </label>
+
+        <select id="diaryMood">
+
+            <option>
+                🤩 سعيد جدًا
+            </option>
+
+            <option>
+                😊 سعيد
+            </option>
+
+            <option>
+                😐 عادي
+            </option>
+
+            <option>
+                😔 حزين
+            </option>
+
+            <option>
+                😡 متضايق
+            </option>
+
+        </select>
+
+
+        <label>
+            ✍️ إيه اللي حصل في يومك؟
+        </label>
+
+        <textarea
+            id="diaryText"
+            placeholder="اكتب كل اللي حصل في يومك...">
+        </textarea>
+
+
+        <label>
+            🎯 أهم حاجة أنجزتها
+        </label>
+
+        <textarea
+            id="diaryAchievement"
+            placeholder="إيه أهم حاجة عملتها؟">
+        </textarea>
+
+
+        <label>
+            💭 ملاحظاتك
+        </label>
+
+        <textarea
+            id="diaryNotes"
+            placeholder="أي ملاحظات...">
+        </textarea>
+
+
+        <button
+            class="add-btn"
+            onclick="saveDiary()">
+
+            💾 حفظ اليوم
+
+        </button>
+
+    </div>
+
+
+    <div id="diaryList"></div>
+
+
+</section>
+
+
+
+<!-- ============================
+     الأهداف
+============================ -->
+
+<section
+    id="goals"
+    class="page">
+
+
+    <button
+        class="back"
+        onclick="openPage('home')">
+
+        ← الرئيسية
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h2>
+            🎯 أهدافي
+        </h2>
+
+        <p>
+            حدد أهدافك وتابع تقدمك
+        </p>
+
+    </div>
+
+
+    <div class="form-box">
+
+        <input
+            id="goalTitle"
+            placeholder="اسم الهدف">
+
+
+        <textarea
+            id="goalDescription"
+            placeholder="وصف الهدف - اختياري">
+        </textarea>
+
+
+        <select id="goalCategory">
+
+            <option value="دراسة">
+                📚 دراسة
+            </option>
+
+            <option value="جيم">
+                🏋️ جيم
+            </option>
+
+            <option value="شخصي">
+                🌟 شخصي
+            </option>
+
+            <option value="مهارات">
+                🧠 مهارات
+            </option>
+
+            <option value="أخرى">
+                🎯 أخرى
+            </option>
+
+        </select>
+
+
+        <select id="goalPriority">
+
+            <option value="normal">
+                عادي
+            </option>
+
+            <option value="important">
+                ⭐ مهم
+            </option>
+
+            <option value="urgent">
+                🔥 عاجل
+            </option>
+
+        </select>
+
+
+        <label>
+            📅 تاريخ البداية
+        </label>
+
+        <input
+            id="goalStart"
+            type="date">
+
+
+        <label>
+            📅 الموعد النهائي
+        </label>
+
+        <input
+            id="goalEnd"
+            type="date">
+
+
+        <label>
+            📊 نسبة الإنجاز
+        </label>
+
+        <input
+            id="goalPercent"
+            type="number"
+            min="0"
+            max="100"
+            value="0">
+
+
+        <button
+            class="add-btn"
+            onclick="addGoal()">
+
+            + إضافة هدف
+
+        </button>
+
+    </div>
+
+
+    <div class="progress">
+
+        <h3>
+            🎯 إنجاز أهدافي
+        </h3>
+
+        <strong id="goalOverall">
+            0%
+        </strong>
+
+        <p id="goalStats"></p>
+
+    </div>
+
+
+    <div class="goal-filters">
+
+        <select
+            id="goalFilter"
+            onchange="showGoals()">
+
+            <option value="all">
+                📋 كل الأهداف
+            </option>
+
+            <option value="pending">
+                ⏳ غير المكتملة
+            </option>
+
+            <option value="done">
+                ✅ المكتملة
+            </option>
+
+            <option value="urgent">
+                🔥 العاجلة
+            </option>
+
+        </select>
+
+
+        <select
+            id="goalSort"
+            onchange="showGoals()">
+
+            <option value="end">
+                📅 حسب الموعد
+            </option>
+
+            <option value="priority">
+                🔥 حسب الأولوية
+            </option>
+
+            <option value="new">
+                🆕 الأحدث
+            </option>
+
+            <option value="progress">
+                📊 حسب الإنجاز
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div id="goalsList"></div>
+
+
+</section>
+
+
+
+<!-- ============================
+     الإنجاز
+============================ -->
+
+<section
+    id="achievement"
+    class="page">
+
+
+    <button
+        class="back"
+        onclick="openPage('home')">
+
+        ← الرئيسية
+
+    </button>
+
+
+    <div class="page-title">
+
+        <h2>
+            📊 إنجازي
+        </h2>
+
+        <p>
+            لوحة تقدمك الكاملة
+        </p>
+
+    </div>
+
+
+    <div id="achievementContent"></div>
+
+
+</section>
+
+
+</main>
+
+
+
+<script>
+
+/* ==================================================
+   أدوات عامة
+================================================== */
+
+function safe(text){
+
+    return String(text ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+function todayString(){
+
+    const d = new Date();
+
+    return d.getFullYear()+"-"+
+        String(d.getMonth()+1).padStart(2,"0")+"-"+
+        String(d.getDate()).padStart(2,"0");
+
+}
+
+
+function monthKey(){
+
+    const d = new Date();
+
+    return d.getFullYear()+"-"+(d.getMonth()+1);
+
+}
+
+
+function monthName(){
+
+    return new Date().toLocaleDateString(
+        "ar-EG",
+        {
+            month:"long",
+            year:"numeric"
+        }
+    );
+
+}
+
+
+function daysCount(){
+
+    const d = new Date();
+
+    return new Date(
+        d.getFullYear(),
+        d.getMonth()+1,
+        0
+    ).getDate();
+
+}
+
+
+function daysLeft(date){
+
+    const a =
+        new Date(
+            todayString()+"T00:00:00"
+        );
+
+    const b =
+        new Date(
+            date+"T00:00:00"
+        );
+
+    return Math.ceil(
+        (b-a)/86400000
+    );
+
+}
+
+
+/* ==================================================
+   التنقل
+================================================== */
+
+function openPage(page){
+
+    document.querySelectorAll(".page")
+        .forEach(x=>{
+            x.style.display="none";
+        });
+
+    document.getElementById("home")
+        .style.display="none";
+
+    document.getElementById(page)
+        .style.display="block";
+
+
+    if(page==="schedule"){
+        prepareStudy();
+        showStudy();
+    }
+
+    if(page==="prayer"){
+        showPrayer();
+    }
+
+    if(page==="gym"){
+        prepareGym();
+        showGym();
+    }
+
+    if(page==="lessons"){
+        showSubjects();
+    }
+
+    if(page==="homework"){
+        prepareHomework();
+        showHomework();
+    }
+
+    if(page==="diary"){
+        prepareDiary();
+        showDiaries();
+    }
+
+    if(page==="goals"){
+        prepareGoals();
+        showGoals();
+    }
+
+    if(page==="achievement"){
+        showAchievement();
+    }
+
+}
+
+
+/* ==================================================
+   📅 جدول المذاكرة
+================================================== */
+
+let studies =
+    JSON.parse(
+        localStorage.getItem(
+            "studies-"+monthKey()
+        )
+    ) || [];
+
+
+function prepareStudy(){
+
+    document.getElementById("studyMonth")
+        .textContent=monthName();
+
+    const select =
+        document.getElementById("studyDay");
+
+    select.innerHTML="";
+
+    for(let i=1;i<=daysCount();i++){
+
+        select.innerHTML +=
+        `<option value="${i}">
+            اليوم ${i}
+        </option>`;
+
+    }
+
+}
+
+
+function addStudy(){
+
+    const day =
+        Number(
+            document.getElementById(
+                "studyDay"
+            ).value
+        );
+
+    const subject =
+        document.getElementById(
+            "studySubject"
+        ).value.trim();
+
+    const task =
+        document.getElementById(
+            "studyTask"
+        ).value.trim();
+
+    const time =
+        document.getElementById(
+            "studyTime"
+        ).value;
+
+
+    if(!subject || !task || !time){
+
+        alert(
+            "اكتب المادة والدرس والوقت."
+        );
+
+        return;
+
+    }
+
+
+    studies.push({
+
+        id:Date.now(),
+
+        day,
+
+        subject,
+
+        task,
+
+        time,
+
+        done:false
+
+    });
+
+
+    saveStudies();
+
+
+    document.getElementById(
+        "studySubject"
+    ).value="";
+
+    document.getElementById(
+        "studyTask"
+    ).value="";
+
+    document.getElementById(
+        "studyTime"
+    ).value="";
+
+
+    showStudy();
+
+
+    addNotification(
+        "📚 تمت إضافة مذاكرة",
+        `تمت إضافة "${task}" إلى جدول المذاكرة.`
+    );
+
+}
+
+
+function saveStudies(){
+
+    localStorage.setItem(
+        "studies-"+monthKey(),
+        JSON.stringify(studies)
+    );
+
+}
+
+
+function showStudy(){
+
+    const box =
+        document.getElementById(
+            "studyDays"
+        );
+
+    box.innerHTML="";
+
+
+    for(let day=1;day<=daysCount();day++){
+
+        let html =
+        `<div class="day-box">
+
+            <h3 class="day-title">
+                📅 اليوم ${day}
+            </h3>`;
+
+
+        const list =
+            studies.filter(
+                x=>x.day===day
+            );
+
+
+        if(!list.length){
+
+            html +=
+            `<p class="empty">
+                لا توجد مهام لهذا اليوم.
+            </p>`;
+
+        }
+
+
+        list.forEach(x=>{
+
+            html += `
+
+            <div
+                class="study-task ${x.done?"completed":""}">
+
+                <h4>
+                    📚 ${safe(x.subject)}
+                </h4>
+
+                <p>
+                    📝 ${safe(x.task)}
+                </p>
+
+                <p>
+                    ⏰ ${safe(x.time)}
+                </p>
+
+
+                <button
+                    class="small-btn check-btn"
+                    onclick="toggleStudy(${x.id})">
+
+                    ${x.done
+                        ?"↩️ لم أخلص"
+                        :"✅ خلصت"}
+
+                </button>
+
+
+                <button
+                    class="small-btn edit-btn"
+                    onclick="editStudy(${x.id})">
+
+                    ✏️ تعديل
+
+                </button>
+
+
+                <button
+                    class="small-btn delete-btn"
+                    onclick="deleteStudy(${x.id})">
+
+                    🗑️ حذف
+
+                </button>
+
+            </div>`;
+
+        });
+
+
+        html += "</div>";
+
+        box.innerHTML += html;
+
+    }
+
+}
+
+
+function toggleStudy(id){
+
+    const x =
+        studies.find(
+            a=>a.id===id
+        );
+
+    if(!x)return;
+
+    x.done=!x.done;
+
+    saveStudies();
+
+    if(x.done){
+
+        addNotification(
+            "📚 إنجاز جديد!",
+            `خلصت مهمة "${x.task}" 👏`
+        );
+
+    }
+
+    showStudy();
+
+}
+
+
+function deleteStudy(id){
+
+    const x =
+        studies.find(
+            a=>a.id===id
+        );
+
+    if(!x)return;
+
+
+    if(!confirm(
+        `هل أنت متأكد إنك عايز تحذف "${x.task}"؟`
+    )){
+
+        return;
+
+    }
+
+
+    studies =
+        studies.filter(
+            a=>a.id!==id
+        );
+
+
+    saveStudies();
+
+    showStudy();
+
+
+    addNotification(
+        "🗑️ تم الحذف",
+        `تم حذف "${x.task}" من جدول المذاكرة.`
+    );
+
+}
+
+
+function editStudy(id){
+
+    const x =
+        studies.find(
+            a=>a.id===id
+        );
+
+    if(!x)return;
+
+
+    const subject =
+        prompt(
+            "اكتب المادة:",
+            x.subject
+        );
+
+    if(subject===null)return;
+
+    if(!subject.trim()){
+
+        alert("المادة لا يمكن أن تكون فارغة.");
+
+        return;
+
+    }
+
+
+    const task =
+        prompt(
+            "اكتب اسم الدرس أو المهمة:",
+            x.task
+        );
+
+    if(task===null)return;
+
+    if(!task.trim()){
+
+        alert("اسم المهمة لا يمكن أن يكون فارغًا.");
+
+        return;
+
+    }
+
+
+    const time =
+        prompt(
+            "اكتب الوقت مثل 18:30:",
+            x.time
+        );
+
+    if(time===null)return;
+
+    if(!time.trim()){
+
+        alert("الوقت لا يمكن أن يكون فارغًا.");
+
+        return;
+
+    }
+
+
+    x.subject=subject.trim();
+
+    x.task=task.trim();
+
+    x.time=time.trim();
+
+
+    saveStudies();
+
+    showStudy();
+
+
+    addNotification(
+        "✏️ تم تعديل المذاكرة",
+        `تم تعديل "${x.task}".`
+    );
+
+}
+
+
+/* ==================================================
+   🕌 الصلاة
+================================================== */
+
+const prayerNames =
+[
+    "الفجر",
+    "الظهر",
+    "العصر",
+    "المغرب",
+    "العشاء"
+];
+
+
+function getPrayerData(){
+
+    return JSON.parse(
+        localStorage.getItem(
+            "prayers-"+monthKey()
+        )
+    ) || {};
+
+}
+
+
+function savePrayerData(data){
+
+    localStorage.setItem(
+        "prayers-"+monthKey(),
+        JSON.stringify(data)
+    );
+
+}
+
+
+function showPrayer(){
+
+    document.getElementById(
+        "prayerMonth"
+    ).textContent=monthName();
+
+
+    const box =
+        document.getElementById(
+            "prayerDays"
+        );
+
+    box.innerHTML="";
+
+
+    const data =
+        getPrayerData();
+
+
+    for(
+        let day=1;
+        day<=daysCount();
+        day++
+    ){
+
+        let html =
+        `<div class="prayer-day">
+
+            <h3>
+                📅 اليوم ${day}
+            </h3>
+
+            <div class="prayers">`;
+
+
+        prayerNames.forEach(name=>{
+
+            const id =
+                day+"-"+name;
+
+            const checked =
+                data[id]===true;
+
+
+            html += `
+
+            <button
+                class="prayer-button ${checked?"checked":""}"
+                onclick="togglePrayer(${day},'${name}')">
+
+                ${checked?"✅":"☐"}
+                ${name}
+
+            </button>`;
+
+        });
+
+
+        html +=
+        `</div>
+        </div>`;
+
+
+        box.innerHTML += html;
+
+    }
+
+
+    prayerProgress();
+
+}
+
+
+function togglePrayer(day,name){
+
+    const data =
+        getPrayerData();
+
+    const id =
+        day+"-"+name;
+
+    data[id]=!data[id];
+
+    savePrayerData(data);
+
+    showPrayer();
+
+}
+
+
+function prayerProgress(){
+
+    const data =
+        getPrayerData();
+
+    const total =
+        daysCount()*5;
+
+    let done=0;
+
+
+    Object.values(data)
+        .forEach(x=>{
+
+            if(x===true)
+                done++;
+
+        });
+
+
+    document.getElementById(
+        "prayerProgress"
+    ).textContent =
+        Math.round(
+            done/total*100
+        )+"%";
+
+}
+
+
+/* ==================================================
+   🏋️ الجيم
+================================================== */
+
+let gym =
+    JSON.parse(
+        localStorage.getItem(
+            "gym-"+monthKey()
+        )
+    ) || [];
+
+
+function prepareGym(){
+
+    document.getElementById(
+        "gymMonth"
+    ).textContent=monthName();
+
+
+    const select =
+        document.getElementById(
+            "gymDay"
+        );
+
+    select.innerHTML="";
+
+
+    for(
+        let i=1;
+        i<=daysCount();
+        i++
+    ){
+
+        select.innerHTML +=
+        `<option value="${i}">
+            اليوم ${i}
+        </option>`;
+
+    }
+
+}
+
+
+function addGym(){
+
+    const day =
+        Number(
+            document.getElementById(
+                "gymDay"
+            ).value
+        );
+
+    const workout =
+        document.getElementById(
+            "workout"
+        ).value.trim();
+
+    const exercise =
+        document.getElementById(
+            "exercise"
+        ).value.trim();
+
+    const sets =
+        document.getElementById(
+            "sets"
+        ).value;
+
+    const reps =
+        document.getElementById(
+            "reps"
+        ).value;
+
+    const weight =
+        document.getElementById(
+            "weight"
+        ).value.trim();
+
+
+    if(
+        !workout ||
+        !exercise ||
+        !sets ||
+        !reps
+    ){
+
+        alert(
+            "اكتب التمرينة والتمرين والمجموعات والتكرارات."
+        );
+
+        return;
+
+    }
+
+
+    gym.push({
+
+        id:Date.now(),
+
+        day,
+
+        workout,
+
+        exercise,
+
+        sets,
+
+        reps,
+
+        weight,
+
+        done:false
+
+    });
+
+
+    saveGym();
+
+
+    [
+        "workout",
+        "exercise",
+        "sets",
+        "reps",
+        "weight"
+    ].forEach(id=>{
+
+        document.getElementById(id).value="";
+
+    });
+
+
+    showGym();
+
+}
+
+
+function saveGym(){
+
+    localStorage.setItem(
+        "gym-"+monthKey(),
+        JSON.stringify(gym)
+    );
+
+}
+
+
+function showGym(){
+
+    const box =
+        document.getElementById(
+            "gymDays"
+        );
+
+    box.innerHTML="";
+
+
+    for(
+        let day=1;
+        day<=daysCount();
+        day++
+    ){
+
+        let html =
+        `<div class="day-box">
+
+            <h3 class="day-title">
+                📅 اليوم ${day}
+            </h3>`;
+
+
+        const list =
+            gym.filter(
+                x=>x.day===day
+            );
+
+
+        if(!list.length){
+
+            html +=
+            `<p class="empty">
+                مفيش تمارين مضافة لليوم ده.
+            </p>`;
+
+        }
+
+
+        list.forEach(x=>{
+
+            html += `
+
+            <div
+                class="exercise ${x.done?"done":""}">
+
+                <h4>
+                    🏋️ ${safe(x.workout)}
+                </h4>
+
+                <p>
+                    💪 ${safe(x.exercise)}
+                </p>
+
+                <p>
+                    🔢 ${safe(x.sets)}
+                    مجموعات ×
+                    ${safe(x.reps)}
+                    تكرار
+                </p>
+
+                ${
+                    x.weight
+                    ?`<p>
+                        ⚖️ الوزن:
+                        ${safe(x.weight)}
+                    </p>`
+                    :""
+                }
+
+
+                <button
+                    class="small-btn check-btn"
+                    onclick="toggleGym(${x.id})">
+
+                    ${x.done
+                        ?"↩️ لم أخلص"
+                        :"✅ خلصت"}
+
+                </button>
+
+
+                <button
+                    class="small-btn edit-btn"
+                    onclick="editGym(${x.id})">
+
+                    ✏️ تعديل
+
+                </button>
+
+
+                <button
+                    class="small-btn delete-btn"
+                    onclick="deleteGym(${x.id})">
+
+                    🗑️ حذف
+
+                </button>
+
+            </div>`;
+
+        });
+
+
+        html += "</div>";
+
+        box.innerHTML += html;
+
+    }
+
+}
+
+
+function toggleGym(id){
+
+    const x =
+        gym.find(
+            a=>a.id===id
+        );
+
+    if(!x)return;
+
+    x.done=!x.done;
+
+    saveGym();
+
+    showGym();
+
+}
+
+
+function deleteGym(id){
+
+    const x =
+        gym.find(
+            a=>a.id===id
+        );
+
+    if(!x)return;
+
+
+    if(!confirm(
+        "هل تريد حذف التمرين؟"
+    ))return;
+
+
+    gym =
+        gym.filter(
+            a=>a.id!==id
+        );
+
+    saveGym();
+
+    showGym();
+
+}
+
+
+function editGym(id){
+
+    const x =
+        gym.find(
+            a=>a.id===id
+        );
+
+    if(!x)return;
+
+
+    let v =
+        prompt(
+            "اسم التمرينة:",
+            x.workout
+        );
+
+    if(v===null)return;
+
+    x.workout=v.trim();
+
+
+    v =
+        prompt(
+            "اسم التمرين:",
+            x.exercise
+        );
+
+    if(v===null)return;
+
+    x.exercise=v.trim();
+
+
+    v =
+        prompt(
+            "عدد المجموعات:",
+            x.sets
+        );
+
+    if(v===null)return;
+
+    x.sets=v.trim();
+
+
+    v =
+        prompt(
+            "عدد التكرارات:",
+            x.reps
+        );
+
+    if(v===null)return;
+
+    x.reps=v.trim();
+
+
+    v =
+        prompt(
+            "الوزن:",
+            x.weight
+        );
+
+    if(v===null)return;
+
+    x.weight=v.trim();
+
+
+    saveGym();
+
+    showGym();
+
+}
+
+
+/* ==================================================
+   📚 دروسي
+================================================== */
+
+let subjects =
+    JSON.parse(
+        localStorage.getItem(
+            "mySubjects"
+        )
+    ) || [];
+
+
+function saveSubjects(){
+
+    localStorage.setItem(
+        "mySubjects",
+        JSON.stringify(subjects)
+    );
+
+}
+
+
+function addSubject(){
+
+    const input =
+        document.getElementById(
+            "subjectName"
+        );
+
+    const name =
+        input.value.trim();
+
+
+    if(!name){
+
+        alert(
+            "اكتب اسم المادة أولاً."
+        );
+
+        return;
+
+    }
+
+
+    subjects.push({
+
+        id:Date.now(),
+
+        name,
+
+        lessons:[]
+
+    });
+
+
+    saveSubjects();
+
+    input.value="";
+
+    showSubjects();
+
+}
+
+
+function showSubjects(){
+
+    const box =
+        document.getElementById(
+            "subjects"
+        );
+
+    box.innerHTML="";
+
+
+    if(!subjects.length){
+
+        box.innerHTML =
+        `<div class="subject-box">
+
+            <p class="empty">
+                لسه مفيش مواد.
+            </p>
+
+        </div>`;
+
+        return;
+
+    }
+
+
+    subjects.forEach(subject=>{
+
+        let html =
+        `<div class="subject-box">
+
+            <div class="subject-header">
+
+                <h3>
+                    📚 ${safe(subject.name)}
+                </h3>
+
+                <button
+                    class="small-btn delete-btn"
+                    onclick="deleteSubject(${subject.id})">
+
+                    🗑️ حذف المادة
+
+                </button>
+
+            </div>
+
+
+            <button
+                class="add-btn"
+                onclick="addLesson(${subject.id})">
+
+                + إضافة درس
+
+            </button>`;
+
+
+        if(!subject.lessons.length){
+
+            html +=
+            `<p class="empty">
+                مفيش دروس مضافة للمادة دي.
+            </p>`;
+
+        }
+
+
+        subject.lessons.forEach(lesson=>{
+
+            html += `
+
+            <div
+                class="lesson ${lesson.done?"done":""}">
+
+                <h4>
+                    📖 ${safe(lesson.name)}
+                </h4>
+
+
+                ${
+                    lesson.notes
+                    ?`<p>
+                        📝 ${safe(lesson.notes)}
+                    </p>`
+                    :""
+                }
+
+
+                ${
+                    lesson.link
+                    ?`<a
+                        href="${safe(lesson.link)}"
+                        target="_blank">
+
+                        🔗 فتح الرابط
+
+                    </a>`
+                    :""
+                }
+
+
+                <div>
+
+                    <button
+                        class="small-btn check-btn"
+                        onclick="toggleLesson(${subject.id},${lesson.id})">
+
+                        ${lesson.done
+                            ?"↩️ لم أخلص"
+                            :"✅ خلصت"}
+
+                    </button>
+
+
+                    <button
+                        class="small-btn edit-btn"
+                        onclick="editLesson(${subject.id},${lesson.id})">
+
+                        ✏️ تعديل
+
+                    </button>
+
+
+                    <button
+                        class="small-btn delete-btn"
+                        onclick="deleteLesson(${subject.id},${lesson.id})">
+
+                        🗑️ حذف
+
+                    </button>
+
+                </div>
+
+            </div>`;
+
+        });
+
+
+        html += "</div>";
+
+        box.innerHTML += html;
+
+    });
+
+}
+
+
+function addLesson(subjectId){
+
+    const subject =
+        subjects.find(
+            x=>x.id===subjectId
+        );
+
+    if(!subject)return;
+
+
+    const name =
+        prompt("اسم الدرس:");
+
+    if(
+        name===null ||
+        !name.trim()
+    )return;
+
+
+    const notes =
+        prompt(
+            "ملاحظات الدرس - اختياري:"
+        );
+
+    if(notes===null)return;
+
+
+    const link =
+        prompt(
+            "رابط الفيديو - اختياري:"
+        );
+
+    if(link===null)return;
+
+
+    subject.lessons.push({
+
+        id:Date.now(),
+
+        name:name.trim(),
+
+        notes:notes.trim(),
+
+        link:link.trim(),
+
+        done:false
+
+    });
+
+
+    saveSubjects();
+
+    showSubjects();
+
+}
+
+
+function toggleLesson(subjectId,lessonId){
+
+    const subject =
+        subjects.find(
+            x=>x.id===subjectId
+        );
+
+    if(!subject)return;
+
+
+    const lesson =
+        subject.lessons.find(
+            x=>x.id===lessonId
+        );
+
+    if(!lesson)return;
+
+
+    lesson.done=!lesson.done;
+
+    saveSubjects();
+
+    showSubjects();
+
+}
+
+
+function deleteLesson(subjectId,lessonId){
+
+    const subject =
+        subjects.find(
+            x=>x.id===subjectId
+        );
+
+    if(!subject)return;
+
+
+    if(!confirm(
+        "هل تريد حذف الدرس؟"
+    ))return;
+
+
+    subject.lessons =
+        subject.lessons.filter(
+            x=>x.id!==lessonId
+        );
+
+
+    saveSubjects();
+
+    showSubjects();
+
+}
+
+
+function editLesson(subjectId,lessonId){
+
+    const subject =
+        subjects.find(
+            x=>x.id===subjectId
+        );
+
+    if(!subject)return;
+
+
+    const lesson =
+        subject.lessons.find(
+            x=>x.id===lessonId
+        );
+
+    if(!lesson)return;
+
+
+    let v =
+        prompt(
+            "اسم الدرس:",
+            lesson.name
+        );
+
+    if(v===null)return;
+
+    lesson.name=v.trim();
+
+
+    v =
+        prompt(
+            "ملاحظات:",
+            lesson.notes
+        );
+
+    if(v===null)return;
+
+    lesson.notes=v.trim();
+
+
+    v =
+        prompt(
+            "رابط الفيديو:",
+            lesson.link
+        );
+
+    if(v===null)return;
+
+    lesson.link=v.trim();
+
+
+    saveSubjects();
+
+    showSubjects();
+
+}
+
+
+function deleteSubject(id){
+
+    if(!confirm(
+        "هل أنت متأكد؟ سيتم حذف المادة وكل دروسها."
+    ))return;
+
+
+    subjects =
+        subjects.filter(
+            x=>x.id!==id
+        );
+
+
+    saveSubjects();
+
+    showSubjects();
+
+}
+
+
+/* ==================================================
+   📝 الواجبات
+================================================== */
+
+let homeworks =
+    JSON.parse(
+        localStorage.getItem(
+            "myHomeworks"
+        )
+    ) || [];
+
+
+function prepareHomework(){
+
+    const input =
+        document.getElementById(
+            "homeworkDate"
+        );
+
+    if(!input.value)
+        input.value=todayString();
+
+}
+
+
+function addHomework(){
+
+    const subject =
+        document.getElementById(
+            "homeworkSubject"
+        ).value.trim();
+
+
+    const title =
+        document.getElementById(
+            "homeworkTitle"
+        ).value.trim();
+
+
+    const date =
+        document.getElementById(
+            "homeworkDate"
+        ).value;
+
+
+    const description =
+        document.getElementById(
+            "homeworkDescription"
+        ).value.trim();
+
+
+    const priority =
+        document.getElementById(
+            "homeworkPriority"
+        ).value;
+
+
+    if(
+        !subject ||
+        !title ||
+        !date
+    ){
+
+        alert(
+            "اكتب المادة واسم الواجب وموعد التسليم."
+        );
+
+        return;
+
+    }
+
+
+    homeworks.push({
+
+        id:Date.now(),
+
+        subject,
+
+        title,
+
+        date,
+
+        description,
+
+        priority,
+
+        done:false
+
+    });
+
+
+    saveHomeworks();
+
+
+    document.getElementById(
+        "homeworkSubject"
+    ).value="";
+
+
+    document.getElementById(
+        "homeworkTitle"
+    ).value="";
+
+
+    document.getElementById(
+        "homeworkDescription"
+    ).value="";
+
+
+    showHomework();
+
+}
+
+
+function saveHomeworks(){
+
+    localStorage.setItem(
+        "myHomeworks",
+        JSON.stringify(homeworks)
+    );
+
+}
+
+
+function isHomeworkLate(x){
+
+    if(x.done)return false;
+
+    return x.date<todayString();
+
+}
+
+
+function priorityValue(p){
+
+    return p==="urgent"
+        ?3
+        :p==="important"
+        ?2
+        :1;
+
+}
+
+
+function showHomework(){
+
+    const box =
+        document.getElementById(
+            "homeworkList"
+        );
+
+    box.innerHTML="";
+
+
+    const filter =
+        document.getElementById(
+            "homeworkFilter"
+        ).value;
+
+
+    const sort =
+        document.getElementById(
+            "homeworkSort"
+        ).value;
+
+
+    const search =
+        document.getElementById(
+            "homeworkSearch"
+        ).value
+        .trim()
+        .toLowerCase();
+
+
+    let list=[...homeworks];
+
+
+    list=list.filter(x=>{
+
+        const matches =
+            !search ||
+            x.title.toLowerCase()
+                .includes(search) ||
+            x.subject.toLowerCase()
+                .includes(search);
+
+
+        if(!matches)return false;
+
+
+        if(filter==="pending")
+            return !x.done;
+
+
+        if(filter==="done")
+            return x.done;
+
+
+        if(filter==="late")
+            retur
