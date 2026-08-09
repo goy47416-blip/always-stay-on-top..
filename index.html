@@ -4422,4 +4422,1207 @@ document.getElementById(
 
 }
 /* =====================================================
-   ا
+   الأهداف
+===================================================== */
+
+let goals =
+JSON.parse(
+localStorage.getItem("myGoals-v3")
+) || [];
+
+
+function saveGoals(){
+
+localStorage.setItem(
+"myGoals-v3",
+JSON.stringify(goals)
+);
+
+}
+
+
+function prepareGoals(){
+
+const start =
+document.getElementById("goalStart");
+
+const end =
+document.getElementById("goalEnd");
+
+if(!start.value)
+start.value=todayString();
+
+if(!end.value)
+end.value=addDays(todayString(),30);
+
+}
+
+
+/* إضافة هدف */
+
+function addGoal(){
+
+const title =
+document.getElementById("goalTitle")
+.value.trim();
+
+const description =
+document.getElementById("goalDescription")
+.value.trim();
+
+const category =
+document.getElementById("goalCategory")
+.value;
+
+const priority =
+document.getElementById("goalPriority")
+.value;
+
+const start =
+document.getElementById("goalStart")
+.value;
+
+const end =
+document.getElementById("goalEnd")
+.value;
+
+let percent =
+Number(
+document.getElementById("goalPercent")
+.value
+);
+
+if(!title){
+
+alert("اكتب اسم الهدف.");
+
+return;
+
+}
+
+if(!start || !end){
+
+alert("اختار تاريخ البداية والنهاية.");
+
+return;
+
+}
+
+if(end < start){
+
+alert("تاريخ النهاية لازم يكون بعد البداية.");
+
+return;
+
+}
+
+if(percent < 0)
+percent=0;
+
+if(percent > 100)
+percent=100;
+
+
+goals.push({
+
+id:Date.now(),
+
+title,
+
+description,
+
+category,
+
+priority,
+
+start,
+
+end,
+
+percent,
+
+created:Date.now(),
+
+done:percent>=100
+
+});
+
+
+saveGoals();
+
+document.getElementById("goalTitle").value="";
+document.getElementById("goalDescription").value="";
+document.getElementById("goalPercent").value="0";
+
+prepareGoals();
+
+showGoals();
+
+}
+
+
+/* ترتيب الأولوية */
+
+function goalPriorityValue(priority){
+
+if(priority==="urgent")
+return 3;
+
+if(priority==="important")
+return 2;
+
+return 1;
+
+}
+
+
+/* عرض الأهداف */
+
+function showGoals(){
+
+const box =
+document.getElementById("goalsList");
+
+box.innerHTML="";
+
+
+const filter =
+document.getElementById("goalFilter").value;
+
+const sort =
+document.getElementById("goalSort").value;
+
+
+let list=[...goals];
+
+
+list=list.filter(goal=>{
+
+if(filter==="pending")
+return goal.percent < 100;
+
+if(filter==="done")
+return goal.percent >= 100;
+
+if(filter==="urgent")
+return goal.priority==="urgent";
+
+return true;
+
+});
+
+
+if(sort==="end"){
+
+list.sort(
+(a,b)=>
+a.end.localeCompare(b.end)
+);
+
+}
+
+
+if(sort==="priority"){
+
+list.sort(
+(a,b)=>
+goalPriorityValue(b.priority) -
+goalPriorityValue(a.priority)
+);
+
+}
+
+
+if(sort==="new"){
+
+list.sort(
+(a,b)=>
+b.created-a.created
+);
+
+}
+
+
+if(sort==="progress"){
+
+list.sort(
+(a,b)=>
+b.percent-a.percent
+);
+
+}
+
+
+/* الإحصائيات */
+
+const total=goals.length;
+
+const done=
+goals.filter(
+x=>x.percent>=100
+).length;
+
+const overall=
+total
+?
+Math.round(
+goals.reduce(
+(sum,x)=>sum+Number(x.percent||0),
+0
+)/total
+)
+:0;
+
+
+document.getElementById(
+"goalOverall"
+).textContent=
+overall+"%";
+
+
+document.getElementById(
+"goalStats"
+).textContent=
+`إجمالي الأهداف: ${total} • المكتملة: ${done}`;
+
+
+if(!list.length){
+
+box.innerHTML=`
+
+<div class="goal-box">
+
+<p class="empty">
+مفيش أهداف هنا حاليًا 🎯
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+list.forEach(goal=>{
+
+const done =
+Number(goal.percent)>=100;
+
+const priorityText =
+goal.priority==="urgent"
+?"🔥 عاجل":
+goal.priority==="important"
+?"⭐ مهم":
+"عادي";
+
+
+const priorityClass =
+goal.priority==="urgent"
+?"priority-urgent":
+goal.priority==="important"
+?"priority-important":
+"priority-normal";
+
+
+let html=`
+
+<div class="goal-box ${done?"completed-goal":""}">
+
+<div class="goal-header">
+
+<div>
+
+<h3>
+🎯 ${safe(goal.title)}
+</h3>
+
+<p class="goal-category">
+${safe(goal.category)}
+</p>
+
+</div>
+
+<span class="goal-priority ${priorityClass}">
+${priorityText}
+</span>
+
+</div>
+
+
+${goal.description?
+`
+<div class="goal-description">
+${safe(goal.description)}
+</div>
+`
+:""}
+
+
+<div class="goal-meta">
+
+<div>
+📅 البداية
+<br>
+<b>${safe(formatDate(goal.start))}</b>
+</div>
+
+<div>
+🏁 النهاية
+<br>
+<b>${safe(formatDate(goal.end))}</b>
+</div>
+
+</div>
+
+
+<div style="margin-top:14px">
+
+<b>
+📊 نسبة الإنجاز
+</b>
+
+<div class="goal-progress">
+
+<div
+class="goal-progress-bar"
+style="width:${Math.max(0,Math.min(100,Number(goal.percent)||0))}%">
+</div>
+
+</div>
+
+<div class="goal-percent">
+${Number(goal.percent)||0}%
+</div>
+
+</div>
+
+
+<div>
+
+<button
+class="small-btn check-btn"
+onclick="completeGoal(${goal.id})">
+
+${done?"↩️ إرجاع":"✅ إكمال"}
+
+</button>
+
+
+<button
+class="small-btn edit-btn"
+onclick="editGoal(${goal.id})">
+
+✏️ تعديل
+
+</button>
+
+
+<button
+class="small-btn delete-btn"
+onclick="deleteGoal(${goal.id})">
+
+🗑️ حذف
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+box.innerHTML+=html;
+
+});
+
+}
+
+
+/* تحديث نسبة الهدف */
+
+function updateGoalPercent(id){
+
+const goal =
+goals.find(
+x=>x.id===id
+);
+
+if(!goal)return;
+
+
+const value =
+prompt(
+"اكتب نسبة الإنجاز من 0 إلى 100:",
+goal.percent
+);
+
+if(value===null)
+return;
+
+
+let percent =
+Number(value);
+
+if(
+Number.isNaN(percent) ||
+percent<0 ||
+percent>100
+){
+
+alert(
+"اكتب رقم من 0 إلى 100."
+);
+
+return;
+
+}
+
+
+goal.percent=percent;
+
+goal.done=
+percent>=100;
+
+saveGoals();
+
+showGoals();
+
+}
+
+
+/* إكمال الهدف */
+
+function completeGoal(id){
+
+const goal =
+goals.find(
+x=>x.id===id
+);
+
+if(!goal)return;
+
+
+if(goal.percent>=100){
+
+goal.percent=0;
+goal.done=false;
+
+}else{
+
+goal.percent=100;
+goal.done=true;
+
+}
+
+saveGoals();
+
+showGoals();
+
+}
+
+
+/* تعديل الهدف */
+
+function editGoal(id){
+
+const goal =
+goals.find(
+x=>x.id===id
+);
+
+if(!goal)return;
+
+
+let value =
+prompt(
+"اسم الهدف:",
+goal.title
+);
+
+if(value===null)
+return;
+
+goal.title=value.trim();
+
+
+value =
+prompt(
+"وصف الهدف:",
+goal.description
+);
+
+if(value===null)
+return;
+
+goal.description=value.trim();
+
+
+value =
+prompt(
+"نسبة الإنجاز 0 - 100:",
+goal.percent
+);
+
+if(value===null)
+return;
+
+
+let percent =
+Number(value);
+
+if(
+Number.isNaN(percent) ||
+percent<0 ||
+percent>100
+){
+
+alert(
+"النسبة لازم تكون من 0 إلى 100."
+);
+
+return;
+
+}
+
+
+goal.percent=percent;
+
+goal.done=
+percent>=100;
+
+
+value =
+prompt(
+"تاريخ البداية YYYY-MM-DD:",
+goal.start
+);
+
+if(value===null)
+return;
+
+goal.start=value.trim();
+
+
+value =
+prompt(
+"تاريخ النهاية YYYY-MM-DD:",
+goal.end
+);
+
+if(value===null)
+return;
+
+goal.end=value.trim();
+
+
+saveGoals();
+
+showGoals();
+
+}
+
+
+/* حذف هدف */
+
+function deleteGoal(id){
+
+if(!confirm(
+"هل أنت متأكد إنك عايز تحذف الهدف؟"
+))
+return;
+
+
+goals =
+goals.filter(
+x=>x.id!==id
+);
+
+saveGoals();
+
+showGoals();
+
+}
+
+
+/* =====================================================
+   لوحة الإنجاز
+===================================================== */
+
+function showAchievement(){
+
+const box =
+document.getElementById(
+"achievementContent"
+);
+
+const today =
+todayString();
+
+
+/* الصلاة */
+
+const prayerData =
+getPrayerData();
+
+let prayerDone=0;
+
+Object.values(prayerData)
+.forEach(value=>{
+
+if(value===true)
+prayerDone++;
+
+});
+
+
+const prayerTotal=
+365*5;
+
+const prayerPercent=
+Math.round(
+prayerDone/prayerTotal*100
+);
+
+
+/* المذاكرة */
+
+const studyTotal=
+studies.length;
+
+const studyDone=
+studies.filter(
+x=>x.done
+).length;
+
+const studyPercent=
+studyTotal
+?
+Math.round(
+studyDone/studyTotal*100
+)
+:0;
+
+
+/* الجيم */
+
+let gymTotal=0;
+
+let gymDone=0;
+
+gymPlans.forEach(plan=>{
+
+if(!plan.days)
+return;
+
+for(let i=0;i<365;i++){
+
+const date=
+addDays(today,i);
+
+const day=
+dateFromString(date)
+.getDay();
+
+if(plan.days.includes(day)){
+
+gymTotal++;
+
+if(
+plan.doneDates &&
+plan.doneDates.includes(date)
+){
+
+gymDone++;
+
+}
+
+}
+
+}
+
+});
+
+
+const gymPercent=
+gymTotal
+?
+Math.round(
+gymDone/gymTotal*100
+)
+:0;
+
+
+/* الواجبات */
+
+const homeworkTotal=
+homeworks.length;
+
+const homeworkDone=
+homeworks.filter(
+x=>x.done
+).length;
+
+const homeworkPercent=
+homeworkTotal
+?
+Math.round(
+homeworkDone/homeworkTotal*100
+)
+:0;
+
+
+/* الأهداف */
+
+const goalTotal=
+goals.length;
+
+const goalDone=
+goals.filter(
+x=>x.percent>=100
+).length;
+
+const goalPercent=
+goalTotal
+?
+Math.round(
+goals.reduce(
+(sum,x)=>
+sum+Number(x.percent||0),
+0
+)/goalTotal
+)
+:0;
+
+
+/* اليوميات */
+
+const diaryTotal=
+diaries.length;
+
+
+/* النسبة العامة */
+
+const values=[
+prayerPercent,
+studyPercent,
+gymPercent,
+homeworkPercent,
+goalPercent
+];
+
+const overall=
+Math.round(
+values.reduce(
+(a,b)=>a+b,
+0
+)/values.length
+);
+
+
+/* المستوى */
+
+let level="🌱 البداية";
+
+if(overall>=90)
+level="🏆 أسطورة";
+
+else if(overall>=75)
+level="🔥 ممتاز جدًا";
+
+else if(overall>=60)
+level="💪 ممتاز";
+
+else if(overall>=40)
+level="🚀 كويس جدًا";
+
+else if(overall>=20)
+level="🌟 بدأت بقوة";
+
+
+/* streak اليوميات */
+
+let streak=0;
+
+let checkDate=
+today;
+
+
+while(
+diaries.some(
+x=>x.date===checkDate
+)
+){
+
+streak++;
+
+checkDate=
+addDays(
+checkDate,
+-1
+);
+
+if(streak>365)
+break;
+
+}
+
+
+/* أكبر نسبة */
+
+const stats=[
+{
+name:"الصلاة",
+value:prayerPercent
+},
+{
+name:"المذاكرة",
+value:studyPercent
+},
+{
+name:"الجيم",
+value:gymPercent
+},
+{
+name:"الواجبات",
+value:homeworkPercent
+},
+{
+name:"الأهداف",
+value:goalPercent
+}
+];
+
+
+stats.sort(
+(a,b)=>b.value-a.value
+);
+
+
+const best=
+stats[0];
+
+
+box.innerHTML=`
+
+<div class="achievement-hero">
+
+<h2>
+🚀 مستوى إنجازك
+</h2>
+
+<div class="big-percent">
+${overall}%
+</div>
+
+<div class="level">
+${level}
+</div>
+
+<p style="margin-top:12px">
+استمر... أنت بتبني نسخة أحسن من نفسك كل يوم 💪
+</p>
+
+</div>
+
+
+<div class="achievement-grid">
+
+
+<div class="achievement-card">
+
+<h3>
+🕌 الصلاة
+</h3>
+
+<div class="achievement-number">
+${prayerPercent}%
+</div>
+
+<p class="achievement-small">
+${prayerDone} من ${prayerTotal}
+</p>
+
+<div class="achievement-progress">
+
+<div
+class="achievement-progress-bar"
+style="width:${prayerPercent}%">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<h3>
+📚 المذاكرة
+</h3>
+
+<div class="achievement-number">
+${studyPercent}%
+</div>
+
+<p class="achievement-small">
+${studyDone} من ${studyTotal}
+</p>
+
+<div class="achievement-progress">
+
+<div
+class="achievement-progress-bar"
+style="width:${studyPercent}%">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<h3>
+🏋️ الجيم
+</h3>
+
+<div class="achievement-number">
+${gymPercent}%
+</div>
+
+<p class="achievement-small">
+${gymDone} من ${gymTotal}
+</p>
+
+<div class="achievement-progress">
+
+<div
+class="achievement-progress-bar"
+style="width:${gymPercent}%">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<h3>
+📝 الواجبات
+</h3>
+
+<div class="achievement-number">
+${homeworkPercent}%
+</div>
+
+<p class="achievement-small">
+${homeworkDone} من ${homeworkTotal}
+</p>
+
+<div class="achievement-progress">
+
+<div
+class="achievement-progress-bar"
+style="width:${homeworkPercent}%">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<h3>
+🎯 الأهداف
+</h3>
+
+<div class="achievement-number">
+${goalPercent}%
+</div>
+
+<p class="achievement-small">
+${goalDone} من ${goalTotal}
+</p>
+
+<div class="achievement-progress">
+
+<div
+class="achievement-progress-bar"
+style="width:${goalPercent}%">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<h3>
+📔 يومياتي
+</h3>
+
+<div class="achievement-number">
+${diaryTotal}
+</div>
+
+<p class="achievement-small">
+يوم مكتوب في يومياتك
+</p>
+
+</div>
+
+
+<div class="achievement-card streak-card">
+
+<h3>
+🔥 سلسلة اليوميات
+</h3>
+
+<div class="streak-number">
+${streak}
+</div>
+
+<p>
+يوم متواصل
+</p>
+
+</div>
+
+
+<div class="achievement-card best-card">
+
+<h3>
+🥇 أقوى جانب
+</h3>
+
+<div class="achievement-number">
+${best ? best.value+"%" : "0%"}
+</div>
+
+<p class="achievement-small">
+${best ? safe(best.name) : "لسه البداية"}
+</p>
+
+</div>
+
+
+</div>
+
+
+<div class="warning-card">
+
+<h3>
+📌 ملخص سريع
+</h3>
+
+<div class="warning-item">
+📚 عندك <b>${studyTotal}</b> مهمة مذاكرة.
+</div>
+
+<div class="warning-item">
+📝 عندك <b>${homeworkTotal}</b> واجب.
+</div>
+
+<div class="warning-item">
+🎯 عندك <b>${goalTotal}</b> هدف.
+</div>
+
+<div class="warning-item">
+🏋️ عندك <b>${gymPlans.length}</b> برنامج جيم أسبوعي.
+</div>
+
+</div>
+
+`;
+
+}
+
+
+/* =====================================================
+   تشغيل الصفحة أول مرة
+===================================================== */
+
+document.addEventListener(
+"DOMContentLoaded",
+function(){
+
+/* تعيين تواريخ اليوم تلقائيًا */
+
+const studyDate =
+document.getElementById("studyDate");
+
+if(studyDate)
+studyDate.value=todayString();
+
+
+const homeworkDate =
+document.getElementById("homeworkDate");
+
+if(homeworkDate)
+homeworkDate.value=todayString();
+
+
+const diaryDate =
+document.getElementById("diaryDate");
+
+if(diaryDate)
+diaryDate.value=todayString();
+
+
+const goalStart =
+document.getElementById("goalStart");
+
+if(goalStart)
+goalStart.value=todayString();
+
+
+const goalEnd =
+document.getElementById("goalEnd");
+
+if(goalEnd)
+goalEnd.value=
+addDays(todayString(),30);
+
+
+/* إخفاء المنصة لحد ما يدوس ابدأ */
+
+document.getElementById(
+"platform"
+).classList.add("hidden");
+
+
+});
+
+
+/* =====================================================
+   منع الروابط الخاطئة من كسر الصفحة
+===================================================== */
+
+window.addEventListener(
+"error",
+function(event){
+
+console.error(
+"Platform error:",
+event.error || event.message
+);
+
+}
+);
+
+
+/* =====================================================
+   نهاية JavaScript
+===================================================== */
+
+</script>
+
+
+</body>
+
+</html>  
