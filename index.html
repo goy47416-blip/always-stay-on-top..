@@ -1,18 +1,113 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
 <title>Always Stay on Top.</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
 
 body{
 font-family:Arial,sans-serif;
 background:#f3f6fb;
 color:#172033;
+line-height:1.6;
 }
+
+button,
+input,
+select,
+textarea{
+font-family:inherit;
+}
+
+button{
+cursor:pointer;
+}
+
+.hidden{
+display:none!important;
+}
+
+/* =========================
+   شاشة البداية
+========================= */
+
+#startScreen{
+position:fixed;
+inset:0;
+z-index:9999;
+background:linear-gradient(135deg,#0f172a,#172554,#2563eb);
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+}
+
+.start-box{
+width:100%;
+max-width:500px;
+animation:startIn .7s ease;
+}
+
+@keyframes startIn{
+from{
+opacity:0;
+transform:translateY(25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.developer{
+font-size:18px;
+opacity:.9;
+margin-bottom:14px;
+}
+
+.start-title{
+font-size:46px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.start-subtitle{
+font-size:18px;
+color:#dbeafe;
+margin-bottom:35px;
+}
+
+.start-btn{
+border:0;
+background:white;
+color:#172554;
+font-size:20px;
+font-weight:bold;
+padding:15px 55px;
+border-radius:15px;
+box-shadow:0 8px 25px rgba(0,0,0,.25);
+transition:.2s;
+}
+
+.start-btn:hover{
+transform:translateY(-2px);
+}
+
+/* =========================
+   الهيدر
+========================= */
 
 header{
 background:#172554;
@@ -21,18 +116,39 @@ text-align:center;
 padding:28px 15px;
 }
 
-header h1{font-size:30px;margin-bottom:8px}
-header p{color:#dbeafe}
+header h1{
+font-size:30px;
+margin-bottom:8px;
+}
+
+header p{
+color:#dbeafe;
+}
+
+/* =========================
+   الحاوية
+========================= */
 
 .container{
 width:92%;
-max-width:900px;
+max-width:1000px;
 margin:22px auto;
 }
 
-.welcome,.card,.form-box,.day-box,.prayer-day,.exercise,
-.study-task,.subject-box,.diary-box,.homework-box,.goal-box,.progress,
-.achievement-card{
+.welcome,
+.card,
+.form-box,
+.day-box,
+.prayer-day,
+.exercise,
+.study-task,
+.subject-box,
+.diary-box,
+.homework-box,
+.goal-box,
+.progress,
+.achievement-card,
+.schedule-box{
 background:#fff;
 border-radius:18px;
 box-shadow:0 4px 15px rgba(0,0,0,.07);
@@ -43,6 +159,10 @@ padding:20px;
 margin-bottom:20px;
 }
 
+/* =========================
+   الرئيسية
+========================= */
+
 .dashboard{
 display:grid;
 grid-template-columns:repeat(2,1fr);
@@ -52,8 +172,12 @@ gap:15px;
 .card{
 border:0;
 padding:22px 10px;
-cursor:pointer;
 text-align:center;
+transition:.2s;
+}
+
+.card:hover{
+transform:translateY(-3px);
 }
 
 .card span{
@@ -62,10 +186,21 @@ font-size:35px;
 margin-bottom:9px;
 }
 
-.card h3{margin-bottom:6px}
-.card p{color:#64748b}
+.card h3{
+margin-bottom:6px;
+}
 
-.page{display:none}
+.card p{
+color:#64748b;
+}
+
+/* =========================
+   الصفحات
+========================= */
+
+.page{
+display:none;
+}
 
 .back{
 border:0;
@@ -74,10 +209,19 @@ color:#fff;
 padding:11px 18px;
 border-radius:10px;
 margin-bottom:18px;
-cursor:pointer;
 }
 
-.page-title{margin-bottom:18px}
+.page-title{
+margin-bottom:18px;
+}
+
+.page-title p{
+color:#64748b;
+}
+
+/* =========================
+   النماذج
+========================= */
 
 .form-box{
 padding:18px;
@@ -87,19 +231,25 @@ flex-direction:column;
 gap:10px;
 }
 
-input,select,textarea{
+input,
+select,
+textarea{
 width:100%;
 padding:13px;
 border:1px solid #ddd;
 border-radius:10px;
 font-size:16px;
 background:#fff;
-font-family:inherit;
 }
 
 textarea{
 min-height:100px;
 resize:vertical;
+}
+
+label{
+font-weight:bold;
+margin-top:5px;
 }
 
 .add-btn{
@@ -109,28 +259,15 @@ color:#fff;
 padding:13px;
 border-radius:10px;
 font-size:16px;
-cursor:pointer;
 }
 
-.day-box,.prayer-day{
-padding:18px;
-margin-bottom:15px;
-}
-
-.day-title{margin-bottom:12px}
-
-.study-task,.exercise{
-padding:15px;
-margin-top:10px;
-background:#f8fafc;
-border-radius:13px;
-}
-
-.completed,.done{opacity:.55}
-
-.completed h4,.completed p,
-.done h4{
-text-decoration:line-through;
+.secondary-btn{
+border:0;
+background:#e0e7ff;
+color:#172554;
+padding:11px;
+border-radius:10px;
+font-weight:bold;
 }
 
 .small-btn{
@@ -138,12 +275,85 @@ border:0;
 padding:8px 10px;
 border-radius:8px;
 margin:7px 3px 0 0;
-cursor:pointer;
 }
 
-.check-btn{background:#dcfce7}
-.edit-btn{background:#dbeafe}
-.delete-btn{background:#fee2e2}
+.check-btn{
+background:#dcfce7;
+}
+
+.edit-btn{
+background:#dbeafe;
+}
+
+.delete-btn{
+background:#fee2e2;
+}
+
+.video-btn{
+background:#ede9fe;
+color:#5b21b6;
+}
+
+/* =========================
+   المذاكرة
+========================= */
+
+.day-box{
+padding:18px;
+margin-bottom:15px;
+}
+
+.day-title{
+margin-bottom:12px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.study-task{
+padding:15px;
+margin-top:10px;
+background:#f8fafc;
+box-shadow:none;
+border-radius:13px;
+}
+
+.study-task.completed{
+opacity:.55;
+}
+
+.study-task.completed h4,
+.study-task.completed p{
+text-decoration:line-through;
+}
+
+.task-video{
+margin-top:10px;
+background:#eef2ff;
+padding:10px;
+border-radius:10px;
+word-break:break-all;
+}
+
+.task-video a{
+color:#2563eb;
+text-decoration:none;
+font-weight:bold;
+}
+
+.today-badge{
+background:#dcfce7;
+color:#166534;
+padding:5px 9px;
+border-radius:8px;
+font-size:13px;
+font-weight:bold;
+}
+
+/* =========================
+   الصلاة
+========================= */
 
 .progress{
 padding:20px;
@@ -169,29 +379,83 @@ border:1px solid #ddd;
 background:#f8fafc;
 padding:12px 4px;
 border-radius:10px;
-cursor:pointer;
 }
 
 .prayer-button.checked{
 background:#dcfce7;
 }
 
+/* =========================
+   الجيم
+========================= */
+
+.exercise{
+padding:15px;
+margin-top:10px;
+background:#f8fafc;
+box-shadow:none;
+border-radius:13px;
+}
+
+.exercise.done{
+opacity:.55;
+}
+
+.exercise.done h4,
+.exercise.done p{
+text-decoration:line-through;
+}
+
+.week-title{
+background:#172554;
+color:white;
+padding:15px;
+border-radius:14px;
+margin-bottom:12px;
+}
+
+.repeat-box{
+background:#eff6ff;
+padding:12px;
+border-radius:12px;
+margin-bottom:12px;
+}
+
+.week-days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+margin:10px 0;
+}
+
+.week-day{
+padding:9px 3px;
+border-radius:8px;
+background:#f8fafc;
+text-align:center;
+border:1px solid #ddd;
+}
+
+.week-day.selected{
+background:#2563eb;
+color:#fff;
+}
+
+/* =========================
+   دروسي
+========================= */
+
 .subject-box{
 padding:18px;
 margin-bottom:15px;
 }
 
-.subject-header,.diary-header,.homework-header,.goal-header{
+.subject-header{
 display:flex;
 justify-content:space-between;
-align-items:center;
+align-items:flex-start;
 gap:10px;
-}
-
-.subject-header{margin-bottom:12px}
-
-.subject-header h3,.goal-header h3{
-flex:1;
+margin-bottom:12px;
 }
 
 .lesson{
@@ -209,6 +473,20 @@ opacity:.55;
 text-decoration:line-through;
 }
 
+.lesson-schedule{
+background:#eff6ff;
+padding:10px;
+border-radius:10px;
+margin-top:10px;
+}
+
+.lesson-reminder{
+background:#fef3c7;
+padding:10px;
+border-radius:10px;
+margin-top:10px;
+}
+
 .lesson a{
 display:inline-block;
 margin-top:8px;
@@ -217,49 +495,9 @@ text-decoration:none;
 word-break:break-all;
 }
 
-.empty{
-color:#64748b;
-text-align:center;
-padding:15px;
-}
-
-.diary-box{
-padding:18px;
-margin-bottom:15px;
-}
-
-.diary-header{
-margin-bottom:12px;
-}
-
-.diary-mood{
-font-size:17px;
-background:#f8fafc;
-padding:8px 10px;
-border-radius:10px;
-}
-
-.diary-section,.homework-description{
-background:#f8fafc;
-border-radius:12px;
-padding:12px;
-margin-top:10px;
-}
-
-.diary-section h4{
-margin-bottom:7px;
-}
-
-.diary-date{
-color:#64748b;
-font-size:14px;
-margin-top:4px;
-}
-
-label{
-font-weight:bold;
-margin-top:5px;
-}
+/* =========================
+   واجبات
+========================= */
 
 .homework-box{
 padding:18px;
@@ -276,7 +514,10 @@ text-decoration:line-through;
 }
 
 .homework-header{
+display:flex;
+justify-content:space-between;
 align-items:flex-start;
+gap:10px;
 margin-bottom:10px;
 }
 
@@ -305,6 +546,87 @@ gap:10px;
 margin-bottom:18px;
 }
 
+.homework-description{
+background:#f8fafc;
+border-radius:12px;
+padding:12px;
+margin-top:10px;
+}
+
+.homework-image{
+width:100%;
+max-height:350px;
+object-fit:contain;
+background:#f8fafc;
+border-radius:12px;
+margin-top:10px;
+}
+
+.ocr-box{
+background:#eef2ff;
+padding:12px;
+border-radius:12px;
+margin-top:10px;
+}
+
+.ocr-loading{
+color:#2563eb;
+font-weight:bold;
+}
+
+.choice-box{
+background:#f8fafc;
+padding:12px;
+border-radius:12px;
+margin-top:10px;
+white-space:pre-wrap;
+}
+
+/* =========================
+   يومياتي
+========================= */
+
+.diary-box{
+padding:18px;
+margin-bottom:15px;
+}
+
+.diary-header{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:10px;
+margin-bottom:12px;
+}
+
+.diary-mood{
+font-size:17px;
+background:#f8fafc;
+padding:8px 10px;
+border-radius:10px;
+}
+
+.diary-section{
+background:#f8fafc;
+border-radius:12px;
+padding:12px;
+margin-top:10px;
+}
+
+.diary-section h4{
+margin-bottom:7px;
+}
+
+.diary-date{
+color:#64748b;
+font-size:14px;
+margin-top:4px;
+}
+
+/* =========================
+   الأهداف
+========================= */
+
 .goal-box{
 padding:18px;
 margin-bottom:15px;
@@ -319,7 +641,10 @@ text-decoration:line-through;
 }
 
 .goal-header{
+display:flex;
+justify-content:space-between;
 align-items:flex-start;
+gap:10px;
 margin-bottom:10px;
 }
 
@@ -396,10 +721,9 @@ gap:10px;
 margin-bottom:18px;
 }
 
-.goal-status{
-font-weight:bold;
-margin-top:8px;
-}
+/* =========================
+   الإنجاز
+========================= */
 
 .achievement-hero{
 background:linear-gradient(135deg,#172554,#2563eb);
@@ -468,7 +792,6 @@ margin-top:12px;
 height:100%;
 background:#2563eb;
 border-radius:20px;
-transition:.4s;
 }
 
 .streak-card{
@@ -495,10 +818,6 @@ padding:18px;
 border-radius:18px;
 }
 
-.warning-card h3{
-margin-bottom:8px;
-}
-
 .warning-item{
 padding:10px;
 background:#fff;
@@ -510,7 +829,48 @@ margin-top:7px;
 margin:20px 0 12px;
 }
 
-@media(max-width:600px){
+.empty{
+color:#64748b;
+text-align:center;
+padding:15px;
+}
+
+/* =========================
+   أدوات
+========================= */
+
+.info-box{
+background:#eff6ff;
+border:1px solid #bfdbfe;
+padding:14px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+.date-navigation{
+display:flex;
+gap:8px;
+margin-bottom:15px;
+}
+
+.date-navigation button{
+flex:1;
+border:0;
+padding:10px;
+border-radius:10px;
+background:#e2e8f0;
+}
+
+.date-navigation button.active{
+background:#2563eb;
+color:#fff;
+}
+
+/* =========================
+   موبايل
+========================= */
+
+@media(max-width:700px){
 
 .dashboard{
 grid-template-columns:1fr;
@@ -520,119 +880,283 @@ grid-template-columns:1fr;
 grid-template-columns:repeat(2,1fr);
 }
 
-.subject-header,
-.homework-header,
-.goal-header{
-align-items:flex-start;
-}
-
-.diary-header{
-align-items:flex-start;
-flex-direction:column;
-}
-
-.homework-header{
-flex-direction:column;
+.achievement-grid{
+grid-template-columns:1fr;
 }
 
 .homework-filters,
 .goal-filters,
-.goal-meta,
-.achievement-grid{
+.goal-meta{
 grid-template-columns:1fr;
 }
+
+.homework-header,
+.subject-header,
+.goal-header{
+flex-direction:column;
 }
+
+.week-days{
+grid-template-columns:repeat(4,1fr);
+}
+
+}
+
 </style>
+
 </head>
 
 <body>
 
+<!-- =========================
+     شاشة البداية
+========================= -->
+
+<div id="startScreen">
+
+<div class="start-box">
+
+<div class="developer">
+المطور 🇪‌🇳‌🇬.. ‌🇪‌🇱‌🇬‌🇴‌🇴
+</div>
+
+<div class="start-title">
+eng elgoo
+</div>
+
+<div class="start-subtitle">
+Always Stay on Top.
+</div>
+
+<button class="start-btn" onclick="startPlatform()">
+ابدأ
+</button>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     الموقع
+========================= -->
+
+<div id="platform" class="hidden">
+
 <header>
+
 <h1>eng goo, Always Stay on Top.</h1>
-<p>دراستي • صلاتي • الجيم • حياتي</p>
+
+<p>
+دراستي • صلاتي • الجيم • حياتي
+</p>
+
 </header>
 
+
 <main class="container">
+
+
+<!-- =========================
+     الرئيسية
+========================= -->
 
 <section id="home">
 
 <div class="welcome">
-<h2>أهلاً يا يوسف 👋</h2>
-<p>نظم يومك وأنجز أهدافك 💪</p>
+
+<h2>
+أهلاً يا يوسف 👋
+</h2>
+
+<p>
+نظم يومك وأنجز أهدافك 💪
+</p>
+
 </div>
+
 
 <div class="dashboard">
 
+
 <button class="card" onclick="openPage('schedule')">
+
 <span>📅</span>
-<h3>جدول المذاكرة</h3>
-<p>نظم دراستك</p>
+
+<h3>
+جدول المذاكرة
+</h3>
+
+<p>
+نظم دراستك
+</p>
+
 </button>
+
 
 <button class="card" onclick="openPage('prayer')">
+
 <span>🕌</span>
-<h3>صلاتي</h3>
-<p>متابعة الصلوات</p>
+
+<h3>
+صلاتي
+</h3>
+
+<p>
+متابعة الصلوات
+</p>
+
 </button>
+
 
 <button class="card" onclick="openPage('gym')">
+
 <span>🏋️</span>
-<h3>الجيم</h3>
-<p>تمارينك</p>
+
+<h3>
+الجيم
+</h3>
+
+<p>
+تمارين أسبوعية
+</p>
+
 </button>
+
 
 <button class="card" onclick="openPage('lessons')">
+
 <span>📚</span>
-<h3>دروسي</h3>
-<p>المواد والدروس</p>
+
+<h3>
+دروسي
+</h3>
+
+<p>
+المواد والمواعيد
+</p>
+
 </button>
+
 
 <button class="card" onclick="openPage('homework')">
+
 <span>📝</span>
-<h3>واجباتي</h3>
-<p>واجباتك</p>
+
+<h3>
+واجباتي
+</h3>
+
+<p>
+واجبات وصور وOCR
+</p>
+
 </button>
+
 
 <button class="card" onclick="openPage('diary')">
+
 <span>📔</span>
-<h3>يومياتي</h3>
-<p>اكتب يومك</p>
+
+<h3>
+يومياتي
+</h3>
+
+<p>
+اكتب يومك
+</p>
+
 </button>
+
 
 <button class="card" onclick="openPage('goals')">
+
 <span>🎯</span>
-<h3>أهدافي</h3>
-<p>خطط وحقق أهدافك</p>
+
+<h3>
+أهدافي
+</h3>
+
+<p>
+خطط وحقق أهدافك
+</p>
+
 </button>
+
 
 <button class="card" onclick="openPage('achievement')">
+
 <span>📊</span>
-<h3>إنجازي</h3>
-<p>لوحة تقدمك الكاملة</p>
+
+<h3>
+إنجازي
+</h3>
+
+<p>
+لوحة تقدمك
+</p>
+
 </button>
 
+
 </div>
+
 </section>
 
 
+<!-- =========================
+     المذاكرة
+========================= -->
+
 <section id="schedule" class="page">
 
-<button class="back" onclick="openPage('home')">← الرئيسية</button>
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
 
 <div class="page-title">
-<h2>📅 جدول المذاكرة</h2>
-<p id="studyMonth"></p>
+
+<h2>
+📅 جدول المذاكرة
+</h2>
+
+<p id="studyRange"></p>
+
 </div>
+
+
+<div class="info-box">
+
+📌 الأيام تبدأ من <b>اليوم الحقيقي</b> وتستمر لقدام طوال السنة.
+
+</div>
+
 
 <div class="form-box">
 
-<select id="studyDay"></select>
+<label>
+📅 التاريخ
+</label>
 
-<input id="studySubject" placeholder="المادة">
+<input id="studyDate" type="date">
 
-<input id="studyTask" placeholder="هتذاكر إيه؟">
 
-<input id="studyTime" type="time">
+<input id="studySubject"
+placeholder="المادة">
+
+
+<input id="studyTask"
+placeholder="هتذاكر إيه؟">
+
+
+<input id="studyTime"
+type="time">
+
+
+<input id="studyVideo"
+type="url"
+placeholder="🎥 رابط الفيديو - اختياري">
+
 
 <button class="add-btn" onclick="addStudy()">
 + إضافة للمذاكرة
@@ -640,301 +1164,701 @@ grid-template-columns:1fr;
 
 </div>
 
+
 <div id="studyDays"></div>
 
 </section>
 
 
+<!-- =========================
+     الصلاة
+========================= -->
+
 <section id="prayer" class="page">
 
-<button class="back" onclick="openPage('home')">← الرئيسية</button>
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
 
 <div class="page-title">
-<h2>🕌 صلاتي</h2>
-<p id="prayerMonth"></p>
+
+<h2>
+🕌 صلاتي
+</h2>
+
+<p id="prayerRange"></p>
+
 </div>
 
+
 <div class="progress">
-<h3>📊 إنجاز الصلاة</h3>
-<strong id="prayerProgress">0%</strong>
+
+<h3>
+📊 إنجاز الصلاة
+</h3>
+
+<strong id="prayerProgress">
+0%
+</strong>
+
+<p id="prayerStats"></p>
+
 </div>
+
 
 <div id="prayerDays"></div>
 
 </section>
 
 
+<!-- =========================
+     الجيم
+========================= -->
+
 <section id="gym" class="page">
 
-<button class="back" onclick="openPage('home')">← الرئيسية</button>
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
 
 <div class="page-title">
-<h2>🏋️ الجيم</h2>
-<p id="gymMonth"></p>
+
+<h2>
+🏋️ الجيم
+</h2>
+
+<p>
+البرنامج بيتكرر أسبوعيًا
+</p>
+
 </div>
+
 
 <div class="form-box">
 
-<select id="gymDay"></select>
+<input id="gymWorkout"
+placeholder="اسم التمرينة - مثال: Push Day">
 
-<input id="workout" placeholder="اسم التمرينة - مثال: Chest">
 
-<input id="exercise" placeholder="اسم التمرين">
+<label>
+📅 اختار أيام الأسبوع
+</label>
 
-<input id="sets" type="number" placeholder="عدد المجموعات">
+<div class="week-days">
 
-<input id="reps" type="number" placeholder="عدد التكرارات">
+<button type="button"
+class="week-day"
+data-day="0"
+onclick="toggleGymDay(this)">
+الأحد
+</button>
 
-<input id="weight" placeholder="الوزن - اختياري">
+<button type="button"
+class="week-day"
+data-day="1"
+onclick="toggleGymDay(this)">
+الاثنين
+</button>
 
-<button class="add-btn" onclick="addGym()">
-+ إضافة تمرين
+<button type="button"
+class="week-day"
+data-day="2"
+onclick="toggleGymDay(this)">
+الثلاثاء
+</button>
+
+<button type="button"
+class="week-day"
+data-day="3"
+onclick="toggleGymDay(this)">
+الأربعاء
+</button>
+
+<button type="button"
+class="week-day"
+data-day="4"
+onclick="toggleGymDay(this)">
+الخميس
+</button>
+
+<button type="button"
+class="week-day"
+data-day="5"
+onclick="toggleGymDay(this)">
+الجمعة
+</button>
+
+<button type="button"
+class="week-day"
+data-day="6"
+onclick="toggleGymDay(this)">
+السبت
 </button>
 
 </div>
 
-<div id="gymDays"></div>
+
+<input id="gymExercise"
+placeholder="اسم التمرين">
+
+
+<input id="gymSets"
+type="number"
+placeholder="عدد المجموعات">
+
+
+<input id="gymReps"
+type="number"
+placeholder="عدد التكرارات">
+
+
+<input id="gymWeight"
+placeholder="الوزن - اختياري">
+
+
+<button class="add-btn" onclick="addGym()">
++ إضافة للجدول الأسبوعي
+</button>
+
+</div>
+
+
+<div id="gymWeeks"></div>
 
 </section>
 
 
+<!-- =========================
+     دروسي
+========================= -->
+
 <section id="lessons" class="page">
 
-<button class="back" onclick="openPage('home')">← الرئيسية</button>
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
 
 <div class="page-title">
-<h2>📚 دروسي</h2>
-<p>أضف موادك ودروسك بنفسك</p>
+
+<h2>
+📚 دروسي
+</h2>
+
+<p>
+المادة + مواعيدها + التذكير
+</p>
+
 </div>
+
 
 <div class="form-box">
 
-<input id="subjectName" placeholder="اسم المادة">
+<input id="subjectName"
+placeholder="اسم المادة">
 
-<button class="add-btn" onclick="addSubject()">
+
+<button class="add-btn"
+onclick="addSubject()">
+
 + إضافة مادة
+
 </button>
 
 </div>
+
 
 <div id="subjects"></div>
 
 </section>
 
 
+<!-- =========================
+     الواجبات
+========================= -->
+
 <section id="homework" class="page">
 
-<button class="back" onclick="openPage('home')">← الرئيسية</button>
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
 
 <div class="page-title">
-<h2>📝 واجباتي</h2>
-<p>نظم واجباتك وتابع اللي خلصته</p>
+
+<h2>
+📝 واجباتي
+</h2>
+
+<p>
+واجبات + صور + استخراج الكلام
+</p>
+
 </div>
+
 
 <div class="form-box">
 
-<input id="homeworkSubject" placeholder="المادة - مثال: الرياضيات">
+<input id="homeworkSubject"
+placeholder="المادة">
 
-<input id="homeworkTitle" placeholder="اسم الواجب">
 
-<label>📅 موعد التسليم</label>
+<input id="homeworkTitle"
+placeholder="اسم الواجب">
 
-<input id="homeworkDate" type="date">
 
-<textarea id="homeworkDescription"
-placeholder="تفاصيل الواجب - اختياري"></textarea>
+<label>
+📅 موعد التسليم
+</label>
+
+<input id="homeworkDate"
+type="date">
+
+
+<textarea
+id="homeworkDescription"
+placeholder="تفاصيل الواجب - اختياري">
+</textarea>
+
 
 <select id="homeworkPriority">
 
-<option value="normal">عادي</option>
-<option value="important">⭐ مهم</option>
-<option value="urgent">🔥 عاجل</option>
+<option value="normal">
+عادي
+</option>
+
+<option value="important">
+⭐ مهم
+</option>
+
+<option value="urgent">
+🔥 عاجل
+</option>
 
 </select>
 
-<button class="add-btn" onclick="addHomework()">
+
+<label>
+🖼️ صورة الواجب - اختياري
+</label>
+
+<input id="homeworkImage"
+type="file"
+accept="image/*"
+onchange="previewHomeworkImage(event)">
+
+
+<img id="homeworkImagePreview"
+class="homework-image hidden">
+
+
+<button
+id="ocrButton"
+class="secondary-btn hidden"
+onclick="runOCR()">
+
+🔎 تحويل الصورة إلى كلام
+
+</button>
+
+
+<div id="ocrStatus"
+class="ocr-box hidden">
+</div>
+
+
+<label>
+📝 النص المستخرج / الاختيارات
+</label>
+
+<textarea
+id="homeworkOCR"
+placeholder="النص اللي طلع من الصورة هيظهر هنا، وتقدر تعدله بنفسك...">
+</textarea>
+
+
+<button class="add-btn"
+onclick="addHomework()">
+
 + إضافة واجب
+
 </button>
 
 </div>
 
+
 <div class="progress">
 
-<h3>📊 إنجاز الواجبات</h3>
+<h3>
+📊 إنجاز الواجبات
+</h3>
 
-<strong id="homeworkProgress">0%</strong>
+<strong id="homeworkProgress">
+0%
+</strong>
 
 <p id="homeworkStats"></p>
 
 </div>
 
+
 <div class="homework-filters">
 
-<input id="homeworkSearch"
+<input
+id="homeworkSearch"
 oninput="showHomework()"
 placeholder="🔎 ابحث عن واجب أو مادة">
 
-<select id="homeworkFilter" onchange="showHomework()">
 
-<option value="all">📋 كل الواجبات</option>
-<option value="today">📅 اليوم</option>
-<option value="late">⚠️ المتأخر</option>
-<option value="pending">⏳ غير المكتملة</option>
-<option value="done">✅ المكتملة</option>
-<option value="urgent">🔥 العاجلة</option>
+<select
+id="homeworkFilter"
+onchange="showHomework()">
+
+<option value="all">
+📋 كل الواجبات
+</option>
+
+<option value="today">
+📅 اليوم
+</option>
+
+<option value="late">
+⚠️ المتأخر
+</option>
+
+<option value="pending">
+⏳ غير المكتملة
+</option>
+
+<option value="done">
+✅ المكتملة
+</option>
+
+<option value="urgent">
+🔥 العاجلة
+</option>
 
 </select>
 
-<select id="homeworkSort" onchange="showHomework()">
 
-<option value="date">📅 حسب الموعد</option>
-<option value="priority">🔥 حسب الأولوية</option>
-<option value="new">🆕 الأحدث</option>
+<select
+id="homeworkSort"
+onchange="showHomework()">
+
+<option value="date">
+📅 حسب الموعد
+</option>
+
+<option value="priority">
+🔥 حسب الأولوية
+</option>
+
+<option value="new">
+🆕 الأحدث
+</option>
 
 </select>
 
 </div>
+
 
 <div id="homeworkList"></div>
 
 </section>
 
 
+<!-- =========================
+     يومياتي
+========================= -->
+
 <section id="diary" class="page">
 
-<button class="back" onclick="openPage('home')">← الرئيسية</button>
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
 
 <div class="page-title">
-<h2>📔 يومياتي</h2>
-<p>سجل يومك واحتفظ بذكرياتك</p>
+
+<h2>
+📔 يومياتي
+</h2>
+
+<p>
+سجل يومك واحتفظ بذكرياتك
+</p>
+
 </div>
+
 
 <div class="form-box">
 
-<label>📅 التاريخ</label>
+<label>
+📅 التاريخ
+</label>
 
-<input id="diaryDate" type="date">
+<input id="diaryDate"
+type="date">
 
-<label>😊 مزاجك اليوم</label>
+
+<label>
+😊 مزاجك اليوم
+</label>
 
 <select id="diaryMood">
-<option>🤩 سعيد جدًا</option>
-<option>😊 سعيد</option>
-<option>😐 عادي</option>
-<option>😔 حزين</option>
-<option>😡 متضايق</option>
+
+<option>
+🤩 سعيد جدًا
+</option>
+
+<option>
+😊 سعيد
+</option>
+
+<option>
+😐 عادي
+</option>
+
+<option>
+😔 حزين
+</option>
+
+<option>
+😡 متضايق
+</option>
+
 </select>
 
-<label>✍️ إيه اللي حصل في يومك؟</label>
 
-<textarea id="diaryText"
-placeholder="اكتب كل اللي حصل في يومك..."></textarea>
+<label>
+✍️ إيه اللي حصل في يومك؟
+</label>
 
-<label>🎯 أهم حاجة أنجزتها</label>
+<textarea
+id="diaryText"
+placeholder="اكتب كل اللي حصل في يومك...">
+</textarea>
 
-<textarea id="diaryAchievement"
-placeholder="إيه أهم حاجة عملتها؟"></textarea>
 
-<label>💭 ملاحظاتك</label>
+<label>
+🎯 أهم حاجة أنجزتها
+</label>
 
-<textarea id="diaryNotes"
-placeholder="أي حاجة حابب تفتكرها بعدين..."></textarea>
+<textarea
+id="diaryAchievement"
+placeholder="إيه أهم حاجة عملتها؟">
+</textarea>
 
-<button class="add-btn" onclick="saveDiary()">
+
+<label>
+💭 ملاحظاتك
+</label>
+
+<textarea
+id="diaryNotes"
+placeholder="أي حاجة حابب تفتكرها بعدين...">
+</textarea>
+
+
+<button class="add-btn"
+onclick="saveDiary()">
+
 💾 حفظ اليوم
+
 </button>
 
 </div>
+
 
 <div id="diaryList"></div>
 
 </section>
 
 
+<!-- =========================
+     الأهداف
+========================= -->
+
 <section id="goals" class="page">
 
-<button class="back" onclick="openPage('home')">← الرئيسية</button>
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
 
 <div class="page-title">
 
-<h2>🎯 أهدافي</h2>
-<p>حدد أهدافك وتابع تقدمك خطوة بخطوة</p>
+<h2>
+🎯 أهدافي
+</h2>
+
+<p>
+حدد أهدافك وتابع تقدمك
+</p>
 
 </div>
 
+
 <div class="form-box">
 
-<input id="goalTitle"
-placeholder="اسم الهدف - مثال: أخلص منهج الرياضيات">
+<input
+id="goalTitle"
+placeholder="اسم الهدف">
 
-<textarea id="goalDescription"
-placeholder="وصف الهدف - اختياري"></textarea>
+
+<textarea
+id="goalDescription"
+placeholder="وصف الهدف - اختياري">
+</textarea>
+
 
 <select id="goalCategory">
-<option value="دراسة">📚 دراسة</option>
-<option value="جيم">🏋️ جيم</option>
-<option value="شخصي">🌟 شخصي</option>
-<option value="مهارات">🧠 مهارات</option>
-<option value="أخرى">🎯 أخرى</option>
+
+<option value="دراسة">
+📚 دراسة
+</option>
+
+<option value="جيم">
+🏋️ جيم
+</option>
+
+<option value="شخصي">
+🌟 شخصي
+</option>
+
+<option value="مهارات">
+🧠 مهارات
+</option>
+
+<option value="أخرى">
+🎯 أخرى
+</option>
+
 </select>
+
 
 <select id="goalPriority">
-<option value="normal">عادي</option>
-<option value="important">⭐ مهم</option>
-<option value="urgent">🔥 عاجل</option>
+
+<option value="normal">
+عادي
+</option>
+
+<option value="important">
+⭐ مهم
+</option>
+
+<option value="urgent">
+🔥 عاجل
+</option>
+
 </select>
 
-<label>📅 تاريخ البداية</label>
-<input id="goalStart" type="date">
 
-<label>📅 الموعد النهائي</label>
-<input id="goalEnd" type="date">
+<label>
+📅 البداية
+</label>
 
-<label>📊 نسبة الإنجاز</label>
-<input id="goalPercent"
+<input id="goalStart"
+type="date">
+
+
+<label>
+🏁 النهاية
+</label>
+
+<input id="goalEnd"
+type="date">
+
+
+<label>
+📊 نسبة الإنجاز
+</label>
+
+<input
+id="goalPercent"
 type="number"
 min="0"
 max="100"
 value="0">
 
-<button class="add-btn" onclick="addGoal()">
+
+<button class="add-btn"
+onclick="addGoal()">
+
 + إضافة هدف
+
 </button>
 
 </div>
 
+
 <div class="progress">
 
-<h3>🎯 إنجاز أهدافي</h3>
+<h3>
+🎯 إنجاز أهدافي
+</h3>
 
-<strong id="goalOverall">0%</strong>
+<strong id="goalOverall">
+0%
+</strong>
 
 <p id="goalStats"></p>
 
 </div>
 
+
 <div class="goal-filters">
 
-<select id="goalFilter" onchange="showGoals()">
-<option value="all">📋 كل الأهداف</option>
-<option value="pending">⏳ غير المكتملة</option>
-<option value="done">✅ المكتملة</option>
-<option value="urgent">🔥 العاجلة</option>
+<select id="goalFilter"
+onchange="showGoals()">
+
+<option value="all">
+📋 كل الأهداف
+</option>
+
+<option value="pending">
+⏳ غير المكتملة
+</option>
+
+<option value="done">
+✅ المكتملة
+</option>
+
+<option value="urgent">
+🔥 العاجلة
+</option>
+
 </select>
 
-<select id="goalSort" onchange="showGoals()">
-<option value="end">📅 حسب الموعد</option>
-<option value="priority">🔥 حسب الأولوية</option>
-<option value="new">🆕 الأحدث</option>
-<option value="progress">📊 حسب الإنجاز</option>
+
+<select id="goalSort"
+onchange="showGoals()">
+
+<option value="end">
+📅 حسب الموعد
+</option>
+
+<option value="priority">
+🔥 حسب الأولوية
+</option>
+
+<option value="new">
+🆕 الأحدث
+</option>
+
+<option value="progress">
+📊 حسب الإنجاز
+</option>
+
 </select>
 
 </div>
+
 
 <div id="goalsList"></div>
 
 </section>
 
+
+<!-- =========================
+     الإنجاز
+========================= -->
 
 <section id="achievement" class="page">
 
@@ -943,25 +1867,151 @@ value="0">
 </button>
 
 <div class="page-title">
-<h2>📊 إنجازي</h2>
-<p>لوحة التحكم الكاملة لتقدمك</p>
+
+<h2>
+📊 إنجازي
+</h2>
+
+<p>
+لوحة تقدمك الكاملة
+</p>
+
 </div>
+
 
 <div id="achievementContent"></div>
 
 </section>
 
+
 </main>
+
+</div>
+
+
+<!-- OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
 
 <script>
 
-/* =========================
+/* =====================================================
+   إعدادات عامة
+===================================================== */
+
+const TODAY_KEY=todayString();
+
+let selectedGymDays=[];
+
+
+/* =====================================================
+   شاشة البداية
+===================================================== */
+
+function startPlatform(){
+
+document.getElementById("startScreen").style.display="none";
+
+document.getElementById("platform")
+.classList.remove("hidden");
+
+openPage("home");
+
+}
+
+
+/* =====================================================
+   أدوات التاريخ
+===================================================== */
+
+function todayString(){
+
+const d=new Date();
+
+return d.getFullYear()+"-"+
+String(d.getMonth()+1).padStart(2,"0")+"-"+
+String(d.getDate()).padStart(2,"0");
+
+}
+
+
+function dateToString(d){
+
+return d.getFullYear()+"-"+
+String(d.getMonth()+1).padStart(2,"0")+"-"+
+String(d.getDate()).padStart(2,"0");
+
+}
+
+
+function dateFromString(value){
+
+return new Date(value+"T00:00:00");
+
+}
+
+
+function formatDate(value){
+
+return dateFromString(value)
+.toLocaleDateString(
+"ar-EG",
+{
+weekday:"long",
+year:"numeric",
+month:"long",
+day:"numeric"
+}
+);
+
+}
+
+
+function addDays(dateString,amount){
+
+const d=dateFromString(dateString);
+
+d.setDate(d.getDate()+amount);
+
+return dateToString(d);
+
+}
+
+
+function daysBetween(a,b){
+
+const x=dateFromString(a);
+
+const y=dateFromString(b);
+
+return Math.ceil(
+(y-x)/86400000
+);
+
+}
+
+
+function safe(text){
+
+return String(text??"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+/* =====================================================
    التنقل
-========================= */
+===================================================== */
 
 function openPage(page){
 
-document.querySelectorAll(".page").forEach(x=>{
+document
+.querySelectorAll(".page")
+.forEach(x=>{
 x.style.display="none";
 });
 
@@ -983,8 +2033,7 @@ showPrayer();
 }
 
 if(page==="gym"){
-prepareGym();
-showGym();
+showGymWeeks();
 }
 
 if(page==="lessons"){
@@ -1018,118 +2067,83 @@ behavior:"smooth"
 }
 
 
-/* =========================
-   أدوات عامة
-========================= */
-
-function monthKey(){
-
-const d=new Date();
-
-return d.getFullYear()+"-"+(d.getMonth()+1);
-
-}
-
-function monthName(){
-
-return new Date().toLocaleDateString(
-"ar-EG",
-{
-month:"long",
-year:"numeric"
-}
-);
-
-}
-
-function daysCount(){
-
-const d=new Date();
-
-return new Date(
-d.getFullYear(),
-d.getMonth()+1,
-0
-).getDate();
-
-}
-
-function todayString(){
-
-const d=new Date();
-
-return d.getFullYear()+"-"+
-String(d.getMonth()+1).padStart(2,"0")+"-"+
-String(d.getDate()).padStart(2,"0");
-
-}
-
-function safe(text){
-
-return String(text??"")
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
-
-}
-
-
-/* =========================
+/* =====================================================
    المذاكرة
-========================= */
+   تمتد سنة كاملة من تاريخ اليوم
+===================================================== */
 
 let studies=
-JSON.parse(localStorage.getItem("studies-"+monthKey()))||[];
+JSON.parse(
+localStorage.getItem("studies-v3")
+)||[];
+
 
 function prepareStudy(){
 
-document.getElementById("studyMonth").textContent=monthName();
+const input=
+document.getElementById("studyDate");
 
-const select=document.getElementById("studyDay");
+if(!input.value){
 
-select.innerHTML="";
-
-for(let i=1;i<=daysCount();i++){
-
-select.innerHTML+=
-`<option value="${i}">اليوم ${i}</option>`;
+input.value=todayString();
 
 }
 
+const end=
+addDays(todayString(),364);
+
+document.getElementById("studyRange")
+.textContent=
+`من ${formatDate(todayString())} حتى ${formatDate(end)}`;
+
 }
+
 
 function addStudy(){
 
-const day=Number(
-document.getElementById("studyDay").value
-);
+const date=
+document.getElementById("studyDate").value;
 
 const subject=
-document.getElementById("studySubject").value.trim();
+document.getElementById("studySubject")
+.value.trim();
 
 const task=
-document.getElementById("studyTask").value.trim();
+document.getElementById("studyTask")
+.value.trim();
 
 const time=
 document.getElementById("studyTime").value;
 
-if(!subject||!task||!time){
+const video=
+document.getElementById("studyVideo").value.trim();
 
-alert("اكتب المادة والدرس والوقت.");
+if(!date||!subject||!task||!time){
+
+alert(
+"اكتب التاريخ والمادة والدرس والوقت."
+);
 
 return;
 
 }
 
 studies.push({
+
 id:Date.now(),
-day,
+
+date,
+
 subject,
+
 task,
+
 time,
+
+video,
+
 done:false
+
 });
 
 saveStudies();
@@ -1137,117 +2151,243 @@ saveStudies();
 document.getElementById("studySubject").value="";
 document.getElementById("studyTask").value="";
 document.getElementById("studyTime").value="";
+document.getElementById("studyVideo").value="";
 
 showStudy();
 
 }
 
+
 function saveStudies(){
 
 localStorage.setItem(
-"studies-"+monthKey(),
+"studies-v3",
 JSON.stringify(studies)
 );
 
 }
 
+
 function showStudy(){
 
-const box=document.getElementById("studyDays");
+const box=
+document.getElementById("studyDays");
 
 box.innerHTML="";
 
-for(let day=1;day<=daysCount();day++){
+const today=todayString();
 
-let html=
-`<div class="day-box">
-<h3 class="day-title">📅 اليوم ${day}</h3>`;
+const end=addDays(today,364);
 
-const list=studies.filter(x=>x.day===day);
+let list=studies.filter(
+x=>x.date>=today&&x.date<=end
+);
+
+list.sort(
+(a,b)=>
+a.date.localeCompare(b.date)||
+a.time.localeCompare(b.time)
+);
 
 if(!list.length){
 
-html+=
-'<p class="empty">لا توجد مهام لهذا اليوم.</p>';
+box.innerHTML=`
+
+<div class="day-box">
+
+<p class="empty">
+لسه مفيش مهام مذاكرة مضافة.
+</p>
+
+</div>
+
+`;
+
+return;
 
 }
+
+const grouped={};
 
 list.forEach(x=>{
 
-html+=`
-<div class="study-task ${x.done?"completed":""}">
+if(!grouped[x.date])
+grouped[x.date]=[];
 
-<h4>📚 ${safe(x.subject)}</h4>
-<p>📝 ${safe(x.task)}</p>
-<p>⏰ ${safe(x.time)}</p>
-
-<button class="small-btn check-btn"
-onclick="toggleStudy(${x.id})">
-${x.done?"↩️ لم أخلص":"✅ خلصت"}
-</button>
-
-<button class="small-btn edit-btn"
-onclick="editStudy(${x.id})">
-✏️ تعديل
-</button>
-
-<button class="small-btn delete-btn"
-onclick="deleteStudy(${x.id})">
-🗑️ حذف
-</button>
-
-</div>`;
+grouped[x.date].push(x);
 
 });
 
-html+="</div>";
+
+Object.keys(grouped).forEach(date=>{
+
+const isToday=date===today;
+
+let html=`
+
+<div class="day-box">
+
+<div class="day-title">
+
+<h3>
+📅 ${safe(formatDate(date))}
+</h3>
+
+${isToday?
+`<span class="today-badge">اليوم</span>`:
+""}
+
+</div>
+`;
+
+grouped[date].forEach(x=>{
+
+html+=`
+
+<div class="study-task ${x.done?"completed":""}">
+
+<h4>
+📚 ${safe(x.subject)}
+</h4>
+
+<p>
+📝 ${safe(x.task)}
+</p>
+
+<p>
+⏰ ${safe(x.time)}
+</p>
+
+${x.video?
+`
+<div class="task-video">
+
+🎥
+<a href="${safe(x.video)}"
+target="_blank"
+rel="noopener">
+فتح الفيديو / الرابط
+</a>
+
+</div>
+`
+:""}
+
+<button
+class="small-btn check-btn"
+onclick="toggleStudy(${x.id})">
+
+${x.done?"↩️ لم أخلص":"✅ خلصت"}
+
+</button>
+
+<button
+class="small-btn edit-btn"
+onclick="editStudy(${x.id})">
+
+✏️ تعديل
+
+</button>
+
+<button
+class="small-btn delete-btn"
+onclick="deleteStudy(${x.id})">
+
+🗑️ حذف
+
+</button>
+
+</div>
+
+`;
+
+});
+
+html+=`</div>`;
 
 box.innerHTML+=html;
 
-}
+});
 
 }
+
 
 function toggleStudy(id){
 
-const x=studies.find(a=>a.id===id);
+const x=
+studies.find(a=>a.id===id);
 
-if(x)x.done=!x.done;
+if(x)
+x.done=!x.done;
 
 saveStudies();
 showStudy();
 
 }
+
 
 function deleteStudy(id){
 
-studies=studies.filter(x=>x.id!==id);
+studies=
+studies.filter(x=>x.id!==id);
 
 saveStudies();
 showStudy();
 
 }
 
+
 function editStudy(id){
 
-const x=studies.find(a=>a.id===id);
+const x=
+studies.find(a=>a.id===id);
 
 if(!x)return;
 
-let v=prompt("المادة:",x.subject);
+let v=prompt(
+"التاريخ YYYY-MM-DD:",
+x.date
+);
+
+if(v===null)return;
+
+x.date=v.trim();
+
+v=prompt(
+"المادة:",
+x.subject
+);
+
 if(v===null)return;
 
 x.subject=v.trim();
 
-v=prompt("الدرس:",x.task);
+v=prompt(
+"الدرس:",
+x.task
+);
+
 if(v===null)return;
 
 x.task=v.trim();
 
-v=prompt("الوقت:",x.time);
+v=prompt(
+"الوقت:",
+x.time
+);
+
 if(v===null)return;
 
 x.time=v.trim();
+
+v=prompt(
+"رابط الفيديو - اختياري:",
+x.video
+);
+
+if(v===null)return;
+
+x.video=v.trim();
 
 saveStudies();
 showStudy();
@@ -1255,65 +2395,111 @@ showStudy();
 }
 
 
-/* =========================
+/* =====================================================
    الصلاة
-========================= */
+   كل أيام السنة من اليوم
+===================================================== */
 
-const prayerNames=
-["الفجر","الظهر","العصر","المغرب","العشاء"];
+const prayerNames=[
+"الفجر",
+"الظهر",
+"العصر",
+"المغرب",
+"العشاء"
+];
+
 
 function getPrayerData(){
 
 return JSON.parse(
-localStorage.getItem("prayers-"+monthKey())
+localStorage.getItem("prayers-v3")
 )||{};
 
 }
 
+
 function savePrayerData(data){
 
 localStorage.setItem(
-"prayers-"+monthKey(),
+"prayers-v3",
 JSON.stringify(data)
 );
 
 }
 
+
 function showPrayer(){
 
-document.getElementById("prayerMonth")
-.textContent=monthName();
-
-const box=document.getElementById("prayerDays");
+const box=
+document.getElementById("prayerDays");
 
 box.innerHTML="";
 
 const data=getPrayerData();
 
-for(let day=1;day<=daysCount();day++){
+const today=todayString();
 
-let html=
-`<div class="prayer-day">
-<h3>📅 اليوم ${day}</h3>
-<div class="prayers">`;
+const end=addDays(today,364);
+
+document.getElementById("prayerRange")
+.textContent=
+`من ${formatDate(today)} حتى ${formatDate(end)}`;
+
+
+for(
+let i=0;
+i<365;
+i++
+){
+
+const date=
+addDays(today,i);
+
+let html=`
+
+<div class="prayer-day">
+
+<h3>
+📅 ${safe(formatDate(date))}
+${date===today?
+`<span class="today-badge">اليوم</span>`:
+""}
+</h3>
+
+<div class="prayers">
+`;
 
 prayerNames.forEach(name=>{
 
-const id=day+"-"+name;
-const checked=data[id]===true;
+const id=date+"-"+name;
+
+const checked=
+data[id]===true;
 
 html+=`
-<button class="prayer-button ${checked?"checked":""}"
-onclick="togglePrayer(${day},'${name}')">
 
-<span>${checked?"✅":"☐"}</span>
+<button
+class="prayer-button ${checked?"checked":""}"
+onclick="togglePrayer('${date}','${name}')">
+
+<span>
+${checked?"✅":"☐"}
+</span>
+
 ${name}
 
-</button>`;
+</button>
+
+`;
 
 });
 
-html+="</div></div>";
+html+=`
+
+</div>
+
+</div>
+`;
 
 box.innerHTML+=html;
 
@@ -1323,11 +2509,12 @@ prayerProgress();
 
 }
 
-function togglePrayer(day,name){
+
+function togglePrayer(date,name){
 
 const data=getPrayerData();
 
-const id=day+"-"+name;
+const id=date+"-"+name;
 
 data[id]=!data[id];
 
@@ -1337,255 +2524,378 @@ showPrayer();
 
 }
 
+
 function prayerProgress(){
 
 const data=getPrayerData();
 
-const total=daysCount()*5;
-
 let done=0;
 
-Object.values(data).forEach(x=>{
-if(x===true)done++;
+Object.values(data)
+.forEach(x=>{
+if(x===true)
+done++;
 });
 
+const total=365*5;
+
+const percent=
+Math.round(done/total*100);
+
 document.getElementById("prayerProgress")
+.textContent=percent+"%";
+
+document.getElementById("prayerStats")
 .textContent=
-Math.round(done/total*100)+"%";
+`${done} من ${total} صلاة مسجلة`;
 
 }
 
 
-/* =========================
+/* =====================================================
    الجيم
-========================= */
+   برنامج أسبوعي متكرر
+===================================================== */
 
-let gym=
-JSON.parse(localStorage.getItem("gym-"+monthKey()))||[];
+let gymPlans=
+JSON.parse(
+localStorage.getItem("gymPlans-v3")
+)||[];
 
-function prepareGym(){
 
-document.getElementById("gymMonth")
-.textContent=monthName();
+function toggleGymDay(button){
 
-const select=document.getElementById("gymDay");
+const day=Number(
+button.dataset.day
+);
 
-select.innerHTML="";
+if(selectedGymDays.includes(day)){
 
-for(let i=1;i<=daysCount();i++){
+selectedGymDays=
+selectedGymDays.filter(x=>x!==day);
 
-select.innerHTML+=
-`<option value="${i}">اليوم ${i}</option>`;
+button.classList.remove("selected");
+
+}else{
+
+selectedGymDays.push(day);
+
+button.classList.add("selected");
 
 }
 
 }
+
 
 function addGym(){
 
-const day=Number(
-document.getElementById("gymDay").value
-);
-
 const workout=
-document.getElementById("workout").value.trim();
+document.getElementById("gymWorkout")
+.value.trim();
 
 const exercise=
-document.getElementById("exercise").value.trim();
+document.getElementById("gymExercise")
+.value.trim();
 
 const sets=
-document.getElementById("sets").value;
+document.getElementById("gymSets")
+.value;
 
 const reps=
-document.getElementById("reps").value;
+document.getElementById("gymReps")
+.value;
 
 const weight=
-document.getElementById("weight").value.trim();
+document.getElementById("gymWeight")
+.value.trim();
 
-if(!workout||!exercise||!sets||!reps){
+if(
+!workout||
+!exercise||
+!sets||
+!reps||
+!selectedGymDays.length
+){
 
 alert(
-"اكتب التمرينة والتمرين والمجموعات والتكرارات."
+"اكتب بيانات التمرين واختار يوم واحد على الأقل."
 );
 
 return;
 
 }
 
-gym.push({
+gymPlans.push({
+
 id:Date.now(),
-day,
+
 workout,
+
 exercise,
+
 sets,
+
 reps,
+
 weight,
-done:false
+
+days:[...selectedGymDays],
+
+created:todayString(),
+
+doneDates:[]
+
 });
-
-saveGym();
-
-[
-"workout",
-"exercise",
-"sets",
-"reps",
-"weight"
-].forEach(id=>{
-document.getElementById(id).value="";
-});
-
-showGym();
-
-}
-
-function saveGym(){
 
 localStorage.setItem(
-"gym-"+monthKey(),
-JSON.stringify(gym)
+"gymPlans-v3",
+JSON.stringify(gymPlans)
 );
+
+
+document.getElementById("gymWorkout").value="";
+document.getElementById("gymExercise").value="";
+document.getElementById("gymSets").value="";
+document.getElementById("gymReps").value="";
+document.getElementById("gymWeight").value="";
+
+
+selectedGymDays=[];
+
+document
+.querySelectorAll(".week-day")
+.forEach(x=>
+x.classList.remove("selected")
+);
+
+showGymWeeks();
 
 }
 
-function showGym(){
 
-const box=document.getElementById("gymDays");
+function gymDateDone(plan,date){
+
+return plan.doneDates &&
+plan.doneDates.includes(date);
+
+}
+
+
+function toggleGymPlan(planId,date){
+
+const plan=
+gymPlans.find(x=>x.id===planId);
+
+if(!plan)return;
+
+if(!plan.doneDates)
+plan.doneDates=[];
+
+if(plan.doneDates.includes(date)){
+
+plan.doneDates=
+plan.doneDates.filter(x=>x!==date);
+
+}else{
+
+plan.doneDates.push(date);
+
+}
+
+localStorage.setItem(
+"gymPlans-v3",
+JSON.stringify(gymPlans)
+);
+
+showGymWeeks();
+
+}
+
+
+function deleteGymPlan(id){
+
+if(!confirm(
+"تحذف البرنامج الأسبوعي ده؟"
+))return;
+
+gymPlans=
+gymPlans.filter(x=>x.id!==id);
+
+localStorage.setItem(
+"gymPlans-v3",
+JSON.stringify(gymPlans)
+);
+
+showGymWeeks();
+
+}
+
+
+function showGymWeeks(){
+
+const box=
+document.getElementById("gymWeeks");
 
 box.innerHTML="";
 
-for(let day=1;day<=daysCount();day++){
+if(!gymPlans.length){
 
-let html=
-`<div class="day-box">
-<h3 class="day-title">📅 اليوم ${day}</h3>`;
+box.innerHTML=`
 
-const list=gym.filter(x=>x.day===day);
+<div class="day-box">
 
-if(!list.length){
+<p class="empty">
+لسه مفيش برنامج جيم.
+أضف برنامج من فوق وهيتكرر كل أسبوع.
+</p>
 
-html+=
-'<p class="empty">مفيش تمارين مضافة لليوم ده.</p>';
+</div>
+
+`;
+
+return;
 
 }
 
-list.forEach(x=>{
+const today=todayString();
 
-html+=`
-<div class="exercise ${x.done?"done":""}">
+const dayNames=[
+"الأحد",
+"الاثنين",
+"الثلاثاء",
+"الأربعاء",
+"الخميس",
+"الجمعة",
+"السبت"
+];
 
-<h4>🏋️ ${safe(x.workout)}</h4>
 
-<p>💪 ${safe(x.exercise)}</p>
+gymPlans.forEach(plan=>{
+
+let html=`
+
+<div class="day-box">
+
+<div class="week-title">
+
+<h3>
+🏋️ ${safe(plan.workout)}
+</h3>
 
 <p>
-🔢 ${safe(x.sets)} مجموعات ×
-${safe(x.reps)} تكرار
+${safe(plan.exercise)}
+•
+${safe(plan.sets)} مجموعات ×
+${safe(plan.reps)} تكرار
+${plan.weight?
+" • "+safe(plan.weight):""}
 </p>
 
-${x.weight?
-`<p>⚖️ الوزن: ${safe(x.weight)}</p>`
-:""}
+</div>
 
-<button class="small-btn check-btn"
-onclick="toggleGym(${x.id})">
-${x.done?"↩️ لم أخلص":"✅ خلصت"}
+<div class="repeat-box">
+
+🔁 البرنامج ده بيتكرر أسبوعيًا في:
+<b>
+${plan.days.map(x=>dayNames[x]).join(" • ")}
+</b>
+
+</div>
+`;
+
+for(
+let i=0;
+i<14;
+i++
+){
+
+const date=
+addDays(today,i);
+
+const d=
+dateFromString(date)
+.getDay();
+
+if(!plan.days.includes(d))
+continue;
+
+const done=
+gymDateDone(plan,date);
+
+html+=`
+
+<div class="exercise ${done?"done":""}">
+
+<h4>
+${date===today?"📍 اليوم":"📅"}
+${safe(formatDate(date))}
+</h4>
+
+<p>
+💪 ${safe(plan.exercise)}
+</p>
+
+<p>
+🔢 ${safe(plan.sets)}
+مجموعات ×
+${safe(plan.reps)}
+تكرار
+</p>
+
+${plan.weight?
+`<p>⚖️ ${safe(plan.weight)}</p>`:
+""}
+
+<button
+class="small-btn check-btn"
+onclick="toggleGymPlan(${plan.id},'${date}')">
+
+${done?"↩️ لم أخلص":"✅ خلصت"}
+
 </button>
 
-<button class="small-btn edit-btn"
-onclick="editGym(${x.id})">
-✏️ تعديل
+<button
+class="small-btn delete-btn"
+onclick="deleteGymPlan(${plan.id})">
+
+🗑️ حذف البرنامج
+
 </button>
 
-<button class="small-btn delete-btn"
-onclick="deleteGym(${x.id})">
-🗑️ حذف
-</button>
+</div>
 
-</div>`;
+`;
 
-});
+}
 
-html+="</div>";
+html+=`</div>`;
 
 box.innerHTML+=html;
 
-}
-
-}
-
-function toggleGym(id){
-
-const x=gym.find(a=>a.id===id);
-
-if(x)x.done=!x.done;
-
-saveGym();
-showGym();
-
-}
-
-function deleteGym(id){
-
-gym=gym.filter(x=>x.id!==id);
-
-saveGym();
-showGym();
-
-}
-
-function editGym(id){
-
-const x=gym.find(a=>a.id===id);
-
-if(!x)return;
-
-let v=prompt("اسم التمرينة:",x.workout);
-if(v===null)return;
-
-x.workout=v.trim();
-
-v=prompt("اسم التمرين:",x.exercise);
-if(v===null)return;
-
-x.exercise=v.trim();
-
-v=prompt("عدد المجموعات:",x.sets);
-if(v===null)return;
-
-x.sets=v.trim();
-
-v=prompt("عدد التكرارات:",x.reps);
-if(v===null)return;
-
-x.reps=v.trim();
-
-v=prompt("الوزن:",x.weight);
-if(v===null)return;
-
-x.weight=v.trim();
-
-saveGym();
-showGym();
+});
 
 }
 
 
-/* =========================
+/* =====================================================
    دروسي
-========================= */
+===================================================== */
 
 let subjects=
-JSON.parse(localStorage.getItem("mySubjects"))||[];
+JSON.parse(
+localStorage.getItem("mySubjects-v3")
+)||[];
+
 
 function saveSubjects(){
 
 localStorage.setItem(
-"mySubjects",
+"mySubjects-v3",
 JSON.stringify(subjects)
 );
 
 }
+
 
 function addSubject(){
 
@@ -1596,16 +2906,22 @@ const name=input.value.trim();
 
 if(!name){
 
-alert("اكتب اسم المادة أولاً.");
+alert("اكتب اسم المادة.");
 
 return;
 
 }
 
 subjects.push({
+
 id:Date.now(),
+
 name,
+
+schedules:[],
+
 lessons:[]
+
 });
 
 saveSubjects();
@@ -1616,28 +2932,36 @@ showSubjects();
 
 }
 
+
 function showSubjects(){
 
-const box=document.getElementById("subjects");
+const box=
+document.getElementById("subjects");
 
 box.innerHTML="";
 
 if(!subjects.length){
 
-box.innerHTML=
-`<div class="subject-box">
+box.innerHTML=`
+
+<div class="subject-box">
+
 <p class="empty">
-لسه مفيش مواد. أضف أول مادة من فوق 👆
+لسه مفيش مواد.
 </p>
-</div>`;
+
+</div>
+`;
 
 return;
 
 }
 
+
 subjects.forEach(subject=>{
 
 let html=`
+
 <div class="subject-box">
 
 <div class="subject-header">
@@ -1646,73 +2970,334 @@ let html=`
 📚 ${safe(subject.name)}
 </h3>
 
-<button class="small-btn delete-btn"
+<button
+class="small-btn delete-btn"
 onclick="deleteSubject(${subject.id})">
+
 🗑️ حذف المادة
+
 </button>
 
 </div>
 
-<button class="add-btn"
+
+<button
+class="add-btn"
+onclick="addSubjectSchedule(${subject.id})">
+
++ إضافة موعد للمادة
+
+</button>
+
+
+<button
+class="secondary-btn"
 onclick="addLesson(${subject.id})">
+
 + إضافة درس
-</button>`;
 
-if(!subject.lessons.length){
+</button>
 
-html+=
-`<p class="empty">
-مفيش دروس مضافة للمادة دي.
-</p>`;
+`;
+
+if(!subject.schedules.length){
+
+html+=`
+
+<p class="empty">
+مفيش مواعيد مضافة للمادة.
+</p>
+
+`;
 
 }
+
+
+subject.schedules.forEach(schedule=>{
+
+html+=`
+
+<div class="lesson-schedule">
+
+<b>
+📅 ${safe(schedule.dayName)}
+</b>
+
+<br>
+
+⏰ ${safe(schedule.time)}
+
+${schedule.reminder?
+`
+<div class="lesson-reminder">
+🔔 تذكير:
+${safe(schedule.reminder)} دقيقة قبل الموعد
+</div>
+`
+:""}
+
+<button
+class="small-btn edit-btn"
+onclick="editSchedule(${subject.id},${schedule.id})">
+
+✏️ تعديل
+
+</button>
+
+<button
+class="small-btn delete-btn"
+onclick="deleteSchedule(${subject.id},${schedule.id})">
+
+🗑️ حذف
+
+</button>
+
+</div>
+
+`;
+
+});
+
+
+if(subject.lessons.length){
+
+html+=`
+
+<h4 class="section-title">
+📖 الدروس
+</h4>
+
+`;
+
+}
+
 
 subject.lessons.forEach(lesson=>{
 
 html+=`
+
 <div class="lesson ${lesson.done?"done":""}">
 
-<h4>📖 ${safe(lesson.name)}</h4>
+<h4>
+📖 ${safe(lesson.name)}
+</h4>
 
 ${lesson.notes?
-`<p>📝 ${safe(lesson.notes)}</p>`:""}
+`<p>📝 ${safe(lesson.notes)}</p>`:
+""}
 
 ${lesson.link?
-`<a href="${safe(lesson.link)}"
-target="_blank">
+`
+<a href="${safe(lesson.link)}"
+target="_blank"
+rel="noopener">
+
 🔗 فتح الفيديو / الرابط
-</a>`:""}
 
-<div>
+</a>
+`
+:""}
 
-<button class="small-btn check-btn"
+<button
+class="small-btn check-btn"
 onclick="toggleLesson(${subject.id},${lesson.id})">
+
 ${lesson.done?"↩️ لم أخلص":"✅ خلصت"}
+
 </button>
 
-<button class="small-btn edit-btn"
+<button
+class="small-btn edit-btn"
 onclick="editLesson(${subject.id},${lesson.id})">
+
 ✏️ تعديل
+
 </button>
 
-<button class="small-btn delete-btn"
+<button
+class="small-btn delete-btn"
 onclick="deleteLesson(${subject.id},${lesson.id})">
+
 🗑️ حذف
+
 </button>
 
 </div>
 
-</div>`;
+`;
 
 });
 
-html+="</div>";
+
+html+=`
+
+</div>
+
+`;
 
 box.innerHTML+=html;
 
 });
 
 }
+
+
+/* =====================================================
+   مواعيد المادة
+===================================================== */
+
+const scheduleDays=[
+"الأحد",
+"الاثنين",
+"الثلاثاء",
+"الأربعاء",
+"الخميس",
+"الجمعة",
+"السبت"
+];
+
+
+function addSubjectSchedule(subjectId){
+
+const subject=
+subjects.find(x=>x.id===subjectId);
+
+if(!subject)return;
+
+const day=prompt(
+"اكتب رقم اليوم:\n0 الأحد\n1 الاثنين\n2 الثلاثاء\n3 الأربعاء\n4 الخميس\n5 الجمعة\n6 السبت"
+);
+
+if(day===null)return;
+
+const dayNumber=Number(day);
+
+if(
+!Number.isInteger(dayNumber)||
+dayNumber<0||
+dayNumber>6
+){
+
+alert("رقم اليوم لازم يكون من 0 إلى 6.");
+
+return;
+
+}
+
+const time=prompt(
+"وقت الدرس مثال 17:00"
+);
+
+if(time===null||!time.trim())return;
+
+const reminder=prompt(
+"التذكير قبل الموعد بكام دقيقة؟ مثال 30"
+);
+
+if(reminder===null)return;
+
+subject.schedules.push({
+
+id:Date.now(),
+
+day:dayNumber,
+
+dayName:scheduleDays[dayNumber],
+
+time:time.trim(),
+
+reminder:reminder.trim()
+
+});
+
+saveSubjects();
+
+showSubjects();
+
+}
+
+
+function editSchedule(subjectId,scheduleId){
+
+const subject=
+subjects.find(x=>x.id===subjectId);
+
+if(!subject)return;
+
+const schedule=
+subject.schedules.find(x=>x.id===scheduleId);
+
+if(!schedule)return;
+
+let v=prompt(
+"رقم اليوم 0-6:",
+schedule.day
+);
+
+if(v===null)return;
+
+const day=Number(v);
+
+if(
+!Number.isInteger(day)||
+day<0||
+day>6
+){
+
+alert("رقم اليوم غير صحيح.");
+
+return;
+
+}
+
+schedule.day=day;
+schedule.dayName=scheduleDays[day];
+
+v=prompt(
+"الوقت:",
+schedule.time
+);
+
+if(v===null)return;
+
+schedule.time=v.trim();
+
+v=prompt(
+"التذكير بالدقائق:",
+schedule.reminder
+);
+
+if(v===null)return;
+
+schedule.reminder=v.trim();
+
+saveSubjects();
+showSubjects();
+
+}
+
+
+function deleteSchedule(subjectId,scheduleId){
+
+const subject=
+subjects.find(x=>x.id===subjectId);
+
+if(!subject)return;
+
+subject.schedules=
+subject.schedules.filter(
+x=>x.id!==scheduleId
+);
+
+saveSubjects();
+showSubjects();
+
+}
+
+
+/* =====================================================
+   دروس المادة
+===================================================== */
 
 function addLesson(subjectId){
 
@@ -1721,7 +3306,9 @@ subjects.find(x=>x.id===subjectId);
 
 if(!subject)return;
 
-let name=prompt("اسم الدرس:");
+let name=prompt(
+"اسم الدرس:"
+);
 
 if(name===null||!name.trim())return;
 
@@ -1738,88 +3325,113 @@ let link=prompt(
 if(link===null)return;
 
 subject.lessons.push({
+
 id:Date.now(),
+
 name:name.trim(),
+
 notes:notes.trim(),
+
 link:link.trim(),
+
 done:false
+
 });
 
 saveSubjects();
+
 showSubjects();
 
 }
+
 
 function toggleLesson(subjectId,lessonId){
 
-const s=
+const subject=
 subjects.find(x=>x.id===subjectId);
 
-if(!s)return;
+if(!subject)return;
 
-const l=
-s.lessons.find(x=>x.id===lessonId);
+const lesson=
+subject.lessons.find(x=>x.id===lessonId);
 
-if(!l)return;
+if(!lesson)return;
 
-l.done=!l.done;
+lesson.done=!lesson.done;
 
 saveSubjects();
 showSubjects();
 
 }
 
-function deleteLesson(subjectId,lessonId){
-
-const s=
-subjects.find(x=>x.id===subjectId);
-
-if(!s)return;
-
-s.lessons=
-s.lessons.filter(x=>x.id!==lessonId);
-
-saveSubjects();
-showSubjects();
-
-}
 
 function editLesson(subjectId,lessonId){
 
-const s=
+const subject=
 subjects.find(x=>x.id===subjectId);
 
-if(!s)return;
+if(!subject)return;
 
-const l=
-s.lessons.find(x=>x.id===lessonId);
+const lesson=
+subject.lessons.find(x=>x.id===lessonId);
 
-if(!l)return;
+if(!lesson)return;
 
-let v=prompt("اسم الدرس:",l.name);
+let v=prompt(
+"اسم الدرس:",
+lesson.name
+);
+
 if(v===null)return;
 
-l.name=v.trim();
+lesson.name=v.trim();
 
-v=prompt("ملاحظات:",l.notes);
+v=prompt(
+"ملاحظات:",
+lesson.notes
+);
+
 if(v===null)return;
 
-l.notes=v.trim();
+lesson.notes=v.trim();
 
-v=prompt("رابط الفيديو:",l.link);
+v=prompt(
+"رابط الفيديو:",
+lesson.link
+);
+
 if(v===null)return;
 
-l.link=v.trim();
+lesson.link=v.trim();
 
 saveSubjects();
 showSubjects();
 
 }
+
+
+function deleteLesson(subjectId,lessonId){
+
+const subject=
+subjects.find(x=>x.id===subjectId);
+
+if(!subject)return;
+
+subject.lessons=
+subject.lessons.filter(
+x=>x.id!==lessonId
+);
+
+saveSubjects();
+showSubjects();
+
+}
+
 
 function deleteSubject(id){
 
 if(!confirm(
-"هل أنت متأكد إنك عايز تحذف المادة وكل دروسها؟"
+"هل تحذف المادة وكل مواعيدها ودروسها؟"
 ))return;
 
 subjects=
@@ -1831,12 +3443,18 @@ showSubjects();
 }
 
 
-/* =========================
-   واجباتي
-========================= */
+/* =====================================================
+   الواجبات + الصور + OCR
+===================================================== */
 
 let homeworks=
-JSON.parse(localStorage.getItem("myHomeworks"))||[];
+JSON.parse(
+localStorage.getItem("myHomeworks-v3")
+)||[];
+
+
+let homeworkImageData="";
+
 
 function prepareHomework(){
 
@@ -1848,27 +3466,141 @@ input.value=todayString();
 
 }
 
+
+function previewHomeworkImage(event){
+
+const file=
+event.target.files[0];
+
+if(!file)return;
+
+const reader=
+new FileReader();
+
+reader.onload=function(e){
+
+homeworkImageData=e.target.result;
+
+const img=
+document.getElementById(
+"homeworkImagePreview"
+);
+
+img.src=homeworkImageData;
+
+img.classList.remove("hidden");
+
+document
+.getElementById("ocrButton")
+.classList.remove("hidden");
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+
+async function runOCR(){
+
+if(!homeworkImageData){
+
+alert("اختار صورة الأول.");
+
+return;
+
+}
+
+const status=
+document.getElementById("ocrStatus");
+
+status.classList.remove("hidden");
+
+status.innerHTML=
+`<span class="ocr-loading">⏳ جاري قراءة الصورة...</span>`;
+
+
+try{
+
+const result=
+await Tesseract.recognize(
+homeworkImageData,
+"ara+eng",
+{
+
+logger:function(m){
+
+if(m.status==="recognizing text"){
+
+status.innerHTML=
+`
+<span class="ocr-loading">
+⏳ جاري قراءة الصورة...
+${Math.round((m.progress||0)*100)}%
+</span>
+`;
+
+}
+
+}
+
+}
+);
+
+const text=
+result.data.text||"";
+
+document.getElementById(
+"homeworkOCR"
+).value=text.trim();
+
+status.innerHTML=
+"✅ تم استخراج النص. راجعه وعدله لو محتاج.";
+
+}catch(error){
+
+console.error(error);
+
+status.innerHTML=
+"❌ حصلت مشكلة أثناء قراءة الصورة. جرب صورة أوضح.";
+
+}
+
+}
+
+
 function addHomework(){
 
 const subject=
-document.getElementById("homeworkSubject")
-.value.trim();
+document.getElementById(
+"homeworkSubject"
+).value.trim();
 
 const title=
-document.getElementById("homeworkTitle")
-.value.trim();
+document.getElementById(
+"homeworkTitle"
+).value.trim();
 
 const date=
-document.getElementById("homeworkDate")
-.value;
+document.getElementById(
+"homeworkDate"
+).value;
 
 const description=
-document.getElementById("homeworkDescription")
-.value.trim();
+document.getElementById(
+"homeworkDescription"
+).value.trim();
 
 const priority=
-document.getElementById("homeworkPriority")
-.value;
+document.getElementById(
+"homeworkPriority"
+).value;
+
+const ocrText=
+document.getElementById(
+"homeworkOCR"
+).value.trim();
+
 
 if(!subject||!title||!date){
 
@@ -1880,100 +3612,173 @@ return;
 
 }
 
+
 homeworks.push({
+
 id:Date.now(),
+
 subject,
+
 title,
+
 date,
+
 description,
+
 priority,
+
+image:homeworkImageData,
+
+ocrText,
+
 done:false
+
 });
+
 
 saveHomeworks();
 
-[
-"homeworkSubject",
-"homeworkTitle",
+
+document.getElementById(
+"homeworkSubject"
+).value="";
+
+document.getElementById(
+"homeworkTitle"
+).value="";
+
+document.getElementById(
 "homeworkDescription"
-].forEach(id=>{
-document.getElementById(id).value="";
-});
+).value="";
+
+document.getElementById(
+"homeworkOCR"
+).value="";
+
+
+document.getElementById(
+"homeworkImage"
+).value="";
+
+
+homeworkImageData="";
+
+
+document
+.getElementById("homeworkImagePreview")
+.classList.add("hidden");
+
+document
+.getElementById("ocrButton")
+.classList.add("hidden");
+
+document
+.getElementById("ocrStatus")
+.classList.add("hidden");
+
 
 prepareHomework();
 showHomework();
 
 }
 
+
 function saveHomeworks(){
 
 localStorage.setItem(
-"myHomeworks",
+"myHomeworks-v3",
 JSON.stringify(homeworks)
 );
 
 }
 
+
 function isHomeworkLate(x){
 
-if(x.done)return false;
+if(x.done)
+return false;
 
 return x.date<todayString();
 
 }
 
+
 function priorityValue(p){
 
-return p==="urgent"?3:
-p==="important"?2:1;
+if(p==="urgent")
+return 3;
+
+if(p==="important")
+return 2;
+
+return 1;
 
 }
 
+
 function daysLeft(date){
 
-const a=
-new Date(todayString()+"T00:00:00");
-
-const b=
-new Date(date+"T00:00:00");
-
-return Math.ceil(
-(b-a)/86400000
+return daysBetween(
+todayString(),
+date
 );
 
 }
 
+
 function showHomework(){
 
 const box=
-document.getElementById("homeworkList");
+document.getElementById(
+"homeworkList"
+);
 
 box.innerHTML="";
 
+
 const filter=
-document.getElementById("homeworkFilter").value;
+document.getElementById(
+"homeworkFilter"
+).value;
+
 
 const sort=
-document.getElementById("homeworkSort").value;
+document.getElementById(
+"homeworkSort"
+).value;
+
 
 const search=
-document.getElementById("homeworkSearch")
-.value.trim().toLowerCase();
+document.getElementById(
+"homeworkSearch"
+).value
+.trim()
+.toLowerCase();
+
 
 let list=[...homeworks];
+
 
 list=list.filter(x=>{
 
 const matches=
 !search||
-x.title.toLowerCase().includes(search)||
-x.subject.toLowerCase().includes(search);
+x.title.toLowerCase()
+.includes(search)||
+x.subject.toLowerCase()
+.includes(search);
 
-if(!matches)return false;
+if(!matches)
+return false;
 
-if(filter==="pending")return !x.done;
-if(filter==="done")return x.done;
-if(filter==="late")return isHomeworkLate(x);
+if(filter==="pending")
+return !x.done;
+
+if(filter==="done")
+return x.done;
+
+if(filter==="late")
+return isHomeworkLate(x);
 
 if(filter==="urgent")
 return x.priority==="urgent"&&!x.done;
@@ -1985,56 +3790,93 @@ return true;
 
 });
 
-if(sort==="date")
-list.sort((a,b)=>a.date.localeCompare(b.date));
 
-if(sort==="priority")
+if(sort==="date"){
+
+list.sort(
+(a,b)=>
+a.date.localeCompare(b.date)
+);
+
+}
+
+
+if(sort==="priority"){
+
 list.sort(
 (a,b)=>
 priorityValue(b.priority)-
 priorityValue(a.priority)
 );
 
-if(sort==="new")
-list.sort((a,b)=>b.id-a.id);
+}
+
+
+if(sort==="new"){
+
+list.sort(
+(a,b)=>b.id-a.id
+);
+
+}
+
 
 const total=homeworks.length;
 
 const done=
-homeworks.filter(x=>x.done).length;
+homeworks.filter(
+x=>x.done
+).length;
 
 const late=
-homeworks.filter(x=>isHomeworkLate(x)).length;
+homeworks.filter(
+x=>isHomeworkLate(x)
+).length;
 
 const percent=
 total?
-Math.round(done/total*100):0;
+Math.round(done/total*100):
+0;
 
-document.getElementById("homeworkProgress")
-.textContent=percent+"%";
 
-document.getElementById("homeworkStats")
-.textContent=
+document.getElementById(
+"homeworkProgress"
+).textContent=
+percent+"%";
+
+
+document.getElementById(
+"homeworkStats"
+).textContent=
 `إجمالي: ${total} • مكتمل: ${done} • متأخر: ${late}`;
+
 
 if(!list.length){
 
-box.innerHTML=
-`<div class="homework-box">
+box.innerHTML=`
+
+<div class="homework-box">
+
 <p class="empty">
 مفيش واجبات هنا حاليًا 📚
 </p>
-</div>`;
+
+</div>
+
+`;
 
 return;
 
 }
 
+
 list.forEach(x=>{
 
-const late=isHomeworkLate(x);
+const late=
+isHomeworkLate(x);
 
-const d=daysLeft(x.date);
+const d=
+daysLeft(x.date);
 
 let remaining="";
 
@@ -2046,30 +3888,22 @@ remaining="⏳ التسليم اليوم";
 else if(d===1)
 remaining="⏳ متبقي يوم واحد";
 
-else
-remaining=`⏳ متبقي ${d} يوم`;
+else if(d>1)
+remaining=
+`⏳ متبقي ${d} يوم`;
 
 }
 
-const dateText=
-new Date(
-x.date+"T00:00:00"
-).toLocaleDateString(
-"ar-EG",
-{
-weekday:"long",
-year:"numeric",
-month:"long",
-day:"numeric"
-}
-);
 
 const priorityText=
-x.priority==="urgent"?"🔥 عاجل":
-x.priority==="important"?"⭐ مهم":
+x.priority==="urgent"
+?"🔥 عاجل":
+x.priority==="important"
+?"⭐ مهم":
 "عادي";
 
-box.innerHTML+=`
+
+let html=`
 
 <div class="homework-box ${x.done?"done":""}">
 
@@ -2077,7 +3911,9 @@ box.innerHTML+=`
 
 <div>
 
-<h3>📝 ${safe(x.title)}</h3>
+<h3>
+📝 ${safe(x.title)}
+</h3>
 
 <p class="homework-subject">
 📚 ${safe(x.subject)}
@@ -2086,52 +3922,102 @@ box.innerHTML+=`
 </div>
 
 <span class="homework-date">
-📅 ${safe(dateText)}
+📅 ${safe(formatDate(x.date))}
 </span>
 
 </div>
 
-<p><b>${priorityText}</b></p>
+<p>
+<b>${priorityText}</b>
+</p>
 
 ${late?
-`<p class="homework-late">
+`
+<p class="homework-late">
 ⚠️ الواجب متأخر
-</p>`:""}
+</p>
+`
+:""}
 
 ${remaining?
-`<p style="margin-top:8px">
+`
+<p style="margin-top:8px">
 ${remaining}
-</p>`:""}
+</p>
+`
+:""}
 
 ${x.description?
-`<div class="homework-description">
-<p>💭 ${safe(x.description)}</p>
-</div>`:""}
+`
+<div class="homework-description">
+💭 ${safe(x.description)}
+</div>
+`
+:""}
+
+${x.image?
+`
+<img
+class="homework-image"
+src="${x.image}"
+alt="صورة الواجب">
+`
+:""}
+
+${x.ocrText?
+`
+<div class="ocr-box">
+
+<b>
+📝 النص المستخرج من الصورة:
+</b>
+
+<p style="white-space:pre-wrap;margin-top:8px">
+${safe(x.ocrText)}
+</p>
+
+</div>
+`
+:""}
 
 <div>
 
-<button class="small-btn check-btn"
+<button
+class="small-btn check-btn"
 onclick="toggleHomework(${x.id})">
+
 ${x.done?"↩️ لم أخلص":"✅ خلصت"}
+
 </button>
 
-<button class="small-btn edit-btn"
+<button
+class="small-btn edit-btn"
 onclick="editHomework(${x.id})">
+
 ✏️ تعديل
+
 </button>
 
-<button class="small-btn delete-btn"
+<button
+class="small-btn delete-btn"
 onclick="deleteHomework(${x.id})">
+
 🗑️ حذف
+
 </button>
 
 </div>
 
-</div>`;
+</div>
+
+`;
+
+box.innerHTML+=html;
 
 });
 
 }
+
 
 function toggleHomework(id){
 
@@ -2147,19 +4033,23 @@ showHomework();
 
 }
 
+
 function deleteHomework(id){
 
 if(!confirm(
-"هل أنت متأكد إنك عايز تحذف الواجب ده؟"
+"هل أنت متأكد إنك عايز تحذف الواجب؟"
 ))return;
 
 homeworks=
-homeworks.filter(x=>x.id!==id);
+homeworks.filter(
+x=>x.id!==id
+);
 
 saveHomeworks();
 showHomework();
 
 }
+
 
 function editHomework(id){
 
@@ -2168,18 +4058,26 @@ homeworks.find(a=>a.id===id);
 
 if(!x)return;
 
-let v=prompt("المادة:",x.subject);
+let v=prompt(
+"المادة:",
+x.subject
+);
+
 if(v===null)return;
 
 x.subject=v.trim();
 
-v=prompt("اسم الواجب:",x.title);
+v=prompt(
+"اسم الواجب:",
+x.title
+);
+
 if(v===null)return;
 
 x.title=v.trim();
 
 v=prompt(
-"موعد التسليم YYYY-MM-DD:",
+"التاريخ YYYY-MM-DD:",
 x.date
 );
 
@@ -2197,17 +4095,13 @@ if(v===null)return;
 x.description=v.trim();
 
 v=prompt(
-"الأولوية: normal / important / urgent",
-x.priority
+"النص المستخرج / الاختيارات:",
+x.ocrText
 );
 
 if(v===null)return;
 
-if(
-["normal","important","urgent"]
-.includes(v.trim())
-)
-x.priority=v.trim();
+x.ocrText=v.trim();
 
 saveHomeworks();
 showHomework();
@@ -2215,61 +4109,73 @@ showHomework();
 }
 
 
-/* =========================
+/* =====================================================
    يومياتي
-========================= */
+===================================================== */
 
 let diaries=
-JSON.parse(localStorage.getItem("myDiaries"))||[];
+JSON.parse(
+localStorage.getItem("myDiaries-v3")
+)||[];
+
 
 function prepareDiary(){
 
 const input=
-document.getElementById("diaryDate");
+document.getElementById(
+"diaryDate"
+);
 
 if(!input.value)
 input.value=todayString();
 
 }
 
+
 function saveDiary(){
 
 const date=
-document.getElementById("diaryDate").value;
+document.getElementById(
+"diaryDate"
+).value;
 
 const mood=
-document.getElementById("diaryMood").value;
+document.getElementById(
+"diaryMood"
+).value;
 
 const text=
-document.getElementById("diaryText")
-.value.trim();
+document.getElementById(
+"diaryText"
+).value.trim();
 
 const achievement=
-document.getElementById("diaryAchievement")
-.value.trim();
+document.getElementById(
+"diaryAchievement"
+).value.trim();
 
 const notes=
-document.getElementById("diaryNotes")
-.value.trim();
+document.getElementById(
+"diaryNotes"
+).value.trim();
 
-if(!date){
 
-alert("اختار التاريخ أولاً.");
+if(!date||!text){
 
-return;
-
-}
-
-if(!text){
-
-alert("اكتب اللي حصل في يومك.");
+alert(
+"اختار التاريخ واكتب اللي حصل في يومك."
+);
 
 return;
 
 }
+
 
 const existing=
-diaries.find(x=>x.date===date);
+diaries.find(
+x=>x.date===date
+);
+
 
 if(existing){
 
@@ -2281,69 +4187,74 @@ existing.notes=notes;
 }else{
 
 diaries.push({
+
 id:Date.now(),
+
 date,
+
 mood,
+
 text,
+
 achievement,
+
 notes
+
 });
 
 }
 
-saveDiaries();
+
+localStorage.setItem(
+"myDiaries-v3",
+JSON.stringify(diaries)
+);
+
 
 clearDiaryForm();
+
 prepareDiary();
+
 showDiaries();
 
 }
 
-function saveDiaries(){
-
-localStorage.setItem(
-"myDiaries",
-JSON.stringify(diaries)
-);
-
-}
 
 function showDiaries(){
 
 const box=
-document.getElementById("diaryList");
+document.getElementById(
+"diaryList"
+);
 
 box.innerHTML="";
 
+
 if(!diaries.length){
 
-box.innerHTML=
-`<div class="diary-box">
+box.innerHTML=`
+
+<div class="diary-box">
+
 <p class="empty">
 لسه مفيش يوميات مكتوبة.
 </p>
-</div>`;
+
+</div>
+
+`;
 
 return;
 
 }
 
-[...diaries]
-.sort((a,b)=>b.date.localeCompare(a.date))
-.forEach(x=>{
 
-const dateText=
-new Date(
-x.date+"T00:00:00"
-).toLocaleDateString(
-"ar-EG",
-{
-weekday:"long",
-year:"numeric",
-month:"long",
-day:"numeric"
-}
-);
+[...diaries]
+.sort(
+(a,b)=>
+b.date.localeCompare(a.date)
+)
+.forEach(x=>{
 
 box.innerHTML+=`
 
@@ -2354,7 +4265,7 @@ box.innerHTML+=`
 <div>
 
 <h3>
-📅 ${safe(dateText)}
+📅 ${safe(formatDate(x.date))}
 </h3>
 
 <p class="diary-date">
@@ -2369,47 +4280,80 @@ ${safe(x.mood)}
 
 </div>
 
+
 <div class="diary-section">
 
-<h4>✍️ يومي</h4>
+<h4>
+✍️ يومي
+</h4>
 
-<p>${safe(x.text)}</p>
+<p>
+${safe(x.text)}
+</p>
 
 </div>
 
+
 ${x.achievement?
-`<div class="diary-section">
+`
+<div class="diary-section">
 
-<h4>🎯 أهم إنجاز</h4>
+<h4>
+🎯 أهم إنجاز
+</h4>
 
-<p>${safe(x.achievement)}</p>
+<p>
+${safe(x.achievement)}
+</p>
 
-</div>`:""}
+</div>
+`
+:""}
+
 
 ${x.notes?
-`<div class="diary-section">
+`
+<div class="diary-section">
 
-<h4>💭 ملاحظاتي</h4>
+<h4>
+💭 ملاحظاتي
+</h4>
 
-<p>${safe(x.notes)}</p>
+<p>
+${safe(x.notes)}
+</p>
 
-</div>`:""}
+</div>
+`
+:""}
 
-<button class="small-btn edit-btn"
+
+<button
+class="small-btn edit-btn"
 onclick="editDiary(${x.id})">
+
 ✏️ تعديل
+
 </button>
 
-<button class="small-btn delete-btn"
+
+<button
+class="small-btn delete-btn"
 onclick="deleteDiary(${x.id})">
+
 🗑️ حذف
+
 </button>
 
-</div>`;
+
+</div>
+
+`;
 
 });
 
 }
+
 
 function editDiary(id){
 
@@ -2418,45 +4362,55 @@ diaries.find(a=>a.id===id);
 
 if(!x)return;
 
-document.getElementById("diaryDate")
-.value=x.date;
+document.getElementById(
+"diaryDate"
+).value=x.date;
 
-document.getElementById("diaryMood")
-.value=x.mood;
+document.getElementById(
+"diaryMood"
+).value=x.mood;
 
-document.getElementById("diaryText")
-.value=x.text;
+document.getElementById(
+"diaryText"
+).value=x.text;
 
-document.getElementById("diaryAchievement")
-.value=x.achievement;
+document.getElementById(
+"diaryAchievement"
+).value=x.achievement;
 
-document.getElementById("diaryNotes")
-.value=x.notes;
-
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
+document.getElementById(
+"diaryNotes"
+).value=x.notes;
 
 }
+
 
 function deleteDiary(id){
 
 if(!confirm(
-"هل أنت متأكد إنك عايز تحذف اليوم ده؟"
+"هل تحذف اليوم ده؟"
 ))return;
 
 diaries=
-diaries.filter(x=>x.id!==id);
+diaries.filter(
+x=>x.id!==id
+);
 
-saveDiaries();
+localStorage.setItem(
+"myDiaries-v3",
+JSON.stringify(diaries)
+);
+
 showDiaries();
 
 }
 
+
 function clearDiaryForm(){
 
-document.getElementById("diaryText").value="";
+document.getElementById(
+"diaryText"
+).value="";
 
 document.getElementById(
 "diaryAchievement"
@@ -2467,1021 +4421,5 @@ document.getElementById(
 ).value="";
 
 }
-
-
-/* =========================
-   أهدافي
-========================= */
-
-let goals=
-JSON.parse(localStorage.getItem("myGoals"))||[];
-
-function prepareGoals(){
-
-const start=
-document.getElementById("goalStart");
-
-const end=
-document.getElementById("goalEnd");
-
-if(!start.value)
-start.value=todayString();
-
-if(!end.value){
-
-const d=new Date();
-
-d.setDate(d.getDate()+7);
-
-end.value=
-d.getFullYear()+"-"+
-String(d.getMonth()+1).padStart(2,"0")+"-"+
-String(d.getDate()).padStart(2,"0");
-
-}
-
-}
-
-function saveGoals(){
-
-localStorage.setItem(
-"myGoals",
-JSON.stringify(goals)
-);
-
-}
-
-function addGoal(){
-
-const title=
-document.getElementById("goalTitle")
-.value.trim();
-
-const description=
-document.getElementById("goalDescription")
-.value.trim();
-
-const category=
-document.getElementById("goalCategory").value;
-
-const priority=
-document.getElementById("goalPriority").value;
-
-const start=
-document.getElementById("goalStart").value;
-
-const end=
-document.getElementById("goalEnd").value;
-
-let percent=
-Number(
-document.getElementById("goalPercent").value
-);
-
-if(!title||!start||!end){
-
-alert(
-"اكتب اسم الهدف وتاريخ البداية والنهاية."
-);
-
-return;
-
-}
-
-if(end<start){
-
-alert(
-"تاريخ النهاية لازم يكون بعد تاريخ البداية."
-);
-
-return;
-
-}
-
-percent=Math.max(
-0,
-Math.min(100,percent)
-);
-
-goals.push({
-
-id:Date.now(),
-title,
-description,
-category,
-priority,
-start,
-end,
-percent,
-done:percent===100
-
-});
-
-saveGoals();
-
-document.getElementById("goalTitle").value="";
-
-document.getElementById(
-"goalDescription"
-).value="";
-
-document.getElementById(
-"goalPercent"
-).value=0;
-
-prepareGoals();
-showGoals();
-
-}
-
-function goalPriorityValue(p){
-
-return p==="urgent"?3:
-p==="important"?2:1;
-
-}
-
-function goalRemaining(x){
-
-if(x.done||x.percent===100)
-return "✅ مكتمل";
-
-const d=daysLeft(x.end);
-
-if(d<0)
-return `⚠️ متأخر ${Math.abs(d)} يوم`;
-
-if(d===0)
-return "🔥 الموعد اليوم";
-
-if(d===1)
-return "⏳ متبقي يوم واحد";
-
-return `⏳ متبقي ${d} يوم`;
-
-}
-
-function showGoals(){
-
-const box=
-document.getElementById("goalsList");
-
-box.innerHTML="";
-
-const filter=
-document.getElementById("goalFilter").value;
-
-const sort=
-document.getElementById("goalSort").value;
-
-let list=[...goals];
-
-if(filter==="pending")
-list=list.filter(x=>!x.done);
-
-if(filter==="done")
-list=list.filter(x=>x.done);
-
-if(filter==="urgent")
-list=list.filter(
-x=>x.priority==="urgent"&&!x.done
-);
-
-if(sort==="end")
-list.sort((a,b)=>a.end.localeCompare(b.end));
-
-if(sort==="priority")
-list.sort(
-(a,b)=>
-goalPriorityValue(b.priority)-
-goalPriorityValue(a.priority)
-);
-
-if(sort==="new")
-list.sort((a,b)=>b.id-a.id);
-
-if(sort==="progress")
-list.sort((a,b)=>b.percent-a.percent);
-
-const total=goals.length;
-
-const completed=
-goals.filter(
-x=>x.done||x.percent===100
-).length;
-
-const overall=
-total?
-Math.round(
-goals.reduce(
-(s,x)=>s+Number(x.percent||0),0
-)/total
-):0;
-
-document.getElementById(
-"goalOverall"
-).textContent=overall+"%";
-
-document.getElementById(
-"goalStats"
-).textContent=
-`إجمالي الأهداف: ${total} • مكتملة: ${completed} • متبقية: ${total-completed}`;
-
-if(!list.length){
-
-box.innerHTML=
-`<div class="goal-box">
-<p class="empty">
-مفيش أهداف هنا حاليًا 🎯
-</p>
-</div>`;
-
-return;
-
-}
-
-list.forEach(x=>{
-
-const priorityText=
-x.priority==="urgent"?"🔥 عاجل":
-x.priority==="important"?"⭐ مهم":
-"عادي";
-
-const priorityClass=
-x.priority==="urgent"
-?"priority-urgent":
-x.priority==="important"
-?"priority-important":
-"priority-normal";
-
-const status=
-x.done||x.percent===100
-?"✅ الهدف مكتمل":
-"⏳ مستمر";
-
-box.innerHTML+=`
-
-<div class="goal-box ${
-x.done||x.percent===100
-?"completed-goal":""
-}">
-
-<div class="goal-header">
-
-<div>
-
-<h3>🎯 ${safe(x.title)}</h3>
-
-<p class="goal-category">
-${safe(x.category)}
-</p>
-
-</div>
-
-<span class="goal-priority ${priorityClass}">
-${priorityText}
-</span>
-
-</div>
-
-${x.description?
-`<div class="goal-description">
-💭 ${safe(x.description)}
-</div>`:""}
-
-<div class="goal-progress">
-
-<div class="goal-progress-bar"
-style="width:${x.percent}%">
-</div>
-
-</div>
-
-<div class="goal-percent">
-${x.percent}%
-</div>
-
-<div class="goal-meta">
-
-<div>
-📅 البداية: ${safe(x.start)}
-</div>
-
-<div>
-🏁 النهاية: ${safe(x.end)}
-</div>
-
-</div>
-
-<p class="goal-status">
-${status} • ${goalRemaining(x)}
-</p>
-
-<button class="small-btn check-btn"
-onclick="completeGoal(${x.id})">
-${x.done?"↩️ إعادة فتح":"✅ إكمال"}
-</button>
-
-<button class="small-btn edit-btn"
-onclick="editGoal(${x.id})">
-✏️ تعديل
-</button>
-
-<button class="small-btn delete-btn"
-onclick="deleteGoal(${x.id})">
-🗑️ حذف
-</button>
-
-</div>`;
-
-});
-
-}
-
-function completeGoal(id){
-
-const x=goals.find(a=>a.id===id);
-
-if(!x)return;
-
-x.done=!x.done;
-
-x.percent=
-x.done?
-100:
-Math.min(x.percent,99);
-
-saveGoals();
-showGoals();
-
-}
-
-function deleteGoal(id){
-
-if(!confirm(
-"هل أنت متأكد إنك عايز تحذف الهدف ده؟"
-))return;
-
-goals=
-goals.filter(x=>x.id!==id);
-
-saveGoals();
-showGoals();
-
-}
-
-function editGoal(id){
-
-const x=
-goals.find(a=>a.id===id);
-
-if(!x)return;
-
-let v=prompt(
-"اسم الهدف:",
-x.title
-);
-
-if(v===null)return;
-
-x.title=v.trim();
-
-v=prompt(
-"وصف الهدف:",
-x.description
-);
-
-if(v===null)return;
-
-x.description=v.trim();
-
-v=prompt(
-"التصنيف: دراسة / جيم / شخصي / مهارات / أخرى",
-x.category
-);
-
-if(v===null)return;
-
-x.category=v.trim();
-
-v=prompt(
-"الأولوية: normal / important / urgent",
-x.priority
-);
-
-if(v===null)return;
-
-if(
-["normal","important","urgent"]
-.includes(v.trim())
-)
-x.priority=v.trim();
-
-v=prompt(
-"تاريخ البداية YYYY-MM-DD:",
-x.start
-);
-
-if(v===null)return;
-
-x.start=v.trim();
-
-v=prompt(
-"الموعد النهائي YYYY-MM-DD:",
-x.end
-);
-
-if(v===null)return;
-
-x.end=v.trim();
-
-v=prompt(
-"نسبة الإنجاز من 0 إلى 100:",
-x.percent
-);
-
-if(v===null)return;
-
-let p=Number(v);
-
-if(isNaN(p))
-p=x.percent;
-
-x.percent=
-Math.max(
-0,
-Math.min(100,p)
-);
-
-x.done=x.percent===100;
-
-saveGoals();
-showGoals();
-
-}
-
-
-/* =========================
-   لوحة الإنجاز
-========================= */
-
-function calcPercent(done,total){
-
-if(!total)return 0;
-
-return Math.round(
-(done/total)*100
-);
-
-}
-
-function achievementLevel(percent){
-
-if(percent>=90)
-return "🏆 أسطوري";
-
-if(percent>=75)
-return "🥇 متقدم جدًا";
-
-if(percent>=50)
-return "🥈 متقدم";
-
-if(percent>=25)
-return "🥉 في الطريق";
-
-return "🌱 البداية";
-
-}
-
-function getAchievementData(){
-
-const studyTotal=studies.length;
-
-const studyDone=
-studies.filter(x=>x.done).length;
-
-const studyPercent=
-calcPercent(studyDone,studyTotal);
-
-const homeworkTotal=
-homeworks.length;
-
-const homeworkDone=
-homeworks.filter(x=>x.done).length;
-
-const homeworkPercent=
-calcPercent(homeworkDone,homeworkTotal);
-
-const gymTotal=gym.length;
-
-const gymDone=
-gym.filter(x=>x.done).length;
-
-const gymPercent=
-calcPercent(gymDone,gymTotal);
-
-const goalTotal=goals.length;
-
-const goalPercent=
-goalTotal?
-Math.round(
-goals.reduce(
-(s,x)=>s+Number(x.percent||0),0
-)/goalTotal
-):0;
-
-const prayerData=getPrayerData();
-
-const prayerTotal=daysCount()*5;
-
-let prayerDone=0;
-
-Object.values(prayerData).forEach(x=>{
-if(x===true)prayerDone++;
-});
-
-const prayerPercent=
-calcPercent(prayerDone,prayerTotal);
-
-const diaryCount=diaries.length;
-
-const sections=[
-studyPercent,
-homeworkPercent,
-prayerPercent,
-gymPercent,
-goalPercent
-];
-
-const overall=
-Math.round(
-sections.reduce((a,b)=>a+b,0)/
-sections.length
-);
-
-return{
-
-studyTotal,
-studyDone,
-studyPercent,
-
-homeworkTotal,
-homeworkDone,
-homeworkPercent,
-
-gymTotal,
-gymDone,
-gymPercent,
-
-goalTotal,
-goalPercent,
-
-prayerTotal,
-prayerDone,
-prayerPercent,
-
-diaryCount,
-
-overall
-
-};
-
-}
-
-function getBestSection(data){
-
-const sections=[
-
-{
-name:"📚 المذاكرة",
-percent:data.studyPercent
-},
-
-{
-name:"📝 الواجبات",
-percent:data.homeworkPercent
-},
-
-{
-name:"🕌 الصلاة",
-percent:data.prayerPercent
-},
-
-{
-name:"🏋️ الجيم",
-percent:data.gymPercent
-},
-
-{
-name:"🎯 الأهداف",
-percent:data.goalPercent
-}
-
-];
-
-return sections.sort(
-(a,b)=>b.percent-a.percent
-)[0];
-
-}
-
-function getStreak(){
-
-const dates=new Set();
-
-studies.forEach(x=>{
-
-if(x.done){
-
-const d=new Date();
-
-const year=d.getFullYear();
-const month=d.getMonth()+1;
-
-const date=
-year+"-"+
-String(month).padStart(2,"0")+"-"+
-String(x.day).padStart(2,"0");
-
-dates.add(date);
-
-}
-
-});
-
-homeworks.forEach(x=>{
-
-if(x.done)
-dates.add(x.date);
-
-});
-
-diaries.forEach(x=>{
-
-if(x.date)
-dates.add(x.date);
-
-});
-
-goals.forEach(x=>{
-
-if(x.done&&x.end)
-dates.add(x.end);
-
-});
-
-if(!dates.size)
-return 0;
-
-let current=new Date();
-
-current.setHours(0,0,0,0);
-
-let today=
-current.getFullYear()+"-"+
-String(current.getMonth()+1).padStart(2,"0")+"-"+
-String(current.getDate()).padStart(2,"0");
-
-if(!dates.has(today)){
-
-current.setDate(
-current.getDate()-1
-);
-
-}
-
-let streak=0;
-
-while(true){
-
-const key=
-current.getFullYear()+"-"+
-String(current.getMonth()+1).padStart(2,"0")+"-"+
-String(current.getDate()).padStart(2,"0");
-
-if(!dates.has(key))
-break;
-
-streak++;
-
-current.setDate(
-current.getDate()-1
-);
-
-if(streak>365)
-break;
-
-}
-
-return streak;
-
-}
-
-function getWarnings(data){
-
-const warnings=[];
-
-if(data.studyTotal===0){
-
-warnings.push(
-"📚 مفيش مهام مذاكرة مضافة للشهر الحالي."
-);
-
-}else if(data.studyPercent<50){
-
-warnings.push(
-`📚 إنجاز المذاكرة ${data.studyPercent}% — محتاجة شوية تركيز.`
-);
-
-}
-
-if(data.homeworkTotal===0){
-
-warnings.push(
-"📝 مفيش واجبات مضافة حاليًا."
-);
-
-}else if(data.homeworkPercent<50){
-
-warnings.push(
-`📝 إنجاز الواجبات ${data.homeworkPercent}% — حاول تخلص المتأخر الأول.`
-);
-
-}
-
-const late=
-homeworks.filter(
-x=>isHomeworkLate(x)
-).length;
-
-if(late>0){
-
-warnings.push(
-`⚠️ عندك ${late} واجب متأخر.`
-);
-
-}
-
-if(data.goalTotal===0){
-
-warnings.push(
-"🎯 لسه مفيش أهداف مضافة."
-);
-
-}else if(data.goalPercent<50){
-
-warnings.push(
-`🎯 متوسط إنجاز أهدافك ${data.goalPercent}%.`
-);
-
-}
-
-if(data.gymTotal>0&&data.gymPercent<50){
-
-warnings.push(
-`🏋️ إنجاز الجيم ${data.gymPercent}%.`
-);
-
-}
-
-if(data.prayerPercent<50){
-
-warnings.push(
-`🕌 نسبة متابعة الصلاة في المنصة ${data.prayerPercent}%.`
-);
-
-}
-
-return warnings;
-
-}
-
-function achievementSection(
-icon,
-title,
-percent,
-text
-){
-
-return `
-
-<div class="achievement-card">
-
-<h3>
-${icon} ${title}
-</h3>
-
-<div class="achievement-number">
-${percent}%
-</div>
-
-<p class="achievement-small">
-${text}
-</p>
-
-<div class="achievement-progress">
-
-<div class="achievement-progress-bar"
-style="width:${percent}%">
-</div>
-
-</div>
-
-</div>
-
-`;
-
-}
-
-function showAchievement(){
-
-const box=
-document.getElementById(
-"achievementContent"
-);
-
-const data=getAchievementData();
-
-const level=
-achievementLevel(data.overall);
-
-const best=
-getBestSection(data);
-
-const streak=
-getStreak();
-
-const warnings=
-getWarnings(data);
-
-let html=`
-
-<div class="achievement-hero">
-
-<h2>📊 إجمالي إنجاز المنصة</h2>
-
-<div class="big-percent">
-${data.overall}%
-</div>
-
-<div class="level">
-${level}
-</div>
-
-<p style="margin-top:12px">
-استمر كده يا يوسف 💪
-</p>
-
-</div>
-
-<div class="achievement-grid">
-
-<div class="achievement-card streak-card">
-
-<h3>🔥 سلسلة الإنجاز</h3>
-
-<div class="streak-number">
-${streak}
-</div>
-
-<p class="achievement-small">
-${streak===1?
-"يوم متتالي":
-"أيام متتالية"}
-</p>
-
-</div>
-
-<div class="achievement-card best-card">
-
-<h3>🥇 أفضل قسم</h3>
-
-<div class="achievement-number">
-${best.percent}%
-</div>
-
-<p class="achievement-small">
-${best.name}
-</p>
-
-</div>
-
-</div>
-
-<h3 class="section-title">
-📈 تقدم الأقسام
-</h3>
-
-<div class="achievement-grid">
-
-${achievementSection(
-"📚",
-"المذاكرة",
-data.studyPercent,
-`${data.studyDone} من ${data.studyTotal} مهمة مكتملة`
-)}
-
-${achievementSection(
-"📝",
-"الواجبات",
-data.homeworkPercent,
-`${data.homeworkDone} من ${data.homeworkTotal} واجب مكتمل`
-)}
-
-${achievementSection(
-"🕌",
-"الصلاة",
-data.prayerPercent,
-`${data.prayerDone} من ${data.prayerTotal} صلاة مكتملة`
-)}
-
-${achievementSection(
-"🏋️",
-"الجيم",
-data.gymPercent,
-`${data.gymDone} من ${data.gymTotal} تمرين مكتمل`
-)}
-
-${achievementSection(
-"🎯",
-"الأهداف",
-data.goalPercent,
-`${data.goalTotal} هدف`
-)}
-
-</div>
-
-<div class="achievement-card">
-
-<h3>📔 يومياتي</h3>
-
-<div class="achievement-number">
-${data.diaryCount}
-</div>
-
-<p class="achievement-small">
-يوم مكتوب في يومياتك
-</p>
-
-</div>
-`;
-
-if(warnings.length){
-
-html+=`
-
-<h3 class="section-title">
-⚠️ محتاجة اهتمام
-</h3>
-
-<div class="warning-card">
-
-<h3>💡 نصائح سريعة</h3>
-
-${warnings.map(x=>`
-
-<div class="warning-item">
-${safe(x)}
-</div>
-
-`).join("")}
-
-</div>
-
-`;
-
-}else{
-
-html+=`
-
-<div class="achievement-card"
-style="margin-top:18px;background:#f0fdf4">
-
-<h3>🎉 ممتاز!</h3>
-
-<p style="margin-top:8px">
-مفيش قسم أساسي محتاج اهتمام كبير حاليًا.
-كمل على نفس النظام 💪
-</p>
-
-</div>
-
-`;
-
-}
-
-box.innerHTML=html;
-
-}
-
-
-/* =========================
-   تشغيل الموقع
-========================= */
-
-document.getElementById("home").style.display="block";
-
-</script>
-
-</body>
-    </html>
+/* =====================================================
+   ا
