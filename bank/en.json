@@ -1990,6 +1990,97 @@
      "a": "مريض يتلقى العلاج دون إقامة",
      "why": "outpatient = مريض خارجي.",
      "src": "مستوى سهل"
+    },
+    {
+     "type": "tf",
+     "q": "A pharmacist prepares and sells medicines.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 0,
+     "a": "صح",
+     "why": "A pharmacist works in a pharmacy and dispenses medicines.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "tf",
+     "q": "The word \"surgery\" means a kind of medicine.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 1,
+     "a": "غلط",
+     "why": "Surgery is a medical operation, not a medicine.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "fill",
+     "q": "A doctor who treats children is called a ____.",
+     "a": "paediatrician",
+     "why": "A paediatrician is a doctor who specialises in children's health.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "error",
+     "q": "A nurse writes prescriptions for the patients in the ward.",
+     "wrong": "writes prescriptions",
+     "correct": "cares for the patients",
+     "a": "cares for the patients",
+     "why": "Writing prescriptions is the doctor's job; a nurse cares for patients and follows the treatment plan.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "match",
+     "q": "Match each job with what the person does.",
+     "left": [
+      "pharmacist",
+      "nurse",
+      "surgeon",
+      "paramedic"
+     ],
+     "right": [
+      "dispenses medicines",
+      "cares for patients in a ward",
+      "performs operations",
+      "gives first aid in an emergency"
+     ],
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "a": "pharmacist = dispenses medicines; nurse = cares for patients in a ward; surgeon = performs operations; paramedic = gives first aid in an emergency",
+     "why": "Each medical job has its own clear task in the health system.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "order",
+     "q": "Put the steps of a hospital visit in order.",
+     "steps": [
+      "make an appointment",
+      "speak to the receptionist",
+      "wait in the waiting room",
+      "see the doctor",
+      "get a prescription from the pharmacy"
+     ],
+     "a": "make an appointment -> speak to the receptionist -> wait in the waiting room -> see the doctor -> get a prescription from the pharmacy",
+     "why": "A hospital visit moves from booking to treatment to medicine.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -3879,6 +3970,97 @@
      "a": "يعمل بكفاءة بأقل هدر",
      "why": "efficient = كفء.",
      "src": "مستوى سهل"
+    },
+    {
+     "type": "tf",
+     "q": "A blueprint is a technical drawing of a design.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 0,
+     "a": "صح",
+     "why": "A blueprint shows the details of a design before it is built.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "tf",
+     "q": "The output of a machine means the fuel it uses.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 1,
+     "a": "غلط",
+     "why": "Output is what the machine produces; the fuel is its input.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "fill",
+     "q": "A machine that works without a person is ____.",
+     "a": "automated",
+     "why": "An automated machine runs on its own with little human control.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "error",
+     "q": "The word \"maintenance\" means the first design of a machine.",
+     "wrong": "the first design",
+     "correct": "keeping a machine in good condition",
+     "a": "keeping a machine in good condition",
+     "why": "Maintenance is the regular care that keeps a machine working.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "match",
+     "q": "Match each word with its meaning.",
+     "left": [
+      "blueprint",
+      "maintenance",
+      "assembly line",
+      "output"
+     ],
+     "right": [
+      "a technical drawing of a design",
+      "keeping a machine in good condition",
+      "a line of workers and machines making a product",
+      "what a machine produces"
+     ],
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "a": "blueprint = a technical drawing of a design; maintenance = keeping a machine in good condition; assembly line = a line of workers and machines making a product; output = what a machine produces",
+     "why": "These four words describe design, care and production.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "order",
+     "q": "Put the steps of making a new machine in order.",
+     "steps": [
+      "think of a design",
+      "draw a blueprint",
+      "build a prototype",
+      "test the prototype",
+      "start the assembly line"
+     ],
+     "a": "think of a design -> draw a blueprint -> build a prototype -> test the prototype -> start the assembly line",
+     "why": "A product goes from idea to drawing to testing to production.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -5819,6 +6001,97 @@
      "a": "احتباس الحرارة كما في البيوت الزجاجية",
      "why": "greenhouse effect.",
      "src": "مستوى سهل"
+    },
+    {
+     "type": "tf",
+     "q": "Renewable energy comes from sources that do not run out.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 0,
+     "a": "صح",
+     "why": "Sun, wind and water are renewable because they are replaced naturally.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "tf",
+     "q": "A carbon footprint measures the water a person drinks.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 1,
+     "a": "غلط",
+     "why": "A carbon footprint measures the greenhouse gases a person's actions produce.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "fill",
+     "q": "Energy from the sun is called ____ energy.",
+     "a": "solar",
+     "why": "Solar energy comes from the sun and is renewable.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "error",
+     "q": "Plastic bottles are biodegradable, so they break down quickly in the soil.",
+     "wrong": "biodegradable",
+     "correct": "non-biodegradable",
+     "a": "non-biodegradable",
+     "why": "Plastic does not break down quickly; that is why recycling matters.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "match",
+     "q": "Match each word with its meaning.",
+     "left": [
+      "renewable",
+      "recycle",
+      "carbon footprint",
+      "endangered species"
+     ],
+     "right": [
+      "energy that does not run out",
+      "use materials again",
+      "the greenhouse gases your actions produce",
+      "animals at risk of dying out"
+     ],
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "a": "renewable = energy that does not run out; recycle = use materials again; carbon footprint = the greenhouse gases your actions produce; endangered species = animals at risk of dying out",
+     "why": "These words describe protecting the environment.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "order",
+     "q": "Put the steps of reducing your carbon footprint in order.",
+     "steps": [
+      "use less electricity at home",
+      "sort your waste",
+      "recycle plastic and paper",
+      "plant trees",
+      "reduce your carbon footprint"
+     ],
+     "a": "use less electricity at home -> sort your waste -> recycle plastic and paper -> plant trees -> reduce your carbon footprint",
+     "why": "Small daily steps together lower the gases you produce.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -7868,6 +8141,97 @@
      "a": "مياه البحر",
      "why": "seawater = مياه مالحة.",
      "src": "مستوى سهل"
+    },
+    {
+     "type": "tf",
+     "q": "A marine reserve is an area of sea protected by law.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 0,
+     "a": "صح",
+     "why": "A marine reserve protects sea life from fishing and damage.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "tf",
+     "q": "The word \"extinct\" means an animal still lives in the wild.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 1,
+     "a": "غلط",
+     "why": "Extinct means the animal no longer exists at all.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "fill",
+     "q": "Animals that may soon disappear are ____ species.",
+     "a": "endangered",
+     "why": "Endangered species are at risk of extinction.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "error",
+     "q": "Coral reefs grow in cold deep water far from sunlight.",
+     "wrong": "cold deep water",
+     "correct": "warm shallow water",
+     "a": "warm shallow water",
+     "why": "Coral needs sunlight, so it grows in warm shallow water.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "match",
+     "q": "Match each word with its meaning.",
+     "left": [
+      "coral",
+      "extinct",
+      "marine reserve",
+      "fisherman"
+     ],
+     "right": [
+      "a sea animal that builds reefs",
+      "no longer existing",
+      "a protected area of sea",
+      "a person who catches fish"
+     ],
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "a": "coral = a sea animal that builds reefs; extinct = no longer existing; marine reserve = a protected area of sea; fisherman = a person who catches fish",
+     "why": "These words describe life in the sea and its protection.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "order",
+     "q": "Put the steps of plastic harming the sea in order.",
+     "steps": [
+      "plastic waste reaches the sea",
+      "fish eat small pieces of plastic",
+      "the plastic enters the food chain",
+      "sea animals are harmed",
+      "people decide to reduce plastic"
+     ],
+     "a": "plastic waste reaches the sea -> fish eat small pieces of plastic -> the plastic enters the food chain -> sea animals are harmed -> people decide to reduce plastic",
+     "why": "Plastic moves from the land into the food chain.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -9538,6 +9902,97 @@
      "a": "الصحة والرفاهية",
      "why": "wellbeing = رفاهية.",
      "src": "مستوى سهل"
+    },
+    {
+     "type": "tf",
+     "q": "A personal best is your own best result so far.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 0,
+     "a": "صح",
+     "why": "A personal best is measured against your own past results, not other people's.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "tf",
+     "q": "The word \"injury\" means a healthy condition.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 1,
+     "a": "غلط",
+     "why": "An injury is harm to the body from training or an accident.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "fill",
+     "q": "A ____ is a person who trains athletes.",
+     "a": "coach",
+     "why": "A coach plans training and helps athletes improve.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "error",
+     "q": "A balanced diet means eating only one type of food.",
+     "wrong": "only one type of food",
+     "correct": "the right amounts of different foods",
+     "a": "the right amounts of different foods",
+     "why": "A balanced diet gives the body all the nutrients it needs.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "match",
+     "q": "Match each word with its meaning.",
+     "left": [
+      "coach",
+      "injury",
+      "diet",
+      "motivation"
+     ],
+     "right": [
+      "a person who trains athletes",
+      "harm to the body",
+      "the food a person eats",
+      "the reason to keep trying"
+     ],
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "a": "coach = a person who trains athletes; injury = harm to the body; diet = the food a person eats; motivation = the reason to keep trying",
+     "why": "These words describe training, food and the will to continue.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "order",
+     "q": "Put the steps of improving your performance in order.",
+     "steps": [
+      "set a clear goal",
+      "follow a training plan",
+      "eat a balanced diet",
+      "rest after training",
+      "break your personal best"
+     ],
+     "a": "set a clear goal -> follow a training plan -> eat a balanced diet -> rest after training -> break your personal best",
+     "why": "Improvement comes from a goal, planned training, food and rest.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -11241,6 +11696,97 @@
      "a": "القدرة على الاتصال بالشبكات",
      "why": "connectivity = اتصال.",
      "src": "مستوى سهل"
+    },
+    {
+     "type": "tf",
+     "q": "Encryption keeps data unreadable to anyone without the key.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 0,
+     "a": "صح",
+     "why": "Encryption scrambles data so only a key can read it.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "tf",
+     "q": "The word \"spam\" means useful software.",
+     "options": [
+      "صح",
+      "غلط"
+     ],
+     "ci": 1,
+     "a": "غلط",
+     "why": "Spam is unwanted email, often advertising or a scam.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "fill",
+     "q": "You should use a strong ____ to protect your account.",
+     "a": "password",
+     "why": "A strong password is long and hard to guess.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "error",
+     "q": "You should share your password with friends to keep your account safe.",
+     "wrong": "share your password with friends",
+     "correct": "keep your password private",
+     "a": "keep your password private",
+     "why": "Sharing a password lets other people use your account.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "match",
+     "q": "Match each word with its meaning.",
+     "left": [
+      "encryption",
+      "spam",
+      "backup",
+      "password manager"
+     ],
+     "right": [
+      "coding data so others cannot read it",
+      "unwanted email",
+      "a copy of your files kept safely",
+      "a tool that stores your logins"
+     ],
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "a": "encryption = coding data so others cannot read it; spam = unwanted email; backup = a copy of your files kept safely; password manager = a tool that stores your logins",
+     "why": "These words describe keeping data private and safe.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "type": "order",
+     "q": "Put the steps of protecting an online account in order.",
+     "steps": [
+      "create a strong password",
+      "save it in a password manager",
+      "turn on two-step verification",
+      "back up your files",
+      "check your account regularly"
+     ],
+     "a": "create a strong password -> save it in a password manager -> turn on two-step verification -> back up your files -> check your account regularly",
+     "why": "Account safety comes from a strong password, a second step and regular checks.",
+     "src": "مستوى متوسط"
     }
    ]
   }
