@@ -7025,6 +7025,20 @@ box-shadow:0 10px 22px rgba(20,50,40,.12),0 4px 0 rgba(20,50,40,.10),inset 0 1px
 body[data-pg] #hubItems .hblock.inner h3{color:#1d2b22 !important;}
 body[data-pg] #hubItems .hblock.inner p{color:#4d5f53 !important;}
 
+
+/* Keep the shared navigation dark; give only the video panel a dark surface. */
+html body[data-pg] #bottomBar.show{background:linear-gradient(180deg,#1c352d,#0c1c17) !important;border-top:1px solid rgba(255,255,255,.16) !important;}
+body[data-pg] #bottomBar .bar-tab{color:#e5e6d9 !important;}
+body[data-pg] #bottomBar .bar-tab.active{color:#f2c75c !important;}
+body[data-pg="videos"] #videos{--pg-card:#20352d;--pg-soft:#152a23;--pg-line:#3a564b;--pg-text:#f2f6f0;--pg-muted:#b9cdc2;}
+body[data-pg="videos"] #videos .page-title p{color:#b9cdc2 !important;}
+body[data-pg="videos"] #videos .chan-row,
+body[data-pg="videos"] #videos :is(input,select){background:#152a23 !important;border-color:#486658 !important;color:#f2f6f0 !important;color-scheme:dark;}
+body[data-pg="videos"] #videos input::placeholder{color:#a7bfb3;opacity:1;}
+body[data-pg="videos"] #videos .chan-name{color:#f2f6f0 !important;}
+body[data-pg="videos"] #videos :is(.grade-row label,.chan-sub,.grade-hint){color:#b9cdc2 !important;}
+#videos .vid-list{padding:0;background:transparent !important;border:0 !important;box-shadow:none !important;}
+
 </style>
 
 </head>
@@ -9791,7 +9805,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </select>
 </div>
 
-<p class="grade-hint">البحث بيجيب فيديوهات الصف المختار.</p>
+<p class="grade-hint">هنعرض الفيديوهات اللي الصف المختار مذكور فيها.</p>
 
 <input id="lessonQuery" placeholder="اسم الدرس أو أي حاجة عايز تشوفها" onkeydown="if(event.key==='Enter')videoSearch()">
 
@@ -10603,12 +10617,23 @@ if(page==="hub"){
 hubRender();
 }
 
+if(page==="teachers"){
+catalogGet().then(function(){
+if(document.body.getAttribute("data-pg")!=="teachers")return;
+const q=document.getElementById("findName")?.value.trim()||document.getElementById("teacherSubject")?.value||"";
+if(q)showFindResults(q);
+});
+}
+
 if(page==="videos"){
 gradeSync();
 vidRecentRender();
 const waiting=vidSearchPendingGet();
-if(waiting&&waiting.query)
+if(waiting&&waiting.query&&waiting.grade===gradeGet()&&Date.now()-waiting.at<90000){
+const input=document.getElementById("lessonQuery");
+if(input&&!input.value)input.value=waiting.query;
 vidSearchWaiting(waiting.query);
+}
 }
 
 if(page==="home"){
@@ -17870,6 +17895,51 @@ channel:"https://www.youtube.com/channel/UClvucpj2qZ3OUM2not9YVpA"
 }
 ];
 
+const teacherCatalog={loadedAt:0,rows:[],pending:null,files:new Map()};
+const channelIdPattern=/^UC[a-zA-Z0-9_-]{22}$/;
+async function catalogJSON(path){
+const controller=new AbortController();
+const timeout=setTimeout(function(){controller.abort();},5500);
+try{
+const response=await fetch(path,{signal:controller.signal});
+if(!response.ok)throw new Error("catalog-unavailable");
+return await response.json();
+}finally{clearTimeout(timeout);}
+}
+function catalogGet(){
+if(teacherCatalog.loadedAt&&Date.now()-teacherCatalog.loadedAt<180000)return Promise.resolve(teacherCatalog.rows);
+if(!teacherCatalog.pending)teacherCatalog.pending=catalogJSON("teachers/index.json").then(function(data){
+const rows=Array.isArray(data?.teachers)?data.teachers:[];
+teacherCatalog.rows=rows.reduce(function(list,row){
+const id=String(row?.channelId||row?.id||"");
+const file="teachers/"+id+".json";
+if(channelIdPattern.test(id)&&row.file===file&&typeof row.name==="string"&&row.name.trim()){
+const avatar=typeof row.avatar==="string"&&/^https:\/\/yt3\.googleusercontent\.com\//.test(row.avatar)?row.avatar:"";
+list.push({id:id,channelId:id,file:file,name:row.name,subject:String(row.subject||""),channel:"https://www.youtube.com/channel/"+id,avatar:avatar});
+}
+return list;
+},[]);
+teacherCatalog.loadedAt=Date.now();
+return teacherCatalog.rows;
+}).catch(function(){return teacherCatalog.rows;}).finally(function(){teacherCatalog.pending=null;});
+return teacherCatalog.pending;
+}
+function catalogVideos(teacher){
+const previous=teacherCatalog.files.get(teacher.id);
+if(previous&&Date.now()-previous.at<180000)return previous.promise;
+const promise=catalogJSON(teacher.file).then(function(data){
+if(data?.channelId!==teacher.id||!Array.isArray(data.videos))return null;
+return data.videos.map(function(row){return {...row,channel:teacher.name,fromCatalog:true};});
+}).catch(function(){return null;});
+teacherCatalog.files.set(teacher.id,{at:Date.now(),promise:promise});
+return promise;
+}
+function catalogMatch(teacher,name){
+const link=String(findChannelUrl(teacher||{}));
+return teacherCatalog.rows.find(function(row){return row.channelId===teacher?.channelId||row.channel===link;})||
+teacherCatalog.rows.find(function(row){return row.name===name;});
+}
+
 function foundGet(){
 try{
 const raw=localStorage.getItem("found-v1");
@@ -17922,8 +17992,8 @@ return;
 const mine=getTeachers().map(function(item){return item.name;});
 let rows=[];
 
-TEACHER_SUGGESTIONS.forEach(function(item){
-if(q&&!subjectMatches(item.subject,q))
+teacherCatalog.rows.concat(TEACHER_SUGGESTIONS).forEach(function(item){
+if(q&&!subjectMatches(item.subject,q)&&!subjectMatches(item.name,q))
 return;
 rows.push({name:item.name,subject:item.subject,platform:"youtube",url:item.channel,local:true});
 });
@@ -17963,7 +18033,7 @@ return '<div class="teacher-row"><div class="teacher-info"><h3 class="block-titl
 }
 
 function followFound(name){
-const all=TEACHER_SUGGESTIONS.filter(function(item){return item.name===name});
+const all=teacherCatalog.rows.concat(TEACHER_SUGGESTIONS).filter(function(item){return item.name===name});
 const found=foundGet().filter(function(item){return item.name===name});
 const match=all[0]||found[0];
 if(!match){
@@ -17981,6 +18051,7 @@ name:match.name,
 year:(match.year||"تالتة ثانوي"),
 subject:(match.subject||""),
 channel:findChannelUrl(match),
+channelId:match.channelId||"",
 followed:true
 });
 saveTeachers(list);
@@ -18460,13 +18531,7 @@ if(!list.length){
 box.innerHTML='<p class="hint-text">لسه مفتحتش فيديو. دوّر فوق على أي درس واتفرج عليه هنا.</p>';
 return;
 }
-box.innerHTML=list.map(function(item){
-const title=String(item.title||"فيديو").replace(/'/g,"");
-return '<button class="chan-row" onclick="watchOpen(\''+escText(item.videoId)+'\',\''+escText(title)+'\')">'+
-'<img class="chan-thumb" style="object-fit:cover" loading="lazy" src="https://i.ytimg.com/vi/'+encodeURIComponent(item.videoId)+'/mqdefault.jpg" alt="">'+
-'<span class="chan-meta"><span class="chan-name">'+escText(item.title||"فيديو")+'</span>'+
-'<span class="chan-sub">دوس تتفرج تاني</span></span></button>';
-}).join("");
+videoRows(box,list.filter(function(row){return row&&/^[a-zA-Z0-9_-]{11}$/.test(row.videoId);}),"آخر الفيديوهات",function(){return "دوس تتفرج تاني";});
 }
 
 const VID_LAST="vidLastQuery-v1";
@@ -18481,17 +18546,57 @@ function gradeGet(){try{const value=localStorage.getItem("grade-v1");if(value&&G
 
 function gradeSync(){const value=gradeGet();["gradeSel","gradeSel2"].forEach(function(id){const box=document.getElementById(id);if(box)box.value=value;});}
 
-function gradeSet(value){const grade=GRADES.indexOf(value)>=0?value:"ثالثة ثانوي";try{localStorage.setItem("grade-v1",grade);}catch(error){}
+function gradeSet(value){
+const grade=GRADES.includes(value)?value:"ثالثة ثانوي";
+try{localStorage.setItem("grade-v1",grade);}catch(error){}
 gradeSync();
-const last=vidLastGet();
-if(last){const input=document.getElementById("lessonQuery");if(input)input.value=last;videoSearch();}
-if(chanState&&chanState.name){
-const all=chanAll();
-if(all[chanState.name]){delete all[chanState.name];chanSaveAll(all);}
-chanAsked[chanState.name]=0;
-chanAutoFetch();
-if(String(document.body.getAttribute("data-pg")||"")==="channel")renderChannel();
-}}
+const input=document.getElementById("lessonQuery");
+const onVideos=document.body.getAttribute("data-pg")==="videos";
+const query=onVideos&&input?.value.trim()?input.value.trim():vidLastGet();
+if(query)videoSearch(query);
+if(chanState.name)renderChannel();
+}
+
+function gradeWords(text){
+return String(text||"").normalize("NFKC").toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g,"")
+.replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+.replace(/[٠-٩]/g,function(ch){return String(ch.charCodeAt(0)-1632);})
+.replace(/[^a-z0-9\u0621-\u064A]+/g," ").trim();
+}
+
+function gradeLabels(text){
+const w=" "+gradeWords(text)+" ";
+const rx=[
+/ (?:الصف )?(?:الاولي|الاول|اولي|اول|1|1st) (?:الثانوي|ثانوي|ث) | (?:secondary|sec) 1 | grade 10 /,
+/ (?:الصف )?(?:الثانيه|الثاني|تانيه|ثانيه|الثاني|2|2nd) (?:الثانوي|ثانوي|ث) | (?:secondary|sec) 2 | grade 11 /,
+/ (?:الصف )?(?:الثالثه|الثالث|تالته|ثالثه|3|3rd) (?:الثانوي|ثانوي|ث) | (?:secondary|sec) 3 | grade 12 /,
+/ (?:جامعه|الجامعه|جامعي|الجامعي|جامعيه|الجامعيه|كليه|الكليه|university|undergraduate) /
+];
+return GRADES.filter(function(g,i){return rx[i].test(w);});
+}
+
+function videoFitsGrade(row,grade){
+if(!row||!/^[a-zA-Z0-9_-]{11}$/.test(String(row.videoId||row.id||"")))return false;
+if(row.fromCatalog)return row.grade===grade;
+const explicit=gradeLabels(row.grade||row.year);
+const labels=explicit.length?explicit:gradeLabels([row.title,row.lesson,row.description].filter(Boolean).join(" "));
+return labels.length===1&&labels[0]===grade;
+}
+
+function videoRows(box,rows,heading,subtitle){
+box.innerHTML='<div class="home-block vid-list"><h3 class="block-title">'+escText(heading)+'</h3>'+
+rows.map(function(row,i){
+const videoId=String(row.videoId||row.id||"");
+return '<button type="button" class="chan-row" data-video-row="'+i+'">'+
+'<img class="chan-thumb" style="object-fit:cover" loading="lazy" src="https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/mqdefault.jpg" alt="">'+
+'<span class="chan-meta"><span class="chan-name">'+escText(row.title||"فيديو")+'</span>'+
+'<span class="chan-sub">'+escText(subtitle(row))+'</span></span></button>';
+}).join("")+'</div>';
+box.querySelectorAll("[data-video-row]").forEach(function(button){
+const row=rows[Number(button.dataset.videoRow)];
+button.addEventListener("click",function(){watchOpen(String(row.videoId||row.id),String(row.title||"فيديو"));});
+});
+}
 
 const VID_SEARCH_HOSTS=["https://invidious.f5.si","https://invidious.materialio.us"];
 
@@ -18506,90 +18611,73 @@ const two=function(n){return (n<10?"0":"")+n;};
 return h? (h+":"+two(m)+":"+two(sec)) : (m+":"+two(sec));
 }
 
-function videoSearch(){
+function videoSearch(reuse){
 const box=document.getElementById("lessonResults");
-if(!box)
-return;
+if(!box)return;
 const input=document.getElementById("lessonQuery");
-const query=input?String(input.value||"").trim():"";
+const query=typeof reuse==="string"?reuse:(input?String(input.value||"").trim():"");
+const seq=++vidSearchSeq;
+if(vidSearchTimer)clearTimeout(vidSearchTimer);
+vidSearchPending=null;
+vidSearchPendingSet(null);
+vidLastSet(query);
 if(!query){
-box.innerHTML='<p class="hint-text">اكتب اسم الدرس أو اللي عايز تشوفه الأول.</p>';
+box.innerHTML='<p class="hint-text">اكتب اسم الدرس الأول.</p>';
 return;
 }
-vidSearchSeq++;
-const seq=vidSearchSeq;
-if(vidSearchTimer){
-clearTimeout(vidSearchTimer);
-vidSearchTimer=null;
-}
-vidSearchPending=null;
-vidLastSet(query);
+if(input&&!input.value)input.value=query;
 box.innerHTML='<p class="hint-text">بيدوّر على «'+escText(query)+'»...</p>';
-vidSearchFetch(query,seq);
+vidSearchFetch(query,seq,gradeGet());
 }
 
-function vidSearchFetch(query,seq){
-const hosts=VID_SEARCH_HOSTS.slice();
-let settled=false;
-function giveUp(){
-if(settled)
-return;
-settled=true;
-vidSearchDesk(query,seq);
+async function catalogLessonVideos(query,grade,seq){
+const words=gradeWords(query).split(" ").filter(function(word){return word.length>1;});
+if(!words.length)return [];
+const rows=await catalogGet();
+let i=0;
+const matches=[];
+async function scan(){
+while(i<rows.length&&matches.length<12&&seq===vidSearchSeq){
+const teacher=rows[i++];
+const list=await catalogVideos(teacher)||[];
+list.forEach(function(row){
+if(!videoFitsGrade(row,grade))return;
+const text=gradeWords([row.title,row.lesson].join(" "));
+if(words.every(function(word){return text.includes(word);}))matches.push(row);
+});
 }
-function nextHost(){
-if(settled)
-return;
-if(!hosts.length){
-giveUp();
-return;
 }
-const host=hosts.shift();
-let controller=null;
+await Promise.all(Array.from({length:Math.min(5,rows.length)},scan));
+return matches.slice(0,12);
+}
+
+async function vidSearchFetch(query,seq,grade){
+const local=Promise.race([catalogLessonVideos(query,grade,seq),new Promise(function(resolve){setTimeout(function(){resolve([]);},6500);})]);
+const term=gradeLabels(query).includes(grade)?query:query+" "+grade;
+for(const host of VID_SEARCH_HOSTS){
+if(seq!==vidSearchSeq||grade!==gradeGet())return;
+const controller=new AbortController();
+const timer=setTimeout(function(){controller.abort();},6000);
 try{
-if(typeof AbortController!=="undefined")
-controller=new AbortController();
-}catch(error){}
-const timer=setTimeout(function(){
-try{
-if(controller)
-controller.abort();
-}catch(error){}
-},7000);
-const options={cache:"no-store"};
-if(controller)
-options.signal=controller.signal;
-fetch(host+"/api/v1/search?q="+encodeURIComponent(query)+"&type=video&sort_by=relevance",options)
-.then(function(response){
-clearTimeout(timer);
-if(!response.ok)
-throw new Error("bad");
-return response.json();
-})
-.then(function(data){
-if(settled)
-return;
+const response=await fetch(host+"/api/v1/search?q="+encodeURIComponent(term)+"&type=video&sort_by=relevance",{cache:"no-store",signal:controller.signal});
+if(!response.ok)continue;
+const data=await response.json();
+if(seq!==vidSearchSeq||grade!==gradeGet())return;
 const videos=(Array.isArray(data)?data:[]).filter(function(row){
-return row&&row.type==="video"&&row.videoId;
-}).map(function(row){
-return {
-videoId:String(row.videoId),
-title:String(row.title||"فيديو"),
-channel:String(row.author||""),
-duration:vidDurationText(row.lengthSeconds)
-};
-});
-if(!videos.length)
-throw new Error("empty");
-settled=true;
-vidSearchRender(videos,query);
-})
-.catch(function(){
-clearTimeout(timer);
-nextHost();
-});
+return row&&row.type==="video"&&videoFitsGrade(row,grade);
+}).map(function(row){return {...row,channel:row.author,duration:vidDurationText(row.lengthSeconds)};});
+if(videos.length){
+const extra=await local;
+if(seq!==vidSearchSeq||grade!==gradeGet())return;
+const ids=new Set();
+vidSearchRender(extra.concat(videos).filter(function(row){if(ids.has(row.videoId))return false;ids.add(row.videoId);return true;}),query,grade);return;
 }
-nextHost();
+}catch(error){}finally{clearTimeout(timer);}
+}
+const catalogue=await local;
+if(seq!==vidSearchSeq||grade!==gradeGet())return;
+if(catalogue.length){vidSearchRender(catalogue,query,grade);return;}
+vidSearchDesk(query,seq,grade);
 }
 
 function vidSearchPendingGet(){
@@ -18614,48 +18702,38 @@ box.innerHTML='<div class="vid-wait"><div class="vid-wait-t">بيدوّر على
 '<button class="secondary-btn" onclick="videoSearch()">جرّب تاني</button></div>';
 }
 
-function vidSearchDesk(query,seq){
-if(seq!==vidSearchSeq)
-return;
-const id="vs-"+Date.now();
-const pending={seq:seq,id:id,query:query,at:Date.now()};
+function vidSearchDesk(query,seq,grade){
+if(seq!==vidSearchSeq||grade!==gradeGet())return;
+const id="vs-"+Date.now()+"-"+seq;
+const pending={seq:seq,id:id,query:query,grade:grade,at:Date.now()};
 vidSearchPending=pending;
 vidSearchPendingSet(pending);
-quizPostRequest({id:id,kind:"video-search",query:query,grade:gradeGet(),at:new Date().toISOString()});
+const posted=quizPostRequest({id:id,kind:"video-search",query:query,grade:grade,at:new Date().toISOString()});
 vidSearchWaiting(query);
+const finish=function(){
+if(!vidSearchPending||vidSearchPending.id!==id)return;
+vidSearchRender([],query,grade);
+};
+vidSearchTimer=setTimeout(finish,90000);
+if(posted&&posted.then)posted.then(function(ok){if(!ok)finish();});
+else finish();
 }
 
-function vidSearchNothing(query){
-const box=document.getElementById("lessonResults");
-if(!box)
-return;
-box.innerHTML='<p class="hint-text">مفيش نتايج على «'+escText(query)+'» دلوقتي. جرّب تكتب اسم الدرس بشكل تاني.</p>'+
-'<button class="secondary-btn" onclick="videoSearch()">جرّب تاني</button>';
-}
-
-function vidSearchRender(videos,query){
+function vidSearchRender(videos,query,grade){
+if(grade!==gradeGet())return;
 vidSearchPending=null;
 vidSearchPendingSet(null);
+if(vidSearchTimer)clearTimeout(vidSearchTimer);
 const box=document.getElementById("lessonResults");
-if(!box)
-return;
-const rows=(videos||[]).filter(function(video){
-return String(video&&(video.videoId||video.id)||"").trim();
-});
+if(!box)return;
+const rows=(videos||[]).filter(function(video){return videoFitsGrade(video,grade);});
 if(!rows.length){
-box.innerHTML='<p class="hint-text">مفيش فيديوهات على «'+escText(query)+'».</p>';
+box.innerHTML='<p class="hint-text">مفيش نتايج واضحة لـ «'+escText(query)+'» في '+escText(grade)+'. جرّب تكتب اسم الدرس بطريقة تانية.</p>';
 return;
 }
-box.innerHTML='<div class="home-block"><h3 class="block-title">🎬 نتايج «'+escText(query)+'»</h3>'+
-rows.map(function(video){
-const vid=String(video.videoId||video.id||"").trim();
-const title=String(video.title||"فيديو").replace(/'/g,"");
-const sub=[String(video.channel||video.teacher||video.author||""),String(video.duration||"")].filter(Boolean).join(" · ");
-return '<button class="chan-row" onclick="watchOpen(\''+escText(vid)+'\',\''+escText(title)+'\')">'+
-'<img class="chan-thumb" style="object-fit:cover" loading="lazy" src="https://i.ytimg.com/vi/'+encodeURIComponent(vid)+'/mqdefault.jpg" alt="">'+
-'<span class="chan-meta"><span class="chan-name">'+escText(video.title||"فيديو")+'</span>'+
-'<span class="chan-sub">'+escText(sub)+'</span></span></button>';
-}).join("")+'</div>';
+videoRows(box,rows,"🎬 "+query+" · "+grade,function(row){
+return [row.channel||row.teacher||row.author,row.duration].filter(Boolean).join(" · ");
+});
 }
 
 function globalSearch(){
@@ -20604,10 +20682,11 @@ const name=chanState.name;
 if(!name)
 return;
 const now=Date.now();
-if(chanAsked[name]&&(now-chanAsked[name])<60000)
-return;
-chanAsked[name]=now;
-requestChannelVideos();
+const grade=gradeGet();
+const key=name+"\n"+grade;
+if(chanAsked[key]&&(now-chanAsked[key])<60000)return;
+chanAsked[key]=now;
+requestChannelVideos(grade);
 }
 
 function chanAvatarsAll(){
@@ -20646,30 +20725,34 @@ return '<button class="follow-av" onclick="openChannelByName(\''+safeName+'\')">
 }).join("");
 }
 
-function renderChannel(){
+let channelViewSeq=0;
+async function renderChannel(){
 const box=document.getElementById("channelList");
-if(!box)
+if(!box||!chanState.name)return;
+const seq=++channelViewSeq;
+const name=chanState.name;
+const grade=gradeGet();
+box.innerHTML='<div class="home-block"><p class="hint-text">بنعرض فيديوهات '+escText(grade)+'…</p></div>';
+await catalogGet();
+const teacher=catalogMatch(chanState.teacher,name);
+const catalogue=teacher?await catalogVideos(teacher):null;
+if(seq!==channelViewSeq||name!==chanState.name||grade!==gradeGet())return;
+const stash=chanAll()[name];
+const seen=new Set();
+const rows=(catalogue||[]).concat(Array.isArray(stash)?stash:[]).filter(function(row){
+if(!videoFitsGrade(row,grade)||seen.has(row.videoId))return false;
+seen.add(row.videoId);
+return true;
+});
+if(!rows.length){
+box.innerHTML='<div class="home-block"><p class="hint-text">مفيش فيديوهات محدد فيها '+escText(grade)+' للقناة دي دلوقتي.</p></div>';
+if(catalogue===null)chanAutoFetch();
 return;
-const all=chanAll();
-const list=all[chanState.name]||[];
-let html="";
-if(!list.length){
-html='<div class="home-block"><p class="hint-text">بجيب فيديوهات '+escText(chanState.name)+'…</p>'+
-'<p class="hint-text" id="chanWaitLine">لو القناة كبيرة ممكن تاخد شوية، والقايمة هتنزل هنا لوحدها.</p></div>';
-chanAutoFetch();
-}else{
-html='<div class="home-block"><h3 class="block-title">🎬 فيديوهات '+escText(chanState.name)+'</h3>'+
-list.map(function(video){
-const title=String(video.title||"فيديو").replace(/'/g,"");
-return '<button class="chan-row" onclick="watchOpen(\''+escText(video.videoId)+'\',\''+escText(title)+'\')">'+
-'<span class="chan-thumb">▶️</span><span class="chan-meta"><span class="chan-name">'+escText(video.title||"فيديو")+'</span>'+
-'<span class="chan-sub">'+escText(video.lesson||"")+'</span></span></button>';
-}).join("")+'</div>';
 }
-box.innerHTML=html;
+videoRows(box,rows,"🎬 "+name+" · "+grade,function(row){return [row.lesson,row.duration].filter(Boolean).join(" · ");});
 }
 
-function requestChannelVideos(){
+function requestChannelVideos(grade){
 const teacher=chanState.teacher||{name:chanState.name};
 const payload={
 id:"chan-"+Date.now(),
@@ -20678,7 +20761,7 @@ name:chanState.name,
 subject:teacher.subject||"",
 url:findChannelUrl(teacher)||"",
 scope:"all",
-grade:gradeGet(),
+grade:grade,
 paging:true,
 avatar:true,
 at:new Date().toISOString()
@@ -20964,9 +21047,12 @@ item.videos.forEach(function(row){
 const vid=String(row.videoId||row.id||"").trim();
 if(!vid)
 return;
-if(current.filter(function(v){return v.videoId===vid;}).length)
-return;
-current.push({videoId:vid,title:String(row.title||"فيديو"),lesson:String(row.lesson||"")});
+if(!/^[a-zA-Z0-9_-]{11}$/.test(vid))return;
+const index=current.findIndex(function(v){return v.videoId===vid;});
+const previous=index>=0?current[index]:{};
+const updated={videoId:vid,title:String(row.title||previous.title||"فيديو"),lesson:String(row.lesson||previous.lesson||""),grade:String(row.grade||row.year||previous.grade||""),description:String(row.description||previous.description||"").slice(0,1800)};
+if(index>=0)current[index]=updated;
+else current.push(updated);
 });
 all[teacher]=current;
 chanSaveAll(all);
@@ -20983,19 +21069,9 @@ return;
 if(item.kind==="video-search-results"&&Array.isArray(item.videos)){
 
 const pending=vidSearchPending||vidSearchPendingGet();
-
-if(!pending)
-return;
-
-vidSearchPending=null;
-vidSearchPendingSet(null);
-
-if(vidSearchTimer){
-clearTimeout(vidSearchTimer);
-vidSearchTimer=null;
-}
-
-vidSearchRender(item.videos,item.query||pending.query);
+if(!pending||!pending.grade||pending.grade!==gradeGet()||Date.now()-pending.at>90000)return;
+if(String(item.ref||item.requestId||item.id)!==pending.id)return;
+vidSearchRender(item.videos,pending.query,pending.grade);
 added++;
 return;
 
@@ -22072,6 +22148,7 @@ ref:payload.ref||"",
 quizQuestion:payload.quizQuestion||"",
 url:payload.url||"",
 query:payload.query||"",
+grade:payload.grade||"",
 videoId:payload.videoId||"",
 title:payload.title||"",
 text:payload.text||"",
