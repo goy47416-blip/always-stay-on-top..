@@ -549,6 +549,141 @@
      "a": "I went to the clinic in order to get a prescription.",
      "why": "in order to + مصدر.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Diagnosis\" means...",
+     "options": [
+      "تشخيص",
+      "علاج",
+      "جراحة",
+      "تحليل"
+     ],
+     "ci": 0,
+     "a": "تشخيص",
+     "why": "diagnosis = تشخيص.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The doctor ... me to rest for a week.",
+     "options": [
+      "advised",
+      "advice",
+      "advising",
+      "advices"
+     ],
+     "ci": 0,
+     "a": "advised",
+     "why": "advise فعل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Clinic hours\" means...",
+     "options": [
+      "مواعيد العيادة",
+      "أجرة العيادة",
+      "عدد الأطباء",
+      "اسم العيادة"
+     ],
+     "ci": 0,
+     "a": "مواعيد العيادة",
+     "why": "clinic hours = ساعات العمل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: She ... a nurse for five years.",
+     "options": [
+      "has been",
+      "have been",
+      "is being",
+      "was being"
+     ],
+     "ci": 0,
+     "a": "has been",
+     "why": "المضارع التام مع for.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Health insurance\" means...",
+     "options": [
+      "تأمين صحي",
+      "تأمين سيارات",
+      "رخصة عمل",
+      "بطاقة هوية"
+     ],
+     "ci": 0,
+     "a": "تأمين صحي",
+     "why": "health insurance = تأمين صحي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"examine\".",
+     "a": "examination",
+     "why": "examination = فحص.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Recovery\" means...",
+     "options": [
+      "تعافٍ",
+      "تدهور",
+      "عدوى",
+      "عملية"
+     ],
+     "ci": 0,
+     "a": "تعافٍ",
+     "why": "recovery = شفاء.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: She recovered ... the illness quickly.",
+     "options": [
+      "from",
+      "of",
+      "at",
+      "in"
+     ],
+     "ci": 0,
+     "a": "from",
+     "why": "recover from = يتعافى من.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"had better\" giving medical advice.",
+     "a": "You had better see a doctor today.",
+     "why": "had better للنصيحة القوية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Ward round\" means...",
+     "options": [
+      "مرور الطبيب على المرضى",
+      "جولة سياحية",
+      "دورة تدريبية",
+      "إجازة"
+     ],
+     "ci": 0,
+     "a": "مرور الطبيب على المرضى",
+     "why": "مصطلح طبي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"surgery\"?",
+     "options": [
+      "جراحة",
+      "صيدلية",
+      "عيادة خارجية",
+      "تحليل"
+     ],
+     "ci": 0,
+     "a": "جراحة",
+     "why": "surgery = جراحة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"while\" in a sentence about hospital work.",
+     "a": "The doctor examined the patient while the nurse prepared the medicine.",
+     "why": "while للحدثين المتزامنين.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -1107,6 +1242,141 @@
      "a": "We wear gloves so that our hands stay safe.",
      "why": "so that + جملة.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Circuit\" means...",
+     "options": [
+      "دائرة كهربية",
+      "مفتاح",
+      "سلك",
+      "بطارية"
+     ],
+     "ci": 0,
+     "a": "دائرة كهربية",
+     "why": "circuit = دائرة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Switch\" means...",
+     "options": [
+      "مفتاح",
+      "محرك",
+      "مصباح",
+      "مروحة"
+     ],
+     "ci": 0,
+     "a": "مفتاح",
+     "why": "switch = مفتاح.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: The robot ... the boxes every hour.",
+     "options": [
+      "moves",
+      "move",
+      "moving",
+      "moved of"
+     ],
+     "ci": 0,
+     "a": "moves",
+     "why": "فاعل مفرد + s.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Motor\" means...",
+     "options": [
+      "محرك",
+      "مولد",
+      "مقياس",
+      "منظم"
+     ],
+     "ci": 0,
+     "a": "محرك",
+     "why": "motor = محرك.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The technician ... the fault in minutes.",
+     "options": [
+      "found",
+      "finded",
+      "finding",
+      "finds to"
+     ],
+     "ci": 0,
+     "a": "found",
+     "why": "الماضي البسيط.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Efficiency\" means...",
+     "options": [
+      "الكفاءة",
+      "الجودة",
+      "السرعة",
+      "السعر"
+     ],
+     "ci": 0,
+     "a": "الكفاءة",
+     "why": "efficiency = كفاءة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"install\".",
+     "a": "installation",
+     "why": "installation = تركيب.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Warranty\" means...",
+     "options": [
+      "ضمان",
+      "فاتورة",
+      "عقد عمل",
+      "رخصة"
+     ],
+     "ci": 0,
+     "a": "ضمان",
+     "why": "warranty = ضمان.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: This machine is used ... cutting metal.",
+     "options": [
+      "for",
+      "to",
+      "at",
+      "on"
+     ],
+     "ci": 0,
+     "a": "for",
+     "why": "used for + v-ing.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"had to\" about repairing a machine.",
+     "a": "We had to replace the old motor.",
+     "why": "had to للضرورة في الماضي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"maintenance schedule\"?",
+     "options": [
+      "جدول الصيانة",
+      "جدول العمل",
+      "خطة الإنتاج",
+      "قائمة الأسعار"
+     ],
+     "ci": 0,
+     "a": "جدول الصيانة",
+     "why": "maintenance schedule = جدول صيانة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"before\" in a sentence about safety.",
+     "a": "Switch off the machine before you clean it.",
+     "why": "before للترتيب الزمني.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -1658,6 +1928,122 @@
      "a": "We must stop cutting trees in our city.",
      "why": "must للالتزام.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Reuse\" means...",
+     "options": [
+      "إعادة الاستخدام",
+      "إعادة التصنيع",
+      "الحرق",
+      "الدفن"
+     ],
+     "ci": 0,
+     "a": "إعادة الاستخدام",
+     "why": "reuse = استخدام مرة أخرى.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: If we do not act, the problem ... worse.",
+     "options": [
+      "will get",
+      "gets to",
+      "got",
+      "getting"
+     ],
+     "ci": 0,
+     "a": "will get",
+     "why": "الشرط الأول.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Greenhouse gases\" means...",
+     "options": [
+      "غازات الدفيئة",
+      "غازات سامة فقط",
+      "أكسجين",
+      "بخار ماء فقط"
+     ],
+     "ci": 0,
+     "a": "غازات الدفيئة",
+     "why": "greenhouse gases = غازات الاحتباس.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: We must ... the amount of plastic we use.",
+     "options": [
+      "reduce",
+      "reducing",
+      "reduction",
+      "reduced to"
+     ],
+     "ci": 0,
+     "a": "reduce",
+     "why": "must + مصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Habitat\" means...",
+     "options": [
+      "الموطن الطبيعي",
+      "الغذاء",
+      "المناخ",
+      "التربة"
+     ],
+     "ci": 0,
+     "a": "الموطن الطبيعي",
+     "why": "habitat = موطن.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Solar power\" means...",
+     "options": [
+      "الطاقة الشمسية",
+      "طاقة الرياح",
+      "الطاقة النووية",
+      "طاقة الماء"
+     ],
+     "ci": 0,
+     "a": "الطاقة الشمسية",
+     "why": "solar = شمسي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: We depend ... nature for food and water.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "of"
+     ],
+     "ci": 0,
+     "a": "on",
+     "why": "depend on.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"unless\" about pollution.",
+     "a": "Our cities will not be clean unless we reduce pollution.",
+     "why": "unless = إلا إذا.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"organic waste\"?",
+     "options": [
+      "مخلفات عضوية",
+      "مخلفات معدنية",
+      "بلاستيك",
+      "زجاج"
+     ],
+     "ci": 0,
+     "a": "مخلفات عضوية",
+     "why": "organic = عضوي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"so that\" in a sentence about recycling.",
+     "a": "We separate rubbish so that it can be recycled.",
+     "why": "so that + جملة.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -2201,6 +2587,141 @@
      "q": "Write one sentence with \"in addition\" about protecting the sea.",
      "a": "In addition, we should clean the beaches every month.",
      "why": "in addition = بالإضافة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Wave\" means...",
+     "options": [
+      "موجة",
+      "صخرة",
+      "سمكة",
+      "قارب"
+     ],
+     "ci": 0,
+     "a": "موجة",
+     "why": "wave = موجة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Dolphin\" means...",
+     "options": [
+      "دولفين",
+      "قرش",
+      "حوت",
+      "سلحفاة"
+     ],
+     "ci": 0,
+     "a": "دولفين",
+     "why": "dolphin = دولفين.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: Whales ... long distances every year.",
+     "options": [
+      "travel",
+      "travels",
+      "travelling",
+      "travelled to"
+     ],
+     "ci": 0,
+     "a": "travel",
+     "why": "فاعل جمع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Shell\" means...",
+     "options": [
+      "صدفة",
+      "عظمة",
+      "جلد",
+      "زعنفة"
+     ],
+     "ci": 0,
+     "a": "صدفة",
+     "why": "shell = صدفة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Plastic bags can ... sea turtles.",
+     "options": [
+      "harm",
+      "harmful",
+      "harmfully",
+      "harms to"
+     ],
+     "ci": 0,
+     "a": "harm",
+     "why": "can + مصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Coast\" means...",
+     "options": [
+      "الساحل",
+      "الجزيرة",
+      "الميناء",
+      "الخليج"
+     ],
+     "ci": 0,
+     "a": "الساحل",
+     "why": "coast = ساحل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"pollute\".",
+     "a": "pollution",
+     "why": "pollution = تلوث.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Fishing boat\" means...",
+     "options": [
+      "قارب صيد",
+      "سفينة شحن",
+      "يخت",
+      "عبارة"
+     ],
+     "ci": 0,
+     "a": "قارب صيد",
+     "why": "fishing boat = قارب صيد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: Many species are threatened ... pollution.",
+     "options": [
+      "by",
+      "of",
+      "at",
+      "in"
+     ],
+     "ci": 0,
+     "a": "by",
+     "why": "threatened by = مهدد بـ.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"so ... that\" about the sea.",
+     "a": "The water was so dirty that fish could not live in it.",
+     "why": "so + صفة + that.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"marine reserve\"?",
+     "options": [
+      "محمية بحرية",
+      "ميناء",
+      "مصنع أسماك",
+      "مزرعة"
+     ],
+     "ci": 0,
+     "a": "محمية بحرية",
+     "why": "marine reserve = محمية بحرية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"in order to\" in a sentence about protecting turtles.",
+     "a": "We clean the beach in order to protect sea turtles.",
+     "why": "in order to + مصدر.",
      "src": "مستوى متوسط"
     }
    ]
@@ -2746,6 +3267,141 @@
      "a": "energetic",
      "why": "energetic = نشيط.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Workout\" means...",
+     "options": [
+      "تمرين رياضي",
+      "استراحة",
+      "إصابة",
+      "مباراة"
+     ],
+     "ci": 0,
+     "a": "تمرين رياضي",
+     "why": "workout = تمرين.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Coach\" means...",
+     "options": [
+      "مدرب",
+      "لاعب",
+      "حكم",
+      "جمهور"
+     ],
+     "ci": 0,
+     "a": "مدرب",
+     "why": "coach = مدرب.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: She ... her training at six every morning.",
+     "options": [
+      "starts",
+      "start",
+      "starting",
+      "started to"
+     ],
+     "ci": 0,
+     "a": "starts",
+     "why": "فاعل مفرد + s.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Endurance\" means...",
+     "options": [
+      "تحمل",
+      "سرعة",
+      "مرونة",
+      "قوة"
+     ],
+     "ci": 0,
+     "a": "تحمل",
+     "why": "endurance = تحمل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: He ... from a serious injury last season.",
+     "options": [
+      "suffered",
+      "suffer",
+      "suffering",
+      "suffers to"
+     ],
+     "ci": 0,
+     "a": "suffered",
+     "why": "الماضي البسيط.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Warm-up\" means...",
+     "options": [
+      "إحماء",
+      "تبريد",
+      "إطالة فقط",
+      "راحة"
+     ],
+     "ci": 0,
+     "a": "إحماء",
+     "why": "warm-up = إحماء.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"achieve\".",
+     "a": "achievement",
+     "why": "achievement = إنجاز.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Determination\" means...",
+     "options": [
+      "إصرار",
+      "خوف",
+      "كسل",
+      "تردد"
+     ],
+     "ci": 0,
+     "a": "إصرار",
+     "why": "determination = إصرار.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: He is famous ... his strong will.",
+     "options": [
+      "for",
+      "in",
+      "at",
+      "of"
+     ],
+     "ci": 0,
+     "a": "for",
+     "why": "famous for.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"in spite of\" about a defeat.",
+     "a": "In spite of the defeat, the team kept training.",
+     "why": "in spite of + اسم.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"personal best\"?",
+     "options": [
+      "أفضل نتيجة شخصية",
+      "أفضل لاعب",
+      "أول مباراة",
+      "آخر تدريب"
+     ],
+     "ci": 0,
+     "a": "أفضل نتيجة شخصية",
+     "why": "personal best = أفضل رقم شخصي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"not only ... but also\" in a sentence about sport.",
+     "a": "Sport not only builds the body but also strengthens the mind.",
+     "why": "تركيب تأكيدي.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -3289,6 +3945,135 @@
      "q": "Write the noun form of \"secure\".",
      "a": "security",
      "why": "security = أمان.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Network\" means...",
+     "options": [
+      "شبكة",
+      "جهاز",
+      "برنامج",
+      "ملف"
+     ],
+     "ci": 0,
+     "a": "شبكة",
+     "why": "network = شبكة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Search engine\" means...",
+     "options": [
+      "محرك بحث",
+      "متصفح",
+      "موقع تواصل",
+      "خادم"
+     ],
+     "ci": 0,
+     "a": "محرك بحث",
+     "why": "search engine = محرك بحث.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: The internet ... us to learn from anywhere.",
+     "options": [
+      "enables",
+      "enable",
+      "enabling",
+      "enabled to"
+     ],
+     "ci": 0,
+     "a": "enables",
+     "why": "فاعل مفرد + s.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Account\" means...",
+     "options": [
+      "حساب",
+      "جهاز",
+      "برنامج",
+      "شبكة"
+     ],
+     "ci": 0,
+     "a": "حساب",
+     "why": "account = حساب.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Never ... personal information to strangers.",
+     "options": [
+      "share",
+      "shares",
+      "sharing",
+      "shared to"
+     ],
+     "ci": 0,
+     "a": "share",
+     "why": "الأمر يبدأ بالمصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Notification\" means...",
+     "options": [
+      "إشعار",
+      "ملف",
+      "رابط",
+      "برنامج"
+     ],
+     "ci": 0,
+     "a": "إشعار",
+     "why": "notification = إشعار.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Fake account\" means...",
+     "options": [
+      "حساب مزيف",
+      "حساب رسمي",
+      "حساب مغلق",
+      "حساب تجاري"
+     ],
+     "ci": 0,
+     "a": "حساب مزيف",
+     "why": "fake = مزيف.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: You should log out ... public computers.",
+     "options": [
+      "of",
+      "in",
+      "at",
+      "to"
+     ],
+     "ci": 0,
+     "a": "of",
+     "why": "log out of.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"as soon as\" about updating software.",
+     "a": "Update your software as soon as an update appears.",
+     "why": "as soon as للزمن.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"data protection\"?",
+     "options": [
+      "حماية البيانات",
+      "نسخ البيانات",
+      "حذف البيانات",
+      "بيع البيانات"
+     ],
+     "ci": 0,
+     "a": "حماية البيانات",
+     "why": "data protection = حماية بيانات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"unless\" in a sentence about online safety.",
+     "a": "Do not open the file unless you trust the sender.",
+     "why": "unless = إلا إذا.",
      "src": "مستوى متوسط"
     }
    ]
