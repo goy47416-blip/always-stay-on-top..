@@ -2054,6 +2054,152 @@ max-width:120px;
 #pdf{
 transition:padding-top .15s;
 }
+
+#pdfViewer{
+padding:6px;
+}
+
+#pdfStage{
+display:block;
+width:100%;
+}
+
+#pdfCanvas{
+width:100%;
+height:auto;
+margin:0 auto;
+}
+
+#whiteboardPanel{
+overflow:hidden;
+}
+
+#pdfReaderBar{
+display:none;
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:54px;
+z-index:62;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:0 10px;
+background:rgba(16,27,61,.97);
+color:#fff;
+box-shadow:0 8px 20px rgba(15,23,42,.25);
+}
+
+#pdfReaderNav{
+display:none;
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:62;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+background:rgba(255,255,255,.98);
+border-top:1px solid #e2e8f0;
+box-shadow:0 -8px 20px rgba(15,23,42,.12);
+}
+
+body.pdf-immersive #pdfReaderBar,
+body.pdf-immersive #pdfReaderNav{
+display:flex;
+}
+
+body.pdf-immersive header,
+body.pdf-immersive .site-footer,
+body.pdf-immersive #bottomBar,
+body.pdf-immersive #pdf > .back,
+body.pdf-immersive #pdf > .page-title,
+body.pdf-immersive #pdf > .form-box,
+body.pdf-immersive #pdfStatus,
+body.pdf-immersive #pdfTools{
+display:none !important;
+}
+
+body.pdf-immersive .container{
+width:100%;
+max-width:none;
+margin:0;
+}
+
+body.pdf-immersive #pdfViewer{
+border-radius:0;
+box-shadow:none;
+padding:0;
+background:#f7f8fb;
+}
+
+body.pdf-immersive .pdf-draw-bar{
+top:54px;
+}
+
+.pr-btn{
+border:0;
+background:rgba(255,255,255,.16);
+color:#fff;
+font-family:inherit;
+font-size:13px;
+font-weight:bold;
+padding:9px 13px;
+border-radius:11px;
+}
+
+.pr-mid{
+flex:1;
+min-width:0;
+text-align:center;
+font-size:12.5px;
+opacity:.85;
+overflow:hidden;
+white-space:nowrap;
+text-overflow:ellipsis;
+}
+
+.pr-nav{
+border:0;
+background:#eef2f9;
+color:#101b3d;
+font-family:inherit;
+font-size:14px;
+font-weight:bold;
+padding:11px 16px;
+border-radius:12px;
+flex:0 0 auto;
+}
+
+.pr-page{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:13px;
+color:#334155;
+}
+
+.pr-page input{
+width:64px;
+padding:8px;
+text-align:center;
+border-radius:10px;
+border:1px solid #cbd5e1;
+font-family:inherit;
+font-size:14px;
+}
+
+body.pdf-fit-actual #pdfCanvas{
+width:auto;
+max-width:none;
+}
+
+body.pdf-immersive #pdf{
+padding-bottom:70px;
+}
 </style>
 
 </head>
@@ -2133,7 +2279,7 @@ Always Stay on Top.
 <div class="hero-info">
 
 <h2 id="welcomeName">
-أهلاً يا يوسف 👋
+أهلاً بيك 👋
 </h2>
 
 <p>
@@ -3186,6 +3332,45 @@ onchange="pdfPick(this)">
 <div id="pdfDrawBar" class="pdf-draw-bar"></div>
 
 
+<div id="pdfReaderBar">
+
+<button class="pr-btn" onclick="pdfExitReader()">
+← خروج
+</button>
+
+<div class="pr-mid">
+<span id="pdfReaderTitle">
+ملف PDF
+</span>
+</div>
+
+<button class="pr-btn" id="pdfFitBtn" onclick="pdfFitToggle()">
+ملء العرض
+</button>
+
+</div>
+
+
+<div id="pdfReaderNav">
+
+<button class="pr-nav" onclick="pdfStep(-1)">
+‹ السابق
+</button>
+
+<div class="pr-page">
+<input id="pdfPageInput" type="number" min="1" inputmode="numeric" onchange="pdfJump(this.value)">
+<span id="pdfPageTotal">
+/ 1
+</span>
+</div>
+
+<button class="pr-nav" onclick="pdfStep(1)">
+التالي ›
+</button>
+
+</div>
+
+
 <div id="pdfViewer" style="display:none">
 
 <div id="pdfStage">
@@ -3852,7 +4037,13 @@ if(page==="settings"){
 toastSettingsFill();
 }
 
+currentPage=page;
+
+syncFabVisibility();
+
 if(page!=="pdf"){
+
+document.body.classList.remove("pdf-immersive");
 
 const pdfBar=
 document.getElementById("pdfDrawBar");
@@ -7975,6 +8166,8 @@ function drawToolbarHtml(surface){
 
 return `
 
+<button class="wb-btn" onclick="drawUndo('${surface}')">↶ تراجع</button>
+
 <button class="wb-btn tool-btn" data-surface="${surface}" data-tool="pen" onclick="drawSetTool('${surface}','pen')">✏️ قلم</button>
 
 <button class="wb-btn tool-btn" data-surface="${surface}" data-tool="marker" onclick="drawSetTool('${surface}','marker')">🖍️ هايلايتر</button>
@@ -8009,9 +8202,61 @@ return `
 
 }
 
+var undoStore={board:null,pdf:null};
+
+function drawUndoSnapshot(surface){
+
+const canvas=
+drawSurfaceCanvas(surface);
+
+if(!canvas)
+return;
+
+const snap=
+document.createElement("canvas");
+
+snap.width=canvas.width;
+
+snap.height=canvas.height;
+
+snap.getContext("2d").drawImage(canvas,0,0);
+
+undoStore[surface]=snap;
+
+}
+
+function drawUndo(surface){
+
+const canvas=
+drawSurfaceCanvas(surface);
+
+const snap=
+undoStore[surface];
+
+if(!canvas||!snap)
+return;
+
+const context=
+canvas.getContext("2d");
+
+context.save();
+
+context.setTransform(1,0,0,1,0,0);
+
+context.clearRect(0,0,canvas.width,canvas.height);
+
+context.drawImage(snap,0,0);
+
+context.restore();
+
+undoStore[surface]=null;
+
+}
+
 function drawSetTool(surface,tool){
 
-drawState[surface].tool=tool;
+drawState[surface].tool=
+(drawState[surface].tool===tool)?null:tool;
 
 drawActive=surface;
 
@@ -8335,6 +8580,8 @@ drawState[surface];
 if(!state.tool)
 return;
 
+drawUndoSnapshot(surface);
+
 const point=
 drawPointerPoint(canvas,event);
 
@@ -8613,10 +8860,15 @@ return;
 const shown=
 bar.style.display&&bar.style.display!=="none";
 
+const reader=
+document.body.classList.contains("pdf-immersive")?54:0;
+
 section.style.paddingTop=
-shown?(bar.offsetHeight+6)+"px":"0px";
+(reader+(shown?bar.offsetHeight:0)+6)+"px";
 
 }
+
+var currentPage="home";
 
 function syncFabVisibility(){
 
@@ -8636,8 +8888,11 @@ const busy=
 (board&&board.classList.contains("open"))||
 (bar&&bar.style.display&&bar.style.display!=="none");
 
-fab.style.visibility=
-busy?"hidden":"visible";
+const allowed=
+currentPage==="home"||currentPage==="pdf";
+
+fab.style.display=
+(allowed&&!busy)?"block":"none";
 
 }
 
@@ -8660,7 +8915,11 @@ if(open){
 
 wbInit();
 
-setTimeout(wbResize,30);
+wbResize();
+
+setTimeout(wbResize,40);
+
+setTimeout(wbResize,140);
 
 }
 
@@ -8918,6 +9177,8 @@ document.getElementById("pdfViewer")
 status.textContent=
 file.name+" — "+doc.numPages+" صفحة";
 
+pdfEnterReader();
+
 pdfRender();
 
 })
@@ -9010,6 +9271,18 @@ document.getElementById("pdfPageInfo")
 .textContent=
 pdfPage+" / "+pdfDoc.numPages;
 
+const pageBox=
+document.getElementById("pdfPageInput");
+
+if(pageBox)
+pageBox.value=String(pdfPage);
+
+const pageTotal=
+document.getElementById("pdfPageTotal");
+
+if(pageTotal)
+pageTotal.textContent="/ "+pdfDoc.numPages;
+
 })
 .catch(function(error){
 
@@ -9017,6 +9290,82 @@ status.textContent=
 "مش قادر أعرض الصفحة: "+error.message;
 
 });
+
+}
+
+function pdfEnterReader(){
+
+document.body.classList.add("pdf-immersive");
+
+const fit=
+document.getElementById("pdfFitBtn");
+
+if(fit)
+fit.textContent=
+document.body.classList.contains("pdf-fit-actual")?"حجم أكبر":"ملء العرض";
+
+const title=
+document.getElementById("pdfReaderTitle");
+
+const nameBox=
+document.getElementById("pdfFileName");
+
+if(title)
+title.textContent=
+(nameBox&&nameBox.textContent.trim())||"ملف PDF";
+
+pdfBarPad();
+
+}
+
+function pdfExitReader(){
+
+document.body.classList.remove("pdf-immersive");
+
+const bar=
+document.getElementById("pdfDrawBar");
+
+if(bar)
+bar.style.display="none";
+
+syncFabVisibility();
+
+pdfBarPad();
+
+openPage("home");
+
+}
+
+function pdfFitToggle(){
+
+const actual=
+document.body.classList.toggle("pdf-fit-actual");
+
+const fit=
+document.getElementById("pdfFitBtn");
+
+if(fit)
+fit.textContent=
+actual?"ملء العرض":"حجم أكبر";
+
+}
+
+function pdfJump(value){
+
+if(!pdfDoc)
+return;
+
+const target=
+Math.min(
+Math.max(1,Math.round(Number(value)||1)),
+pdfDoc.numPages
+);
+
+pdfSaveMarks();
+
+pdfPage=target;
+
+pdfRender();
 
 }
 
@@ -10074,12 +10423,12 @@ name?"أهلاً يا "+name+" 👋":"أهلاً بيك 👋";
 ===================================================== */
 
 const THEMES=[
-{id:"navy",name:"كحلي",primary:"#172554",bg:"#f3f6fb",accent:"#2563eb"},
-{id:"mint",name:"نعناعي",primary:"#0f5132",bg:"#f1fbf5",accent:"#16a34a"},
-{id:"sky",name:"سماوي",primary:"#0c4a6e",bg:"#f0f9ff",accent:"#0284c7"},
-{id:"violet",name:"بنفسجي",primary:"#3b2a63",bg:"#f6f4fd",accent:"#6d28d9"},
-{id:"sand",name:"رملي",primary:"#4a2f24",bg:"#fdf8f3",accent:"#b45309"},
-{id:"slate",name:"رمادي هادي",primary:"#1f2937",bg:"#f7f9fc",accent:"#475569"}
+{id:"navy",name:"كحلي",primary:"#101b3d",bg:"#e6ebf4",accent:"#1d4ed8"},
+{id:"mint",name:"نعناعي",primary:"#0b3d27",bg:"#e4f1e9",accent:"#15803d"},
+{id:"sky",name:"سماوي",primary:"#08324a",bg:"#e3eef6",accent:"#0369a1"},
+{id:"violet",name:"بنفسجي",primary:"#2c1f4d",bg:"#eae6f4",accent:"#5b21b6"},
+{id:"sand",name:"رملي",primary:"#3d261d",bg:"#f2e9de",accent:"#9a3412"},
+{id:"slate",name:"رمادي هادي",primary:"#1b2432",bg:"#e8ebf1",accent:"#334155"}
 ];
 
 function currentThemeId(){
