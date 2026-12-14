@@ -996,11 +996,147 @@
          }
         ]
        }
+      ],
+      "متوسط": [
+       {
+        "id": "en-3sec-cond-mid-01",
+        "level": "متوسط",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If she had left earlier, she ______ the train.",
+          "options": [
+           "wouldn't have missed",
+           "wouldn't miss",
+           "didn't miss",
+           "won't miss"
+          ],
+          "ci": 0,
+          "a": "wouldn't have missed",
+          "why": "المطلوب هنا الشرط الثالث بنفي الجواب. التركيب would have + التصريف الثالث، والنفي على would. الفخ: تختار wouldn't miss وهي تخص الحاضر لا الماضي."
+         },
+         {
+          "no": 2,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If I ______ you, I would apologise.",
+          "options": [
+           "were",
+           "am",
+           "had been",
+           "would be"
+          ],
+          "ci": 0,
+          "a": "were",
+          "why": "المطلوب هنا صيغة النصيحة الافتراضية. If I were you تركيب ثابت للنصيحة في النوع الثاني. الفخ: تختار am لأن النصيحة لحظية، والتركيب الاصطلاحي ماضٍ."
+         },
+         {
+          "no": 3,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Had I known about the meeting, I ______ attended.",
+          "options": [
+           "would have",
+           "would",
+           "had",
+           "will have"
+          ],
+          "ci": 0,
+          "a": "would have",
+          "why": "المطلوب هنا الشرط الثالث بالقلب (inversion). Had I known = If I had known، والجواب would have + التصريف الثالث. الفخ: تظن Had هنا زمن ماضٍ بسيط فينقص الجواب would have."
+         },
+         {
+          "no": 4,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "You ______ if you had listened to my advice.",
+          "options": [
+           "wouldn't have failed",
+           "wouldn't fail",
+           "didn't fail",
+           "hadn't failed"
+          ],
+          "ci": 0,
+          "a": "wouldn't have failed",
+          "why": "المطلوب هنا جواب شرط ثالث في صيغة النفي. الفعل failed وقع في الماضي والافتراض يعكسه، فالمطلوب would have + التصريف الثالث. الفخ: تختار didn't fail وهي خبر عن الماضي لا افتراض."
+         },
+         {
+          "no": 5,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "I wish I ______ more time to study before the exam.",
+          "options": [
+           "had",
+           "have",
+           "will have",
+           "would have had"
+          ],
+          "ci": 0,
+          "a": "had",
+          "why": "المطلوب هنا wish عن حاضر ناقص. بعد wish نستخدم ماضياً بسيطاً للتمني عن الحاضر، ومع I تُستخدم had. الفخ: تختار have لأن الوقت حاضر، وwish تطلب الإرجاع."
+         },
+         {
+          "no": 6,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If he ______ the truth, he would tell us.",
+          "options": [
+           "knew",
+           "knows",
+           "had known",
+           "will know"
+          ],
+          "ci": 0,
+          "a": "knew",
+          "why": "المطلوب هنا النوع الثاني في الشق الشرطي. would tell في الجواب يحدد ماضياً بسيطاً بعد if. الفخ: تختار knows لأن المعرفة حاضرة، والشرط افتراضي غير واقعي."
+         },
+         {
+          "no": 7,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Unless we ______ now, we will be late.",
+          "options": [
+           "leave",
+           "will leave",
+           "left",
+           "would leave"
+          ],
+          "ci": 0,
+          "a": "leave",
+          "why": "المطلوب هنا unless في شرط أول. unless تعني if not، والفعل بعدها مضارع بسيط والجواب will. الفخ: تضع will leave بعد unless، وwill ممنوعة بعد أدوات الشرط."
+         },
+         {
+          "no": 8,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If I hadn't been so tired, I ______ to the party.",
+          "options": [
+           "would have gone",
+           "would go",
+           "went",
+           "had gone"
+          ],
+          "ci": 0,
+          "a": "would have gone",
+          "why": "المطلوب هنا شرط ثالث مع نفي في الشق الأول. النتيجة الافتراضية في الماضي تحتاج would have + التصريف الثالث. الفخ: تختار would go وهي للنوع الثاني غير الواقعي في الحاضر."
+         },
+         {
+          "no": 9,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Rewrite using inversion: 'If I had seen him, I would have spoken to him.'",
+          "a": "Had I seen him, I would have spoken to him. والقلب يحذف if ويقدم had على الفاعل، ويبقى الجواب كما هو.",
+          "why": "المطلوب هنا القلب لا الترجمة. الفخ: تحذف if وتنسى تقديم had، والقلب يشترط تقديم الفعل المساعد."
+         },
+         {
+          "no": 10,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Explain the difference between 'If it rains, the match will be cancelled' and 'If it rained, the match would be cancelled'.",
+          "a": "الأولى شرط أول: احتمال حقيقي في المستقبل بناءً على توقع، وقد تُلغى المباراة فعلاً. والثانية شرط ثانٍ: افتراض غير واقعي في الحاضر، ومعناها أن المطر ليس متوقعاً الآن. والفارق أن الأولى تنظر إلى احتمال قابل للتحقق والثانية إلى وضع مخالف للواقع.",
+          "why": "المطلوب هنا الفرق في الواقعية مع مثال. الفخ: تكتفي بذكر الأزمنة دون بيان أن الثانية مخالفة للواقع."
+         }
+        ]
+       }
       ]
      }
     }
    ]
   }
  ],
- "updated": "2026-12-14T22:02:02Z"
+ "updated": "2026-12-14T22:02:03Z"
 }
