@@ -1374,6 +1374,15 @@ padding:6px 4px calc(6px + env(safe-area-inset-bottom));
 
 #bottomBar.show{display:flex;}
 
+body #bottomBar{
+position:fixed !important;
+bottom:0 !important;
+left:0 !important;
+right:0 !important;
+top:auto !important;
+z-index:950 !important;
+}
+
 .bar-tab{
 flex:1;
 border:0;
@@ -5108,6 +5117,60 @@ flex:1 1 auto;
 .mock-opt.on{
 border-color:#2dd4bf;
 background:rgba(45,212,191,.16);
+}
+
+/* =========================
+   عمق الكروت والأزرار
+========================= */
+
+.add-btn,
+.plan-btn,
+.secondary-btn,
+.mode-btn,
+.sum-chip,
+.sum-action,
+.media-btn,
+.rec-btn,
+.mock-opt,
+.qr-option,
+.tab-btn{
+box-shadow:0 4px 0 rgba(0,0,0,.34),0 9px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);
+border-radius:14px;
+transition:transform .07s ease,box-shadow .07s ease;
+}
+
+.add-btn:active,
+.plan-btn:active,
+.secondary-btn:active,
+.mode-btn:active,
+.sum-chip:active,
+.sum-action:active,
+.media-btn:active,
+.rec-btn:active,
+.mock-opt:active,
+.qr-option:active{
+transform:translateY(3px);
+box-shadow:0 1px 0 rgba(0,0,0,.36),0 3px 8px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.hub-card,
+.feature-card,
+.mini-card,
+.home-block,
+.lib-item{
+box-shadow:0 7px 0 rgba(0,0,0,.32),0 16px 28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.1);
+transition:transform .08s ease,box-shadow .08s ease;
+}
+
+.hub-card:active,
+.feature-card:active{
+transform:translateY(4px);
+box-shadow:0 3px 0 rgba(0,0,0,.32),0 8px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.hub-ico,
+.feature-art{
+filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));
 }
 
 .help-three{
@@ -9014,6 +9077,12 @@ document.getElementById("bottomBar")
 try{bgApply();}catch(error){}
 
 try{bankWarm();}catch(error){}
+
+try{
+const bar=document.getElementById("bottomBar");
+if(bar&&bar.parentNode!==document.body)
+document.body.appendChild(bar);
+}catch(error){}
 
 renderAdhkar();
 
@@ -22990,7 +23059,7 @@ const saved=localStorage.getItem("bgChoice-v1");
 if(saved)
 return String(saved);
 }catch(error){}
-return "sea";
+return "none";
 }
 
 function bgCustomGet(){
@@ -23003,7 +23072,7 @@ return "";
 }
 
 function bgDimGet(){
-let value=45;
+let value=58;
 try{
 const raw=localStorage.getItem("bgDim-v1");
 if(raw!=null&&raw!=="")
