@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2112";
+window.__BUILD_STAMP="2026-12-14T2120";
 (function(){
 try{
 var seen="";
@@ -2663,6 +2663,177 @@ display:block;
 
 body.pdf-scroll #pdfStage{
 display:none !important;
+}
+
+.asst-card{
+display:flex;
+align-items:center;
+gap:12px;
+border:1px solid var(--ink-line-soft);
+background:var(--ink-card);
+border-radius:16px;
+padding:13px 14px;
+margin:12px 0;
+width:100%;
+text-align:right;
+font-family:inherit;
+}
+
+.asst-bot{
+flex:0 0 44px;
+height:44px;
+border-radius:14px;
+background:rgba(255,255,255,.08);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+}
+
+.asst-card-body{
+flex:1;
+min-width:0;
+display:flex;
+flex-direction:column;
+gap:3px;
+}
+
+.asst-card-body b{
+font-size:15px;
+font-weight:900;
+color:var(--ink-text);
+}
+
+.asst-card-body small{
+font-size:12px;
+color:var(--ink-muted);
+}
+
+.asst-chips{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+margin-top:6px;
+}
+
+.asst-chip{
+border:1px solid var(--ink-line-soft);
+background:rgba(255,255,255,.06);
+color:var(--ink-text-soft);
+border-radius:999px;
+padding:6px 10px;
+font-family:inherit;
+font-size:12px;
+font-weight:700;
+}
+
+#asstSheet{
+position:fixed;
+inset:0;
+z-index:80;
+display:none;
+flex-direction:column;
+justify-content:flex-end;
+background:rgba(4,10,20,.55);
+}
+
+#asstSheet.open{
+display:flex;
+}
+
+.asst-panel{
+background:var(--ink-900);
+border-top-left-radius:20px;
+border-top-right-radius:20px;
+border-top:1px solid var(--ink-line);
+padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+max-height:82vh;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.asst-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+}
+
+.asst-head b{
+font-size:15px;
+font-weight:900;
+color:var(--ink-text);
+}
+
+.asst-close{
+border:0;
+background:rgba(255,255,255,.08);
+color:var(--ink-text);
+border-radius:10px;
+width:32px;
+height:32px;
+font-size:16px;
+}
+
+#asstThread{
+overflow-y:auto;
+max-height:52vh;
+display:flex;
+flex-direction:column;
+gap:8px;
+padding:4px 0;
+}
+
+.asst-msg{
+max-width:88%;
+border-radius:14px;
+padding:9px 11px;
+font-size:13.5px;
+line-height:1.8;
+}
+
+.asst-msg.me{
+align-self:flex-start;
+background:var(--gold);
+color:#0b1220;
+font-weight:700;
+}
+
+.asst-msg.desk{
+align-self:flex-end;
+background:rgba(255,255,255,.08);
+color:var(--ink-text);
+}
+
+.asst-msg.wait{
+align-self:flex-end;
+background:rgba(255,255,255,.04);
+color:var(--ink-muted);
+}
+
+.asst-empty{
+color:var(--ink-muted);
+font-size:13px;
+}
+
+.asst-input-row{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+#asstInput{
+flex:1;
+min-width:0;
+border:1px solid var(--ink-line-soft);
+background:rgba(255,255,255,.06);
+color:var(--ink-text);
+border-radius:12px;
+padding:11px 12px;
+font-family:inherit;
+font-size:14px;
+text-align:right;
 }
 
 .lib-tabs{
@@ -8510,6 +8681,33 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 ابدأ
 </button>
 
+</div>
+
+<button type="button" class="asst-card" onclick="asstOpen()">
+<span class="asst-bot">🤖</span>
+<span class="asst-card-body">
+<b>مساعدك الذكي</b>
+<small>اسأل في أي مادة، والرد بيوصلك هنا في نفس الصفحة.</small>
+<span class="asst-chips">
+<span class="asst-chip" onclick="event.stopPropagation();asstOpen();asstChip('اشرحلي ')">شرح مذاكرة</span>
+<span class="asst-chip" onclick="event.stopPropagation();asstOpen();asstChip('عايز أسئلة سريعة في ')">اختبار سريع</span>
+<span class="asst-chip" onclick="event.stopPropagation();asstOpen();asstChip('اعملي خطة مذاكرة لـ ')">خطة مذاكرة</span>
+</span>
+</span>
+</button>
+
+<div id="asstSheet" onclick="if(event.target===this)asstClose()">
+<div class="asst-panel">
+<div class="asst-head">
+<b>مساعدك الذكي</b>
+<button type="button" class="asst-close" onclick="asstClose()">✕</button>
+</div>
+<div id="asstThread"></div>
+<div class="asst-input-row">
+<input id="asstInput" placeholder="اكتب سؤالك" onkeydown="if(event.key==='Enter')asstAsk()">
+<button type="button" class="add-btn" onclick="asstAsk()">ابعت</button>
+</div>
+</div>
 </div>
 
 <div class="home-block search-block">
@@ -23874,6 +24072,109 @@ return '<div class="lib-row lib-row-note">'+
 }).join("")+'</div>';
 }
 
+var ASST_THREAD_KEY="astot-assistant-v1";
+
+function asstThreadGet(){
+try{
+const raw=localStorage.getItem(ASST_THREAD_KEY);
+const list=raw?JSON.parse(raw):[];
+return Array.isArray(list)?list:[];
+}catch(error){
+return [];
+}
+}
+
+function asstThreadSave(list){
+try{
+localStorage.setItem(ASST_THREAD_KEY,JSON.stringify((list||[]).slice(-60)));
+}catch(error){}
+}
+
+function asstOpen(){
+const sheet=document.getElementById("asstSheet");
+if(sheet) sheet.classList.add("open");
+asstRender();
+setTimeout(function(){
+const box=document.getElementById("asstInput");
+if(box) box.focus();
+},250);
+}
+
+function asstClose(){
+const sheet=document.getElementById("asstSheet");
+if(sheet) sheet.classList.remove("open");
+}
+
+function asstChip(text){
+const box=document.getElementById("asstInput");
+if(!box) return;
+box.value=text;
+box.focus();
+}
+
+function asstAsk(){
+const box=document.getElementById("asstInput");
+const text=box?String(box.value||"").trim():"";
+if(!text) return;
+if(!QUIZ_FEED.url){
+instinctFlash("لازم كود الربط الأول، من الإعدادات");
+return;
+}
+const id="asst-"+Date.now();
+const list=asstThreadGet();
+list.push({id:id,role:"me",text:text,at:Date.now()});
+asstThreadSave(list);
+if(box) box.value="";
+quizPostRequest({kind:"assistant-ask",id:id,at:Date.now(),subject:"general",question:text});
+asstRender();
+}
+
+function asstReceive(payload){
+const req=String((payload&&payload.req)||"");
+const answer=String((payload&&payload.answer)||"").trim();
+if(!req||!answer) return;
+const list=asstThreadGet();
+const at=list.findIndex(function(row){return row&&row.id===req;});
+if(at<0) return;
+if(list.some(function(row){return row&&row.role==="desk"&&row.req===req;})) return;
+list.splice(at+1,0,{id:"ans-"+req,role:"desk",req:req,text:answer,at:Date.now()});
+asstThreadSave(list);
+asstRender();
+}
+
+function asstRender(){
+const box=document.getElementById("asstThread");
+if(!box) return;
+const list=asstThreadGet();
+if(!list.length){
+box.innerHTML='<p class="asst-empty">اسأل أي حاجة في المنهج، والرد بيوصلك هنا.</p>';
+return;
+}
+const now=Date.now();
+let html="";
+list.forEach(function(row){
+if(row.role==="me"){
+html+='<div class="asst-msg me"><span>'+escText(row.text)+'</span></div>';
+const answered=list.some(function(other){return other.role==="desk"&&other.req===row.id;});
+if(!answered){
+const late=(now-Number(row.at||0))>180000;
+html+='<div class="asst-msg wait"><span>'+(late?"الطلب وصل، الرد جاي":"بيفكر…")+'</span></div>';
+}
+}else if(row.role==="desk"){
+html+='<div class="asst-msg desk"><span>'+escText(row.text)+'</span></div>';
+}
+});
+box.innerHTML=html;
+box.scrollTop=box.scrollHeight;
+}
+
+setInterval(function(){
+try{
+const sheet=document.getElementById("asstSheet");
+if(sheet&&sheet.classList.contains("open")) asstRender();
+}catch(error){}
+},20000);
+
 function saveFeedKey(){
 const box=document.getElementById("settingsConnectCode");
 const row=document.getElementById("settingsConnectRow");
@@ -24041,6 +24342,11 @@ if(!payload)
 return;
 if(!feedAccept(payload))
 return;
+if(payload.kind==="assistant-answer"){
+try{
+asstReceive(payload);
+}catch(error){}
+}
 if(payload.kind==="assistant-answer"||payload.kind==="answer")
 feedPendingDrop(String(payload.req||payload.id||""));
 try{
