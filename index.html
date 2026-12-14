@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0915";
+window.__BUILD_STAMP="2026-12-15T0930";
 (function(){
 try{
 var seen="";
@@ -6298,7 +6298,7 @@ color:var(--pg-on) !important;
 #bgLayer{
 position:fixed;
 inset:0;
-z-index:-1;
+z-index:0;
 background-size:cover;
 background-position:center;
 background-repeat:no-repeat;
@@ -6758,7 +6758,7 @@ background-repeat:no-repeat !important;
 #bgVeil{
 position:fixed;
 inset:0;
-z-index:-1;
+z-index:0;
 pointer-events:none;
 background:#040810;
 opacity:.45;
@@ -6768,6 +6768,15 @@ transition:opacity .18s ease;
 body.has-bg #bgLayer{
 filter:blur(1.4px) saturate(.9);
 }
+
+/* النقشة بقت جوه التطبيق: الكروت نفسها شفافة شوية فالنقشة بتبان من جوا */
+body.has-bg #platform{position:relative;z-index:1}
+body.has-bg .home-block,body.has-bg .hub-card{background-image:none}
+html[data-theme="navy"] body.has-bg .home-block,
+html[data-theme="navy"] body.has-bg .hub-card{background-color:rgba(9,18,34,.80)}
+html:not([data-theme="navy"]) body.has-bg #bgLayer{filter:blur(1.4px) saturate(.9) invert(1) hue-rotate(180deg) opacity(.42)}
+html:not([data-theme="navy"]) body.has-bg .home-block,
+html:not([data-theme="navy"]) body.has-bg .hub-card{background-color:rgba(255,255,255,.90)}
 
 /* الكروت والأيقونات فوق الصورة: الخلفية تفضل في الضهر */
 body.has-bg .hub-card{
@@ -30415,22 +30424,22 @@ css:""
 {
 id:"geo",
 name:"زخرفة هندسية",
-css:'repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 16px), repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 16px), linear-gradient(160deg,#0a1225,#0d1b33)'
+css:'repeating-linear-gradient(45deg, rgba(148,197,255,.16) 0 1.5px, transparent 1.5px 24px), repeating-linear-gradient(-45deg, rgba(148,197,255,.16) 0 1.5px, transparent 1.5px 24px), linear-gradient(160deg,#0c162c,#122648)'
 },
 {
 id:"mesh",
 name:"تدرّج ناعم",
-css:'radial-gradient(60% 50% at 18% 8%, rgba(37,99,235,.45), transparent 70%), radial-gradient(50% 45% at 88% 22%, rgba(255,209,102,.20), transparent 70%), radial-gradient(60% 60% at 50% 100%, rgba(16,185,129,.26), transparent 70%), linear-gradient(180deg,#070d1a,#0a1225)'
+css:'radial-gradient(55% 40% at 12% 6%, rgba(56,189,248,.35), transparent 60%), radial-gradient(50% 38% at 88% 12%, rgba(129,140,248,.32), transparent 62%), radial-gradient(60% 45% at 50% 96%, rgba(45,212,191,.26), transparent 65%), linear-gradient(170deg,#0d182e,#14203e)'
 },
 {
 id:"dots",
 name:"شبكة نقطية",
-css:'radial-gradient(rgba(255,255,255,.11) 1px, transparent 1.4px) 0 0/16px 16px, radial-gradient(70% 42% at 50% 0%, rgba(99,102,241,.34), transparent 70%), linear-gradient(180deg,#070d1a,#0a1225)'
+css:'radial-gradient(rgba(255,255,255,.16) 1.2px, transparent 1.3px) 0 0/18px 18px, radial-gradient(rgba(125,211,252,.10) 1.2px, transparent 1.3px) 9px 9px/18px 18px, linear-gradient(160deg,#0d172c,#11203c)'
 },
 {
 id:"waves",
 name:"موجات ناعمة",
-css:'url("data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22240%22 viewBox=%220 0 360 240%22><path d=%22M0 140 Q90 100 180 140 T360 140 V240 H0Z%22 fill=%22%232563eb%22 fill-opacity=%220.35%22/><path d=%22M0 172 Q90 136 180 172 T360 172 V240 H0Z%22 fill=%22%23ffd166%22 fill-opacity=%220.18%22/></svg>") bottom center/100% 62% no-repeat, linear-gradient(180deg,#070d1a,#0a1225)'
+css:'url("data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22240%22 viewBox=%220 0 360 240%22><path d=%22M0 140 Q90 100 180 140 T360 140 V240 H0Z%22 fill=%22%2338bdf8%22 fill-opacity=%220.42%22/><path d=%22M0 172 Q90 136 180 172 T360 172 V240 H0Z%22 fill=%22%2345d4b1%22 fill-opacity=.22/></svg>") bottom center/100% 62% no-repeat, linear-gradient(180deg,#070d1a,#0a1225)'
 },
 {
 id:"sea",
