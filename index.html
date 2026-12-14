@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1122";
+window.__BUILD_STAMP="2026-12-15T1126";
 (function(){
 try{
 var seen="";
@@ -33669,7 +33669,7 @@ html+='<div class="lib-resume'+(last?' has-last':'')+'" data-file="'+escText(Str
 '<div class="lib-resume-body"><b>تابع من حيث توقفت</b>'+
 (last?'<span class="lib-resume-book">'+escText(String(last.title||""))+'</span><span class="lib-resume-cta">العودة إلى القراءة</span>'
 :'<span class="lib-resume-book">لسه مفتحتش كتاب</span><span class="lib-resume-cta">ابدأ أول كتاب من المكتبة</span>')+
-'</div><div class="lib-resume-cover">'+(last?libCover(last,"lg"):'<span class="lib-cover lg empty">'+libIco("book")+'</span>')+'</div></div>';
+'</div><div class="lib-resume-cover">'+(last?libCover(last,"lg"):'<span class="lib-cover lg empty"><img src="assets/app/lib-mark.png" alt=""></span>')+'</div></div>';
 
 var cards=[
 {ico:"book",t:"القصص والروايات",sub:"عالم من الحكايات",n:stories.length,act:"shelfOpen(&#39;قصص&#39;)"},
@@ -35359,9 +35359,9 @@ body.dev-on{padding-top:34px;}
 <style>
 .lib-head-gold{display:none;}
 .bar-mark{display:flex;align-items:center;justify-content:center;width:24px;height:24px;}
-.bar-mark img{width:23px;height:23px;object-fit:contain;display:block;}
+.bar-mark img{width:26px;height:26px;object-fit:contain;display:block;}
 .lib-hero-row h2{display:flex;align-items:center;gap:8px;}
-.lib-hero-mark{width:26px;height:26px;object-fit:contain;}
+.lib-hero-mark{width:32px;height:32px;object-fit:contain;}
 .lib-head-gold .page-title p{color:rgba(217,178,106,.85);}
 .lib-hero{padding:6px 2px 14px;}
 .lib-hero-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
@@ -35422,7 +35422,7 @@ background:linear-gradient(160deg,#22304e,#141d33);box-shadow:0 6px 14px rgba(3,
 display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .lib-cover.lg b{font-size:7px;}
 .lib-cover.empty{background:rgba(255,255,255,.05);}
-.lib-cover.empty svg{width:26px;height:26px;}
+.lib-cover.empty svg,.lib-cover.empty img{width:34px;height:34px;object-fit:contain;}
 .lib-open-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px;}
 .lib-open-head b{font-size:13.5px;color:#f3e6c8;}
 .lib-open-head small{font-size:10.5px;color:rgba(217,178,106,.8);}
