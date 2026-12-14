@@ -2852,6 +2852,57 @@ font-family:inherit;
 font-size:15px;
 font-weight:bold;
 }
+
+.summary-top{
+border:1px solid rgba(255,209,102,.28) !important;
+}
+
+.summary-line{
+font-size:13px;
+color:#ffd166;
+margin:0 0 10px;
+}
+
+.summary-box{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.1);
+border-radius:14px;
+padding:12px;
+min-height:60px;
+margin-bottom:10px;
+}
+
+.summary-head{
+font-size:13.5px;
+font-weight:bold;
+color:#f2f3ff;
+margin-bottom:6px;
+}
+
+.summary-point{
+font-size:13px;
+color:#cfd2f7;
+line-height:1.8;
+margin-top:4px;
+}
+
+.summary-actions{
+display:flex;
+gap:8px;
+margin-top:10px;
+}
+
+.summary-actions .add-btn,
+.summary-actions .secondary-btn{
+flex:1;
+width:auto;
+}
+
+.summary-actions .secondary-btn{
+background:#232847 !important;
+color:#e6e8ff !important;
+border:1px solid rgba(255,255,255,.18) !important;
+}
 </style>
 
 </head>
@@ -4439,36 +4490,51 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </h2>
 
 <p>
-احفظ أسئلتك، وابعتها لـ Instinct بضغطة واحدة
+الملخص فوق، والكويز تحته
 </p>
 
 </div>
 
 
-<div class="home-block">
+<div class="home-block summary-top">
 
 <h3 class="block-title">
-➕ ضيف سؤال
+📄 الملخص
 </h3>
 
-<input id="qbLesson" placeholder="اسم الدرس">
+<p class="summary-line">
+ده ملخص على السريع يا جميل عشان تفتكر
+</p>
 
-<textarea id="qbText" rows="3" placeholder="اكتب السؤال"></textarea>
+<div id="summaryBox" class="summary-box">
 
-<button class="add-btn" onclick="qbAdd()">
-ضيف السؤال
+<p class="hint-text">
+اكتب اسم الدرس تحت، وهات ملخصه هنا.
+</p>
+
+</div>
+
+<input id="summaryLesson" placeholder="اسم الدرس اللي عايز ملخصه" oninput="summaryPreview()">
+
+<div class="summary-actions">
+
+<button class="add-btn" onclick="summaryPreview()">
+هات الملخص
+</button>
+
+<button class="secondary-btn" style="background:#2b2f57;color:#ffffff" onclick="summaryPrint()">
+حفظه PDF
 </button>
 
 </div>
 
-
-<div id="qbList"></div>
+</div>
 
 
 <div class="home-block">
 
 <h3 class="block-title">
-🧪 اطلب كويز
+🧪 الكويز
 </h3>
 
 <input id="quizLesson" placeholder="الدرس أو الجزء اللي عايز كويز عليه">
@@ -4499,20 +4565,21 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="home-block">
 
 <h3 class="block-title">
-📄 ملخص ورق للدرس
+➕ ضيف سؤال
 </h3>
 
-<input id="summaryLesson" placeholder="اسم الدرس اللي عايز ملخصه">
+<input id="qbLesson" placeholder="اسم الدرس">
 
-<button class="add-btn" onclick="summaryPrint()">
-جهّز الملخص
+<textarea id="qbText" rows="3" placeholder="اكتب السؤال"></textarea>
+
+<button class="add-btn" onclick="qbAdd()">
+ضيف السؤال
 </button>
 
-<p class="hint-text">
-بيجمع أسئلة الدرس اللي في بنك الأسئلة ويطلعلك ورقة تقدر تحفظها PDF من نافذة الطباعة.
-</p>
-
 </div>
+
+
+<div id="qbList"></div>
 
 </section>
 
@@ -12683,6 +12750,61 @@ instinctRequest(message);
 
 }
 
+function summaryItems(lesson){
+
+const term=
+String(lesson||"").trim();
+
+if(!term)
+return [];
+
+return qbGet().filter(function(item){
+return String(item.lesson).indexOf(term)>=0;
+});
+
+}
+
+function summaryPreview(){
+
+const lessonBox=
+document.getElementById("summaryLesson");
+
+const box=
+document.getElementById("summaryBox");
+
+if(!box)
+return;
+
+const lesson=
+(lessonBox?lessonBox.value:"").trim();
+
+if(!lesson){
+
+box.innerHTML='<p class="hint-text">اكتب اسم الدرس تحت، وهات ملخصه هنا.</p>';
+
+return;
+
+}
+
+const items=
+summaryItems(lesson);
+
+if(!items.length){
+
+box.innerHTML='<p class="hint-text">مفيش أسئلة محفوظة للدرس ده لسه. ضيف أسئلة من تحت وهتلاقيها هنا كملخص.</p>';
+
+return;
+
+}
+
+box.innerHTML=
+'<div class="summary-head">ملخص: '+escText(lesson)+'</div>'+
+items.map(function(item,index){
+return '<div class="summary-point"><b>'+(index+1)+'.</b> '+escText(item.text)+'</div>';
+}).join("");
+
+}
+
 function summaryPrint(){
 
 const lessonBox=
@@ -12696,24 +12818,18 @@ instinctFlash("اكتب اسم الدرس الأول");
 return;
 }
 
+summaryPreview();
+
 const items=
-qbGet().filter(function(item){
-return item.lesson.indexOf(lesson)>=0;
-});
-
-pdfWaitingStart();
-
-setTimeout(function(){
+summaryItems(lesson);
 
 const area=
 document.getElementById("printArea");
 
-if(!area){
-pdfWaitingStop();
+if(!area)
 return;
-}
 
-let html='<h1>ملخص: '+escText(lesson)+'</h1>';
+let html='<h1>ملخص: '+escText(lesson)+'</h1><p>ده ملخص على السريع عشان تفتكر</p>';
 
 if(!items.length){
 html+='<p>مفيش أسئلة محفوظة للدرس ده في بنك الأسئلة.</p>';
@@ -12725,13 +12841,9 @@ html+='<h2>سؤال '+(index+1)+'</h2><p>'+escText(item.text)+'</p>';
 
 area.innerHTML=html;
 
-pdfWaitingStop();
-
 setTimeout(function(){
 try{window.print();}catch(error){}
 },150);
-
-},900);
 
 }
 
