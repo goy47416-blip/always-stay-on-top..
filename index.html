@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2242";
+window.__BUILD_STAMP="2026-12-14T2249";
 (function(){
 try{
 var seen="";
@@ -21871,7 +21871,7 @@ pwIndex=0;
 const line=
 document.getElementById("pwLine");
 
-const firstLine=poolNextLine("study");
+const firstLine=poolNextLine("");
 
 if(line)
 line.textContent=firstLine?firstLine.text:PRAYER_LINES[0];
@@ -21881,7 +21881,7 @@ clearInterval(pwTimer);
 
 pwTimer=setInterval(function(){
 
-const next=poolNextLine("study");
+const next=poolNextLine("");
 
 const target=
 document.getElementById("pwLine");
@@ -23672,16 +23672,23 @@ return {text:String(row.text||""),ref:"",url:""};
 }
 
 var POOL_TURN=0;
+var POOL_OCC_TURN=0;
+var POOL_OCC_CYCLE=["study","salawat","general","tired","heart","salawat"];
 
 function poolNextLine(occasion){
 POOL_TURN=(POOL_TURN+1)%2;
 let item=null;
-if(POOL_TURN===0)
-item=poolAdhkar(occasion);
+if(POOL_TURN===0){
+const occ=occasion||POOL_OCC_CYCLE[POOL_OCC_TURN%POOL_OCC_CYCLE.length];
+POOL_OCC_TURN++;
+item=poolAdhkar(occ);
+if(!item)
+item=poolAdhkar("");
+}
 if(!item)
 item=poolMotiv();
 if(!item)
-item=poolAdhkar(occasion);
+item=poolAdhkar("");
 return item;
 }
 
@@ -23767,7 +23774,7 @@ quizWaitIndex=0;
 
 const line=document.getElementById("quizWaitLine");
 
-const firstQuizLine=poolNextLine("study");
+const firstQuizLine=poolNextLine("");
 
 if(line)line.textContent=firstQuizLine?firstQuizLine.text:ISTIGHFAR[0];
 
@@ -23776,7 +23783,7 @@ clearInterval(quizWaitTimer);
 
 quizWaitTimer=setInterval(function(){
 
-const nextQuizLine=poolNextLine("study");
+const nextQuizLine=poolNextLine("");
 
 const target=document.getElementById("quizWaitLine");
 
