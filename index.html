@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1420";
+window.__BUILD_STAMP="2026-12-14T1430";
 (function(){
 try{
 var seen="";
@@ -2663,6 +2663,36 @@ display:block;
 
 body.pdf-scroll #pdfStage{
 display:none !important;
+}
+
+.pdf-scroll-chip{
+display:none;
+}
+
+body.pdf-scroll .pdf-scroll-chip{
+display:block;
+position:fixed;
+left:50%;
+bottom:96px;
+transform:translateX(-50%) scale(.96);
+background:rgba(17,24,39,.92);
+color:#f8fafc;
+font-size:13px;
+font-weight:700;
+letter-spacing:.4px;
+padding:7px 16px;
+border-radius:999px;
+box-shadow:0 6px 18px rgba(0,0,0,.25);
+z-index:70;
+opacity:0;
+transition:opacity .18s ease,transform .18s ease;
+pointer-events:none;
+direction:ltr;
+}
+
+body.pdf-scroll .pdf-scroll-chip.show{
+opacity:1;
+transform:translateX(-50%) scale(1);
 }
 
 .pdf-page-wrap{
@@ -9221,6 +9251,8 @@ onchange="filesPick(this)">
 <button type="button" class="pp-go" onclick="pdfJump(document.getElementById('pdfPageInput').value);pdfPagePopToggle();">روح</button>
 </div>
 </div>
+
+<div id="pdfScrollChip" class="pdf-scroll-chip">1 / 1</div>
 
 <div id="pdfViewer" style="display:none">
 
@@ -17657,6 +17689,8 @@ pdfNavGo(-1);
 var PDF_SCROLL={doc:null,pages:[],on:false,aspect:1.414,pending:null};
 
 function pdfScrollClear(){
+var _chip=document.getElementById("pdfScrollChip");
+if(_chip) _chip.classList.remove("show");
 
 const box=
 document.getElementById("pdfScroll");
@@ -17795,6 +17829,16 @@ pdfScrollRenderPage(i);
 
 }
 
+var PDF_SCROLL_CHIP_T=null;
+function pdfScrollChip(page,total){
+var chip=document.getElementById("pdfScrollChip");
+if(!chip) return;
+chip.textContent=page+" / "+total;
+chip.classList.add("show");
+if(PDF_SCROLL_CHIP_T) clearTimeout(PDF_SCROLL_CHIP_T);
+PDF_SCROLL_CHIP_T=setTimeout(function(){ chip.classList.remove("show"); },1600);
+}
+
 function pdfScrollSyncCounter(){
 
 if(!PDF_SCROLL.on||!PDF_SCROLL.doc)
@@ -17830,6 +17874,7 @@ document.getElementById("pdfPageInfo");
 
 if(info)
 info.textContent=pdfPage+" / "+PDF_SCROLL.doc.numPages;
+pdfScrollChip(pdfPage,PDF_SCROLL.doc.numPages);
 
 const box=
 document.getElementById("pdfPageInput");
