@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2340";
+window.__BUILD_STAMP="2026-12-14T2348";
 (function(){
 try{
 var seen="";
@@ -8652,14 +8652,22 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 </div>
 </div>
 
+<div class="dash-pair">
+
 <div class="dash-card dash-week">
+<img class="pair-illus pair-illus-week" src="assets/illus/weekly-progress.svg" alt="" aria-hidden="true">
 <div class="dash-head">
-<div class="tile3d"><span>📊</span></div>
-<div class="dash-head-text"><strong>تطورك الأسبوعي</strong><small>عدد ساعات المذاكرة لكل يوم</small></div>
+<div class="dash-head-text"><strong>تطورك الأسبوعي</strong><small>ساعات المذاكرة</small></div>
 <small class="dash-head-num" id="dashWeekTotal">0</small>
 </div>
 <div id="dashChart"></div>
-<div class="dash-empty-week" id="dashWeekEmpty" style="display:none">لسه مفيش جلسات مذاكرة مسجّلة — أول جلسة على المؤقت هتظهر هنا.</div>
+<div class="dash-empty-week" id="dashWeekEmpty" style="display:none">لسه مفيش جلسات مسجّلة.</div>
+</div>
+
+<div class="dash-card dash-level" id="studyStrip" aria-label="مستواك">
+<img class="pair-illus pair-illus-level" src="assets/illus/level-climb.svg" alt="" aria-hidden="true">
+</div>
+
 </div>
 
 <div class="dash-card" id="dashSubjectCard" style="display:none">
@@ -8895,12 +8903,6 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 
 
 <div id="todayCard" class="today-card"></div>
-<div id="studyStrip" class="study-strip" aria-label="مستواك"></div>
-
-
-
-
-
 </section>
 
 
@@ -20294,20 +20296,6 @@ return {total:total,level:level,step:step,inside:inside,left:step-inside,pct:Mat
 function studyStripRender(){
 const box=document.getElementById("studyStrip");
 if(!box)return;
-try{
-const home=document.getElementById("home");
-if(home){
-const seq=["todayCard","homeHero","homeDash",null];
-let anchor=null;
-const strip=box;
-[document.getElementById("todayCard"),document.getElementById("homeHero"),document.getElementById("homeDash"),strip].forEach(function(node){
-if(!node||node.parentNode!==home)return;
-if(anchor){if(anchor.nextElementSibling!==node)home.insertBefore(node,anchor.nextElementSibling);}
-else if(home.firstElementChild!==node)home.insertBefore(node,home.firstElementChild);
-anchor=node;
-});
-}
-}catch(error){}
 const info=xpLevelInfo();
 let streak=0;
 try{streak=xpStreakDays()||0;}catch(error){}
@@ -33676,7 +33664,49 @@ box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
 #quizRunner .qr-actions button{white-space:nowrap;}
 </style>
 <style>
-#studyStrip{margin:12px 0 0;}
+#studyStrip{margin:0;}
+.dash-pair{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin:0 0 12px;
+align-items:stretch;
+}
+.dash-pair>.dash-card{margin:0;min-width:0;position:relative;overflow:hidden;}
+.dash-pair .dash-head{margin-bottom:8px;}
+.dash-pair .dash-head-text strong{font-size:13px;line-height:1.35;}
+.dash-pair .dash-head-text small{font-size:10.5px;}
+.pair-illus{
+position:absolute;
+bottom:-6px;
+left:-8px;
+width:86px;
+height:86px;
+opacity:.16;
+pointer-events:none;
+z-index:0;
+}
+.pair-illus-level{width:76px;height:76px;opacity:.22;}
+.dash-pair>.dash-card>*:not(.pair-illus){position:relative;z-index:1;}
+.dash-week{
+border-color:rgba(56,189,248,.42) !important;
+background:linear-gradient(165deg,rgba(14,32,48,.96),rgba(9,17,27,.98)) !important;
+}
+.dash-level{
+border-color:rgba(var(--gold-rgb),.5) !important;
+background:linear-gradient(165deg,rgba(38,30,14,.96),rgba(16,13,8,.98)) !important;
+}
+.dash-week .pair-illus{color:#7dd3fc;}
+.dash-level .pair-illus{color:var(--gold);}
+.dash-week #dashChart{height:74px;}
+.dash-level .ss-card{background:transparent !important;border:0 !important;padding:0 !important;box-shadow:none !important;}
+.dash-level .ss-row{gap:6px;}
+.dash-level .ss-level b{font-size:12.5px;}
+.dash-level .ss-xp b{font-size:15px;}
+.dash-level .ss-split{grid-template-columns:1fr;gap:6px;}
+.dash-level .ss-cell{padding:6px 8px;}
+.dash-level .ss-note{font-size:10.5px;line-height:1.6;}
+.dash-level .ss-bar{margin:6px 0;}
 .ss-card{background:#1e293b;border:1px solid rgba(148,163,184,.22);border-radius:16px;padding:13px 14px;}
 .ss-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .ss-level{display:flex;align-items:center;gap:9px;min-width:0;}
