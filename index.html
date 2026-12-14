@@ -12809,6 +12809,83 @@ return String(value==null?"":value)
 
 }
 
+const TEACHER_SUGGESTIONS=[
+{
+name:"أ. محمد صلاح — بسطتهالك",
+subject:"لغة عربية",
+year:"تالتة ثانوي",
+channel:"https://www.youtube.com/channel/UCdur25RCItdfoXA89ORWSkw"
+},
+{
+name:"أ. رضا الفاروق",
+subject:"لغة عربية",
+year:"تالتة ثانوي",
+channel:"https://www.youtube.com/channel/UC7fHSfm6zxGJYC-P7RMzX7w"
+},
+{
+name:"أ. محمد عبد المعبود",
+subject:"فيزياء",
+year:"تالتة ثانوي",
+channel:"https://www.youtube.com/channel/UCuFTsaKokXaSn3LlbvA9tdg"
+},
+{
+name:"م. خالد صقر",
+subject:"كيمياء",
+year:"تالتة ثانوي",
+channel:"https://www.youtube.com/channel/UClvucpj2qZ3OUM2not9YVpA"
+}
+];
+
+function suggestionsForYear(year){
+
+const mine=getTeachers().map(function(item){
+return item.name;
+});
+
+return TEACHER_SUGGESTIONS.filter(function(item){
+return item.year===year&&mine.indexOf(item.name)<0;
+});
+
+}
+
+function followSuggestion(name){
+
+const match=TEACHER_SUGGESTIONS.filter(function(item){
+return item.name===name;
+})[0];
+
+if(!match)
+return;
+
+const list=getTeachers();
+
+list.push({
+id:Date.now(),
+name:match.name,
+year:match.year,
+channel:match.channel,
+followed:true
+});
+
+saveTeachers(list);
+
+showTeachers();
+
+}
+
+function openSuggestionChannel(name){
+
+const match=TEACHER_SUGGESTIONS.filter(function(item){
+return item.name===name;
+})[0];
+
+if(!match||!match.channel)
+return;
+
+try{window.open(match.channel,"_blank");}catch(error){}
+
+}
+
 function getTeachers(){
 
 try{
@@ -13008,16 +13085,35 @@ getTeachers().filter(function(item){
 return item.year===year;
 });
 
+const suggestions=
+suggestionsForYear(year);
+
+let suggestionHtml="";
+
+if(suggestions.length){
+
+suggestionHtml='<div class="home-block"><h3 class="block-title">🤝 اقتراحات</h3>'+
+'<p class="hint-text">دي اقتراحات مدرسين مش من عندك، تقدر تتابع اللي يعجبك أو تتجاهلها كلها.</p>'+
+suggestions.map(function(item){
+
+return '<div class="teacher-row"><div class="teacher-info"><h3 class="block-title">'+escText(item.name)+'</h3>'+
+'<p class="hint-text">'+escText(item.subject)+' · قناته على يوتيوب</p></div>'+
+'<div class="teacher-actions"><button class="add-btn" onclick="followSuggestion(\''+escText(item.name).replace(/'/g,"")+'\')">متابعة</button>'+
+'<button class="secondary-btn" onclick="openSuggestionChannel(\''+escText(item.name).replace(/'/g,"")+'\')">افتح القناة</button></div></div>';
+
+}).join("")+'</div>';
+
+}
+
 if(!list.length){
 
-box.innerHTML=
-'<div class="home-block"><p class="hint-text">لسه مفيش مدرسين في السنة دي. ضيف أول مدرس من فوق.</p></div>';
+box.innerHTML=suggestionHtml||'<div class="home-block"><p class="hint-text">لسه مفيش مدرسين في السنة دي. ضيف أول مدرس من فوق.</p></div>';
 
 return;
 
 }
 
-box.innerHTML=
+box.innerHTML=suggestionHtml+
 list.map(function(item){
 
 return '<div class="home-block"><div class="teacher-row"><div class="teacher-info"><h3 class="block-title">'+
