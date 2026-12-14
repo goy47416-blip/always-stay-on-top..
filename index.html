@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1142";
+window.__BUILD_STAMP="2026-12-15T1152";
 (function(){
 try{
 var seen="";
@@ -1988,7 +1988,7 @@ margin:10px 0 0 !important;
 box-shadow:0 6px 16px rgba(var(--gold-rgb),.28);
 }
 
-#lessons,#sumtool,#txexam,#exhub,#testhub{
+#lessons,#sumtool,#txexam,#exhub,#testhub,#speedtest{
 padding-bottom:112px;
 }
 
@@ -10499,6 +10499,34 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 <div id="exQuizList"></div>
+
+</section>
+
+<section id="speedtest" class="page">
+
+<button class="back" onclick="openPage('exhub')">
+← اختبرني
+</button>
+
+<div class="page-title">
+
+<h2>
+⚡ تحدي السرعة
+</h2>
+
+<p>
+١٠ أسئلة ورا بعض، وكل سؤال ليه وقته
+</p>
+
+</div>
+
+<div class="sp-chips" id="speedPick"></div>
+
+<button type="button" class="sp-start" id="speedStartBtn" disabled onclick="speedStart()">ابدأ التحدي</button>
+
+<p class="sp-hint" id="speedHint">اختار المادة الأول</p>
+
+<div id="speedStage"></div>
 
 </section>
 
@@ -33941,9 +33969,152 @@ if(key==="save"){var n=missionOverdue();alert?0:0;return missionRouteSave();}
 return null;
 }
 
+var SPEED={key:"",pool:[],i:0,score:0,timer:null,left:0,total:0,locked:false};
+
+function speedSubjectName(key){
+var row=BANK_SUBJECTS.filter(function(r){return r[0]===key;})[0];
+return row?row[1]:key;
+}
+function speedPaintSubjects(){
+var box=document.getElementById("speedPick");
+if(!box)return;
+box.innerHTML=BANK_SUBJECTS.map(function(row){
+return '<button type="button" class="sp-chip'+(SPEED.key===row[0]?" on":"")+'" onclick="speedChoose(\''+row[0]+'\')">'+escText(row[1])+'</button>';
+}).join("");
+}
+function speedOpen(){
+if(!document.getElementById("speedtest"))return;
+try{openPage("speedtest");}catch(error){}
+speedPaintSubjects();
+var hint=document.getElementById("speedHint");
+if(hint&&!SPEED.key)hint.textContent="اختار المادة الأول";
+var btn=document.getElementById("speedStartBtn");
+if(btn)btn.disabled=!SPEED.key;
+}
+function speedChoose(key){
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+SPEED.key=key;
+speedPaintSubjects();
+var btn=document.getElementById("speedStartBtn");
+if(btn)btn.disabled=false;
+var hint=document.getElementById("speedHint");
+if(hint)hint.textContent="جاهز: "+speedSubjectName(key)+" — ١٠ أسئلة";
+var stage=document.getElementById("speedStage");
+if(stage)stage.innerHTML="";
+}
+function speedStart(){
+if(!SPEED.key)return;
+var btn=document.getElementById("speedStartBtn");
+if(btn)btn.disabled=true;
+var hint=document.getElementById("speedHint");
+if(hint)hint.textContent="بجيب الأسئلة...";
+bankFetch(SPEED.key).then(function(data){
+var pool=bankPool(data,"all","","");
+if(!pool.length)throw new Error("empty");
+for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+SPEED.pool=pool.slice(0,10);
+SPEED.i=0;SPEED.score=0;SPEED.locked=false;
+if(hint)hint.textContent="";
+speedQuestion();
+}).catch(function(){
+if(hint)hint.textContent="مش قادر أحمّل أسئلة المادة دي دلوقتي. جرّب تاني بعد شوية.";
+if(btn)btn.disabled=false;
+});
+}
+function speedCorrectIndex(q){
+if(typeof q.ci==="number")return q.ci;
+var a=String(q.a||"");
+var opts=q.options||[];
+for(var i=0;i<opts.length;i++){if(String(opts[i])===a)return i;}
+return 0;
+}
+function speedSecs(q){
+var src=String((q&&q.src)||"")+" "+String((q&&q.level)||"");
+if(src.indexOf("سهل")>=0||src.indexOf("easy")>=0)return 25;
+if(src.indexOf("صعب")>=0||src.indexOf("hard")>=0)return 150;
+return 60;
+}
+function speedQuestion(){
+var stage=document.getElementById("speedStage");
+if(!stage)return;
+var q=SPEED.pool[SPEED.i];
+if(!q){speedEnd();return;}
+SPEED.locked=false;
+SPEED.total=speedSecs(q);
+SPEED.left=SPEED.total;
+var opts=(q.options&&q.options.length)?q.options:[q.a];
+var html='<div class="sp-top"><span>سؤال '+(SPEED.i+1)+' من ١٠</span><span class="sp-score">صح: '+SPEED.score+'</span></div>'+
+'<div class="sp-bar"><i id="speedBar" style="width:100%"></i><b id="speedClock">'+SPEED.total+'ث</b></div>'+
+'<div class="sp-q">'+escText(String(q.q||""))+'</div><div class="sp-opts">';
+opts.forEach(function(op,idx){
+html+='<button type="button" class="sp-opt" data-idx="'+idx+'" onclick="speedPick('+idx+')">'+escText(String(op))+'</button>';
+});
+html+='</div><p class="sp-hint" id="speedWhy"></p>';
+stage.innerHTML=html;
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+SPEED.timer=setInterval(function(){
+SPEED.left-=1;
+var bar=document.getElementById("speedBar");
+var clock=document.getElementById("speedClock");
+if(bar)bar.style.width=Math.max(0,(SPEED.left/SPEED.total)*100)+"%";
+if(clock)clock.textContent=Math.max(0,SPEED.left)+"ث";
+if(SPEED.left<=0){speedTimeUp();}
+},1000);
+}
+function speedTimeUp(){
+if(SPEED.locked)return;
+SPEED.locked=true;
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+var q=SPEED.pool[SPEED.i]||{};
+var ci=speedCorrectIndex(q);
+var stage=document.getElementById("speedStage");
+if(stage){
+Array.prototype.forEach.call(stage.querySelectorAll(".sp-opt"),function(btn,idx){
+btn.disabled=true;
+if(idx===ci)btn.classList.add("is-right");
+});
+}
+var why=document.getElementById("speedWhy");
+if(why)why.textContent="خلص الوقت. الصح: "+String((q.options&&q.options[ci])||q.a||"");
+setTimeout(function(){SPEED.i+=1;if(SPEED.i>=10){speedEnd();}else{speedQuestion();}},1200);
+}
+function speedPick(idx){
+if(SPEED.locked)return;
+SPEED.locked=true;
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+var q=SPEED.pool[SPEED.i]||{};
+var ci=speedCorrectIndex(q);
+var stage=document.getElementById("speedStage");
+if(stage){
+Array.prototype.forEach.call(stage.querySelectorAll(".sp-opt"),function(btn,i){
+btn.disabled=true;
+if(i===ci)btn.classList.add("is-right");
+else if(i===idx)btn.classList.add("is-wrong");
+});
+}
+if(idx===ci)SPEED.score+=1;
+var why=document.getElementById("speedWhy");
+if(why)why.textContent=String(q.why||"");
+setTimeout(function(){SPEED.i+=1;if(SPEED.i>=10){speedEnd();}else{speedQuestion();}},idx===ci?700:1300);
+}
+function speedEnd(){
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+var stage=document.getElementById("speedStage");
+if(!stage)return;
+var award=0;
+try{award=xpAward(45,"تحدي السرعة","خلصت تحدي السرعة — "+speedSubjectName(SPEED.key)+" ("+SPEED.score+"/10)","speed-"+SPEED.key+"-"+todayString());}catch(error){}
+var msg=award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم لكل مادة';
+stage.innerHTML='<div class="sp-done"><div class="sp-done-score">'+SPEED.score+' / ١٠</div>'+
+'<p>'+escText(speedSubjectName(SPEED.key))+' — '+msg+'</p>'+
+'<button type="button" class="sp-start" onclick="speedStart()">جرّب تاني</button>'+
+'<button type="button" class="sp-again" onclick="speedOpen()">اختار مادة تانية</button></div>';
+var btn=document.getElementById("speedStartBtn");
+if(btn)btn.disabled=false;
+}
 function missionGo(key){
 var row=MISSIONS.filter(function(item){return item.key===key;})[0];
 if(!row)return;
+if(key==="speed"){speedOpen();return;}
 var status=missionStatus(key);
 if(status==="locked"){missionLockedWhy(key);return;}
 try{
@@ -35441,6 +35612,32 @@ color:rgba(232,226,212,.7);font-size:12px;text-align:center;}
 #home .hblocks .hblock.hb-light p{color:var(--txt2,#5d5473) !important;}
 #home .hblocks .hblock.hb-light .hblock-count{background:rgba(255,255,255,.85) !important;color:var(--txt,#3b2a63) !important;}
 #home .hblocks .hblock.hb-light .hblock-art{box-shadow:0 8px 14px rgba(20,30,50,.20),0 3px 0 rgba(20,30,50,.10),inset 0 4px 7px rgba(255,255,255,.85),inset 0 -5px 9px rgba(0,0,0,.10),inset 0 0 0 1px rgba(255,255,255,.55) !important;}
+</style>
+<style>
+#speedtest .sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px;}
+#speedtest .sp-chip{padding:9px 14px;border-radius:12px;border:1px solid rgba(147,197,253,.28);
+background:rgba(255,255,255,.05);color:#e8eefb;font-size:12.5px;font-family:inherit;cursor:pointer;}
+#speedtest .sp-chip.on{background:linear-gradient(160deg,#3f6fd8,#2c53ad);border-color:rgba(147,197,253,.7);color:#fff;font-weight:700;}
+#speedtest .sp-start{width:100%;padding:14px;border-radius:14px;border:0;font-family:inherit;font-size:14.5px;font-weight:800;
+background:linear-gradient(160deg,#f0c96f,#d9a83f);color:#2a2110;cursor:pointer;margin:0 0 12px;}
+#speedtest .sp-start:disabled{opacity:.45;cursor:default;}
+#speedtest .sp-hint{font-size:12px;color:rgba(232,238,251,.66);text-align:center;margin:0 0 12px;}
+#speedtest .sp-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#cfd8ea;margin:6px 0 8px;}
+#speedtest .sp-score{color:#f0c96f;font-weight:700;}
+#speedtest .sp-bar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin:0 0 16px;}
+#speedtest .sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#f0c96f,#e08a4b);transition:width .95s linear;}
+#speedtest .sp-bar b{position:absolute;inset-inline-start:8px;top:-20px;font-size:10.5px;color:rgba(240,201,111,.9);font-weight:700;}
+#speedtest .sp-q{font-size:15.5px;line-height:1.75;color:#f3f6fc;margin:0 0 14px;font-weight:700;}
+#speedtest .sp-opts{display:flex;flex-direction:column;gap:9px;margin:0 0 12px;}
+#speedtest .sp-opt{width:100%;text-align:right;padding:13px 14px;border-radius:13px;font-family:inherit;font-size:13.5px;
+border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#eaeff8;cursor:pointer;line-height:1.6;}
+#speedtest .sp-opt.is-right{background:rgba(52,211,153,.20);border-color:rgba(52,211,153,.65);color:#d9fbec;}
+#speedtest .sp-opt.is-wrong{background:rgba(248,113,113,.18);border-color:rgba(248,113,113,.6);color:#ffe1e1;}
+#speedtest .sp-done{text-align:center;padding:18px 0;}
+#speedtest .sp-done-score{font-size:34px;font-weight:800;color:#f0c96f;margin:0 0 8px;}
+#speedtest .sp-done p{font-size:12.5px;color:rgba(232,238,251,.75);margin:0 0 16px;}
+#speedtest .sp-again{width:100%;padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,.16);
+background:transparent;color:#dfe7f5;font-family:inherit;font-size:13px;cursor:pointer;margin-top:8px;}
 </style>
 </body>
 
