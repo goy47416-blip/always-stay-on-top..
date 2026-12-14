@@ -16597,6 +16597,8 @@ request.onerror=function(){reject(request.error);};
 
 function filesSize(bytes){
 const size=Number(bytes)||0;
+if(size<1024)
+return size+" بايت";
 if(size<1024*1024)
 return Math.max(1,Math.round(size/1024))+" كيلو";
 return (size/(1024*1024)).toFixed(1).replace(".",",")+" ميجا";
@@ -17340,7 +17342,7 @@ box.innerHTML=`
 <div class="auth-form">
 
 <p class="auth-note">
-أول مرة: اختار إنت مين، واكتب اسمك، واعمل باسورد.
+أول مرة: اختار إنت مين، واكتب اسم المستخدم ورقم موبايلك أو إيميلك، واعمل باسورد.
 </p>
 
 <div class="role-row">
@@ -29811,7 +29813,7 @@ let total=0;
 list.forEach(function(row){total+=Number(row.size)||0;});
 let html='<div class="lib-chip">ملفات <b>'+list.length+'</b></div>';
 html+='<div class="lib-chip">ملخصات <b>'+sums.length+'</b></div>';
-if(total)html+='<div class="lib-chip">'+filesSize(total)+'</div>';
+if(total)html+='<div class="lib-chip">الحجم <b>'+filesSize(total)+'</b></div>';
 chips.innerHTML=html;
 }
 if(!list.length&&!sums.length){
