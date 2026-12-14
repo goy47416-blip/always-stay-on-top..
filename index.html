@@ -1786,22 +1786,6 @@ font-size:15px;
 opacity:.9;
 }
 
-#liveBanner{
-position:fixed;
-top:0;
-left:0;
-right:0;
-z-index:95;
-display:none;
-flex-direction:column;
-align-items:center;
-gap:8px;
-padding:calc(14px + env(safe-area-inset-top)) 12px 0;
-pointer-events:none;
-}
-
-#liveBanner.show{display:flex;}
-
 .live-card{
 pointer-events:auto;
 width:100%;
@@ -1877,15 +1861,15 @@ margin-bottom:8px;
 
 #topToasts{
 position:fixed;
-top:0;
+bottom:calc(78px + env(safe-area-inset-bottom));
 left:0;
 right:0;
 z-index:70;
 display:flex;
-flex-direction:column;
+flex-direction:column-reverse;
 align-items:center;
 gap:8px;
-padding:calc(16px + env(safe-area-inset-top)) 12px 0;
+padding:0 12px;
 overflow:visible;
 pointer-events:none;
 }
@@ -5163,6 +5147,37 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="home-block">
 
 <h3 class="block-title">
+🔎 دور على مدرس
+</h3>
+
+<p class="hint-text">
+اكتب المادة بس (عربي، فيزياء، كيمياء) وهيطلعلك كل مدرسينها، أو اكتب اسم مدرس معين.
+</p>
+
+<input id="findSubject" list="subjectHints" placeholder="المادة">
+
+<datalist id="subjectHints"></datalist>
+
+<button class="secondary-btn" onclick="findBySubject()">
+هات مدرسين المادة
+</button>
+
+<input id="findName" placeholder="اسم المدرس (اختياري)">
+
+<button class="add-btn" onclick="findByName()">
+دور على المدرس
+</button>
+
+<p class="hint-text" id="findHint">
+</p>
+
+</div>
+
+<div id="findResults"></div>
+
+<div class="home-block">
+
+<h3 class="block-title">
 ➕ ضيف مدرس
 </h3>
 
@@ -5867,8 +5882,6 @@ placeholder="اسم الفيديو - اختياري">
 
 <div id="topToasts"></div>
 
-<div id="liveBanner"></div>
-
 
 <div id="pdfWaiting">
 
@@ -6206,6 +6219,8 @@ notifyFill();
 if(page==="teachers"){
 showTeachers();
 showLiveAlerts();
+fillSubjectHints();
+showFindResults(document.getElementById("findSubject")?document.getElementById("findSubject").value:"");
 }
 
 if(page==="qbank"){
@@ -13122,6 +13137,186 @@ channel:"https://www.youtube.com/channel/UClvucpj2qZ3OUM2not9YVpA"
 }
 ];
 
+function foundGet(){
+try{
+const raw=localStorage.getItem("found-v1");
+const list=raw?JSON.parse(raw):[];
+return Array.isArray(list)?list:[];
+}catch(error){
+return [];
+}
+}
+
+function foundSave(list){
+try{
+localStorage.setItem("found-v1",JSON.stringify(list.slice(-120)));
+}catch(error){}
+}
+
+function subjectKey(text){
+return String(text||"").replace(/\s+/g," ").trim().toLowerCase().replace(/^ال/,"");
+}
+
+function subjectMatches(a,b){
+const x=subjectKey(a);
+const y=subjectKey(b);
+if(!x||!y)
+return false;
+return x===y||x.indexOf(y)>=0||y.indexOf(x)>=0;
+}
+
+function findPlatformLabel(item){
+if(item.platform)
+return livePlatformLabel(item.platform);
+if(item.channel)
+return "يوتيوب";
+return "يوتيوب";
+}
+
+function findChannelUrl(item){
+return item.url||item.channel||"";
+}
+
+function showFindResults(query){
+const box=document.getElementById("findResults");
+if(!box)
+return;
+const q=String(query||"").trim();
+const mine=getTeachers().map(function(item){return item.name;});
+let rows=[];
+
+TEACHER_SUGGESTIONS.forEach(function(item){
+if(q&&!subjectMatches(item.subject,q))
+return;
+rows.push({name:item.name,subject:item.subject,platform:"youtube",url:item.channel,local:true});
+});
+
+foundGet().forEach(function(item){
+if(q&&!subjectMatches(item.subject,q)&&!subjectMatches(item.name,q))
+return;
+rows.push({name:item.name,subject:item.subject,platform:item.platform,url:findChannelUrl(item),local:false});
+});
+
+const seenNames=[];
+rows=rows.filter(function(row){
+if(seenNames.indexOf(row.name)>=0)
+return false;
+seenNames.push(row.name);
+return true;
+});
+
+if(!rows.length){
+box.innerHTML=q?'<div class="home-block"><p class="hint-text">لسه مفيش نتايج لـ«'+escText(q)+'». ابعتهالي وأنا أجيبلك اللي متأكد منه.</p></div>':"";
+return;
+}
+
+box.innerHTML='<div class="home-block"><h3 class="block-title">النتايج</h3>'+
+rows.map(function(row){
+const safeName=escText(row.name).replace(/'/g,"");
+return '<div class="teacher-row"><div class="teacher-info"><h3 class="block-title">'+escText(row.name)+'</h3>'+
+'<p class="hint-text">'+escText(row.subject||"")+' · '+escText(findPlatformLabel(row))+'</p></div>'+
+'<div class="teacher-actions">'+
+(mine.indexOf(row.name)>=0?'<button class="secondary-btn" onclick="openFoundChannel(\''+safeName+'\')">افتح</button>':
+'<button class="add-btn" onclick="followFound(\''+safeName+'\')">متابعة</button>'+
+(row.url?'<button class="secondary-btn" onclick="openFoundChannel(\''+safeName+'\')">افتح</button>':''))+
+'</div></div>';
+}).join("")+'</div>';
+}
+
+function followFound(name){
+const all=TEACHER_SUGGESTIONS.filter(function(item){return item.name===name});
+const found=foundGet().filter(function(item){return item.name===name});
+const match=all[0]||found[0];
+if(!match){
+instinctFlash("مش لاقي بيانات المدرس ده");
+return;
+}
+const list=getTeachers();
+if(list.filter(function(item){return item.name===name}).length){
+instinctFlash("المدرس ده متابَع بالفعل");
+return;
+}
+list.push({
+id:Date.now(),
+name:match.name,
+year:(match.year||"تالتة ثانوي"),
+subject:(match.subject||""),
+channel:findChannelUrl(match),
+followed:true
+});
+saveTeachers(list);
+instinctFlash("اتضاف لمتابعينك ✓");
+showTeachers();
+showFindResults(document.getElementById("findSubject")?document.getElementById("findSubject").value:"");
+}
+
+function openFoundChannel(name){
+const found=foundGet().filter(function(item){return item.name===name})[0];
+const local=TEACHER_SUGGESTIONS.filter(function(item){return item.name===name})[0];
+const url=found?findChannelUrl(found):(local?local.channel:"");
+if(!url){
+instinctFlash("مفيش لينك للقناة دي");
+return;
+}
+window.open(url,"_blank");
+}
+
+function findBySubject(){
+const box=document.getElementById("findSubject");
+const subject=box?box.value.trim():"";
+if(!subject){
+instinctFlash("اكتب المادة الأول");
+return;
+}
+showFindResults(subject);
+showTeachers();
+const hint=document.getElementById("findHint");
+if(hint)hint.textContent="بندور على مدرسين "+subject+"، واللي يتأكد بينزل تحت لوحده.";
+quizPostRequest({
+id:"sub-"+Date.now(),
+kind:"subject-teachers-request",
+at:new Date().toISOString(),
+subject:subject
+});
+}
+
+function findByName(){
+const box=document.getElementById("findName");
+const name=box?box.value.trim():"";
+if(!name){
+instinctFlash("اكتب اسم المدرس");
+return;
+}
+showFindResults(name);
+showTeachers();
+const hint=document.getElementById("findHint");
+if(hint)hint.textContent="بندور على "+name+"، واللي يتأكد بينزل تحت لوحده.";
+quizPostRequest({
+id:"tch-"+Date.now(),
+kind:"teacher-search-request",
+at:new Date().toISOString(),
+name:name
+});
+}
+
+function fillSubjectHints(){
+const box=document.getElementById("subjectHints");
+if(!box)
+return;
+const names=[];
+TEACHER_SUGGESTIONS.forEach(function(item){
+if(item.subject&&names.indexOf(item.subject)<0)
+names.push(item.subject);
+});
+foundGet().forEach(function(item){
+if(item.subject&&names.indexOf(item.subject)<0)
+names.push(item.subject);
+});
+box.innerHTML=names.map(function(name){
+return '<option value="'+escText(name)+'"></option>';
+}).join("");
+}
+
 function suggestionsForYear(year){
 
 const mine=getTeachers().map(function(item){
@@ -13374,8 +13569,14 @@ getTeachers().filter(function(item){
 return item.year===year;
 });
 
+const findBox=
+document.getElementById("findSubject");
+
+const findQuery=
+findBox?findBox.value.trim():"";
+
 const suggestions=
-suggestionsForYear(year);
+findQuery?[]:suggestionsForYear(year);
 
 let suggestionHtml="";
 
@@ -14859,6 +15060,55 @@ done:false
 });
 
 quizzesSave(list);
+
+added++;
+
+return;
+
+}
+
+if(item.kind==="teachers"){
+
+const incoming=Array.isArray(item.list)?item.list:[];
+
+const found=foundGet();
+
+incoming.forEach(function(one){
+
+if(!one||!one.name)
+return;
+
+const name=String(one.name);
+
+const record={
+name:name,
+subject:String(one.subject||item.subject||""),
+platform:String(one.platform||"youtube"),
+url:String(one.url||one.channel||""),
+channelId:String(one.channelId||""),
+at:Date.now()
+};
+
+const existing=found.filter(function(row){return row.name===name;})[0];
+
+if(existing){
+existing.subject=record.subject||existing.subject;
+existing.platform=record.platform||existing.platform;
+existing.url=record.url||existing.url;
+existing.channelId=record.channelId||existing.channelId;
+}else{
+found.push(record);
+}
+
+});
+
+foundSave(found);
+
+fillSubjectHints();
+
+const subjectBox=document.getElementById("findSubject");
+
+showFindResults(subjectBox?subjectBox.value:"");
 
 added++;
 
@@ -16887,7 +17137,9 @@ return queue;
 function showToastItem(item){
 const box=document.getElementById("topToasts");
 if(!box)return;
-box.innerHTML="";
+Array.prototype.slice.call(box.querySelectorAll(".top-toast")).forEach(function(old){
+if(old.parentNode)old.parentNode.removeChild(old);
+});
 const el=document.createElement("div");
 el.className="top-toast";
 const ico=document.createElement("div");
@@ -16988,21 +17240,21 @@ localStorage.setItem("live-v1",JSON.stringify(list.slice(-30)));
 }
 
 function liveShowBanner(item){
-const box=document.getElementById("liveBanner");
+const box=document.getElementById("topToasts");
 if(!box)
 return;
 if(!notifyOn())
 return;
+liveHideBanner();
 const where=livePlatformLabel(item.platform);
 const url=item.url?String(item.url):"";
-box.innerHTML='<div class="live-card"><div class="live-head"><span class="live-dot"></span><span>بث مباشر دلوقتي</span></div>'+
+box.insertAdjacentHTML("beforeend",'<div class="live-card" id="liveCard"><div class="live-head"><span class="live-dot"></span><span>بث مباشر دلوقتي</span></div>'+
 '<div class="live-name">'+escText(item.teacher||"مدرس")+'</div>'+
 '<div class="live-where">على '+escText(where)+'</div>'+
 '<div class="live-actions">'+
 (url?'<button class="live-open" onclick="liveOpen(\''+escText(url)+'\')">افتح البث</button>':'')+
 '<button class="live-close" onclick="liveHideBanner()">تمام</button>'+
-'</div></div>';
-box.classList.add("show");
+'</div></div>');
 if(liveBannerTimer)
 clearTimeout(liveBannerTimer);
 liveBannerTimer=setTimeout(function(){
@@ -17011,11 +17263,9 @@ liveHideBanner();
 }
 
 function liveHideBanner(){
-const box=document.getElementById("liveBanner");
-if(box){
-box.classList.remove("show");
-box.innerHTML="";
-}
+const box=document.getElementById("liveCard");
+if(box&&box.parentNode)
+box.parentNode.removeChild(box);
 if(liveBannerTimer){
 clearTimeout(liveBannerTimer);
 liveBannerTimer=null;
