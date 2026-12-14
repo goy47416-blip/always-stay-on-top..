@@ -2595,7 +2595,7 @@
      "why": "يقيس الكتابة المنظمة عن شخصية مهنية.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-01-u1-l1",
+     "ls": null,
      "ch": "en-01-u1"
     },
     {
@@ -2610,6 +2610,23 @@
      "ci": 0,
      "a": "The action started at seven and is still continuing",
      "why": "التام المستمر يدل على بداية في الماضي واستمرار حتى الآن.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-01-u1-l3",
+     "ch": "en-01-u1"
+    },
+    {
+     "type": "inference",
+     "q": "A nurse says: I have been on my feet for ten hours. What does this suggest?",
+     "options": [
+      "She is very tired after a long shift",
+      "She has just arrived at work",
+      "She works only ten minutes a day",
+      "She is on holiday"
+     ],
+     "ci": 0,
+     "a": "She is very tired after a long shift",
+     "why": "التام المستمر مع مدة زمنية طويلة يدل على الإجهاد بعد وردية طويلة.",
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-01-u1-l3",
@@ -5105,7 +5122,7 @@
      "why": "يقيس الربط بين التقنية والمجتمع.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-02-u2-l1",
+     "ls": null,
      "ch": "en-02-u2"
     },
     {
@@ -5123,6 +5140,23 @@
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-02-u2-l1",
+     "ch": "en-02-u2"
+    },
+    {
+     "type": "inference",
+     "q": "A factory replaces fifty workers with machines. What is the most likely immediate result?",
+     "options": [
+      "Those workers lose their jobs and need new skills",
+      "The factory closes down",
+      "Production stops completely",
+      "Nothing changes for the workers"
+     ],
+     "ci": 0,
+     "a": "Those workers lose their jobs and need new skills",
+     "why": "الأتمتة تستبدل العمالة اليدوية المتكررة.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-02-u2-l3",
      "ch": "en-02-u2"
     }
    ]
@@ -7626,7 +7660,7 @@
      "why": "يقيس تقديم حلول عملية.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-03-u3-l1",
+     "ls": null,
      "ch": "en-03-u3"
     },
     {
@@ -7644,6 +7678,23 @@
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-03-u3-l4",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "inference",
+     "q": "Developing countries ask richer countries to help them fight climate change. Why?",
+     "options": [
+      "They have fewer resources and contributed less to the problem",
+      "They have no climate problems",
+      "They refuse to use energy",
+      "They want to stop all industry"
+     ],
+     "ci": 0,
+     "a": "They have fewer resources and contributed less to the problem",
+     "why": "العدالة المناخية: من تسبب أقل يملك موارد أقل للتكيف.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l1",
      "ch": "en-03-u3"
     }
    ]
@@ -10266,7 +10317,7 @@
      "why": "يقيس الحجة المنظمة.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-04-u4-l1",
+     "ls": null,
      "ch": "en-04-u4"
     },
     {
@@ -10284,6 +10335,23 @@
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-04-u4-l2",
+     "ch": "en-04-u4"
+    },
+    {
+     "type": "inference",
+     "q": "An ocean legend ends with a warning to fishermen. What is the purpose of this ending?",
+     "options": [
+      "To teach a lesson and pass on values",
+      "To give scientific data",
+      "To advertise fishing",
+      "To describe the weather"
+     ],
+     "ci": 0,
+     "a": "To teach a lesson and pass on values",
+     "why": "الأسطورة تحمل درساً أخلاقياً في نهايتها.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-04-u4-l5",
      "ch": "en-04-u4"
     }
    ]
@@ -12459,7 +12527,7 @@
      "why": "يقيس الحديث عن المستقبل.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-05-u5-l2",
+     "ls": null,
      "ch": "en-05-u5"
     },
     {
@@ -12477,6 +12545,23 @@
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-05-u5-l1",
+     "ch": "en-05-u5"
+    },
+    {
+     "type": "inference",
+     "q": "A worker's job changes completely every two years. Which skill matters most?",
+     "options": [
+      "The ability to keep learning new skills",
+      "Remembering old procedures only",
+      "Avoiding technology",
+      "Working without a team"
+     ],
+     "ci": 0,
+     "a": "The ability to keep learning new skills",
+     "why": "التغير السريع في التقنية يتطلب التعلم المستمر.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-05-u5-l3",
      "ch": "en-05-u5"
     }
    ]
@@ -14759,7 +14844,7 @@
      "why": "يقيس التعبير عن رأي مدعوم.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-06-u6-l2",
+     "ls": null,
      "ch": "en-06-u6"
     },
     {
@@ -14872,6 +14957,23 @@
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-06-u6-l1",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "inference",
+     "q": "A student who studies alone every evening feels low and tired. What does the passage suggest?",
+     "options": [
+      "Time with friends supports health and mood",
+      "Studying alone is always better",
+      "Friends prevent learning",
+      "Sleep is not important"
+     ],
+     "ci": 0,
+     "a": "Time with friends supports health and mood",
+     "why": "المقال يربط العلاقات الاجتماعية بالصحة النفسية.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l4",
      "ch": "en-06-u6"
     }
    ]
