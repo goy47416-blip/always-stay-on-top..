@@ -1,0 +1,166 @@
+{
+ "v": 1,
+ "subject": "إنجليزي",
+ "year": "تالتة ثانوي",
+ "levels": [
+  "سهل",
+  "متوسط",
+  "صعب"
+ ],
+ "babs": [
+  {
+   "name": "Grammar",
+   "lessons": [
+    {
+     "name": "Tenses",
+     "quizzes": {
+      "سهل": [
+       {
+        "id": "en-3sec-tenses-easy-01",
+        "level": "سهل",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Tenses",
+          "q": "She ______ to school every day.",
+          "options": [
+           "goes",
+           "go",
+           "is going",
+           "going"
+          ],
+          "ci": 0,
+          "a": "goes",
+          "why": "المطلوب هنا اختيار الزمن المناسب للعادة المتكررة. الكلمة every day تدل على Present Simple، والفاعل مفرد غائب فتأخذ الفعل s. الفخ: تختار is going لأنها تبدو صحيحة، والـ continuous لا يُستخدم مع العادات."
+         },
+         {
+          "no": 2,
+          "group": "Tenses",
+          "q": "Look! The baby ______.",
+          "options": [
+           "is crying",
+           "cries",
+           "cried",
+           "cry"
+          ],
+          "ci": 0,
+          "a": "is crying",
+          "why": "المطلوب هنا الزمن الذي يصف حدثاً يجري الآن. Look! إشارة إلى اللحظة الحاضرة، فالمطلوب Present Continuous. الفخ: تختار cries لأن الفاعل مفرد، والحدث هنا آني لا عادة."
+         },
+         {
+          "no": 3,
+          "group": "Tenses",
+          "q": "They ______ football yesterday.",
+          "options": [
+           "played",
+           "have played",
+           "play",
+           "were playing"
+          ],
+          "ci": 0,
+          "a": "played",
+          "why": "المطلوب هنا الزمن مع ظرف زمن منتهٍ. yesterday ظرف ماضٍ منتهٍ فيأخذ Past Simple، لا Present Perfect. الفخ: تختار have played لأن الفعل ماضٍ في المعنى، والقاعدة تمنع الـ perfect مع زمن منتهٍ محدد."
+         },
+         {
+          "no": 4,
+          "group": "Tenses",
+          "q": "Water ______ at 100°C.",
+          "options": [
+           "boils",
+           "is boiling",
+           "boiled",
+           "has boiled"
+          ],
+          "ci": 0,
+          "a": "boils",
+          "why": "المطلوب هنا الزمن للحقائق العلمية. الحقائق الثابتة تأخذ Present Simple دائماً. الفخ: تختار is boiling لأن الفعل يحدث أمامك في المعمل، والحقيقة العامة لا تُصاغ بالـ continuous."
+         },
+         {
+          "no": 5,
+          "group": "Tenses",
+          "q": "I ______ my keys. I can't open the door now.",
+          "options": [
+           "have lost",
+           "lost",
+           "lose",
+           "was losing"
+          ],
+          "ci": 0,
+          "a": "have lost",
+          "why": "المطلوب هنا الزمن الذي يربط حدثاً ماضياً بأثر حاضر. النتيجة الآن (لا أستطيع فتح الباب) تجعل Present Perfect مناسباً. الفخ: تختار lost لأن الحدث وقع فعلاً، والـ perfect يربط الماضي بالحاضر."
+         },
+         {
+          "no": 6,
+          "group": "Tenses",
+          "q": "He ______ TV when the phone rang.",
+          "options": [
+           "was watching",
+           "watched",
+           "watches",
+           "has watched"
+          ],
+          "ci": 0,
+          "a": "was watching",
+          "why": "المطلوب هنا الفعل الذي كان مستمراً عند وقوع حدث آخر. الفعل الأطول في الخلفية يأخذ Past Continuous، والحدث القاطع Past Simple. الفخ: تجعل الفعلين في Past Simple فتلغي فكرة الاستمرار."
+         },
+         {
+          "no": 7,
+          "group": "Tenses",
+          "q": "We ______ to Alexandria last summer.",
+          "options": [
+           "went",
+           "have gone",
+           "go",
+           "are going"
+          ],
+          "ci": 0,
+          "a": "went",
+          "why": "المطلوب هنا Past Simple مع زمن محدد في الماضي. last summer زمن منتهٍ فلا يصح معه Present Perfect. الفخ: تختار have gone لأن الرحلة انتهت، والقاعدة على الظرف لا على النتيجة."
+         },
+         {
+          "no": 8,
+          "group": "Tenses",
+          "q": "She ______ like coffee.",
+          "options": [
+           "doesn't",
+           "don't",
+           "isn't",
+           "not"
+          ],
+          "ci": 0,
+          "a": "doesn't",
+          "why": "المطلوب هنا النفي في Present Simple مع فاعل مفرد. الفاعل she يأخذ doesn't ثم الفعل في المصدر. الفخ: تختار don't لأنها الأشهر، وتنسى مطابقة الفاعل."
+         },
+         {
+          "no": 9,
+          "group": "Tenses",
+          "q": "______ you ever ______ to London?",
+          "options": [
+           "Have / been",
+           "Did / be",
+           "Are / going",
+           "Do / go"
+          ],
+          "ci": 0,
+          "a": "Have / been",
+          "why": "المطلوب هنا السؤال عن خبرة حياتية. ever مع السؤال عن تجربة يأخذ Present Perfect: Have you ever been. الفخ: تختار Did / go، وهي صحيحة مع زمن محدد كـ last year لا مع ever."
+         },
+         {
+          "no": 10,
+          "group": "Tenses",
+          "q": "Complete: My father usually ______ (drive) to work, but today he ______ (take) the bus.",
+          "a": "usually drive → drives (Present Simple للعادة)، و today → is taking (Present Continuous لاستثناء في الوقت الحاضر). فالجملة: My father usually drives to work, but today he is taking the bus.",
+          "why": "المطلوب هنا التمييز بين عادة واستثناء مؤقت في الجملة نفسها. الكلمة المفتاح هي usually مقابل today. الفخ: تستخدم المضارع البسيط في الشقين فتضيع فكرة الاستثناء المؤقت."
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-14T21:51:59Z"
+}
