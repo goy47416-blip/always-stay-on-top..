@@ -3020,6 +3020,133 @@ font-size:12px;
 color:#8f95c4;
 margin-top:10px;
 }
+
+.prog-strip{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:10px;
+}
+
+.prog-stat{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.09);
+border-radius:14px;
+padding:10px;
+text-align:center;
+}
+
+.prog-stat b{
+display:block;
+font-size:19px;
+color:#f2f3ff;
+}
+
+.prog-stat span{
+font-size:11px;
+color:#8f95c4;
+}
+
+.prog-bar{
+height:10px;
+border-radius:999px;
+background:rgba(255,255,255,.09);
+overflow:hidden;
+margin-top:8px;
+}
+
+.prog-fill{
+height:100%;
+border-radius:999px;
+background:linear-gradient(90deg,#6d5bf0,#3b2fa8);
+}
+
+.prog-sub{
+border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.04);
+border-radius:14px;
+padding:12px;
+margin-top:10px;
+}
+
+.prog-sub-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13.5px;
+font-weight:bold;
+color:#f2f3ff;
+}
+
+.prog-sub-head span{
+font-size:11.5px;
+color:#a9aede;
+font-weight:normal;
+}
+
+.exam-item{
+border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.04);
+border-radius:14px;
+padding:12px;
+margin-top:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.exam-name{
+font-size:13.5px;
+font-weight:bold;
+color:#f2f3ff;
+}
+
+.exam-meta{
+font-size:11.5px;
+color:#8f95c4;
+margin-top:3px;
+}
+
+.exam-days{
+font-size:13px;
+font-weight:bold;
+color:#ffd166;
+white-space:nowrap;
+}
+
+.exam-days.soon{color:#ff8fa3;}
+
+.arch-lesson{
+border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.04);
+border-radius:14px;
+padding:11px;
+margin-top:8px;
+}
+
+.arch-title{
+font-size:13px;
+font-weight:bold;
+color:#f2f3ff;
+}
+
+.arch-notes{
+font-size:12px;
+color:#cfd2f7;
+line-height:1.7;
+margin-top:4px;
+}
+
+.arch-actions{
+display:flex;
+gap:8px;
+margin-top:8px;
+}
+
+.arch-actions button{
+flex:1;
+}
 </style>
 
 </head>
@@ -3174,6 +3301,22 @@ Always Stay on Top.
 </h3>
 <p>
 اسأل في أي حاجة في المنهج
+</p>
+</div>
+
+</button>
+
+
+<button class="feature-card" onclick="askMe()">
+
+<div class="feature-art">🤔</div>
+
+<div class="feature-text">
+<h3>
+اسألني
+</h3>
+<p>
+اكتب أي سؤال وأنا أبعتهولك
 </p>
 </div>
 
@@ -3440,6 +3583,57 @@ Always Stay on Top.
 
 </button>
 
+
+</div>
+
+
+<div class="dashboard">
+
+<div class="dash-group-title">
+متابعة وتقدّم
+</div>
+
+<button class="card" style="--tone:#1d4ed8;--tone-soft:#e7edfb" onclick="openPage('progress')">
+
+<span>📈</span>
+
+<h3>
+تقدّم المنهج
+</h3>
+
+<p>
+شوف خلّصت قد إيه من كل مادة
+</p>
+
+</button>
+
+<button class="card" style="--tone:#b45309;--tone-soft:#fbf0e2" onclick="openPage('exams')">
+
+<span>⏳</span>
+
+<h3>
+عداد الامتحان
+</h3>
+
+<p>
+فاضل كام يوم على كل امتحان
+</p>
+
+</button>
+
+<button class="card" style="--tone:#0f766e;--tone-soft:#e6f4f2" onclick="openPage('archive')">
+
+<span>🗂️</span>
+
+<h3>
+أرشيف الدروس
+</h3>
+
+<p>
+كل دروسك وملاحظاتها في مكان واحد
+</p>
+
+</button>
 
 </div>
 
@@ -4827,6 +5021,108 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </section>
 
 
+<section id="progress" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📈 تقدّم المنهج
+</h2>
+
+<p>
+شوف خلّصت قد إيه من كل مادة
+</p>
+
+</div>
+
+<div id="progressContent"></div>
+
+</section>
+
+
+<section id="exams" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+⏳ عداد الامتحان
+</h2>
+
+<p>
+اكتب تاريخ الامتحان، والباقي عليّا
+</p>
+
+</div>
+
+<div class="form-box">
+
+<label>
+اسم الامتحان
+</label>
+
+<input id="examName" placeholder="مثال: امتحان التفاضل - شهر نوفمبر">
+
+<label>
+المادة - اختياري
+</label>
+
+<select id="examSubject">
+</select>
+
+<label>
+تاريخ الامتحان
+</label>
+
+<input id="examDate" type="date">
+
+<button class="add-btn" onclick="addExam()">
++ ضيف الامتحان
+</button>
+
+</div>
+
+<div id="examsList"></div>
+
+</section>
+
+
+<section id="archive" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+🗂️ أرشيف الدروس
+</h2>
+
+<p>
+كل الدروس اللي سجلتها، وملاحظاتها
+</p>
+
+</div>
+
+<div class="home-block">
+
+<input id="archiveSearch" placeholder="دوّر على درس" oninput="showArchive()">
+
+</div>
+
+<div id="archiveList"></div>
+
+</section>
+
+
 <section id="videos" class="page">
 
 <button class="back" onclick="openPage('home')">
@@ -5447,6 +5743,19 @@ showSummaries();
 
 if(page==="cards"){
 showCards();
+}
+
+if(page==="progress"){
+showProgress();
+}
+
+if(page==="exams"){
+fillExamSubjects();
+showExams();
+}
+
+if(page==="archive"){
+showArchive();
 }
 
 if(page==="home"){
@@ -12650,7 +12959,8 @@ const pages=[
 {key:"subject",page:"lessons",label:"المواد"},
 {key:"mistake",page:"mistakes",label:"أخطائي"},
 {key:"summar",page:"summaries",label:"مكتبة الملخصات"},
-{key:"qbank",page:"qbank",label:"بنك الأسئلة"}
+{key:"qbank",page:"qbank",label:"بنك الأسئلة"},
+{key:"exam",page:"exams",label:"عداد الامتحان"}
 ];
 
 const hits=[];
@@ -13574,6 +13884,447 @@ const field=document.getElementById("quizLesson");
 
 if(branchBox&&field&&branchBox.value)
 field.value=branchBox.value;
+
+}
+
+
+/* =====================================================
+   تقدّم المنهج + عداد الامتحان + أرشيف الدروس
+===================================================== */
+
+function askMe(){
+
+let question=prompt("اكتب سؤالك:");
+
+if(question===null)
+return;
+
+question=question.trim();
+
+if(!question){
+instinctFlash("اكتب السؤال الأول");
+return;
+}
+
+instinctRequest("سؤال من منصة Always Stay on Top\n"+question+"\nعايز إجابة واضحة ومختصرة، ولو ينفع مثال محلول.");
+
+}
+
+function examsGet(){return readList("exams-v1");}
+
+function daysUntil(dateText){
+
+if(!dateText)
+return null;
+
+const parts=String(dateText).split("-");
+
+if(parts.length!==3)
+return null;
+
+const target=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+
+const today=new Date();
+
+const start=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+
+return Math.round((target-start)/86400000);
+
+}
+
+function fillExamSubjects(){
+
+const box=document.getElementById("examSubject");
+
+if(!box)
+return;
+
+let html='<option value="">من غير مادة</option>';
+
+subjects.forEach(function(subject){
+html+='<option value="'+escText(subject.name)+'">'+escText(subject.name)+'</option>';
+});
+
+box.innerHTML=html;
+
+}
+
+function addExam(){
+
+const nameField=document.getElementById("examName");
+
+const dateField=document.getElementById("examDate");
+
+const subjectField=document.getElementById("examSubject");
+
+const name=(nameField?nameField.value:"").trim();
+
+const date=(dateField?dateField.value:"").trim();
+
+if(!name){
+instinctFlash("اكتب اسم الامتحان");
+return;
+}
+
+if(!date){
+instinctFlash("اختار تاريخ الامتحان");
+return;
+}
+
+const list=examsGet();
+
+list.push({
+id:Date.now(),
+name:name,
+date:date,
+subject:subjectField?subjectField.value:""
+});
+
+writeList("exams-v1",list);
+
+if(nameField)nameField.value="";
+
+if(dateField)dateField.value="";
+
+showExams();
+
+}
+
+function removeExam(id){
+
+writeList("exams-v1",examsGet().filter(function(row){
+return row.id!==id;
+}));
+
+showExams();
+
+}
+
+function showExams(){
+
+const box=document.getElementById("examsList");
+
+if(!box)
+return;
+
+const list=examsGet().slice().sort(function(a,b){
+return a.date<b.date?-1:1;
+});
+
+if(!list.length){
+
+box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش امتحانات مسجلة. ضيف أول امتحان من فوق.</p></div>';
+
+return;
+
+}
+
+box.innerHTML='<div class="home-block"><h3 class="block-title">⏳ امتحاناتك ('+list.length+')</h3>'+
+list.map(function(item){
+
+const left=daysUntil(item.date);
+
+let label="";
+let soon="";
+
+if(left===null)
+label=escText(item.date);
+else if(left>1){
+label=left===2?"فاضل يومين":("فاضل "+left+(left<=10?" أيام":" يوم"));
+if(left<=7)soon=" soon";
+}else if(left===1){
+label="بكرة";
+soon=" soon";
+}else if(left===0){
+label="النهارده";
+soon=" soon";
+}else{
+label="عدّى";
+}
+
+return '<div class="exam-item"><div><div class="exam-name">'+escText(item.name)+'</div>'+
+'<div class="exam-meta">'+escText(item.subject||"من غير مادة")+' · '+escText(item.date)+'</div></div>'+
+'<div class="exam-days'+soon+'">'+label+'</div>'+
+'<button class="secondary-btn" onclick="removeExam('+item.id+')">حذف</button></div>';
+
+}).join("")+'</div>';
+
+}
+
+function progressStats(){
+
+let done=0;
+
+let total=0;
+
+subjects.forEach(function(subject){
+(subject.lessons||[]).forEach(function(lesson){
+total++;
+if(lesson.done)
+done++;
+});
+});
+
+return {
+done:done,
+total:total,
+questions:qbGet().length,
+mistakes:mistakesGet().length,
+summaries:summariesGet().length,
+streak:currentStreak()
+};
+
+}
+
+function showProgress(){
+
+const box=document.getElementById("progressContent");
+
+if(!box)
+return;
+
+const stats=progressStats();
+
+const percent=stats.total?Math.round(stats.done/stats.total*100):0;
+
+let html='<div class="home-block"><h3 class="block-title">📊 أرقامك</h3>'+
+'<div class="prog-strip">'+
+'<div class="prog-stat"><b>'+stats.streak+'</b><span>يوم متواصل</span></div>'+
+'<div class="prog-stat"><b>'+stats.done+'/'+stats.total+'</b><span>درس خلصته</span></div>'+
+'<div class="prog-stat"><b>'+stats.questions+'</b><span>سؤال في البنك</span></div>'+
+'<div class="prog-stat"><b>'+stats.mistakes+'</b><span>سؤال في أخطائي</span></div>'+
+'<div class="prog-stat"><b>'+stats.summaries+'</b><span>ملخص محفوظ</span></div>'+
+'<div class="prog-stat"><b>'+percent+'%</b><span>المنهج</span></div>'+
+'</div>'+
+'<div class="prog-bar"><div class="prog-fill" style="width:'+percent+'%"></div></div>'+
+'<button class="add-btn" style="margin-top:12px" onclick="exportTodayImage()">🖼️ صدّر النهاردة كصورة</button>'+
+'</div>';
+
+if(!subjects.length){
+
+html+='<div class="home-block"><p class="hint-text">لسه مفيش مواد. ضيف موادك ودروسها من «دروسي» وهتلاقي التقدّم هنا.</p></div>';
+
+}else{
+
+html+='<div class="home-block"><h3 class="block-title">📚 مادة مادة</h3>'+
+subjects.map(function(subject){
+
+const lessons=subject.lessons||[];
+
+const subDone=lessons.filter(function(lesson){
+return lesson.done;
+}).length;
+
+const subPercent=lessons.length?Math.round(subDone/lessons.length*100):0;
+
+return '<div class="prog-sub"><div class="prog-sub-head"><div>'+escText(subject.name)+'</div><span>'+subDone+' من '+lessons.length+' · '+subPercent+'%</span></div>'+
+'<div class="prog-bar"><div class="prog-fill" style="width:'+subPercent+'%"></div></div></div>';
+
+}).join("")+'</div>';
+
+}
+
+box.innerHTML=html;
+
+}
+
+function exportTodayImage(){
+
+const stats=progressStats();
+
+const canvas=document.createElement("canvas");
+
+canvas.width=1080;
+
+canvas.height=1400;
+
+const ctx=canvas.getContext("2d");
+
+ctx.fillStyle="#0e1024";
+
+ctx.fillRect(0,0,1080,1400);
+
+const grad=ctx.createLinearGradient(0,0,1080,420);
+
+grad.addColorStop(0,"#4b3bd6");
+
+grad.addColorStop(1,"#1d1b45");
+
+ctx.fillStyle=grad;
+
+ctx.fillRect(0,0,1080,420);
+
+ctx.direction="rtl";
+
+ctx.textAlign="right";
+
+ctx.fillStyle="#ffffff";
+
+ctx.font="bold 62px system-ui, sans-serif";
+
+ctx.fillText("Always Stay on Top",1030,150);
+
+ctx.font="34px system-ui, sans-serif";
+
+ctx.fillStyle="#e6e8ff";
+
+ctx.fillText("يومياتك في المذاكرة",1030,220);
+
+const day=new Date();
+
+ctx.fillText(day.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),1030,290);
+
+const rows=[
+["أيام متواصلة",stats.streak],
+["دروس خلصتها",stats.done+" من "+stats.total],
+["أسئلة في البنك",stats.questions],
+["أسئلة في أخطائي",stats.mistakes],
+["ملخصات محفوظة",stats.summaries],
+["نسبة المنهج",(stats.total?Math.round(stats.done/stats.total*100):0)+"%"]
+];
+
+let y=560;
+
+rows.forEach(function(row){
+
+ctx.fillStyle="rgba(255,255,255,.05)";
+
+ctx.fillRect(60,y-56,960,110);
+
+ctx.fillStyle="#f2f3ff";
+
+ctx.font="bold 40px system-ui, sans-serif";
+
+ctx.textAlign="right";
+
+ctx.fillText(String(row[0]),1020,y);
+
+ctx.fillStyle="#a9aede";
+
+ctx.font="bold 44px system-ui, sans-serif";
+
+ctx.textAlign="left";
+
+ctx.fillText(String(row[1]),60,y);
+
+y+=140;
+
+});
+
+ctx.textAlign="center";
+
+ctx.fillStyle="#8f95c4";
+
+ctx.font="28px system-ui, sans-serif";
+
+ctx.fillText("Always Stay on Top",540,1330);
+
+try{
+
+const link=document.createElement("a");
+
+link.download="always-stay-on-top-"+todayString()+".png";
+
+link.href=canvas.toDataURL("image/png");
+
+link.click();
+
+instinctFlash("الصورة اتنزلت ✓");
+
+}catch(error){
+
+instinctFlash("مقدرتش أعمل الصورة على المتصفح ده");
+
+}
+
+}
+
+function showArchive(){
+
+const box=document.getElementById("archiveList");
+
+if(!box)
+return;
+
+const field=document.getElementById("archiveSearch");
+
+const term=field?field.value.trim().toLowerCase():"";
+
+let html="";
+
+let found=0;
+
+subjects.forEach(function(subject){
+
+const lessons=(subject.lessons||[]).filter(function(lesson){
+
+if(!term)
+return true;
+
+return (lesson.name||"").toLowerCase().indexOf(term)>=0||
+(lesson.notes||"").toLowerCase().indexOf(term)>=0;
+
+});
+
+if(!lessons.length)
+return;
+
+found+=lessons.length;
+
+html+='<div class="home-block"><h3 class="block-title">📚 '+escText(subject.name)+'</h3>'+
+lessons.map(function(lesson){
+
+return '<div class="arch-lesson"><div class="arch-title">'+(lesson.done?"✅ ":"⬜ ")+escText(lesson.name)+'</div>'+
+(lesson.notes?'<div class="arch-notes">'+escText(lesson.notes)+'</div>':"")+
+'<div class="arch-actions"><button class="secondary-btn" onclick="archiveToggle('+subject.id+','+lesson.id+')">'+(lesson.done?"رجّعها شغالة":"علّمها خلصت")+'</button>'+
+(lesson.link?'<button class="secondary-btn" onclick="archiveOpen(\''+escText(lesson.link)+'\')">افتح اللينك</button>':"")+
+'</div></div>';
+
+}).join("")+'</div>';
+
+});
+
+if(!found){
+
+html='<div class="home-block"><p class="hint-text">'+(term?"مفيش درس فيه «"+escText(term)+"».":"لسه مفيش دروس مسجلة. ضيفها من «دروسي».")+'</p></div>';
+
+}
+
+box.innerHTML=html;
+
+}
+
+function archiveToggle(subjectId,lessonId){
+
+const subject=subjects.filter(function(row){
+return row.id===subjectId;
+})[0];
+
+if(!subject)
+return;
+
+const lesson=(subject.lessons||[]).filter(function(row){
+return row.id===lessonId;
+})[0];
+
+if(!lesson)
+return;
+
+lesson.done=!lesson.done;
+
+saveSubjects();
+
+showArchive();
+
+}
+
+function archiveOpen(link){
+
+try{
+window.open(link,"_blank");
+}catch(error){
+instinctFlash("اللينك مش فاتح");
+}
 
 }
 
