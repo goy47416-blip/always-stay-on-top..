@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0055";
+window.__BUILD_STAMP="2026-12-15T0100";
 (function(){
 try{
 var seen="";
@@ -33718,7 +33718,7 @@ function __nudgeMaybe(){
     if(off && (Date.now()-off) < __INST_DAYS*86400000) return;
   }catch(e){}
   n.style.display='flex';
-  try{ sessionStorage.setItem(__INST_SEEN,'1'); }catch(e){}
+  setTimeout(function(){ try{ sessionStorage.setItem(__INST_SEEN,'1'); }catch(e){} },5000);
 }
 function __installHelp(){
   var old=document.getElementById('installHelp');
