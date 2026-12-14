@@ -1473,6 +1473,7 @@ line-height:1.8;
 .file-label{
 display:block;
 text-align:center;
+color:#10231b;
 background:#e3ded2;
 border-radius:10px;
 padding:12px;
@@ -3713,7 +3714,7 @@ color:#10201a;
 }
 
 .mistakes-start{
-color:#10201a;
+color:#ffffff;
 }
 
 .soon-badge{
@@ -4834,6 +4835,52 @@ gap:6px;
 .sum-card-acts .secondary-btn{
 font-size:12px;
 padding:7px 12px;
+}
+
+
+body[data-pg]:not([data-pg="home"]) .page .lib-lesson,
+body[data-pg]:not([data-pg="home"]) .page .mist-lesson,
+body[data-pg]:not([data-pg="home"]) .page .lib-point{
+color:var(--pg-text) !important;
+}
+
+body[data-pg]:not([data-pg="home"]) .page .lib-meta,
+body[data-pg]:not([data-pg="home"]) .page .mist-meta{
+color:var(--pg-muted) !important;
+}
+
+body[data-pg]:not([data-pg="home"]) .page .quiz-card{
+background:var(--pg-soft) !important;
+border:1px solid var(--pg-line) !important;
+border-right:5px solid var(--pg-accent) !important;
+border-radius:14px !important;
+padding:12px 14px !important;
+}
+
+body[data-pg]:not([data-pg="home"]) .page .quiz-card .lib-lesson{
+color:var(--pg-text) !important;
+font-size:15px;
+font-weight:900;
+}
+
+body[data-pg]:not([data-pg="home"]) .page .quiz-card .lib-meta{
+color:var(--pg-accent) !important;
+font-weight:800;
+}
+
+
+body[data-pg]:not([data-pg="home"]) .page .qb-text{
+color:var(--pg-text) !important;
+}
+
+body[data-pg]:not([data-pg="home"]) .page .qb-lesson{
+color:var(--pg-muted) !important;
+}
+
+body[data-pg]:not([data-pg="home"]) .page .instinct-btn{
+background:var(--pg-accent) !important;
+color:var(--pg-on) !important;
+border:0 !important;
 }
 
 body[data-pg="settings"] .page .set-1{
@@ -20248,7 +20295,7 @@ const old=list.filter(function(quiz){return !!quiz.done;});
 
 const rowHtml=function(quiz){
 const done=quiz.done?" · اتعمل":" · جديد";
-return '<div class="lib-item"><div class="lib-lesson">'+escText(quiz.lesson)+'</div>'+
+return '<div class="lib-item quiz-card"><div class="lib-lesson">'+escText(quiz.lesson)+'</div>'+
 '<div class="lib-meta">'+(quiz.subject?escText(quiz.subject)+" · ":"")+quiz.questions.length+' سؤال'+done+'</div>'+
 '<div class="lib-actions"><button class="add-btn" onclick="startQuiz(\''+quiz.id+'\')">'+(quiz.done?"حله تاني":"ابدأ الكويز")+'</button>'+
 '<button class="secondary-btn" onclick="removeQuiz(\''+quiz.id+'\')">حذف</button></div></div>';
