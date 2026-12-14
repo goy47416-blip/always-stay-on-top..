@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1530";
+window.__BUILD_STAMP="2026-12-14T1540";
 (function(){
 try{
 var seen="";
@@ -9464,11 +9464,11 @@ onchange="filesPick(this)">
 </div>
 
 <div class="home-block set-6">
-<h3 class="block-title"> 🔑 كود القناة </h3>
-<p class="hint-text">الكود بيتحفظ على جهازك بس. من غيره مفيش إجابة بتتقبل.</p>
-<input id="settingsFeedKey" placeholder="الصق الكود هنا" autocomplete="off" dir="ltr">
+<h3 class="block-title"> 🔗 كود الربط </h3>
+<p class="hint-text">الصق كود الربط مرة واحدة، بيتحفظ على جهازك بس ومش بيتكتب في الصفحة.</p>
+<input id="settingsConnectCode" placeholder="الصق كود الربط هنا" autocomplete="off" dir="ltr">
 <button class="add-btn" onclick="saveFeedKey()"> حفظ الكود </button>
-<p class="hint-text" id="settingsFeedKeyRow"></p>
+<p class="hint-text" id="settingsConnectRow"></p>
 </div>
 
 <div class="home-block set-6">
@@ -11848,6 +11848,12 @@ showQuizzes();
 
 pollInbox();
 
+}
+
+if(page==="settings"){
+try{
+feedKeyLoadUI();
+}catch(error){}
 }
 
 if(page==="mynotes"){
@@ -23165,7 +23171,50 @@ try{importFromLink();}catch(error){}
 
 const INBOX_FILE="";
 
-const QUIZ_FEED={url:"https://ntfy.sh/astot-w2zu9m047rig69pbag",token:"astot"};
+const FEED_CONNECT_KEY="astot-connect-v1";
+
+function feedConnectGet(){
+try{
+return String(localStorage.getItem(FEED_CONNECT_KEY)||"").trim();
+}catch(error){
+return "";
+}
+}
+
+function feedConnectParse(raw){
+let text=String(raw||"").trim();
+if(!text)
+return null;
+text=text.replace(/^astot\./i,"");
+const cut=text.lastIndexOf(":");
+if(cut<=0)
+return null;
+const topic=text.slice(0,cut).trim();
+const key=text.slice(cut+1).trim();
+if(!/^[A-Za-z0-9_-]{4,}$/.test(topic))
+return null;
+if(!key||key.length<6)
+return null;
+return {topic:topic,key:key};
+}
+
+function feedCfg(){
+const parsed=feedConnectParse(feedConnectGet());
+if(!parsed)
+return null;
+return {topic:parsed.topic,key:parsed.key,url:"https://ntfy.sh/"+parsed.topic};
+}
+
+const QUIZ_FEED={
+get url(){
+const cfg=feedCfg();
+return cfg?cfg.url:"";
+},
+get token(){
+const cfg=feedCfg();
+return cfg?cfg.key:"";
+}
+};
 
 const ISTIGHFAR=[
 "أستغفر الله العظيم وأتوب إليه",
@@ -23591,28 +23640,45 @@ cpTick(info.currentTime);
 });
 
 function saveFeedKey(){
-const box=document.getElementById("settingsFeedKey");
-const row=document.getElementById("settingsFeedKeyRow");
+const box=document.getElementById("settingsConnectCode");
+const row=document.getElementById("settingsConnectRow");
 const value=box?String(box.value||"").trim():"";
 if(!value){
-if(row) row.textContent="اكتب الكود الأول";
+if(row) row.textContent="الصق كود الربط الأول";
 return;
 }
-feedKeySet(value);
+const parsed=feedConnectParse(value);
+if(!parsed){
+if(row) row.textContent="الكود مش مفهوم، اتأكد إنك لصقته كامل";
+return;
+}
+try{
+localStorage.setItem(FEED_CONNECT_KEY,value);
+}catch(error){
+if(row) row.textContent="المتصفح رفض يحفظ الكود";
+return;
+}
 if(box) box.value="";
-if(row) row.textContent="الكود اتحفظ على الجهاز ✓";
+if(row) row.textContent="كود الربط اتحفظ على الجهاز ✓";
+try{
+localStorage.removeItem("astot-feed-since");
+}catch(error){}
 }
 
 function feedKeyLoadUI(){
 try{
-const box=document.getElementById("settingsFeedKey");
-const row=document.getElementById("settingsFeedKeyRow");
-if(box&&feedKeyGet()) box.placeholder="الكود محفوظ على الجهاز";
-if(row) row.textContent=feedKeyGet()?"الكود محفوظ":"مفيش كود محفوظ";
+const box=document.getElementById("settingsConnectCode");
+const row=document.getElementById("settingsConnectRow");
+const cfg=feedCfg();
+if(box&&cfg) box.placeholder="كود الربط محفوظ على الجهاز";
+if(row) row.textContent=cfg?("مربوط بالقناة "+cfg.topic):"مفيش كود ربط محفوظ، الأجوبة مش هتوصل";
 }catch(error){}
 }
 
 function feedKeyGet(){
+const cfg=feedCfg();
+if(cfg)
+return cfg.key;
 try{
 return String(localStorage.getItem("astot-key-v1")||"").trim();
 }catch(error){
@@ -23702,7 +23768,7 @@ if(!response.ok)
 throw new Error("feed");
 return response.text();
 }).then(function(text){
-String(text||"").split("\n").forEach(function(line){
+String(text||"").split("\n").forEach(async function(line){
 line=line.trim();
 if(!line)
 return;
@@ -23721,10 +23787,24 @@ localStorage.setItem("astot-feed-since",String(msg.time));
 }
 let payload=null;
 try{
-payload=JSON.parse(msg.message||"");
+payload=JSON.parse(String(msg.message||""));
 }catch(error){
-return;
+payload=null;
 }
+if(!payload&&msg.attachment&&msg.attachment.url){
+try{
+const fileText=await fetch(msg.attachment.url,{cache:"no-store"}).then(function(response){
+if(!response.ok)
+throw new Error("attach");
+return response.text();
+});
+payload=JSON.parse(fileText);
+}catch(error){
+payload=null;
+}
+}
+if(!payload)
+return;
 if(!feedAccept(payload))
 return;
 if(payload.kind==="assistant-answer"||payload.kind==="answer")
@@ -25162,8 +25242,12 @@ refreshMistakesCard();
 
 function quizPostRequest(payload){
 
-if(!QUIZ_FEED.url)
+if(!QUIZ_FEED.url){
+try{
+instinctFlash("لازم كود الربط الأول، من الإعدادات");
+}catch(error){}
 return false;
+}
 
 try{
 
