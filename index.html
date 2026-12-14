@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1000";
+window.__BUILD_STAMP="2026-12-15T1015";
 (function(){
 try{
 var seen="";
@@ -6773,7 +6773,9 @@ filter:blur(1.4px) saturate(.9);
 body.has-bg #platform{position:relative;z-index:1}
 body.has-bg .home-block,body.has-bg .hub-card{background-image:none}
 html:not([data-theme]) body.has-bg .home-block,
-html:not([data-theme]) body.has-bg .hub-card{background-image:none!important;background-color:rgba(9,18,34,.78)!important}
+html:not([data-theme]) body.has-bg .hub-card,
+html:not([data-theme]) body.has-bg .mh-card,
+html:not([data-theme]) body.has-bg .dash-card{background-image:none!important;background-color:rgba(9,18,34,.78)!important}
 html[data-theme] body.has-bg #bgLayer{filter:blur(1.4px) saturate(.9) invert(1) hue-rotate(180deg) opacity(.42)}
 html[data-theme] body.has-bg .home-block,
 html[data-theme] body.has-bg .hub-card{background-image:none!important;background-color:rgba(255,255,255,.90)!important}
@@ -8540,6 +8542,10 @@ box-shadow:var(--ink-shadow),inset 0 1px 0 rgba(255,255,255,.06);
 .dash-chip b{font-size:19px;line-height:1;color:var(--gold-bright);}
 .dash-chip small{font-size:10.5px;color:var(--ink-muted);line-height:1.25;}
 .dash-shortcuts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.dash-sc:nth-of-type(1) .tile3d.sm{background:linear-gradient(160deg,#f5f3ff,#ddd6fe)!important;box-shadow:0 6px 14px rgba(139,92,246,.28)!important}
+.dash-sc:nth-of-type(2) .tile3d.sm{background:linear-gradient(160deg,#ecfdf5,#a7f3d0)!important;box-shadow:0 6px 14px rgba(16,185,129,.26)!important}
+.dash-sc:nth-of-type(3) .tile3d.sm{background:linear-gradient(160deg,#fffbeb,#fde68a)!important;box-shadow:0 6px 14px rgba(245,158,11,.26)!important}
+.dash-sc:nth-of-type(4) .tile3d.sm{background:linear-gradient(160deg,#fff1f2,#fecdd3)!important;box-shadow:0 6px 14px rgba(244,63,94,.24)!important}
 .dash-sc{
 display:flex;flex-direction:column;align-items:center;gap:7px;min-height:88px;
 padding:10px 6px;border-radius:var(--r-md);cursor:pointer;font-family:inherit;
@@ -30419,7 +30425,7 @@ css:'radial-gradient(55% 40% at 12% 6%, rgba(56,189,248,.35), transparent 60%), 
 {
 id:"dots",
 name:"شبكة نقطية",
-css:'radial-gradient(rgba(255,255,255,.30) 1.4px, transparent 1.5px) 0 0/20px 20px, radial-gradient(rgba(125,211,252,.22) 1.4px, transparent 1.5px) 10px 10px/20px 20px, linear-gradient(160deg,#0d172c,#11203c)'
+css:'radial-gradient(rgba(255,255,255,.42) 1.9px, transparent 2px) 0 0/16px 16px, radial-gradient(rgba(125,211,252,.30) 1.9px, transparent 2px) 8px 8px/16px 16px, linear-gradient(160deg,#0d172c,#11203c)'
 },
 {
 id:"waves",
