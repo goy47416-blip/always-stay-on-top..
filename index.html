@@ -27933,22 +27933,13 @@ let box=document.getElementById("homeExtras");
 if(!box){
 box=document.createElement("div");
 box.id="homeExtras";
-const first=home.firstElementChild;
-if(first&&first.parentElement===home)
-home.insertBefore(box,first.nextSibling);
-else
 home.appendChild(box);
 }
-let html="";
-const plan=planPick();
-if(plan){
-const examLine=plan.exam?("قرب امتحان "+escText(plan.exam.subject||"")+" — "):"";
-html+='<div class="plan-card"><div class="plan-kicker">📌 خطة النهاردة</div>'+
-'<div class="plan-line">'+examLine+'راجع «'+escText(plan.lesson)+'» لمدة ٢٥ دقيقة.</div>'+
-'<div class="plan-row"><button class="plan-btn" onclick="openPage(\'lessons\');">افتح دروسي</button>'+
-'<button class="plan-btn ghost" onclick="planDone('+plan.subjectId+','+plan.id+')">خلصته ✓</button></div></div>';
-}
-box.innerHTML=html;
+box.innerHTML='<div class="home-block" id="homeTeachBlock"><h3 class="block-title">👨‍🏫 المدرسين</h3>'+
+'<div id="teachListHome"></div></div>';
+if(home.firstElementChild!==box)
+home.insertBefore(box,home.firstElementChild);
+try{teachRenderHome();}catch(error){}
 }
 
 /* ---------- تحدي اليوم ---------- */
@@ -30644,6 +30635,43 @@ examSetupClose();
 if(capped)instinctFlash("المتاح "+pool.length+" سؤال في النطاق ده، فهبدأ بيهم كلهم.");
 startQuiz(quiz.id);
 try{showQuizzes();}catch(error){}
+}
+
+function teachHomeOpen(id){
+try{openPage("videos");}catch(error){}
+setTimeout(function(){
+try{teachOpen(String(id));}catch(error){}
+},80);
+}
+
+function teachRenderHome(){
+const box=document.getElementById("teachListHome");
+if(!box)return;
+box.innerHTML='<p class="hint-text">بجيب قائمة المدرسين...</p>';
+teachLoad().then(function(data){
+const list=(data&&data.teachers)||[];
+if(!list.length){box.innerHTML='<p class="hint-text">مش متاح دلوقتي.</p>';return;}
+const groups={};
+list.forEach(function(row){
+const key=row&&row.subject?String(row.subject):"غير معروف";
+if(!groups[key])groups[key]=[];
+groups[key].push(row);
+});
+let html="";
+Object.keys(groups).forEach(function(subject){
+html+='<div class="teach-sub"><h4>'+escText(subject)+'</h4>';
+groups[subject].forEach(function(row){
+const id=String(row.id||"");
+const name=escText(row.name||"");
+const count=Number(row.videos)||0;
+html+='<button class="teach-row" onclick="teachHomeOpen(\''+id+'\')"><span class="teach-name">'+name+'</span><small>'+count+' فيديو</small></button>';
+});
+html+='</div>';
+});
+box.innerHTML=html;
+}).catch(function(){
+box.innerHTML='<p class="hint-text">مش متاح دلوقتي.</p>';
+});
 }
 
 function examEntryHtml(){
