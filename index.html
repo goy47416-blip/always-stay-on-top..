@@ -4788,6 +4788,54 @@ border-radius:10px;
 padding:7px 10px;
 }
 
+
+.sum-card{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px 14px;
+}
+
+.sum-card-paper{
+flex:0 0 44px;
+height:56px;
+border-radius:8px;
+background:linear-gradient(180deg,#fffdf6,#f3ecdc);
+border:1px solid #e2d8c2;
+box-shadow:0 2px 0 rgba(0,0,0,.06),0 6px 12px rgba(40,50,40,.10);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+}
+
+.sum-card-body{flex:1;min-width:0;}
+
+.sum-card-title{
+font-size:14px;
+font-weight:900;
+color:var(--pg-text,#1d2b22);
+line-height:1.5;
+}
+
+.sum-card-sub{
+font-size:11.5px;
+color:var(--pg-muted,#5d6f60);
+margin-top:3px;
+}
+
+.sum-card-acts{
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+.sum-card-acts .add-btn,
+.sum-card-acts .secondary-btn{
+font-size:12px;
+padding:7px 12px;
+}
+
 body[data-pg="settings"] .page .set-1{
 background:#ffffff !important;
 border:1px solid #eaf2ec !important;
@@ -17786,7 +17834,7 @@ escText(hit.snippet)+'</div>'+(hit.page?'<button class="secondary-btn" onclick="
 
 
 /* =====================================================
-   بنك الأسئلة + الجسر لـ Instinct
+   بنك الأسئلة
 ===================================================== */
 
 const PRAYER_LINES=[
@@ -18139,7 +18187,7 @@ function instinctRequest(text){
 if(navigator.share){
 
 navigator.share({text:text}).then(function(){
-instinctFlash("اتبعت لـ Instinct ✓");
+instinctFlash("تم ✓");
 }).catch(function(error){
 
 if(error&&error.name==="AbortError")
@@ -18231,7 +18279,7 @@ lesson:lesson||"بدون درس",
 question:text
 });
 
-instinctFlash("السؤال اتبعت، والجواب بينزل لوحده");
+instinctFlash("السؤال محفوظ، والجواب هيظهر هنا لوحده");
 
 showQb();
 
@@ -18656,10 +18704,10 @@ const arrived=quizzesGet().some(function(row){return row&&row.at&&row.at>=starte
 if(arrived)
 return;
 quizWaitHide();
-instinctFlash("الديسك مش واصل دلوقتي، فبجيبلك من بنك الأسئلة");
+instinctFlash("الكويز مش جاي بسرعة، فهجيبلك أسئلة من بنك الأسئلة دلوقتي");
 bankTryInstant(payload.subject,payload.lesson,payload.count,payload.type,payload.mcqPercent).then(function(ok){
 if(!ok)
-instinctFlash("الديسك مش واصل، والبنك مفيهوش أسئلة للدرس ده");
+instinctFlash("مفيش أسئلة للدرس ده دلوقتي، جرّب تاني بعد شوية");
 });
 },4000);
 }
@@ -19706,7 +19754,7 @@ const posted=quizPostRequest(payload);
 if(posted&&posted.then){
 posted.then(function(ok){
 if(!ok)
-instinctFlash("مش قادر أوصل للديسك دلوقتي");
+instinctFlash("مش قادر أجيب الفيديوهات دلوقتي، جرّب تفتح القناة تاني");
 });
 }
 }
@@ -20920,7 +20968,7 @@ if(!noteSend(lessonBox?lessonBox.value:"",text))
 return;
 if(textBox)textBox.value="";
 askStripClose();
-instinctFlash("السؤال اتبعت، والجواب بينزل في ملاحظاتي");
+instinctFlash("السؤال محفوظ، والجواب هيظهر في ملاحظاتي");
 }
 
 function answerOptions(noteId,options){
@@ -20946,7 +20994,7 @@ lesson:note.lesson||"بدون درس",
 question:"اخترت: "+choice+" — كمّل على الاختيار ده"
 });
 showNotesPage();
-instinctFlash("اختيارك اتبعت ✓");
+instinctFlash("اختيارك محفوظ ✓");
 }
 
 function sumMode(mode){
@@ -21273,7 +21321,7 @@ lesson:lesson,
 question:question
 });
 
-instinctFlash("السؤال اتبعت، والجواب بينزل هنا لوحده");
+instinctFlash("السؤال محفوظ، والجواب هيظهر هنا لوحده");
 
 return note;
 
@@ -23826,13 +23874,16 @@ return b.at-a.at;
 }).map(function(item){
 const doc=sumFromStored(item);
 const day=new Date(item.at||Date.now()).toLocaleDateString("ar-EG");
-return '<div class="lib-item"><div class="lib-lesson">'+escText(item.lesson)+'</div>'+
-'<div class="lib-meta">'+escText(item.subject||"من غير مادة")+' · '+day+' · '+sumIdeasText(doc)+' · '+sumQuestionsText(doc)+'</div>'+
-(doc.sections.explain.slice(0,3).map(function(point){
-return '<div class="lib-point">• '+escText(point)+'</div>';
-}).join(""))+
-'<div class="lib-actions"><button class="add-btn" onclick="summaryOpenItem('+item.id+')">افتحه</button>'+
-'<button class="secondary-btn" onclick="summaryRemove('+item.id+')">حذف</button></div></div>';
+return '<div class="lib-item sum-card">'+
+'<div class="sum-card-paper">📄</div>'+
+'<div class="sum-card-body">'+
+'<div class="sum-card-title">ملخص '+escText(item.subject||"من غير مادة")+'</div>'+
+'<div class="sum-card-sub">'+escText(item.lesson)+' · '+day+'</div>'+
+'</div>'+
+'<div class="sum-card-acts">'+
+'<button class="add-btn" onclick="summaryOpenItem('+item.id+')">افتح</button>'+
+'<button class="secondary-btn" onclick="summaryRemove('+item.id+')">حذف</button>'+
+'</div></div>';
 }).join("")+'</div>';
 }
 
@@ -23909,7 +23960,7 @@ writeList("summaryReq-v1",requests.slice(-30));
 quizPostRequest(payload);
 if(box)box.value="";
 summaryWaitShow();
-instinctFlash("اللينك اتبعت، والملخص بينزل هنا لوحده");
+instinctFlash("الملخص جاي، وهينزل هنا أول ما يجهز");
 }
 
 function sumSendText(){
@@ -23949,7 +24000,7 @@ parts:pieces.length
 writeList("summaryReq-v1",requests.slice(-30));
 if(box)box.value="";
 summaryWaitShow();
-instinctFlash("النص اتبعت في "+pieces.length+" جزء، والملخص بينزل هنا لوحده");
+instinctFlash("الملخص جاي في "+pieces.length+" جزء، وهينزل هنا أول ما يجهز");
 }
 
 /* =====================================================
@@ -24658,8 +24709,8 @@ const next=function(){
 if(part>=plan.length){
 recUploading=false;
 recProgress(100,"خلصت. الملخص بينزل هنا لوحده.");
-recStateSet("المحاضرة اتبعتت للتلخيص","");
-instinctFlash("المحاضرة اتبعتت، والملخص بينزل هنا لوحده");
+recStateSet("المحاضرة بتتلخص","");
+instinctFlash("الملخص جاي، وهينزل هنا أول ما يجهز");
 summaryWaitShow();
 return;
 }
@@ -25995,7 +26046,7 @@ writeList("quizReq-v1",requests.slice(-50));
 quizPostRequest(payload);
 qbFlow.pending=true;
 qbFlow.pendingLesson=lesson;
-instinctFlash("الطلب اتبعت، والأسئلة بتنزل هنا أول ما تجهز");
+instinctFlash("الأسئلة جاية، وهتنزل هنا أول ما تجهز");
 }
 
 function qbQuizArrived(item){
@@ -26141,7 +26192,7 @@ const requests=readList("summaryReq-v1");
 requests.push({id:id,kind:"text-summary",at:new Date().toISOString(),text:text.slice(0,180),lesson:lesson,parts:pieces.length});
 writeList("summaryReq-v1",requests.slice(-30));
 }catch(error){}
-instinctFlash("اتبعت، والملخص بينزل في مكتبة الملخصات");
+instinctFlash("الملخص جاي، وهتلاقيه في مكتبة الملخصات");
 }
 
 function selfQuiz(){
@@ -26176,7 +26227,7 @@ requests.push(payload);
 writeList("quizReq-v1",requests.slice(-50));
 }catch(error){}
 quizPostRequest(payload);
-instinctFlash("اتبعت، والكويز بينزل في الاختبارات");
+instinctFlash("الكويز جاي، وهتلاقيه في الاختبارات");
 }
 
 let helpState={view:"subjects",subject:"",scope:"lesson",waiting:""};
