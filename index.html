@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0215";
+window.__BUILD_STAMP="2026-12-15T0230";
 (function(){
 try{
 var seen="";
@@ -10378,7 +10378,16 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 </div>
 
-<button class="add-btn big-action" onclick="quizRequestRemote()">
+<div class="quiz-field">
+<label class="quiz-label">الكويز</label>
+<div style="display:flex;gap:8px;margin-top:6px">
+<button type="button" id="quizModeNew" class="add-btn" onclick="quizModeSet('new')" style="flex:1">جديد</button>
+<button type="button" id="quizModeReady" class="secondary-btn" onclick="quizModeSet('ready')" style="flex:1">جاهز</button>
+</div>
+<p class="hint-text" id="quizModeHint">جديد: بيتكتب لك على طلبك دلوقتي، ومش بيتكرر عليك سؤال.</p>
+</div>
+
+<button class="add-btn big-action" onclick="quizRequestGo()">
 اطلب كويز
 </button>
 
@@ -22823,6 +22832,7 @@ list.forEach(function(entry){
 (entry.quiz.questions||[]).forEach(function(q){
 var k=qpQKey(q);
 if(!k||seen[k])return;
+if(qzSeenHas(qzHash(q.q)))return;
 seen[k]=1;
 out.push({q:q,group:q.group||entry.lesson,lesson:entry.lesson,level:q.level||entry.level,bab:entry.bab});
 });
@@ -22924,6 +22934,150 @@ return {quiz:quiz,available:asm.available,requested:asm.requested,scope:asm.scop
 }).catch(function(){return null;});
 }
 
+/* ---- fresh vs ready quiz, and the seen-question record ---- */
+var QZ_SEEN_KEY="astot-seen-q-v1";
+var QZ_MODE_KEY="astot-quiz-mode-v1";
+var QZ_POLL=null;
+var qzMode="new";
+try{ qzMode=localStorage.getItem(QZ_MODE_KEY)||"new"; }catch(error){}
+function qzNormText(text){
+var s=String(text||"");
+s=s.replace(/[\u064B-\u0652\u0670\u0640]/g,"");
+s=s.replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627");
+s=s.replace(/\u0649/g,"\u064A");
+s=s.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g," ");
+s=s.replace(/\s+/g," ").trim().toLowerCase();
+return s;
+}
+function qzHash(text){
+var s=qzNormText(text);
+var h=5381;
+for(var i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; }
+return h.toString(36)+"-"+s.length;
+}
+function qzSeenList(){
+try{ return readList(QZ_SEEN_KEY)||[]; }catch(error){ return []; }
+}
+function qzSeenHas(hash){
+return qzSeenList().indexOf(hash)>=0;
+}
+function qzMark(list){
+if(!list||!list.length)return;
+var cur=qzSeenList();
+list.forEach(function(hash){ if(hash&&cur.indexOf(hash)<0)cur.push(hash); });
+writeList(QZ_SEEN_KEY,cur.slice(-6000));
+}
+function qzMarkQuiz(quiz){
+if(!quiz||!quiz.questions)return;
+qzMark(quiz.questions.map(function(q){return qzHash(q.q);}));
+}
+function qzFresh(quiz){
+if(!quiz||!quiz.questions||!quiz.questions.length)return false;
+var seen=qzSeenList();
+for(var i=0;i<quiz.questions.length;i++){
+if(seen.indexOf(qzHash(quiz.questions[i].q))>=0)return false;
+}
+return true;
+}
+function quizModeSet(mode){
+qzMode=(mode==="ready")?"ready":"new";
+try{ localStorage.setItem(QZ_MODE_KEY,qzMode); }catch(error){}
+quizModePaint();
+}
+function quizModePaint(){
+var nb=document.getElementById("quizModeNew");
+var rb=document.getElementById("quizModeReady");
+var hint=document.getElementById("quizModeHint");
+if(nb)nb.className=(qzMode==="new")?"add-btn":"secondary-btn";
+if(rb)rb.className=(qzMode==="ready")?"add-btn":"secondary-btn";
+if(hint)hint.textContent=(qzMode==="ready")
+?"جاهز: كويز على الدرس اللي كتبته من اللي متجهز، ومش بيتكرر عليك سؤال."
+:"جديد: بيتكتب لك على طلبك دلوقتي، ومش بيتكرر عليك سؤال.";
+}
+function qzWaitStart(count){
+quizWaitShow();
+if(quizWaitTimer){ clearInterval(quizWaitTimer); quizWaitTimer=null; }
+var title=document.querySelector("#quizWait .quiz-wait-title");
+if(title)title.textContent="\u0628\u0643\u062a\u0628\u0644\u0643 \u0627\u0644\u0643\u0648\u064a\u0632";
+var line=document.getElementById("quizWaitLine");
+var text="\u0628\u0643\u062a\u0628\u0644\u0643 \u0627\u0644\u0643\u0648\u064a\u0632";
+if(count>=40){
+var mins=Math.max(1,Math.ceil(count/25));
+text="\u0628\u0643\u062a\u0628\u0644\u0643 "+count+" \u0633\u0624\u0627\u0644 \u2014 \u062d\u0648\u0627\u0644\u064a "+mins+" \u062f\u0642\u064a\u0642\u0629";
+}
+if(line)line.textContent=text;
+}
+function qzPollStart(startedAt,subject,lesson,count){
+if(QZ_POLL)clearInterval(QZ_POLL);
+var waited=0;
+QZ_POLL=setInterval(function(){
+waited+=3;
+var list=quizzesGet();
+var fresh=null;
+for(var i=list.length-1;i>=0;i--){
+var row=list[i];
+if(!row||!row.at||row.at<startedAt)continue;
+if(!qzFresh(row))continue;
+fresh=row;
+break;
+}
+if(fresh){
+clearInterval(QZ_POLL); QZ_POLL=null;
+quizWaitHide();
+qzMarkQuiz(fresh);
+startQuiz(fresh.id);
+return;
+}
+if(waited>=90){
+clearInterval(QZ_POLL); QZ_POLL=null;
+qpServe(subject,lesson,"\u0645\u062a\u0648\u0633\u0637",count).then(function(hit){
+if(hit){
+quizWaitHide();
+qzMarkQuiz(hit.quiz);
+startQuiz(hit.quiz.id);
+}else{
+quizWaitHide();
+instinctFlash("\u0627\u0644\u0643\u0648\u064a\u0632 \u0644\u0633\u0647 \u0628\u064a\u062a\u0643\u062a\u0628 \u2014 \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629");
+}
+});
+}
+},3000);
+}
+function quizRequestReady(){
+var lessonBox=document.getElementById("quizLesson");
+var subjectBox=document.getElementById("quizSubject");
+var countBox=document.getElementById("quizCount");
+var lesson=String((lessonBox&&lessonBox.value)||"").trim();
+var subject=String((subjectBox&&subjectBox.value)||"").trim();
+var count=parseInt((countBox&&countBox.value)||"10",10);
+if(!lesson){ instinctFlash("\u0627\u0643\u062a\u0628 \u0627\u0633\u0645 \u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0623\u0648\u0644"); return; }
+qpServe(subject,lesson,"\u0645\u062a\u0648\u0633\u0637",count).then(function(hit){
+if(!hit){
+instinctFlash("\u0645\u0641\u064a\u0634 \u0643\u0648\u064a\u0632 \u062c\u0627\u0647\u0632 \u0644\u0644\u0645\u0627\u062f\u0629 \u062f\u064a \u0644\u0633\u0647 \u2014 \u0627\u062e\u062a\u0627\u0631 \u00ab\u062c\u062f\u064a\u062f\u00bb");
+return;
+}
+qzMarkQuiz(hit.quiz);
+startQuiz(hit.quiz.id);
+var note="";
+var kind=hit.scope?hit.scope.kind:"";
+if(kind==="bab"){
+note="\u0627\u0644\u0643\u0648\u064a\u0632 \u0639\u0644\u0649 \u0628\u0627\u0628 "+hit.scope.name+" \u0644\u0623\u0646 \u0645\u0641\u064a\u0634 \u062f\u0631\u0633 \u0628\u0627\u0644\u0627\u0633\u0645 \u062f\u0647";
+}else if(kind==="subject"){
+note="\u0627\u0644\u0643\u0648\u064a\u0632 \u0639\u0644\u0649 "+hit.scope.name+" \u0643\u0644\u0647 \u0644\u0623\u0646 \u0645\u0641\u064a\u0634 \u062f\u0631\u0633 \u0628\u0627\u0644\u0627\u0633\u0645 \u062f\u0647";
+}
+if(hit.available<hit.requested){
+var short="\u0627\u0644\u0643\u0648\u064a\u0632 \u0641\u064a\u0647 "+hit.quiz.questions.length+" \u0633\u0624\u0627\u0644 \u0645\u0646 \u0623\u0635\u0644 "+hit.requested;
+note=note?note+" \u2014 "+short:short;
+}
+if(note)instinctFlash(note);
+});
+}
+function quizRequestGo(){
+quizModePaint();
+if(qzMode==="ready")return quizRequestReady();
+return quizRequestRemote();
+}
+
 function quizRequestRemote(){
 
 
@@ -23000,6 +23154,8 @@ count:count,
 type:quizType,
 scope:scope,
 level:"medium-hard",
+seenIds:quizzesGet().reduce(function(acc,row){return acc.concat((row.questions||[]).map(function(q){return row.id+"#"+(q.no||q.id);}));},[]).slice(-800),
+seenHashes:qzSeenList().slice(-800),
 at:new Date().toISOString()
 };
 
@@ -23019,32 +23175,11 @@ requests.push(payload);
 
 writeList("quizReq-v1",requests.slice(-50));
 
-qpServe(subjectName,lesson,"متوسط",count).then(function(hit){
-if(hit){
-quizWaitHide();
-startQuiz(hit.quiz.id);
-var note="";
-var kind=hit.scope?hit.scope.kind:"";
-if(kind==="bab"){
-note="الكويز على باب "+hit.scope.name+" لأن مفيش درس بالاسم ده";
-}else if(kind==="subject"){
-note="الكويز على "+hit.scope.name+" كله لأن مفيش درس بالاسم ده";
-}
-if(hit.available<hit.requested){
-var short="الكويز فيه "+hit.quiz.questions.length+" سؤال من أصل "+hit.requested;
-note=note?note+" — "+short:short;
-if(kind==="lesson"){
-try{
-quizPostRequest({id:"req-"+Date.now(),kind:"quiz-request",lesson:hit.scope.name,subject:subjectName,count:Math.max(10,hit.requested-hit.available),type:"mcq",scope:"lesson",level:"medium-hard",at:new Date().toISOString()});
-}catch(error){}
-}
-}
-if(note)instinctFlash(note);
-return;
-}
-quizWaitShow();
-quizPostRequest(payload);
-});
+const startedAt=Date.now();
+const posted=quizPostRequest(payload);
+if(posted&&posted.catch)posted.catch(function(){});
+qzWaitStart(count);
+qzPollStart(startedAt,subjectName,lesson,count);
 
 }
 
