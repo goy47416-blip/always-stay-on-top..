@@ -5014,6 +5014,102 @@ body.has-bg #bottomBar{
 box-shadow:0 -10px 26px rgba(0,0,0,.6);
 }
 
+.mock-paper-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:10px;
+}
+
+.mock-sec{
+margin-top:16px;
+border-top:1px solid rgba(255,255,255,.1);
+padding-top:12px;
+}
+
+.mock-sec-name{
+font-size:14px;
+font-weight:900;
+color:#e9b949;
+margin-bottom:8px;
+}
+
+.mock-passage{
+background:#0d1a16;
+border:1px solid rgba(255,255,255,.09);
+border-radius:14px;
+padding:12px;
+font-size:13.5px;
+line-height:2;
+color:#dbe7e1;
+margin-bottom:10px;
+}
+
+.mock-q{
+margin-top:12px;
+}
+
+.mock-q-head{
+display:flex;
+align-items:flex-start;
+gap:8px;
+}
+
+.mock-q-num{
+flex:0 0 auto;
+width:22px;
+height:22px;
+border-radius:7px;
+background:#2dd4bf;
+color:#041a18;
+font-size:12px;
+font-weight:900;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.mock-q-text{
+font-size:14px;
+line-height:1.9;
+font-weight:700;
+color:#f2f7f4;
+}
+
+.mock-opts{
+display:flex;
+flex-direction:column;
+gap:8px;
+margin-top:8px;
+}
+
+.mock-opt-letter{
+flex:0 0 auto;
+width:20px;
+height:20px;
+border-radius:6px;
+background:rgba(45,212,191,.18);
+color:#9ff5e8;
+font-size:11.5px;
+font-weight:900;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.mock-opt-text{
+font-size:13.5px;
+line-height:1.7;
+text-align:right;
+flex:1 1 auto;
+}
+
+.mock-opt.on{
+border-color:#2dd4bf;
+background:rgba(45,212,191,.16);
+}
+
 .help-two{
 display:grid;
 grid-template-columns:1fr 1fr;
@@ -21789,6 +21885,10 @@ let asksumSubject="";
 
 let asksumLesson="";
 
+const CURRICULUM_LESSONS={
+"لغة عربية":["إرادة التغيير","أبو الريحان البيروني","القدس مدينة عربية إسلامية","العلم في الإسلام","قيم إنسانية","مدرسة الإحياء والبعث","غربة وحنين","الاتجاه الوجداني","المساء","مدرسة الديوان","في رثاء مي","مدرسة أبولو","أهواك يا وطني","مدرسة المهجر","من أنت يا نفسي","الواقعية والشعر الجديد","النسور","المقال","التكافل الاجتماعي في الإسلام","الرواية","القصة القصيرة","الكنيسة نورت","المسرحية","التجربة الشعرية","الوحدة الفنية","النطق والإملاء","الأبنية","النواسخ","في إعراب الاسم","في إعراب الفعل","الأدوات","الممنوع من الصرف","الأيام"]
+};
+
 function asksumLessons(subject){
 const out=[];
 const push=function(name){
@@ -21797,6 +21897,9 @@ if(clean&&out.indexOf(clean)<0)
 out.push(clean);
 };
 treeBranchesOf(subject).forEach(push);
+try{
+(CURRICULUM_LESSONS[String(subject||"")]||[]).forEach(push);
+}catch(error){}
 try{
 if(typeof subjects!=="undefined"&&Array.isArray(subjects)){
 subjects.forEach(function(row){
@@ -23749,9 +23852,8 @@ let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-ti
 '<label class="quiz-label" for="challengeSubject">المادة (لأسئلة المنهج)</label>'+
 '<select id="challengeSubject" onchange="challengeSubjectSet(this.value)">'+subjectOptions+'</select>';
 if(!bookPool.length&&mix!=="general")
-html+='<p class="hint-text">مفيش أسئلة منهج محفوظة لمادة '+escText(subject)+' لسه. اطلب كويز على المادة دي الأول، أو العب «عامة بس» دلوقتي.</p>';
-if(questions.length)
-html+='<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="challengeBegin()">ابدأ التحدي ('+questions.length+' سؤال)</button></div>';
+html+='<p class="hint-text">مفيش أسئلة منهج محفوظة لمادة '+escText(subject)+' لسه، فالتحدي هيبقى أسئلة عامة. اطلب تدريب على المادة عشان أسئلة المنهج تدخل.</p>';
+html+='<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="challengeBegin()">ابدأ التحدي</button></div>';
 html+='</div>';
 host.innerHTML=html;
 challengeRun=null;
@@ -23766,8 +23868,10 @@ if(mix==="general")
 questions=generalPick(10,"g");
 else if(mix==="book")
 questions=bookPool.slice(0,10);
-else
-questions=generalPick(5,"m").concat(bookPool.slice(0,5));
+else{
+const book=bookPool.slice(0,5);
+questions=generalPick(10-book.length,"m").concat(book);
+}
 if(!questions.length){
 instinctFlash("مفيش أسئلة كفاية للتحدي");
 return;
@@ -23870,8 +23974,88 @@ challengeRun=null;
 
 /* ---------- امتحان محاكاة ---------- */
 
+/* =====================================================
+   امتحان محاكاة — أوراق جاهزة محفوظة في المنصة
+===================================================== */
+
+const MOCK_PAPERS={
+"لغة عربية":{
+subject:"لغة عربية",
+scopes:{
+"unit1":{
+label:"الوحدة الأولى",
+title:"اللغة العربية — الوحدة الأولى",
+note:"منهج الوحدة الأولى: مدرسة الإحياء والبعث وجيل التطوير، غربة وحنين، إرادة التغيير، التجربة الشعرية، النطق والإملاء، والأيام (الفصول ١–٤).",
+sections:[
+{
+name:"أولاً: القراءة",
+passage:"الإرادة عند صاحب هذا الرأي ليست كلمة تقال في المناسبات، بل هي عين الفعل، والفعل عين التغيير؛ فلا تغيير بغير إرادة، ولا إرادة بغير عمل. غير أن الذين يقفون عند التفصيلات الجزئية يظنون أنهم يغيرون، والحق أن التغيير الذي ينفع الناس هو تغيير القيم والمعايير التي تحكم سلوكهم، فإذا تغيرت هذه القيم تغيرت التفصيلات من تلقاء نفسها. ومن هنا كان أول ما يجب على من يريد الإصلاح أن يسأل نفسه: أي القيم أعيش بها؟ لا أن يسأل: أي الأعمال أبدأ بها؟",
+items:[
+{type:"mcq",q:"الفكرة الأساسية التي يدور حولها النص هي:",options:["بيان أن الإرادة وحدها تكفي للتغيير","أن التغيير الحقيقي يبدأ بتغيير القيم والمعايير","أن التفصيلات الجزئية أهم من القيم","أن الإصلاح مسئولية الحكام وحدهم"],ci:1,why:"النص يقرر أن المطلوب تغييره هو القيم والمعايير لا التفصيلات الجزئية."},
+{type:"mcq",q:"معنى قوله «الإرادة عين الفعل» أن الإرادة:",options:["اسم للفعل لا أثر له","هي الفعل نفسه لا شيء منفصل عنه","سبب بعيد عن الفعل","أضعف من الفعل"],ci:1,why:"«عين الشيء» أي نفسه، فالإرادة هي الفعل لا كلاما مجردا."},
+{type:"mcq",q:"«الذين يقفون عند التفصيلات الجزئية يظنون أنهم يغيرون» — الأسلوب في هذه الجملة يفيد:",options:["التقرير المجرد","التوبيخ والتعريض بمن يظن ذلك","التمني","الاستفهام الإنكاري"],ci:1,why:"«يظنون» تفيد أن ظنهم خلاف الحقيقة، وفيها تعريض بهم."},
+{type:"mcq",q:"العلاقة بين «تغيير القيم» و«تغيير التفصيلات» في النص علاقة:",options:["تضاد","سبب ونتيجة","تفصيل بعد إجمال فقط","تشابه تام"],ci:1,why:"النص يجعل تغيير القيم سببا يتبعه تغيير التفصيلات من تلقاء نفسه."},
+{type:"essay",q:"استخرج من النص ما يدل على أن الإصلاح يبدأ بسؤال الإنسان نفسه عن قيمه، واذكر رأيك في هذه الفكرة في سطرين.",guide:"الإجابة المتوقعة: «أول ما يجب على من يريد الإصلاح أن يسأل نفسه: أي القيم أعيش بها؟» مع رأي واضح ومعلل."}
+]
+},
+{
+name:"ثانياً: النصوص",
+passage:"نص متحرر على مدرسة الإحياء والبعث:\n\nوَقَفَ الزَّمانُ بِبابِنا فَتَحَدَّثا … وَجَرى بِنَفسي في الفَضاءِ وَأَنفَتا\nوَبَنى لَنا مَجدًا عَلى أَطلالِهِ … نَبكي، وَيَضحَكُ في الدُّجى مَن أَسرفا\nيا مِصرُ، إِنّي في الغُربةِ … أَرنو إِلى نَخلٍ يُلوِّحُ بِالسَّلامِ\nفَإِذا تَنَفَّسَ في الصَّباحِ حَنَنتُ … وَإِذا تَذَكَّرتُ الأُلى سافَروا", 
+items:[
+{type:"mcq",q:"الغرض الشعري الغالب على النص السابق:",options:["المدح","الحنين إلى الوطن","الرثاء","الوصف المجرد"],ci:1,why:"الحديث عن مصر والغربة والنخل والصباح كله حنين إلى الوطن."},
+{type:"mcq",q:"«نَبكي، وَيَضحَكُ في الدُّجى مَن أَسرفا» — في هذا التعبير:",options:["مقابلة بين البكاء والضحك","استعارة صريحة عن الحرب","كناية عن الفرح","مجاز مرسل عن الليل"],ci:0,why:"مقابلة بين البكاء والضحك، وفيها موازنة بين حالين."},
+{type:"mcq",q:"«النخل يلوح بالسلام» صورة:",options:["حسية توحي بأن الوطن يستقبل الشاعر","عقلية خالية من الخيال","تفيد التشخيص المجرد فقط","لا قيمة فنية لها"],ci:0,why:"تشخيص النخل وإعطاؤه التلويح بالسلام صورة حسية توحي بالاستقبال."},
+{type:"mcq",q:"مما يلتزم به شعراء الإحياء والبعث في النص السابق:",options:["وحدة التفعيلة والسطر الشعري","الوزن والقافية ومعارضة القدماء","إهمال الموسيقى الظاهرة","رفض كل صورة بيانية"],ci:1,why:"الإحيائيون يلتزمون الوزن والقافية على نهج القدماء مع معالجة قضايا العصر."},
+{type:"mcq",q:"«غربة وحنين» لأحمد شوقي نص يعارض به الشاعر:",options:["سينية البحتري","لامية العرب","ميمية المتنبي","نونية ابن زيدون"],ci:0,why:"نظم شوقي سينيته في منفاه بالأندلس معارضا سينية البحتري."},
+{type:"mcq",q:"مناسبة نظم «غربة وحنين» أن شوقي كان:",options:["في رحلة حج","منفيا إلى الأندلس","في مصر بين أهله","يعود من الشام"],ci:1,why:"نُفي شوقي إلى الأندلس فتذكر صباه بمصر."},
+{type:"mcq",q:"الفكرة التي يقررها شوقي في «غربة وحنين» أن حب الوطن:",options:["يضعف مع طول الغربة","لا يشغله عنه خلود ولا نعيم","مقصور على الصبا","يتحقق بالمال"],ci:1,why:"النص يعلن أن حب الوطن لا يشغله عنه خلود ولا نعيم."},
+{type:"essay",q:"اشرح البيتين الأولين من النص المتحرر مبينا ما فيهما من صورة ومحسن بديعي.",guide:"الإجابة المتوقعة: شرح المعنى مع بيان الصورة (الزمان يتحدث، المجد المبني على الأطلال) والمحسن (المقابلة بين البكاء والضحك)."}
+]
+},
+{
+name:"ثالثاً: الأدب",
+items:[
+{type:"mcq",q:"رائد مدرسة الإحياء والبعث هو:",options:["أحمد شوقي","محمود سامي البارودي","خليل مطران","عبد الرحمن شكري"],ci:1,why:"البارودي رائد الإحياء، وجاء تلاميذه فأكملوا طريقه."},
+{type:"mcq",q:"بلغ التطوير في مدرسة الإحياء غايته على يد:",options:["حافظ إبراهيم","أحمد شوقي","إسماعيل صبري","مصطفى صادق الرافعي"],ci:1,why:"شوقي هو الذي بلغ به التطوير غايته."},
+{type:"mcq",q:"من خصائص مدرسة الإحياء والبعث:",options:["تحطيم الوزن والقافية","الجمع بين شكل القدماء ومضمون العصر","الدعوة إلى الشعر المنثور","إهمال قضايا المجتمع"],ci:1,why:"جمعوا بين شكل القدماء ومضمون عصرهم."},
+{type:"mcq",q:"«جيل التطوير» في مدرسة الإحياء يعني:",options:["الذين هدموا القديم كله","تلاميذ البارودي الذين أكملوا ما بدأ وعالجوا قضايا عصرهم","شعراء المهجر","شعراء الواقعية"],ci:1,why:"تلاميذ البارودي أكملوا ما بدأه وعالجوا قضايا عصرهم حتى بلغ التطوير غايته."}
+]
+},
+{
+name:"رابعاً: البلاغة",
+items:[
+{type:"mcq",q:"عناصر التجربة الشعرية ثلاثة، هي:",options:["الوزن والقافية والبحر","الوجدان والفكر والصورة التعبيرية","المدح والرثاء والغزل","الخيال والوزن واللغة"],ci:1,why:"التجربة الشعرية تقوم على الوجدان والفكر والصورة التعبيرية."},
+{type:"mcq",q:"«الصدق الفني» في التجربة الشعرية يعني:",options:["مطابقة الكلام للواقع الخارجي فقط","أن يكون الشاعر صادق الإحساس بما قال","أن يكون الوزن صحيحا","أن تكون القافية موحدة"],ci:1,why:"الصدق الفني صدق الإحساس، لا مجرد مطابقة الواقع."},
+{type:"mcq",q:"«الوحدة الفنية» في القصيدة تعني:",options:["وحدة الوزن والقافية فقط","أن تكون القصيدة واحدة الموضوع والشعور تتسلسل فيها الخواطر والصور","تكرار الصور نفسها","قصر القصيدة"],ci:1,why:"الوحدة الفنية وحدة الموضوع والشعور وتسلسل الخواطر والصور."},
+{type:"mcq",q:"«الموسيقى الخفية» في القصيدة تتحقق بـ:",options:["القافية وحدها","تناسب الألفاظ ووقعها في النفس","البحر الشعري فقط","طول الأبيات"],ci:1,why:"الموسيقى الخفية تقوم على تناسب الألفاظ وحسن وقعها، أما الظاهرة فالوزن والقافية."}
+]
+},
+{
+name:"خامساً: النحو",
+items:[
+{type:"mcq",q:"همزة الوصل في:",options:["أَكرم","استخرج","إحسان","أُمّ"],ci:1,why:"«استخرج» همزة وصل تسقط في النطق عند اتصالها بما قبلها، وما عداها همزة قطع."},
+{type:"mcq",q:"كُتبت الهمزة في «مسئول» على نبرة لأن:",options:["الكسرة أقوى الحركتين","الضمة أقوى","الفتحة أقوى","السكون أقوى"],ci:0,why:"الهمزة المتوسطة تُكتب على ما يناسب أقوى الحركتين، والكسرة أقواهن."},
+{type:"mcq",q:"«رأى» كُتبت الهمزة المتطرفة على الألف لأن:",options:["ما قبلها ساكن","ما قبلها مفتوح","ما قبلها مضموم","ما قبلها مكسور"],ci:1,why:"الهمزة المتطرفة تُكتب على حرف يناسب حركة ما قبلها، والفتحة تناسبها الألف."},
+{type:"mcq",q:"التاء في «فاطمة»:",options:["تاء مفتوحة","تاء مربوطة","تاء زائدة في الفعل","تاء ساكنة في الاسم"],ci:1,why:"«فاطمة» اسم ينتهي بتاء مربوطة تُكتب في آخر الكلمة."},
+{type:"mcq",q:"«ابن» و«امرأة» و«اثنان» همزاتها:",options:["قطع","وصل","متوسطة","متطرفة"],ci:1,why:"هذه الكلمات من مواضع همزة الوصل المحصورة."},
+{type:"mcq",q:"أُبدلت التاء المربوطة تاء مفتوحة في:",options:["مدرسة","معلمة","بيت","حديقة"],ci:2,why:"«بيت» تنتهي بتاء مفتوحة أصلية، لا مربوطة."}
+]
+},
+{
+name:"سادساً: التعبير",
+items:[
+{type:"essay",q:"اختر موضوعا واحدا واكتب فيه: (أ) «الإرادة تصنع ما لا تصنعه الظروف» — اكتب في حدود عشرة أسطر، مستشهدا بما درسته في موضوع إرادة التغيير.\n(ب) اكتب رسالة وظيفية لصديقك تدعوه فيها إلى تنظيم وقته قبل الامتحان، في حدود عشرة أسطر.",guide:"التصحيح عندك: يقاس الموضوع بوضوح الفكرة، وتسلسل الأفكار، وسلامة اللغة، وحسن الاستشهاد، والتزام عدد الأسطر."}
+]
+}
+]
+}
+}
+}
+};
+
 let mockState=null;
 let mockTimer=null;
+let mockAnswers={};
 
 function mockHost(){
 const page=document.getElementById("mockBody");
@@ -23881,125 +24065,176 @@ let box=document.getElementById("mockCard");
 if(!box){
 box=document.createElement("div");
 box.id="mockCard";
-box.className="mini-card";
-page.appendChild(box);
 }
+box.className="mini-card";
+if(box.parentNode!==page)
+page.appendChild(box);
 return box;
+}
+
+function mockSubjects(){
+return Object.keys(MOCK_PAPERS);
+}
+
+function mockScopeLabels(){
+return [["unit1","الوحدة الأولى"],["unit2","الوحدة الثانية"],["unit3","الوحدة الثالثة"],["all","المنهج كله"]];
+}
+
+function mockPaper(subject,scope){
+const pack=MOCK_PAPERS[subject];
+if(!pack)
+return null;
+return pack.scopes[scope]||null;
+}
+
+function mockMinutesLabel(minutes){
+return String(minutes)+" دقيقة";
 }
 
 function mockRenderHome(){
 const box=mockHost();
 if(!box)
 return;
-const subjectsList=sumSubjects();
-box.innerHTML='<div class="mini-head"><div><div class="mini-title">⏱️ امتحان محاكاة</div>'+
-'<div class="mini-sub">وقت محدود، من غير رجوع لسؤال فات، وبيسلّم لوحده.</div></div></div>'+
-'<div class="mock-select"><select id="mockSubject">'+subjectsList.map(function(name){
-return '<option value="'+escText(name)+'">'+escText(name)+'</option>';
+const subjects=mockSubjects();
+const current=(mockState&&mockState.subject)||subjects[0]||"";
+let html='<div class="mini-head"><div><div class="mini-title">⏱️ امتحان محاكاة</div>'+
+'<div class="mini-sub">ورقة امتحان جاهزة بنفس شكل الامتحان، بتفتح على طول. الوقت بيمشي ولو قفلت الصفحة.</div></div></div>'+
+'<label class="quiz-label" for="mockSubject">المادة</label>'+
+'<select id="mockSubject" onchange="mockRenderHome()">'+subjects.map(function(name){
+return '<option value="'+escText(name)+'"'+(name===current?" selected":"")+'>'+escText(name)+'</option>';
 }).join("")+'</select>'+
-'<select id="mockMinutes"><option value="10">١٠ دقايق</option><option value="20" selected>٢٠ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="45">٤٥ دقيقة</option></select></div>'+
-'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="mockStart()">ابدأ المحاكاة</button></div>';
-}
-
-function mockPool(subject){
-const pool=[];
-try{
-quizzesGet().forEach(function(quiz){
-if(subject&&String(quiz.subject||"")!==String(subject))
-return;
-(quiz.questions||[]).forEach(function(question){
-if(question&&question.q)
-pool.push({q:String(question.q),a:String(question.a||""),options:Array.isArray(question.options)?question.options:null,ci:(typeof question.ci==="number")?question.ci:null});
-});
-});
-}catch(error){}
-if(!pool.length){
-try{
-qbGet().forEach(function(row){
-if(!row||!row.text)
-return;
-if(subject&&String(row.subject||"")&&String(row.subject)!==String(subject))
-return;
-pool.push({q:String(row.text),a:String(row.answer||""),options:null,ci:null});
-});
-}catch(error){}
-}
-return pool.slice(0,20);
+'<label class="quiz-label" for="mockScope" style="margin-top:10px">النطاق</label>'+
+'<select id="mockScope">'+mockScopeLabels().map(function(pair){
+const ready=!!mockPaper(current,pair[0]);
+return '<option value="'+pair[0]+'"'+(ready?"":" disabled")+'>'+escText(pair[1])+(ready?"":" — قيد التجهيز")+'</option>';
+}).join("")+'</select>'+
+'<label class="quiz-label" for="mockMinutes" style="margin-top:10px">وقت الامتحان</label>'+
+'<select id="mockMinutes">'+[20,30,45,60,90,120].map(function(minutes){
+return '<option value="'+minutes+'"'+(minutes===60?" selected":"")+'>'+mockMinutesLabel(minutes)+'</option>';
+}).join("")+'</select>';
+const first=mockPaper(current,"unit1");
+if(first&&first.note)
+html+='<p class="hint-text" style="margin-top:10px">'+escText(first.note)+'</p>';
+html+='<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="mockStart()">ابدأ الامتحان</button></div>';
+box.innerHTML=html;
 }
 
 function mockStart(){
 const subjectBox=document.getElementById("mockSubject");
+const scopeBox=document.getElementById("mockScope");
 const minutesBox=document.getElementById("mockMinutes");
-const subject=subjectBox?subjectBox.value:"";
-const minutes=minutesBox?Number(minutesBox.value)||20:20;
-const questions=mockPool(subject);
-if(!questions.length){
-instinctFlash("مفيش أسئلة للمادة دي لسه");
+const subject=subjectBox?subjectBox.value:mockSubjects()[0];
+const scope=scopeBox?scopeBox.value:"unit1";
+const minutes=minutesBox?Number(minutesBox.value)||60:60;
+const paper=mockPaper(subject,scope);
+if(!paper){
+instinctFlash("الورقة دي لسه قيد التجهيز");
 return;
 }
-mockState={subject:subject,minutes:minutes,questions:questions,index:0,answers:{},endsAt:Date.now()+minutes*60000};
-const box=mockHost();
-if(!box)
-return;
-mockRender();
-if(mockTimer)
+mockAnswers={};
+mockState={subject:subject,scope:scope,paper:paper,minutes:minutes,endsAt:Date.now()+minutes*60000,submitted:false};
+if(mockTimer){
 clearInterval(mockTimer);
+mockTimer=null;
+}
+mockExamRender();
 mockTimer=setInterval(function(){
-if(!mockState)
-return;
-const left=mockState.endsAt-Date.now();
-const clock=document.getElementById("mockClock");
-if(clock)clock.textContent=recFmt(Math.max(0,left));
-if(left<=0)
-mockFinish(true);
+try{
+mockExamClock();
+}catch(error){}
 },1000);
 }
 
-function mockRender(){
+function mockExamClock(){
+const clock=document.getElementById("mockClock");
+if(!clock||!mockState)
+return;
+const left=Math.max(0,mockState.endsAt-Date.now());
+clock.textContent=recFmt(left);
+if(left<=0){
+clearInterval(mockTimer);
+mockTimer=null;
+mockSubmit(true);
+}
+}
+
+function mockItemCount(paper){
+let count=0;
+paper.sections.forEach(function(section){
+count+=(section.items||[]).length;
+});
+return count;
+}
+
+function mockExamRender(){
 const box=mockHost();
 if(!box||!mockState)
 return;
-const question=mockState.questions[mockState.index];
-const total=mockState.questions.length;
-let options="";
-if(question.options&&question.options.length){
-options=question.options.map(function(option,index){
-const picked=mockState.answers[mockState.index]===index;
-return '<button class="mock-opt'+(picked?" on":"")+'" onclick="mockPick('+index+')">'+escText(option)+'</button>';
-}).join("");
+const paper=mockState.paper;
+let number=0;
+let html='<div class="mock-paper-head"><div><div class="mini-title">'+escText(paper.title)+'</div>'+
+'<div class="mini-sub">'+escText(mockState.subject)+' · '+mockItemCount(paper)+' سؤال · مفيش رجوع بعد التسليم</div></div>'+
+'<div class="mock-clock" id="mockClock">'+recFmt(Math.max(0,mockState.endsAt-Date.now()))+'</div></div>';
+paper.sections.forEach(function(section,si){
+html+='<div class="mock-sec"><div class="mock-sec-name">'+escText(section.name)+'</div>';
+if(section.passage)
+html+='<div class="mock-passage">'+escText(section.passage).replace(/\n/g,"<br>")+'</div>';
+(section.items||[]).forEach(function(item,ii){
+number++;
+const key=si+"-"+ii;
+html+='<div class="mock-q"><div class="mock-q-head"><span class="mock-q-num">'+number+'</span>'+
+'<div class="mock-q-text">'+escText(item.q).replace(/\n/g,"<br>")+'</div></div>';
+if(item.type==="mcq"){
+html+='<div class="mock-opts">'+(item.options||[]).map(function(option,oi){
+const picked=mockAnswers[key]===oi;
+return '<button class="mock-opt'+(picked?" on":"")+'" id="mo'+key+'-'+oi+'" onclick="mockPick(\''+key+'\','+oi+')">'+
+'<span class="mock-opt-letter">'+(QR_LETTERS[oi]||String(oi+1))+'</span>'+
+'<span class="mock-opt-text">'+escText(option)+'</span></button>';
+}).join("")+'</div>';
 }else{
-options='<button class="mock-opt'+(mockState.answers[mockState.index]!==undefined?" on":"")+'" onclick="mockPick(1)">حليتها في دماغي</button>';
+html+='<textarea class="qr-text" rows="4" id="mt'+key+'" placeholder="اكتب إجابتك هنا" oninput="mockText(\''+key+'\',this.value)">'+escText(mockAnswers[key]||"")+'</textarea>';
 }
-box.innerHTML='<div class="mini-head"><div><div class="mini-title">⏱️ '+escText(mockState.subject||"محاكاة")+'</div>'+
-'<div class="mini-sub">سؤال '+(mockState.index+1)+' من '+total+' — مفيش رجوع.</div></div>'+
-'<div class="mock-clock" id="mockClock">'+recFmt(Math.max(0,mockState.endsAt-Date.now()))+'</div></div>'+
-'<div class="mock-q">'+escText(question.q)+'</div>'+options+
-'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="mockNext()">'+(mockState.index+1>=total?"سلّم":"التالي")+'</button></div>';
-}
-
-function mockPick(index){
-if(!mockState)
-return;
-mockState.answers[mockState.index]=index;
-mockRender();
+html+='</div>';
+});
+html+='</div>';
+});
+html+='<div class="plan-row" style="margin-top:14px"><button class="plan-btn" onclick="mockSubmit(false)">سلّم الامتحان</button>'+
+'<button class="plan-btn ghost" onclick="mockCancel()">إلغاء</button></div>';
+box.innerHTML=html;
 }
 
-function mockNext(){
-if(!mockState)
+function mockPick(key,index){
+if(!mockState||mockState.submitted)
 return;
-if(mockState.answers[mockState.index]===undefined){
-instinctFlash("اختار إجابة الأول");
-return;
+mockAnswers[key]=index;
+const question=document.getElementById("mo"+key+"-"+index);
+const wrap=question?question.parentNode:null;
+if(wrap){
+Array.prototype.forEach.call(wrap.querySelectorAll(".mock-opt"),function(btn){
+btn.classList.remove("on");
+});
 }
-if(mockState.index+1>=mockState.questions.length){
-mockFinish(false);
-return;
-}
-mockState.index++;
-mockRender();
+if(question)
+question.classList.add("on");
 }
 
-function mockFinish(auto){
+function mockText(key,value){
+if(!mockState||mockState.submitted)
+return;
+mockAnswers[key]=String(value||"");
+}
+
+function mockCancel(){
+if(mockTimer){
+clearInterval(mockTimer);
+mockTimer=null;
+}
+mockState=null;
+mockAnswers={};
+mockRenderHome();
+}
+
+function mockSubmit(auto){
 if(!mockState)
 return;
 if(mockTimer){
@@ -24007,32 +24242,57 @@ clearInterval(mockTimer);
 mockTimer=null;
 }
 const state=mockState;
-mockState=null;
-let score=0;
-state.questions.forEach(function(question,index){
-const picked=state.answers[index];
-if(question.ci!==null&&question.ci!==undefined&&picked===question.ci)
-score++;
+state.submitted=true;
+const paper=state.paper;
+let mcqTotal=0;
+let mcqRight=0;
+let essayCount=0;
+let answered=0;
+const review=[];
+paper.sections.forEach(function(section,si){
+(section.items||[]).forEach(function(item,ii){
+const key=si+"-"+ii;
+const mine=mockAnswers[key];
+if(item.type==="mcq"){
+mcqTotal++;
+if(mine!==undefined&&mine!==null&&mine!=="")
+answered++;
+const right=(typeof item.ci==="number"&&mine===item.ci);
+if(right)
+mcqRight++;
+review.push({number:review.length+1,type:"mcq",q:item.q,mine:(mine===undefined||mine===null)?"مختارتش":String((item.options||[])[mine]||""),right:right,correct:String((item.options||[])[item.ci]||item.a||""),why:item.why||""});
+}else{
+essayCount++;
+if(String(mine||"").trim())
+answered++;
+review.push({number:review.length+1,type:"essay",q:item.q,mine:String(mine||""),guide:item.guide||""});
+}
 });
-const answered=Object.keys(state.answers).length;
+});
 try{
 const list=readList("mock-v1");
-list.push({at:Date.now(),subject:state.subject,minutes:state.minutes,score:score,total:state.questions.length,answered:answered});
+list.push({at:Date.now(),subject:state.subject,scope:state.scope,minutes:state.minutes,mcqRight:mcqRight,mcqTotal:mcqTotal,essay:essayCount,answered:answered});
 writeList("mock-v1",list.slice(-20));
 }catch(error){}
+mockState=null;
 const box=mockHost();
 if(box){
-box.innerHTML='<div class="mini-head"><div><div class="mini-title">⏱️ نتيجة المحاكاة</div>'+
+box.innerHTML='<div class="mini-head"><div><div class="mini-title">⏱️ تسليم الامتحان</div>'+
 '<div class="mini-sub">'+(auto?"الوقت خلص والتسليم حصل لوحده.":"سلّمت بإيدك.")+'</div></div></div>'+
-'<div class="mock-result-line">'+score+' من '+state.questions.length+' · جاوبت '+answered+' سؤال</div>'+
-state.questions.map(function(question,index){
-const picked=state.answers[index];
-const right=(question.ci!==null&&question.ci!==undefined)?(picked===question.ci):null;
-return '<div class="mock-answer'+(right===false?" bad":"")+'">'+(index+1)+'. '+escText(question.q)+
-' — '+(right===null?"مفيش تصحيح محفوظ":(right?"صح ✓":"غلط ✗"))+
-(question.a?'<br>'+escText(question.a):"")+'</div>';
+'<div class="mock-result-line">الاختيارات: '+mcqRight+' صح من '+mcqTotal+' · المقالي: '+essayCount+' سؤال بيتصححوا عندك</div>'+
+'<p class="hint-text">تحت كل سؤال: إجابتك، والصواب، والسبب في الاختيارات. والمقالي مكتوب جنبه المطلوب منه.</p>'+
+review.map(function(row){
+if(row.type==="mcq"){
+return '<div class="mock-answer'+(row.right?"":" bad")+'"><b>'+row.number+'.</b> '+escText(row.q)+
+'<br>إجابتك: '+escText(row.mine)+' '+(row.right?"✓":"✗")+
+'<br>الصواب: '+escText(row.correct)+
+(row.why?'<br>السبب: '+escText(row.why):"")+'</div>';
+}
+return '<div class="mock-answer"><b>'+row.number+'.</b> '+escText(row.q).replace(/\n/g,"<br>")+
+'<br>إجابتك: '+(row.mine?escText(row.mine):"مكتبتش")+
+(row.guide?'<br>المطلوب: '+escText(row.guide):"")+'</div>';
 }).join("")+
-'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="mockRenderHome()">محاكاة تانية</button></div>';
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="mockRenderHome()">امتحان تاني</button></div>';
 }
 if(typeof cheer==="function")
 cheer();
@@ -24235,7 +24495,20 @@ return '<button class="sum-chip'+(track.sub===name?" on":"")+'" data-s="'+name+'
 }
 
 function trackBranch(branch){
-trackSet(branch==="أدبي"?"أدبي":"علمي علوم");
+const current=trackGet().sub;
+if(branch==="أدبي"){
+if(current==="أدبي"){
+trackRender();
+return;
+}
+trackSet("أدبي");
+return;
+}
+if(current==="علمي علوم"||current==="علمي رياضة"){
+trackRender();
+return;
+}
+trackSet("علمي علوم");
 }
 
 function startPitchRun(){
@@ -24368,13 +24641,32 @@ return '<div class="mini-card"><div class="mini-head"><div><div class="mini-titl
 }).join("");
 }
 
-function helpLessonChips(subject,handler){
+function helpLessonChips(subject){
 const lessons=asksumLessons(subject);
 if(!lessons.length)
 return '<p class="hint-text">لسه مفيش دروس متسجلة للمادة دي. اكتب اسم الدرس تحت.</p>';
 return '<div class="sum-chip-row">'+lessons.map(function(name){
-return '<button class="sum-chip" onclick="'+handler+'(\''+escText(name)+'\')">'+escText(name)+'</button>';
+return '<button class="sum-chip'+(helpState.lesson===name?" on":"")+'" onclick="helpSelectLesson(\''+escText(name)+'\')">'+escText(name)+'</button>';
 }).join("")+'</div>';
+}
+
+function helpSelectLesson(name){
+helpState.lesson=String(name||"");
+showHelp();
+}
+
+function helpRunStart(){
+const field=document.getElementById("helpLessonText");
+const typed=field?String(field.value||"").trim():"";
+const lesson=typed||helpState.lesson||"";
+if(!lesson){
+instinctFlash("اختار الدرس الأول");
+return;
+}
+if(helpState.view==="summaryPick")
+helpSummaryGo(lesson);
+else if(helpState.view==="practicePick")
+helpPracticeGo(lesson);
 }
 
 function showHelp(){
@@ -24399,7 +24691,7 @@ box.innerHTML=html;
 }
 
 function helpSummaryStart(subject){
-helpState={view:"summaryPick",subject:String(subject||""),scope:"lesson",waiting:""};
+helpState={view:"summaryPick",subject:String(subject||""),scope:"lesson",waiting:"",lesson:""};
 showHelp();
 }
 
@@ -24421,14 +24713,14 @@ let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-ti
 if(chapter){
 if(chapters.length)
 html+='<div class="sum-chip-row">'+chapters.map(function(name){
-return '<button class="sum-chip" onclick="helpSummaryGo(\''+escText(name)+'\')">'+escText(name)+'</button>';
+return '<button class="sum-chip'+(helpState.lesson===name?" on":"")+'" onclick="helpSelectLesson(\''+escText(name)+'\')">'+escText(name)+'</button>';
 }).join("")+'</div>';
 html+='<input class="quiz-input" id="helpLessonText" placeholder="أو اكتب اسم الباب">'+
-'<button class="add-btn" style="margin-top:10px" onclick="helpSummaryTyped()">هات ملخص الباب</button>';
+'<button class="add-btn" style="margin-top:10px" onclick="helpRunStart()">ابدأ</button>';
 }else{
-html+=helpLessonChips(subject,"helpSummaryGo");
+html+=helpLessonChips(subject);
 html+='<input class="quiz-input" id="helpLessonText" placeholder="أو اكتب اسم الدرس">'+
-'<button class="add-btn" style="margin-top:10px" onclick="helpSummaryTyped()">هات ملخص الدرس</button>';
+'<button class="add-btn" style="margin-top:10px" onclick="helpRunStart()">ابدأ</button>';
 }
 html+='<div class="plan-row" style="margin-top:14px"><button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
 box.innerHTML=html;
@@ -24510,7 +24802,7 @@ showHelp();
 }
 
 function helpPracticeStart(subject){
-helpState={view:"practicePick",subject:String(subject||""),scope:"lesson",waiting:""};
+helpState={view:"practicePick",subject:String(subject||""),scope:"lesson",waiting:"",lesson:""};
 showHelp();
 }
 
@@ -24518,9 +24810,9 @@ function helpRenderPracticePick(box){
 const subject=helpState.subject;
 box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">✍️ اتمرن على '+escText(subject)+'</div>'+
 '<div class="mini-sub">اختار الدرس، والأسئلة بتبدأ على طول.</div></div></div>'+
-helpLessonChips(subject,"helpPracticeGo")+
+helpLessonChips(subject)+
 '<input class="quiz-input" id="helpLessonText" placeholder="أو اكتب اسم الدرس">'+
-'<button class="add-btn" style="margin-top:10px" onclick="helpPracticeTyped()">ابدأ الأسئلة</button>'+
+'<button class="add-btn" style="margin-top:10px" onclick="helpRunStart()">ابدأ</button>'+
 '<div class="plan-row" style="margin-top:14px"><button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
 }
 
