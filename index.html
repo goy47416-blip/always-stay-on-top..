@@ -6769,6 +6769,18 @@ document.getElementById("pdfStatus");
 status.textContent=
 "بفتح الملف...";
 
+const watchdog=
+setTimeout(function(){
+
+if(!pdfDoc){
+
+status.textContent=
+"الملف واخد وقت طويل. جرّب تختاره تاني.";
+
+}
+
+},25000);
+
 pdfLoadLib()
 .then(function(){
 
@@ -6783,6 +6795,8 @@ data:new Uint8Array(reader.result)
 })
 .promise
 .then(function(doc){
+
+clearTimeout(watchdog);
 
 pdfDoc=doc;
 
@@ -6809,10 +6823,21 @@ pdfRender();
 })
 .catch(function(error){
 
+clearTimeout(watchdog);
+
 status.textContent=
 "مش قادر أفتح الملف: "+error.message;
 
 });
+
+};
+
+reader.onerror=function(){
+
+clearTimeout(watchdog);
+
+status.textContent=
+"مش قادر أقرا الملف. جرّب تختاره تاني.";
 
 };
 
