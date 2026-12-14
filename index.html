@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1247";
+window.__BUILD_STAMP="2026-12-14T1249";
 (function(){
 try{
 var seen="";
@@ -8903,6 +8903,7 @@ accept="application/pdf,application/x-pdf"
 multiple
 onchange="filesPick(this)">
 
+<div id="shelfGrid"></div>
 <div id="libChips" class="lib-chips"></div>
 
 <div id="libShelves"></div>
@@ -11320,6 +11321,7 @@ return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+it
 }
 
 function openPage(page,options){
+setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
 clearTimeout(navTimer);
@@ -29926,6 +29928,112 @@ return '<button class="lib-book" onclick="openPage(\'summaries\')">'+
 '</button>';
 }
 
+
+var SHELF_CACHE=null;
+var SHELF_GROUP="";
+
+var SHELF_ICONS={
+"لغة عربية":'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sg-ar-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="7" y="9" width="34" height="30" rx="7" fill="url(#sg-ar-a)"/><rect x="7" y="9" width="34" height="30" rx="7" fill="none" stroke="rgba(255,255,255,.55)"/><path d="M15 18h18M15 24h18M15 30h11" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92"/><circle cx="34" cy="31" r="4" fill="rgba(255,255,255,.75)"/></svg>',
+"كيمياء":'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sg-ch-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M20 8h8v11l9 16a5 5 0 0 1-4 7H15a5 5 0 0 1-4-7l9-16z" fill="url(#sg-ch-a)" stroke="rgba(255,255,255,.5)"/><circle cx="24" cy="31" r="4" fill="rgba(255,255,255,.8)"/><circle cx="18" cy="36" r="2.4" fill="rgba(255,255,255,.55)"/></svg>',
+"فيزياء":'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sg-ph-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><circle cx="24" cy="24" r="5" fill="url(#sg-ph-a)" stroke="rgba(255,255,255,.6)"/><ellipse cx="24" cy="24" rx="17" ry="7" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"/><ellipse cx="24" cy="24" rx="17" ry="7" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="7" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" transform="rotate(120 24 24)"/></svg>',
+"رياضة":'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sg-ma-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><rect x="8" y="8" width="32" height="32" rx="9" fill="url(#sg-ma-a)" stroke="rgba(255,255,255,.5)"/><path d="M15 17h8M19 13v8M26 31h7M29.5 27.5v7M26 17l6 6M32 17l-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".95"/></svg>',
+"أحياء":'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sg-bi-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><path d="M24 41c0-11 6-19 15-24-1 12-7 20-15 24z" fill="url(#sg-bi-a)" stroke="rgba(255,255,255,.45)"/><path d="M24 41C24 30 18 22 9 17c1 12 7 20 15 24z" fill="url(#sg-bi-a)" opacity=".72"/><path d="M24 41V18" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+"إنجليزي":'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sg-en-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0abfc"/><stop offset="1" stop-color="#a21caf"/></linearGradient></defs><rect x="8" y="9" width="32" height="30" rx="8" fill="url(#sg-en-a)" stroke="rgba(255,255,255,.5)"/><path d="M16 17v14M16 17l9 14V17M30 31V17h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".95"/></svg>',
+"قصص":'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sg-st-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs><path d="M24 13c-5-3-11-3-15 0v24c4-3 10-3 15 0 5-3 11-3 15 0V13c-4-3-10-3-15 0z" fill="url(#sg-st-a)" stroke="rgba(255,255,255,.4)"/><path d="M24 13v24" stroke="rgba(255,255,255,.65)" stroke-width="2"/></svg>'
+};
+
+function shelfIcon(subject){
+return SHELF_ICONS[subject]||SHELF_ICONS["قصص"];
+}
+
+function shelfTint(i){
+var tints=["#dbeafe","#e0f2fe","#ede9fe","#fae8ff","#ffedd5","#f1f5f9"];
+return tints[i%tints.length];
+}
+
+function shelfLoad(){
+if(SHELF_CACHE)return Promise.resolve(SHELF_CACHE);
+return fetch("books/index.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(data){
+SHELF_CACHE=data;
+return data;
+});
+}
+
+function shelfSections(data){
+var items=(data&&data.items)||[];
+var order=["لغة عربية","كيمياء","فيزياء","رياضة","أحياء","إنجليزي"];
+var out=[];
+order.forEach(function(subject){
+var mine=items.filter(function(row){return String(row.subject||"")===subject;});
+if(!mine.length)return;
+var books=mine.filter(function(row){return String(row.kind||"")!=="summary";});
+var sums=mine.filter(function(row){return String(row.kind||"")==="summary";});
+out.push({key:subject,title:subject,icon:shelfIcon(subject),groups:[{name:"كتب",items:books},{name:"ملخصات",items:sums}]});
+});
+var storyCats=["روايات","قصص وعبر","قصص الأنبياء","رعب"];
+var storyGroups=[];
+storyCats.forEach(function(cat){
+var mine=items.filter(function(row){return String(row.category||"")===cat;});
+if(mine.length)storyGroups.push({name:cat,items:mine});
+});
+if(storyGroups.length)out.push({key:"قصص",title:"روايات وقصص",icon:shelfIcon("قصص"),groups:storyGroups});
+return out;
+}
+
+function shelfRender(){
+var box=document.getElementById("shelfGrid");
+if(!box)return;
+shelfLoad().then(function(data){
+var sections=shelfSections(data);
+if(!sections.length){box.innerHTML='';return;}
+var total=(data.items||[]).length;
+var html='<div class="shelf-head"><h3>المكتبة</h3><span>'+total+' عنصر</span></div><div class="shelf-grid">';
+sections.forEach(function(sec,index){
+var count=0;
+sec.groups.forEach(function(g){count+=g.items.length;});
+html+='<button type="button" class="shelf-tile" onclick="shelfOpen(\''+sec.key+'\')">'+
+'<span class="shelf-ico">'+sec.icon+'</span>'+
+'<span class="shelf-name">'+escText(sec.title)+'</span>'+
+'<span class="shelf-count">'+count+' عنصر</span>'+
+'<span class="shelf-groups">'+sec.groups.filter(function(g){return g.items.length;}).map(function(g){return '<i style="background:'+shelfTint(index)+'">'+escText(g.name)+' '+g.items.length+'</i>';}).join("")+'</span>'+
+'</button>';
+});
+html+='</div><div id="shelfList"></div>';
+box.innerHTML=html;
+}).catch(function(){
+box.innerHTML='';
+});
+}
+
+function shelfOpen(key){
+SHELF_GROUP=key;
+var listBox=document.getElementById("shelfList");
+if(!listBox)return;
+shelfLoad().then(function(data){
+var sections=shelfSections(data);
+var sec=sections.filter(function(row){return row.key===key;})[0];
+if(!sec)return;
+var html='<div class="shelf-open-head"><b>'+escText(sec.title)+'</b><button type="button" onclick="shelfClose()">✕</button></div>';
+sec.groups.forEach(function(group,gi){
+if(!group.items.length)return;
+html+='<div class="shelf-group"><h4>'+escText(group.name)+'</h4>';
+group.items.forEach(function(row,ri){
+html+='<a class="shelf-row" style="background:'+shelfTint(gi+ri)+'" href="'+escText(row.file||"")+'" target="_blank" rel="noopener">'+
+'<b>'+escText(row.title||"")+'</b>'+
+'<small>'+escText(row.author||"")+(row.pages?(' • '+row.pages+' صفحة'):"")+'</small></a>';
+});
+html+='</div>';
+});
+listBox.innerHTML=html;
+listBox.scrollIntoView({behavior:"smooth",block:"start"});
+}).catch(function(){});
+}
+
+function shelfClose(){
+var listBox=document.getElementById("shelfList");
+if(listBox)listBox.innerHTML="";
+}
+
 function libRender(){
 const shelves=document.getElementById("libShelves");
 if(!shelves)return;
@@ -29954,8 +30062,7 @@ if(reading.length)
 html+=libShelf("كمّل قراءة","من آخر صفحة وقفت عندها","⏱️",reading.map(libBook));
 if(list.length)
 html+=libShelf("ملفاتك","كل PDF محفوظ على جهازك","📚",list.map(libBook));
-if(sums.length)
-html+=libShelf("ملخصاتك","اللي حفظته من المنصة","📝",sums.slice(0,20).map(libSumCard));
+
 shelves.innerHTML=html;
 list.slice(0,10).forEach(function(row){
 if(libCoverGet(row.id))return;
@@ -31026,6 +31133,32 @@ box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
 .ss-cell b{display:block;font-size:17px;color:#f1f5f9;font-weight:800;}
 .ss-cell small{display:block;font-size:10.5px;color:#94a3b8;margin-top:2px;}
 .ss-cell em{display:block;font-size:10px;color:#60a5fa;font-style:normal;margin-top:5px;line-height:1.5;}
+</style>
+<style>
+#shelfGrid{margin:12px 0 14px;}
+.shelf-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;}
+.shelf-head h3{margin:0;font-size:14px;color:#f1f5f9;}
+.shelf-head span{font-size:11px;color:#94a3b8;}
+.shelf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.shelf-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border-radius:16px;background:linear-gradient(165deg,#1e293b,#0f172a);border:1px solid rgba(148,163,184,.2);cursor:pointer;font-family:inherit;text-align:start;}
+.shelf-ico{width:46px;height:46px;display:block;}
+.shelf-ico svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(2,6,23,.55));}
+.shelf-name{font-size:13px;font-weight:800;color:#f1f5f9;}
+.shelf-count{font-size:10.5px;color:#94a3b8;}
+.shelf-groups{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;}
+.shelf-groups i{font-style:normal;font-size:9.5px;color:#0f172a;border-radius:999px;padding:2px 7px;}
+.shelf-open-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;}
+.shelf-open-head b{font-size:13.5px;color:#f1f5f9;}
+.shelf-open-head button{background:none;border:0;color:#94a3b8;font-size:16px;cursor:pointer;font-family:inherit;}
+.shelf-group{margin:0 0 10px;}
+.shelf-group h4{margin:0 0 6px;font-size:11.5px;color:#93c5fd;}
+.shelf-row{display:block;padding:10px 12px;border-radius:12px;margin:0 0 6px;text-decoration:none;border:1px solid rgba(15,23,42,.08);}
+.shelf-row b{display:block;font-size:12.5px;color:#0f172a;font-weight:700;line-height:1.45;}
+.shelf-row small{display:block;font-size:10.5px;color:#475569;margin-top:3px;}
+</style>
+<style>
+.lib-add{font-size:11px!important;min-height:32px!important;padding:6px 12px!important;border-radius:10px!important;background:transparent!important;color:#93c5fd!important;border:1px solid rgba(96,165,250,.45)!important;font-weight:600!important;}
+.lib-head{align-items:flex-start!important;}
 </style>
 </body>
 
