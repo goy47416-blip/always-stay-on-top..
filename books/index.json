@@ -53,7 +53,8 @@
   "قصص وعبر": 3,
   "قصص الأنبياء": 2,
   "رعب": 2,
-  "total": 94
+  "كتب حكم": 1,
+  "total": 95
  },
  "items": [
   {
@@ -1650,6 +1651,22 @@
    "license_url": "https://archive.org/details/elementaryprinc03youngoog",
    "lang": "en",
    "bytes": 6514718
+  },
+  {
+   "id": "sayd-al-khatir",
+   "title": "صيد الخاطر",
+   "author": "ابن الجوزي",
+   "category": "كتب حكم",
+   "subject": "لغة عربية",
+   "file": "books/books/sayd-al-khatir.pdf",
+   "pages": 371,
+   "source_url": "https://ar.wikisource.org/wiki/صيد_الخاطر",
+   "kind": "book",
+   "description": "خواطر ومواعظ ابن الجوزي، ٣٧٣ فصلاً",
+   "license": "public domain",
+   "license_url": "https://ar.wikisource.org/wiki/صيد_الخاطر",
+   "lang": "ar",
+   "bytes": 2966647
   }
  ]
 }
