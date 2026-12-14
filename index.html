@@ -5110,6 +5110,18 @@ border-color:#2dd4bf;
 background:rgba(45,212,191,.16);
 }
 
+.help-three{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:8px;
+margin-top:10px;
+}
+
+.help-three .add-btn{
+font-size:12.5px;
+padding:11px 6px;
+}
+
 .help-two{
 display:grid;
 grid-template-columns:1fr 1fr;
@@ -7579,15 +7591,6 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <input id="quizLesson" placeholder="الدرس أو الجزء اللي عايز كويز عليه">
 
-<select id="quizScope">
-<option value="lessons" selected>
-دروس (على درس معين)
-</option>
-<option value="shamela">
-شوامل (على المادة كلها)
-</option>
-</select>
-
 <div class="quiz-field">
 <label class="quiz-label" for="quizCount">
 عدد الأسئلة (من ١ لـ ١٠٠)
@@ -7704,9 +7707,17 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <textarea id="selfText" rows="6" placeholder="اشرح الدرس هنا بأسلوبك..."></textarea>
 
+<div class="help-three">
 <button class="add-btn" onclick="selfSave()">
-احفظ شرحي
+احفظ شرح
 </button>
+<button class="add-btn" onclick="selfSummarise()">
+اعمل لي ملخص
+</button>
+<button class="add-btn" onclick="selfQuiz()">
+اعمل لي كويز
+</button>
+</div>
 
 <div class="media-row">
 
@@ -9001,6 +9012,8 @@ document.getElementById("bottomBar")
 .classList.add("show");
 
 try{bgApply();}catch(error){}
+
+try{bankWarm();}catch(error){}
 
 renderAdhkar();
 
@@ -17728,7 +17741,98 @@ if(line)
 line.textContent=arabic(pct)+"٪ اختيارات + "+arabic(100-pct)+"٪ مقالي — يعني "+arabic(mcqCount)+" اختيار و"+arabic(writtenCount)+" مقالي";
 }
 
+function bankTryInstant(subject,lesson,count,type,mcqPercent){
+const file=BANK_FILES[String(subject||"")];
+if(file&&BANK_MEMORY[file])
+return bankBuildQuiz(BANK_MEMORY[file],subject,lesson,count,type,mcqPercent);
+return bankFetch(subject).then(function(bank){
+if(!bank)
+return null;
+return bankBuildQuiz(bank,subject,lesson,count,type,mcqPercent);
+});
+}
+
+function bankBuildQuiz(bank,subject,lesson,count,type,mcqPercent){
+return Promise.resolve().then(function(){
+const found=bankLessonQuestions(bank,lesson);
+if(!found)
+return false;
+const picked=bankQuizBuild(found,count,type,mcqPercent);
+if(!picked.length)
+return false;
+const quiz={
+id:"bank-"+Date.now(),
+lesson:found.lesson,
+subject:subject,
+summary:[],
+recap:[],
+questions:picked.map(function(row,index){
+return {
+q:String(row.q||""),
+src:String(row.src||""),
+a:String(row.a||""),
+why:String(row.why||""),
+options:Array.isArray(row.options)?row.options.map(function(option){return String(option);}):null,
+ci:(typeof row.ci==="number")?row.ci:null,
+id:index
+};
+}),
+at:Date.now(),
+done:false
+};
+const list=quizzesGet();
+list.push(quiz);
+quizzesSave(list);
+try{showQuizzes();}catch(error){}
+instinctFlash("الكويز جاهز في الاختبارات ✓");
+return true;
+});
+}
+
 function quizRequest(){
+const lessonBox=document.getElementById("quizLesson");
+const countBox=document.getElementById("quizCount");
+const subjectBox=document.getElementById("quizSubject");
+const typeBox=document.getElementById("quizType");
+const lesson=(lessonBox?lessonBox.value:"").trim();
+let subject=subjectBox?String(subjectBox.value||""):"";
+if(!subject){
+const list=trackSubjects();
+subject=list.length?String(list[0]):"";
+}
+let count=parseInt(countBox?countBox.value:"10",10);
+if(!count||isNaN(count))
+count=10;
+if(count<1)
+count=1;
+if(count>100)
+count=100;
+const type=typeBox?String(typeBox.value||"mcq"):"mcq";
+let mcqPercent=70;
+if(type==="mixed"){
+const pctBox=document.getElementById("quizMixPct");
+mcqPercent=parseInt(pctBox?pctBox.value:"70",10);
+if(!mcqPercent||isNaN(mcqPercent))
+mcqPercent=70;
+}
+if(!lesson){
+instinctFlash("اكتب اسم الدرس الأول");
+return;
+}
+bankTryInstant(subject,lesson,count,type,mcqPercent).then(function(ok){
+if(ok)
+return;
+if(ok===null)
+instinctFlash("بنك أسئلة "+subject+" لسه مش موجود");
+else
+instinctFlash("الدرس ده لسه مش متجهز في بنك الأسئلة");
+}).catch(function(){
+instinctFlash("الدرس ده لسه مش متجهز في بنك الأسئلة");
+});
+}
+
+function quizRequestRemote(){
+
 
 const lessonBox=
 document.getElementById("quizLesson");
@@ -18320,7 +18424,7 @@ return;
 
 const current=box.value;
 
-let html='<option value="">كل المواد</option>';
+let html="";
 
 treeSubjectNames().forEach(function(name){
 html+='<option value="'+escText(name)+'">'+escText(name)+'</option>';
@@ -24647,7 +24751,7 @@ return stats;
 
 let qbFlow={level:"",branch:"",name:"",count:30,step:1,pending:false,pendingLesson:""};
 
-const QB_LEVELS=[["درس","درس"],["باب","باب"],["وحدة","وحدة"],["شامل","شامل"]];
+const QB_LEVELS=[["درس","درس"],["باب","باب"],["وحدة","وحدة"]];
 
 const QB_COUNTS=[30,35,40,45,50];
 
@@ -24862,6 +24966,171 @@ return;
 qbFlow.pending=false;
 try{showQuizzes();}catch(error){}
 instinctFlash("الأسئلة جاهزة في الاختبارات ✓");
+}
+
+const BANK_FILES={
+"لغة عربية":"bank/ar.json",
+"إنجليزي":"bank/en.json",
+"كيمياء":"bank/chem.json",
+"فيزياء":"bank/physics.json",
+"رياضة بحتة":"bank/math.json",
+"رياضة تطبيقية":"bank/math.json",
+"أحياء":"bank/bio.json",
+"بيولوجي":"bank/bio.json"
+};
+
+let BANK_MEMORY={};
+
+function bankNormalize(text){
+return String(text||"").replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+}
+
+function bankFetch(subject){
+const file=BANK_FILES[String(subject||"")];
+if(!file)
+return Promise.resolve(null);
+if(BANK_MEMORY[file])
+return Promise.resolve(BANK_MEMORY[file]);
+try{
+const cached=localStorage.getItem("bankCache-v1:"+file);
+if(cached){
+const parsed=JSON.parse(cached);
+if(parsed&&parsed.lessons){
+BANK_MEMORY[file]=parsed;
+return Promise.resolve(parsed);
+}
+}
+}catch(error){}
+return fetch(file+"?t="+Date.now(),{cache:"no-store"}).then(function(response){
+if(!response.ok)
+throw new Error("no bank");
+return response.json();
+}).then(function(data){
+if(!data||!data.lessons)
+throw new Error("bad bank");
+BANK_MEMORY[file]=data;
+try{localStorage.setItem("bankCache-v1:"+file,JSON.stringify(data));}catch(error){}
+return data;
+}).catch(function(){
+return null;
+});
+}
+
+function bankWarm(){
+try{
+Object.keys(BANK_FILES).forEach(function(subject){
+bankFetch(subject).catch(function(){});
+});
+}catch(error){}
+}
+
+function bankLessonQuestions(bank,lesson){
+if(!bank||!bank.lessons)
+return null;
+const wanted=bankNormalize(lesson);
+if(!wanted)
+return null;
+const keys=Object.keys(bank.lessons);
+let hit=keys.filter(function(key){return bankNormalize(key)===wanted;})[0];
+if(!hit)
+hit=keys.filter(function(key){return bankNormalize(key).indexOf(wanted)>=0||wanted.indexOf(bankNormalize(key))>=0;})[0];
+if(!hit)
+return null;
+const row=bank.lessons[hit];
+const questions=Array.isArray(row)?row:(row.questions||[]);
+if(!questions.length)
+return null;
+return {lesson:hit,branch:(row&&row.branch)||"",questions:questions};
+}
+
+function bankQuizBuild(found,count,type,mcqPercent){
+const all=found.questions.slice();
+const mcq=all.filter(function(q){return Array.isArray(q.options)&&q.options.length;});
+const written=all.filter(function(q){return !(Array.isArray(q.options)&&q.options.length);});
+let picked=[];
+if(type==="written")
+picked=written.slice(0,count);
+else if(type==="mixed"){
+const pct=(typeof mcqPercent==="number")?mcqPercent:70;
+const wantMcq=Math.max(1,Math.round(count*pct/100));
+picked=mcq.slice(0,wantMcq).concat(written.slice(0,Math.max(0,count-wantMcq)));
+}else
+picked=mcq.slice(0,count);
+if(!picked.length)
+picked=all.slice(0,count);
+return picked;
+}
+
+function selfExplainText(){
+const box=document.getElementById("selfText");
+return box?String(box.value||"").trim():"";
+}
+
+function selfLessonName(){
+const box=document.getElementById("selfLesson");
+return box?String(box.value||"").trim():"";
+}
+
+function selfSummarise(){
+const text=selfExplainText();
+if(text.length<40){
+instinctFlash("اشرح الحتة الأول، بعدين ألخصها لك");
+return;
+}
+const lesson=selfLessonName()||"اللي شرحته";
+const id="sum-self-"+Date.now();
+const pieces=[];
+for(let start=0;start<text.length;start+=2200)
+pieces.push(text.slice(start,start+2200));
+pieces.forEach(function(piece,index){
+quizPostRequest({
+id:id,
+kind:"text-summary",
+at:new Date().toISOString(),
+text:piece,
+part:index+1,
+total:pieces.length,
+year:"تالتة ثانوي",
+subject:trackSubjects()[0]||"",
+lesson:lesson
+});
+});
+try{
+const requests=readList("summaryReq-v1");
+requests.push({id:id,kind:"text-summary",at:new Date().toISOString(),text:text.slice(0,180),lesson:lesson,parts:pieces.length});
+writeList("summaryReq-v1",requests.slice(-30));
+}catch(error){}
+instinctFlash("اتبعت، والملخص بينزل في مكتبة الملخصات");
+}
+
+function selfQuiz(){
+const text=selfExplainText();
+if(text.length<40){
+instinctFlash("اشرح الحتة الأول، بعدين أعمل لك كويز عليها");
+return;
+}
+const lesson=selfLessonName()||"اللي شرحته";
+const payload={
+id:"req-"+Date.now(),
+kind:"quiz-request",
+lesson:lesson,
+subject:trackSubjects()[0]||"",
+count:10,
+type:"mcq",
+scope:"lessons",
+level:"self-explained",
+mode:"self-explained",
+text:text.slice(0,6000),
+note:"كويز على الحتة اللي هو شرحها بنفسه، من شرحه هو.",
+at:new Date().toISOString()
+};
+try{
+const requests=readList("quizReq-v1");
+requests.push(payload);
+writeList("quizReq-v1",requests.slice(-50));
+}catch(error){}
+quizPostRequest(payload);
+instinctFlash("اتبعت، والكويز بينزل في الاختبارات");
 }
 
 let helpState={view:"subjects",subject:"",scope:"lesson",waiting:""};
