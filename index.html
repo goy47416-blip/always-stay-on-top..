@@ -91,8 +91,8 @@ margin-bottom:35px;
 
 .start-btn{
 border:0;
-background:white;
-color:#0f3a30;
+background:#e9b949;
+color:#20180a;
 font-size:20px;
 font-weight:bold;
 padding:15px 55px;
@@ -1863,6 +1863,10 @@ margin-bottom:8px;
 padding-bottom:92px;
 }
 
+#lessons,#sumtool,#txexam,#exhub{
+padding-bottom:112px;
+}
+
 .ask-strip{
 position:fixed;
 left:0;
@@ -1891,6 +1895,72 @@ font-size:14px;
 font-weight:700;
 cursor:pointer;
 box-shadow:0 8px 22px rgba(0,0,0,.45);
+}
+
+.role-row{
+display:flex;
+gap:10px;
+margin:12px 0;
+}
+
+.role-btn{
+flex:1;
+background:#122019;
+border:1px solid rgba(255,255,255,.14);
+color:#dfe7e3;
+border-radius:14px;
+padding:14px 8px;
+font-family:inherit;
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+}
+
+.role-btn.active{
+background:#17876d;
+border-color:#17876d;
+color:#fff;
+}
+
+.media-row{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:10px;
+}
+
+.media-btn{
+flex:1;
+min-width:104px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+background:#12312a;
+border:1px solid rgba(233,185,73,.4);
+color:#f0e6c8;
+border-radius:12px;
+padding:10px 8px;
+font-family:inherit;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+text-align:center;
+}
+
+.self-img{
+width:100%;
+max-height:300px;
+object-fit:contain;
+background:#0f1a16;
+border-radius:12px;
+display:block;
+margin-top:8px;
+}
+
+.self-audio{
+width:100%;
+margin-top:8px;
 }
 
 .dlg-wrap{
@@ -3858,16 +3928,12 @@ document.documentElement.setAttribute("data-theme",savedTheme);
 
 <div class="start-box">
 
-<div class="developer">
-المطور 🇪‌🇳‌🇬.. ‌🇪‌🇱‌🇬‌🇴‌🇴
-</div>
-
 <div class="start-title">
-eng elgoo
+Always Stay on Top
 </div>
 
 <div class="start-subtitle">
-Always Stay on Top.
+مذاكرة أذكى، ودرجات أعلى.
 </div>
 
 <div id="authArea"></div>
@@ -3989,6 +4055,22 @@ Always Stay on Top.
 </h3>
 <p>
 اكتب أي سؤال وأنا أبعتهولك
+</p>
+</div>
+
+</button>
+
+
+<button class="feature-card" id="teacherCard" style="display:none" onclick="openPage('txexam')">
+
+<div class="feature-art">🧑‍🏫</div>
+
+<div class="feature-text">
+<h3>
+ضع أسئلة / ضع امتحان
+</h3>
+<p>
+اكتب الامتحان بنفسك، والتصحيح زي أي كويز
 </p>
 </div>
 
@@ -4581,6 +4663,8 @@ placeholder="الوزن - اختياري">
 </p>
 
 </div>
+
+<div id="studySelfList"></div>
 
 
 <div class="form-box">
@@ -5365,6 +5449,30 @@ onchange="pdfPick(this)">
 <div class="home-block">
 
 <h3 class="block-title">
+🎭 إنت مين
+</h3>
+
+<p class="hint-text" id="settingsRoleRow">
+🎓 طالب
+</p>
+
+<div class="role-row">
+
+<button class="role-btn" onclick="roleSet('student')">
+🎓 طالب
+</button>
+
+<button class="role-btn" onclick="roleSet('teacher')">
+🧑‍🏫 مدرس
+</button>
+
+</div>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
 👤 اسمك
 </h3>
 
@@ -5644,6 +5752,28 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 احفظ شرحي
 </button>
 
+<div class="media-row">
+
+<label class="media-btn">
+📷 صورة بالكاميرا
+<input type="file" accept="image/*" capture="environment" style="display:none" onchange="selfPickImage(this)">
+</label>
+
+<label class="media-btn">
+🖼️ من المعرض
+<input type="file" accept="image/*" style="display:none" onchange="selfPickImage(this)">
+</label>
+
+<button class="media-btn" id="selfRecBtn" onclick="selfToggleRecord()">
+🎙️ سجّل صوتك
+</button>
+
+</div>
+
+<p class="hint-text">
+الصورة أو التسجيل بيتحفظوا مع مذاكرتك، وتلاقيهم هنا وفي المذاكرة.
+</p>
+
 </div>
 
 <div id="selfList"></div>
@@ -5705,6 +5835,102 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 </div>
+
+</div>
+
+</section>
+
+
+<section id="txexam" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+🧑‍🏫 ضع امتحان
+</h2>
+
+<p>
+اكتب الأسئلة والإجابات، والتصحيح زي أي كويز
+</p>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
+📝 بيانات الامتحان
+</h3>
+
+<input id="txTitle" placeholder="اسم الامتحان أو الدرس">
+
+<select id="txSubject">
+</select>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
+➕ ضيف سؤال
+</h3>
+
+<textarea id="txQ" rows="3" placeholder="السؤال"></textarea>
+
+<input id="txA" placeholder="الإجابة الصح">
+
+<input id="txWhy" placeholder="السبب أو الشرح (اختياري)">
+
+<p class="hint-text">
+عايزه اختيارات؟ اكتب الاختيارات واختار الصح، وسيبها فاضية لو مقالي.
+</p>
+
+<input id="txO1" placeholder="اختيار ١">
+
+<input id="txO2" placeholder="اختيار ٢">
+
+<input id="txO3" placeholder="اختيار ٣">
+
+<input id="txO4" placeholder="اختيار ٤">
+
+<select id="txCorrect">
+<option value="-1">
+الصح: مقالي
+</option>
+<option value="0">
+الصح: اختيار ١
+</option>
+<option value="1">
+الصح: اختيار ٢
+</option>
+<option value="2">
+الصح: اختيار ٣
+</option>
+<option value="3">
+الصح: اختيار ٤
+</option>
+</select>
+
+<button class="add-btn" onclick="txAddQuestion()">
+ضيف السؤال
+</button>
+
+</div>
+
+<div id="txList"></div>
+
+<div class="home-block">
+
+<button class="add-btn" onclick="txSaveExam()">
+احفظ الامتحان
+</button>
+
+<button class="secondary-btn" style="margin-top:8px" onclick="txClear()">
+امسح المسودة
+</button>
 
 </div>
 
@@ -6266,7 +6492,7 @@ placeholder="اسم الفيديو - اختياري">
 
 
 <footer class="site-footer">
-المطور eng elgoo
+Always Stay on Top
 </footer>
 
 
@@ -6687,6 +6913,16 @@ showGymWeeks();
 
 if(page==="lessons"){
 showSubjects();
+showSelf();
+}
+
+if(page==="txexam"){
+txFillSubjects();
+showTx();
+}
+
+if(page==="home"){
+roleApply();
 }
 
 if(page==="settings"){
@@ -8375,6 +8611,9 @@ lesson.done=!lesson.done;
 
 saveSubjects();
 showSubjects();
+
+if(lesson.done)
+cheer();
 
 }
 
@@ -12166,10 +12405,22 @@ box.innerHTML=`
 <div class="auth-form">
 
 <p class="auth-note">
-أول مرة: اعمل لنفسك يوزر وباسورد.
+أول مرة: اختار إنت مين، واكتب اسمك، واعمل باسورد.
 </p>
 
-<input id="authUser" placeholder="اليوزر" autocomplete="username">
+<div class="role-row">
+
+<button class="role-btn" id="roleStudent" onclick="pickRole('student')">
+🎓 طالب
+</button>
+
+<button class="role-btn" id="roleTeacher" onclick="pickRole('teacher')">
+🧑‍🏫 مدرس
+</button>
+
+</div>
+
+<input id="authUser" placeholder="اسمك" autocomplete="username">
 
 <input id="authPass" type="password" placeholder="الباسورد" autocomplete="new-password">
 
@@ -12186,6 +12437,8 @@ box.innerHTML=`
 </div>
 
 `;
+
+pickRole("student");
 
 return;
 
@@ -12267,6 +12520,8 @@ hash:hash,
 lastVisit:Date.now()
 })
 );
+
+roleSet(pickedRole);
 
 startPlatform();
 
@@ -13373,6 +13628,8 @@ field.value="";
 
 showNotes();
 
+cheer();
+
 }
 
 function deleteNote(id){
@@ -14287,6 +14544,62 @@ clearInterval(pwTimer);
 pwTimer=null;
 }
 
+}
+
+const CHEERS=[
+"أنت قدها، كمّل كده.",
+"أهلك هيبقوا فخورين بيك.",
+"لازم تشتغل، وإنت بتشتغل صح.",
+"خطوة كمان وإنت هناك.",
+"الفرق بيبان مع الوقت، كمّل.",
+"شد حيلك، إنت أقرب مما بتفتكر.",
+"مذاكرتك مش بتروح هدر.",
+"واحد واحد كده، وهتخلص.",
+"إنت أحسن من إمبارح، وده اللي يهم."
+];
+
+let pickedRole="student";
+
+function pickRole(role){
+pickedRole=(role==="teacher")?"teacher":"student";
+const student=document.getElementById("roleStudent");
+const teacher=document.getElementById("roleTeacher");
+if(student)student.classList.toggle("active",pickedRole==="student");
+if(teacher)teacher.classList.toggle("active",pickedRole==="teacher");
+}
+
+function roleGet(){
+try{
+return localStorage.getItem("role-v1")==="teacher"?"teacher":"student";
+}catch(error){
+return "student";
+}
+}
+
+function roleApply(){
+const teacher=roleGet()==="teacher";
+const card=document.getElementById("teacherCard");
+if(card)
+card.style.display=teacher?"flex":"none";
+const row=document.getElementById("settingsRoleRow");
+if(row)
+row.textContent=teacher?"🧑‍🏫 مدرس":"🎓 طالب";
+}
+
+function roleSet(role){
+try{
+localStorage.setItem("role-v1",role==="teacher"?"teacher":"student");
+}catch(error){}
+roleApply();
+}
+
+function cheer(){
+if(!notifyOn())
+return;
+const data=authData();
+const name=data&&data.user?String(data.user).trim():"";
+const line=CHEERS[Math.floor(Math.random()*CHEERS.length)];
+instinctFlash((name?"عاش يا "+name+" 💪 ":"عاش 💪 ")+line);
 }
 
 function notify(message){
@@ -16102,6 +16415,132 @@ at:new Date().toISOString()
 
 }
 
+function txGet(){return readList("txdraft-v1");}
+
+function txSave(list){writeList("txdraft-v1",list);}
+
+function txFillSubjects(){
+const box=document.getElementById("txSubject");
+if(!box)
+return;
+const current=box.value;
+let html='<option value="">من غير مادة</option>';
+subjects.forEach(function(subject){
+html+='<option value="'+escText(subject.name)+'">'+escText(subject.name)+'</option>';
+});
+box.innerHTML=html;
+if(current)
+box.value=current;
+}
+
+function txAddQuestion(){
+const read=function(id){
+const box=document.getElementById(id);
+return box?box.value.trim():"";
+};
+const question=read("txQ");
+const answer=read("txA");
+if(!question||!answer){
+notify("اكتب السؤال والإجابة الصح");
+return;
+}
+const options=[read("txO1"),read("txO2"),read("txO3"),read("txO4")].filter(function(option){return !!option;});
+let ci=null;
+const correctBox=document.getElementById("txCorrect");
+const correct=correctBox?Number(correctBox.value):-1;
+if(options.length&&correct>=0&&correct<options.length)
+ci=correct;
+const list=txGet();
+list.push({
+q:question,
+a:answer,
+why:read("txWhy"),
+options:options.length?options:null,
+ci:ci
+});
+txSave(list);
+["txQ","txA","txWhy","txO1","txO2","txO3","txO4"].forEach(function(id){
+const box=document.getElementById(id);
+if(box)box.value="";
+});
+if(correctBox)correctBox.value="-1";
+notify("السؤال اتضاف ✓");
+showTx();
+}
+
+function txRemove(index){
+const list=txGet();
+list.splice(index,1);
+txSave(list);
+showTx();
+}
+
+function showTx(){
+const box=document.getElementById("txList");
+if(!box)
+return;
+const list=txGet();
+if(!list.length){
+box.innerHTML="";
+return;
+}
+box.innerHTML='<div class="home-block"><h3 class="block-title">أسئلة الامتحان ('+list.length+')</h3>'+
+list.map(function(question,index){
+const options=question.options&&question.options.length?'<p class="hint-text">اختيارات: '+question.options.map(function(option,i){return (i===(question.ci===null?-1:question.ci)?"✅ ":"")+escText(option);}).join(" · ")+'</p>':"";
+return '<div class="note-item"><div class="note-lesson">'+(index+1)+'</div>'+
+'<div class="note-q">'+escText(question.q)+'</div>'+
+'<div class="note-a">'+escText(question.a)+'</div>'+
+(question.why?'<p class="hint-text">'+escText(question.why)+'</p>':"")+options+
+'<div class="note-actions"><button class="secondary-btn" onclick="txRemove('+index+')">حذف</button></div></div>';
+}).join("")+'</div>';
+}
+
+function txClear(){
+txSave([]);
+showTx();
+notify("المسودة اتمسحت");
+}
+
+function txSaveExam(){
+const list=txGet();
+if(!list.length){
+notify("ضيف سؤال واحد على الأقل");
+return;
+}
+const titleBox=document.getElementById("txTitle");
+const subjectBox=document.getElementById("txSubject");
+const lesson=(titleBox?titleBox.value.trim():"")||"امتحان من عندي";
+const subject=subjectBox?subjectBox.value:"";
+const quiz={
+id:"tx-"+Date.now(),
+lesson:lesson,
+subject:subject,
+summary:[],
+recap:[],
+questions:list.map(function(question,index){
+return {
+q:question.q,
+a:question.a,
+why:question.why||"",
+options:question.options||null,
+ci:(typeof question.ci==="number")?question.ci:null,
+id:index
+};
+}),
+at:Date.now(),
+done:false
+};
+const quizzes=quizzesGet();
+quizzes.push(quiz);
+quizzesSave(quizzes);
+txSave([]);
+showTx();
+if(titleBox)titleBox.value="";
+notify("الامتحان جاهز في الاختبارات ✓");
+openPage("exhub");
+openPage("qbank");
+}
+
 function quizSelect(qi,oi){
 
 if(!quizState||quizState.submitted)
@@ -16287,6 +16726,8 @@ quizState.right=right;
 
 quizState.submitted=true;
 
+cheer();
+
 const saved=quizzesGet().map(function(row){
 if(row.id===quiz.id)
 row.done=true;
@@ -16365,6 +16806,7 @@ quizPostRequest(request);
 
 setTimeout(function(){
 try{dedupeAnswers();}catch(error){}
+try{roleApply();}catch(error){}
 try{pollInbox();setInterval(pollInbox,10000);repostPending();}catch(error){}
 },1500);
 
@@ -16478,7 +16920,153 @@ if(self)showSelf();
 
 function selfGet(){return readList("selfexp-v1");}
 
-function selfSaveText(list){writeList("selfexp-v1",list.slice(-60));}
+function selfSaveText(list){
+let rows=list.slice(-60);
+try{
+localStorage.setItem("selfexp-v1",JSON.stringify(rows));
+}catch(error){
+while(rows.length>1){
+const mediaIndex=rows.findIndex(function(row){return row.kind&&row.kind!=="text";});
+if(mediaIndex<0)
+break;
+rows.splice(mediaIndex,1);
+try{
+localStorage.setItem("selfexp-v1",JSON.stringify(rows));
+return;
+}catch(inner){}
+}
+try{
+localStorage.setItem("selfexp-v1",JSON.stringify(rows.slice(-10)));
+}catch(inner){}
+}
+}
+
+function selfLessonName(){
+const box=document.getElementById("selfLesson");
+return box&&box.value.trim()?box.value.trim():"بدون درس";
+}
+
+function shrinkImage(file,callback){
+const reader=new FileReader();
+reader.onload=function(){
+const img=new Image();
+img.onload=function(){
+const max=900;
+let width=img.width;
+let height=img.height;
+if(width>height&&width>max){
+height=Math.round(height*max/width);
+width=max;
+}else if(height>=width&&height>max){
+width=Math.round(width*max/height);
+height=max;
+}
+const canvas=document.createElement("canvas");
+canvas.width=width;
+canvas.height=height;
+canvas.getContext("2d").drawImage(img,0,0,width,height);
+callback(canvas.toDataURL("image/jpeg",0.72));
+};
+img.onerror=function(){callback("");};
+img.src=reader.result;
+};
+reader.onerror=function(){callback("");};
+reader.readAsDataURL(file);
+}
+
+function selfPickImage(input){
+const file=input&&input.files&&input.files[0];
+if(!file){
+return;
+}
+notify("بجهز الصورة...");
+shrinkImage(file,function(data){
+input.value="";
+if(!data){
+notify("الصورة مش واضحة، جرب تاني");
+return;
+}
+const list=selfGet();
+list.push({id:"self-"+Date.now(),kind:"image",lesson:selfLessonName(),text:"",data:data,at:Date.now()});
+selfSaveText(list);
+notify("الصورة اتحفظت مع مذاكرتك ✓");
+showSelf();
+});
+}
+
+let selfRecorder=null;
+let selfChunks=[];
+
+function selfToggleRecord(){
+const button=document.getElementById("selfRecBtn");
+if(selfRecorder&&selfRecorder.state==="recording"){
+selfRecorder.stop();
+return;
+}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+notify("المتصفح ده مش بيسجل صوت");
+return;
+}
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+let recorder=null;
+try{
+recorder=new MediaRecorder(stream,{audioBitsPerSecond:32000});
+}catch(error){
+recorder=new MediaRecorder(stream);
+}
+selfChunks=[];
+selfRecorder=recorder;
+recorder.ondataavailable=function(event){
+if(event.data&&event.data.size)
+selfChunks.push(event.data);
+};
+recorder.onstop=function(){
+stream.getTracks().forEach(function(track){track.stop();});
+const blob=new Blob(selfChunks,{type:recorder.mimeType||"audio/webm"});
+const reader=new FileReader();
+reader.onload=function(){
+const list=selfGet();
+list.push({id:"self-"+Date.now(),kind:"audio",lesson:selfLessonName(),text:"",data:String(reader.result),at:Date.now()});
+selfSaveText(list);
+notify("التسجيل اتحفظ مع مذاكرتك ✓");
+showSelf();
+};
+reader.readAsDataURL(blob);
+selfRecorder=null;
+if(button)button.textContent="🎙️ سجّل صوتك";
+};
+recorder.start();
+if(button)button.textContent="⏹️ وقّف التسجيل";
+}).catch(function(){
+notify("مش قادر أفتح الميكروفون");
+});
+}
+
+function selfEntryHtml(row){
+const head='<div class="note-lesson">'+escText(row.lesson||"بدون درس")+'</div>';
+let body="";
+if(row.kind==="image"&&row.data)
+body='<img class="self-img" src="'+row.data+'" alt="صورة من مذاكرتك">';
+else if(row.kind==="audio"&&row.data)
+body='<audio class="self-audio" controls src="'+row.data+'"></audio>';
+else
+body='<div class="note-a">'+escText(row.text||"")+'</div>';
+return '<div class="note-item">'+head+body+
+'<div class="note-actions"><button class="secondary-btn" onclick="selfRemove(\''+row.id+'\')">حذف</button></div></div>';
+}
+
+function renderSelfInto(targetId){
+const box=document.getElementById(targetId);
+if(!box)
+return;
+const list=selfGet().slice().reverse();
+if(!list.length){
+box.innerHTML="";
+return;
+}
+box.innerHTML='<div class="home-block"><h3 class="block-title">✍️ شرحك لنفسك ('+list.length+')</h3>'+
+list.map(selfEntryHtml).join("")+'</div>';
+}
 
 function selfSave(){
 const lessonBox=document.getElementById("selfLesson");
@@ -16503,20 +17091,8 @@ showSelf();
 }
 
 function showSelf(){
-const box=document.getElementById("selfList");
-if(!box)
-return;
-const list=selfGet().slice().reverse();
-if(!list.length){
-box.innerHTML="";
-return;
-}
-box.innerHTML='<div class="home-block"><h3 class="block-title">✍️ شرحك لنفسك ('+list.length+')</h3>'+
-list.map(function(row){
-return '<div class="note-item"><div class="note-lesson">'+escText(row.lesson)+'</div>'+
-'<div class="note-a">'+escText(row.text)+'</div>'+
-'<div class="note-actions"><button class="secondary-btn" onclick="selfRemove(\''+row.id+'\')">حذف</button></div></div>';
-}).join("")+'</div>';
+renderSelfInto("selfList");
+renderSelfInto("studySelfList");
 }
 
 function summaryWaitShow(){
