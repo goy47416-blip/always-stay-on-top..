@@ -3465,21 +3465,44 @@ animation:qwSlide 1.6s ease-in-out infinite;
 position:fixed;
 inset:0;
 z-index:9999;
-background:rgba(6,12,10,.86);
+background:#0c1411;
 display:none;
-padding:18px;
+padding:0;
 overflow:auto;
+-webkit-overflow-scrolling:touch;
 }
 
 .qr-card{
 position:relative;
-max-width:420px;
-margin:24px auto;
-background:#141f1b !important;
-border:1px solid rgba(255,255,255,.12);
-border-radius:20px;
-padding:18px;
-box-shadow:0 18px 40px rgba(0,0,0,.55);
+max-width:520px;
+min-height:100vh;
+box-sizing:border-box;
+margin:0 auto;
+background:#0c1411 !important;
+border:0;
+border-radius:0;
+padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+box-shadow:none;
+}
+
+.qr-opts{
+display:flex;
+flex-direction:column;
+gap:8px;
+margin-top:8px;
+}
+
+.qr-text{
+width:100%;
+box-sizing:border-box;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.16);
+border-radius:12px;
+color:#f5f1e4;
+font-family:inherit;
+font-size:15px;
+padding:11px;
+margin-top:8px;
 }
 
 .qr-overlay{
@@ -15702,7 +15725,7 @@ return row.id===id;
 if(!quiz||!quiz.questions.length)
 return;
 
-quizState={quiz:quiz,index:0,right:0,wrong:0,checked:false,answers:[],recapRead:false,helpId:null};
+quizState={quiz:quiz,right:0,submitted:false,answers:{},recapRead:false,helps:{}};
 
 const overlay=document.getElementById("quizRunner");
 
@@ -15712,7 +15735,7 @@ overlay.style.display="block";
 if(quiz.recap&&quiz.recap.length){
 renderQuizRecap();
 }else{
-renderQuizQuestion();
+renderQuizAll();
 }
 
 }
@@ -15801,7 +15824,7 @@ return;
 
 quizState.recapRead=true;
 
-renderQuizQuestion();
+renderQuizAll();
 
 }
 
@@ -15824,21 +15847,28 @@ localStorage.setItem("hints-v1",JSON.stringify(map));
 }
 
 function renderQuizHint(ref){
-if(!quizState||quizState.helpId!==ref)
+if(!quizState||!quizState.helps)
 return;
-const box=document.getElementById("qrHint");
+let target=null;
+Object.keys(quizState.helps).forEach(function(key){
+if(quizState.helps[key]===ref)
+target=key;
+});
+if(target===null)
+return;
+const box=document.getElementById("qrHint"+target);
 if(box)
 box.innerHTML='<div class="qr-hint">'+escText(hintsGet()[String(ref)]||"")+'</div>';
 }
 
-function quizAsk(){
+function quizAsk(qi){
 
 if(!quizState)
 return;
 
-const question=quizState.quiz.questions[quizState.index];
+const question=quizState.quiz.questions[(typeof qi==="number")?qi:0];
 
-const afterSubmit=!!quizState.checked;
+const afterSubmit=!!quizState.submitted;
 
 let text=prompt(afterSubmit?"عايز تفهم إيه في السؤال ده؟":"اكتب إيه اللي مش واضح، هجيبلك تلميح بس");
 
@@ -15852,9 +15882,12 @@ text=afterSubmit?"وضّحلي السؤال ده":"مش فاهم السؤال د
 
 const helpId="help-"+Date.now();
 
-quizState.helpId=helpId;
+if(!quizState.helps)
+quizState.helps={};
 
-const box=document.getElementById("qrHint");
+quizState.helps[(typeof qi==="number")?qi:0]=helpId;
+
+const box=document.getElementById("qrHint"+((typeof qi==="number")?qi:0));
 
 if(box)
 box.innerHTML='<div class="qr-hint">بجهز الرد...</div>';
@@ -15872,7 +15905,43 @@ at:new Date().toISOString()
 
 }
 
-function renderQuizQuestion(){
+function quizSelect(qi,oi){
+
+if(!quizState||quizState.submitted)
+return;
+
+const answer=quizState.answers[qi]||{};
+
+answer.picked=oi;
+
+quizState.answers[qi]=answer;
+
+const card=document.getElementById("qrQ"+qi);
+
+if(!card)
+return;
+
+const buttons=card.querySelectorAll(".qr-option");
+
+for(let i=0;i<buttons.length;i++)
+buttons[i].classList.toggle("picked",i===oi);
+
+}
+
+function quizText(qi,value){
+
+if(!quizState||quizState.submitted)
+return;
+
+const answer=quizState.answers[qi]||{};
+
+answer.text=String(value||"");
+
+quizState.answers[qi]=answer;
+
+}
+
+function renderQuizAll(){
 
 const body=document.getElementById("quizRunnerBody");
 
@@ -15881,194 +15950,155 @@ return;
 
 const quiz=quizState.quiz;
 
-const question=quiz.questions[quizState.index];
+const submitted=!!quizState.submitted;
 
-quizState.checked=false;
+const choice=[];
 
-let inputHtml='<textarea id="qrAnswer" rows="3" placeholder="اكتب إجابتك"></textarea>';
+const written=[];
 
-if(question.options&&question.options.length){
-
-inputHtml=question.options.map(function(option,index){
-return '<button class="qr-option" id="qrOpt'+index+'" onclick="quizPick('+index+')">'+escText(option)+'</button>';
-}).join("");
-
-quizState.picked=null;
-
-}
-
-body.innerHTML='<div class="qr-head"><div class="qr-title">'+escText(quiz.lesson)+'</div>'+
-'<div class="qr-count">سؤال '+(quizState.index+1)+' من '+quiz.questions.length+'</div></div>'+
-'<div class="qr-question">'+escText(question.q)+'</div>'+
-inputHtml+'<div id="qrFeedback"></div>'+
-'<button class="add-btn" id="qrCheck" onclick="quizCheck()">صحّح إجابتي</button>'+
-'<div id="qrHint"></div>'+
-'<button class="secondary-btn" style="margin-top:8px" onclick="quizAsk()">استفسار عن السؤال</button>';
-
-}
-
-function quizPick(index){
-
-if(!quizState)
-return;
-
-quizState.picked=index;
-
-const question=quizState.quiz.questions[quizState.index];
-
-(question.options||[]).forEach(function(option,i){
-
-const button=document.getElementById("qrOpt"+i);
-
-if(button)
-button.classList.toggle("picked",i===index);
-
+quiz.questions.forEach(function(question,index){
+if(question.options&&question.options.length)
+choice.push(index);
+else
+written.push(index);
 });
 
+const order=choice.concat(written);
+
+let html='<div class="qr-head"><div class="qr-title">'+escText(quiz.lesson)+'</div>'+
+'<div class="qr-count">'+quiz.questions.length+' سؤال</div></div>';
+
+if(submitted){
+html+='<div class="qr-score">'+quizState.right+' صح من '+quiz.questions.length+'</div>'+
+'<p class="hint-text">تحت كل سؤال: اللي اخترته، الصح، والسبب.</p>';
 }
 
-function quizCheck(){
+order.forEach(function(qi,position){
 
-if(!quizState)
-return;
+const question=quiz.questions[qi];
 
-const field=document.getElementById("qrAnswer");
+const mine=quizState.answers[qi]||{};
 
-const question=quizState.quiz.questions[quizState.index];
-
-let mine=field?field.value.trim():"";
-
-let right=false;
+html+='<div class="qr-review-item" id="qrQ'+qi+'">'+
+'<div class="qr-review-q">'+(position+1)+'. '+escText(question.q)+'</div>';
 
 if(question.options&&question.options.length){
 
-const picked=(typeof quizState.picked==="number")?quizState.picked:null;
-
-mine=(picked===null)?"مختارتش إجابة":String(question.options[picked]);
-
-right=(picked!==null&&typeof question.ci==="number"&&picked===question.ci);
-
-if(question.options&&question.options.length){
-
-question.options.forEach(function(option,i){
-
-const button=document.getElementById("qrOpt"+i);
-
-if(!button)
-return;
-
-button.classList.remove("picked");
-
-if(typeof question.ci==="number"&&i===question.ci)
-button.classList.add("right");
-
-else if(i===picked)
-button.classList.add("wrong");
-
-});
-
+html+='<div class="qr-opts">'+question.options.map(function(option,oi){
+let cls="qr-option";
+if(mine.picked===oi)
+cls+=" picked";
+if(submitted&&typeof question.ci==="number"){
+if(oi===question.ci)
+cls+=" right";
+else if(mine.picked===oi)
+cls+=" wrong";
 }
+return '<button class="'+cls+'"'+(submitted?" disabled":" onclick=\"quizSelect('+qi+','+oi+')\"" )+'>'+escText(option)+'</button>';
+}).join("")+'</div>';
 
 }else{
 
-right=answerMatches(mine,question.a);
+html+='<textarea class="qr-text" rows="3" placeholder="اكتب إجابتك"'+
+(submitted?" disabled":" oninput=\"quizText("+qi+",this.value)\"")+'>'+escText(mine.text||"")+'</textarea>';
 
 }
 
-if(!Array.isArray(quizState.answers))
-quizState.answers=[];
+if(submitted){
 
-quizState.answers.push({index:quizState.index,mine:mine,right:right});
+const rightOne=(typeof question.ci==="number"&&question.options&&question.options[question.ci]!==undefined)?question.options[question.ci]:question.a;
 
-const feedback=document.getElementById("qrFeedback");
+const hisText=(question.options&&question.options.length)?((typeof mine.picked==="number")?question.options[mine.picked]:"مختارتش"):(mine.text||"مكتبتش");
 
-if(right){
-quizState.right++;
+html+='<div class="qr-review-line">إجابتك: <b>'+escText(hisText)+'</b></div>'+
+(rightOne?'<div class="qr-review-line">الصح: <b>'+escText(rightOne)+'</b></div>':"")+
+(question.why?'<div class="qr-review-line">السبب: '+escText(question.why)+'</div>':"");
+
 }else{
-quizState.wrong++;
+
+html+='<div id="qrHint'+qi+'"></div>'+
+'<button class="secondary-btn" style="margin-top:8px" onclick="quizAsk('+qi+')">استفسار عن السؤال</button>';
+
+}
+
+html+='</div>';
+
+});
+
+html+=submitted?
+'<button class="add-btn" onclick="closeQuizRunner()">تمام</button>'+
+'<button class="secondary-btn" style="margin-top:8px" onclick="closeQuizRunner();openPage(\'mistakes\')">راجع غلطاتي</button>'
+:'<button class="add-btn" onclick="quizSubmit()">تسليم</button>';
+
+body.innerHTML=html;
+
+}
+
+function quizSubmit(){
+
+if(!quizState||quizState.submitted)
+return;
+
+const quiz=quizState.quiz;
+
+let right=0;
+
+quiz.questions.forEach(function(question,index){
+
+const mine=quizState.answers[index]||{};
+
+let ok=false;
+
+let hisText="";
+
+if(question.options&&question.options.length){
+
+const picked=(typeof mine.picked==="number")?mine.picked:null;
+
+hisText=(picked===null)?"مختارتش":String(question.options[picked]);
+
+ok=(picked!==null&&typeof question.ci==="number"&&picked===question.ci);
+
+}else{
+
+hisText=String(mine.text||"").trim();
+
+ok=answerMatches(hisText,question.a);
+
+}
+
+if(ok){
+right++;
+}else{
 const list=mistakesGet();
 list.push({
-id:Date.now(),
+id:Date.now()+index,
 qid:null,
-lesson:quizState.quiz.lesson,
+lesson:quiz.lesson,
 text:question.q,
 answer:question.a,
 why:question.why||"",
-mine:mine||"مكتبتش إجابة",
+mine:hisText||"مكتبتش إجابة",
 at:Date.now()
 });
 writeList("mistakes-v1",list);
 }
 
-if(feedback){
-feedback.innerHTML='<div class="qr-feedback '+(right?"ok":"bad")+'">'+
-(right?"صح ✓":"غلط")+
-'</div>'+
-(question.a?'<div class="qr-correct">الإجابة الصح: '+escText(question.a)+'</div>':"")+
-(question.why?'<div class="qr-why">السبب: '+escText(question.why)+'</div>':"");
-}
+});
 
-const button=document.getElementById("qrCheck");
+quizState.right=right;
 
-if(button){
-button.textContent=(quizState.index+1>=quizState.quiz.questions.length)?"خلّص الكويز":"اللي بعده";
-button.setAttribute("onclick","quizNext()");
-}
+quizState.submitted=true;
 
-quizState.checked=true;
-
-}
-
-function quizNext(){
-
-if(!quizState)
-return;
-
-if(quizState.index+1>=quizState.quiz.questions.length){
-finishQuiz();
-return;
-}
-
-quizState.index++;
-
-renderQuizQuestion();
-
-}
-
-function finishQuiz(){
-
-if(!quizState)
-return;
-
-const list=quizzesGet().map(function(row){
-if(row.id===quizState.quiz.id)
+const saved=quizzesGet().map(function(row){
+if(row.id===quiz.id)
 row.done=true;
 return row;
 });
 
-quizzesSave(list);
+quizzesSave(saved);
 
-const body=document.getElementById("quizRunnerBody");
-
-if(body){
-const quiz=quizState.quiz;
-const answers=Array.isArray(quizState.answers)?quizState.answers:[];
-const review=quiz.questions.map(function(question,index){
-const mine=answers.filter(function(row){return row.index===index;})[0];
-const rightOne=(typeof question.ci==="number"&&question.options&&question.options[question.ci]!==undefined)?question.options[question.ci]:question.a;
-return '<div class="qr-review-item"><div class="qr-review-q">'+(index+1)+'. '+escText(question.q)+'</div>'+
-'<div class="qr-review-line">إجابتك: <b>'+escText(mine?mine.mine:"مكتبتش")+'</b></div>'+
-(rightOne?'<div class="qr-review-line">الصح: <b>'+escText(rightOne)+'</b></div>':"")+
-(question.why?'<div class="qr-review-line">السبب: '+escText(question.why)+'</div>':"")+
-'</div>';
-}).join("");
-body.innerHTML='<div class="qr-head"><div class="qr-title">خلّصت الكويز</div></div>'+
-'<div class="qr-score">'+quizState.right+' صح من '+(quizState.right+quizState.wrong)+'</div>'+
-'<p class="hint-text">تحت كل سؤال: اللي اخترته، الصح، والسبب.</p>'+
-review+
-'<button class="add-btn" onclick="closeQuizRunner()">تمام</button>'+
-'<button class="secondary-btn" style="margin-top:8px" onclick="closeQuizRunner();openPage(\'mistakes\')">راجع غلطاتي</button>';
-}
+renderQuizAll();
 
 showQuizzes();
 
