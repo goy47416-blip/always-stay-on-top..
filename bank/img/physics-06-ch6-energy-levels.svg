@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="420" viewBox="0 0 620 420" font-family="Arial, sans-serif">
+  <rect width="620" height="420" fill="#ffffff"/>
+  <text x="300" y="34" font-size="20" text-anchor="middle" fill="#111">مستويات الطاقة في ذرة الهيدروجين</text>
+  <line x1="70" y1="110" x2="470" y2="110" stroke="#111" stroke-width="3"/>
+  <text x="485" y="116" font-size="18" fill="#111">n = 3</text>
+  <line x1="70" y1="210" x2="470" y2="210" stroke="#111" stroke-width="3"/>
+  <text x="485" y="216" font-size="18" fill="#111">n = 2</text>
+  <line x1="70" y1="330" x2="470" y2="330" stroke="#111" stroke-width="3"/>
+  <text x="485" y="336" font-size="18" fill="#111">n = 1</text>
+  <line x1="160" y1="112" x2="160" y2="324" stroke="#c0392b" stroke-width="3"/>
+  <polygon points="160,330 153,317 167,317" fill="#c0392b"/>
+  <text x="112" y="240" font-size="24" font-weight="bold" fill="#c0392b">A</text>
+  <line x1="290" y1="212" x2="290" y2="324" stroke="#2471a3" stroke-width="3"/>
+  <polygon points="290,330 283,317 297,317" fill="#2471a3"/>
+  <text x="244" y="292" font-size="24" font-weight="bold" fill="#2471a3">B</text>
+  <line x1="410" y1="112" x2="410" y2="204" stroke="#1e8449" stroke-width="3"/>
+  <polygon points="410,210 403,197 417,197" fill="#1e8449"/>
+  <text x="364" y="180" font-size="24" font-weight="bold" fill="#1e8449">C</text>
+  <text x="70" y="392" font-size="15" fill="#444">كل سهم يمثل انتقال إلكترون بين مستويين، والفرق بين المستويين هو طاقة الفوتون.</text>
+</svg>
