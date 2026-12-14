@@ -909,7 +909,7 @@ color:#fff;
 #wbFab{
 position:fixed;
 right:12px;
-bottom:88px;
+bottom:calc(96px + env(safe-area-inset-bottom));
 width:50px;
 height:50px;
 opacity:.94;
@@ -4212,6 +4212,12 @@ body[data-pg="mockpage"]{--pg-bg:#0b1a2b;--pg-card:#12263c;--pg-soft:#193350;--p
 body[data-pg="exhub"]{--pg-bg:#0b1a2b;--pg-card:#12263c;--pg-soft:#193350;--pg-line:rgba(96,165,250,.22);--pg-accent:#60a5fa;--pg-text:#eaf2ff;--pg-muted:#9db6d3;--pg-on:#061626;}
 body[data-pg="qbank"]{--pg-bg:#0b1a2b;--pg-card:#12263c;--pg-soft:#193350;--pg-line:rgba(96,165,250,.22);--pg-accent:#60a5fa;--pg-text:#eaf2ff;--pg-muted:#9db6d3;--pg-on:#061626;}
 body[data-pg="sumtool"]{--pg-bg:#0f1a19;--pg-card:#172726;--pg-soft:#1e3333;--pg-line:rgba(94,234,212,.2);--pg-accent:#5eead4;--pg-text:#e6fbf8;--pg-muted:#93b7b2;--pg-on:#041a18;}
+body[data-pg="notes"]{--pg-bg:#141b16;--pg-card:#1c2820;--pg-soft:#24332a;--pg-line:rgba(167,243,208,.18);--pg-accent:#a7f3d0;--pg-text:#eefaf3;--pg-muted:#9dbaa9;--pg-on:#08211a;}
+body[data-pg="txexam"]{--pg-bg:#171220;--pg-card:#221a2e;--pg-soft:#2b2239;--pg-line:rgba(196,181,253,.2);--pg-accent:#c4b5fd;--pg-text:#f3efff;--pg-muted:#b3a6c9;--pg-on:#120a1f;}
+body[data-pg="summaries"]{--pg-bg:#0f1a19;--pg-card:#172726;--pg-soft:#1e3333;--pg-line:rgba(94,234,212,.2);--pg-accent:#5eead4;--pg-text:#e6fbf8;--pg-muted:#93b7b2;--pg-on:#041a18;}
+body[data-pg="asksum"]{--pg-bg:#0f1a19;--pg-card:#172726;--pg-soft:#1e3333;--pg-line:rgba(94,234,212,.2);--pg-accent:#5eead4;--pg-text:#e6fbf8;--pg-muted:#93b7b2;--pg-on:#041a18;}
+body[data-pg="videos"]{--pg-bg:#1c1216;--pg-card:#281a20;--pg-soft:#33212a;--pg-line:rgba(244,114,182,.2);--pg-accent:#f472b6;--pg-text:#fdeef5;--pg-muted:#c9a0b0;--pg-on:#2a0a18;}
+body[data-pg="timer"]{--pg-bg:#12161c;--pg-card:#1a2029;--pg-soft:#222a35;--pg-line:rgba(148,163,184,.2);--pg-accent:#94a3b8;--pg-text:#eef2f7;--pg-muted:#a3aebd;--pg-on:#0b1017;}
 body[data-pg="settings"]{--pg-bg:#eaf2ec;--pg-card:#ffffff;--pg-soft:#f4f9f5;--pg-line:#d6e4da;--pg-accent:#17876d;--pg-text:#10231b;--pg-muted:#4f6a5c;--pg-on:#ffffff;}
 body[data-pg]:not([data-pg="home"]){
 background:var(--pg-bg) !important;
@@ -5474,6 +5480,21 @@ Always Stay on Top
 </button>
 
 
+<button class="card" style="--tone:#0f766e;--tone-soft:#e6efe6" onclick="openPage('asksum')">
+
+<span>📄</span>
+
+<h3>
+هات ملخص
+</h3>
+
+<p>
+اختار المادة والدرس وأنا أجهزه
+</p>
+
+</button>
+
+
 <button class="card" style="--tone:#9a3412;--tone-soft:#e6efe6" onclick="openPage('askquiz')">
 
 <span>📝</span>
@@ -6537,30 +6558,6 @@ onchange="showGoals()">
 
 <p>
 افتح أي PDF واقراه جوه المنصة، وافتح السبورة من الجنب واكتب عليها.
-</p>
-
-</div>
-
-
-<div class="form-box">
-
-<label>
-اختار ملف PDF
-</label>
-
-<label class="file-label" for="pdfFile">
-📄 اختار ملف PDF
-</label>
-
-<input
-id="pdfFile"
-class="file-hidden"
-type="file"
-accept="application/pdf"
-onchange="pdfPick(this)">
-
-<p id="pdfFileName" class="hint-text">
-لسه مفيش ملف مختار
 </p>
 
 </div>
@@ -7813,7 +7810,46 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 </div>
 
+<div class="home-block">
+
+<h3 class="block-title">
+📄 هات ملخص
+</h3>
+
+<p class="hint-text">
+اختار المادة، بعدين الدرس، وأنا أجهزلك الملخص. مش هتكتب حاجة.
+</p>
+
+<button class="add-btn" onclick="openPage('asksum')">
+📄 هات ملخص
+</button>
+
+</div>
+
 <div id="summariesList"></div>
+
+</section>
+
+
+<section id="asksum" class="page">
+
+<button class="back" onclick="openPage('summaries')">
+← الملخصات
+</button>
+
+<div class="page-title">
+
+<h2>
+📄 هات ملخص
+</h2>
+
+<p>
+اختار المادة من مسارك، بعدين الدرس
+</p>
+
+</div>
+
+<div id="asksumBox"></div>
 
 </section>
 
@@ -8669,6 +8705,10 @@ srRender();
 
 if(page==="sumsubject"){
 subjectSummaryRender();
+}
+
+if(page==="asksum"){
+asksumRender();
 }
 
 if(page==="askquiz"){
@@ -13446,7 +13486,7 @@ const busy=
 (bar&&bar.style.display&&bar.style.display!=="none");
 
 const allowed=
-["pdf","exhub","qbank","mynotes","notes","lessons","sumtool"].indexOf(currentPage)>=0;
+(currentPage==="pdf")?!!pdfDoc:(["exhub","qbank","mynotes","notes","lessons","sumtool"].indexOf(currentPage)>=0);
 
 fab.style.display=
 (allowed&&!busy)?"block":"none";
@@ -17435,8 +17475,8 @@ const current=box.value;
 
 let html='<option value="">كل المواد</option>';
 
-subjects.forEach(function(subject){
-html+='<option value="'+escText(subject.name)+'">'+escText(subject.name)+'</option>';
+treeSubjectNames().forEach(function(name){
+html+='<option value="'+escText(name)+'">'+escText(name)+'</option>';
 });
 
 box.innerHTML=html;
@@ -17459,21 +17499,25 @@ return;
 
 const subjectName=subjectBox?subjectBox.value:"";
 
-let names=[];
+const names=[];
+
+const push=function(name){
+const clean=String(name==null?"":name).trim();
+if(clean&&names.indexOf(clean)<0)
+names.push(clean);
+};
+
+treeBranchesOf(subjectName).forEach(push);
 
 subjects.forEach(function(subject){
-
 if(subjectName&&subject.name!==subjectName)
 return;
-
 (subject.lessons||[]).forEach(function(lesson){
-if(names.indexOf(lesson.name)<0)
-names.push(lesson.name);
+push(lesson.name);
+});
 });
 
-});
-
-branchBox.innerHTML='<option value="">كل الدروس</option>'+names.map(function(name){
+branchBox.innerHTML='<option value="">'+(treeBranchesOf(subjectName).length?"اختار الفرع":"كل الدروس")+'</option>'+names.map(function(name){
 return '<option value="'+escText(name)+'">'+escText(name)+'</option>';
 }).join("");
 
@@ -20948,6 +20992,97 @@ localStorage.setItem("sumPick-v1",JSON.stringify(sumPick));
 }catch(error){}
 }
 
+let asksumSubject="";
+
+let asksumLesson="";
+
+function asksumLessons(subject){
+const out=[];
+const push=function(name){
+const clean=String(name==null?"":name).trim();
+if(clean&&out.indexOf(clean)<0)
+out.push(clean);
+};
+treeBranchesOf(subject).forEach(push);
+try{
+if(typeof subjects!=="undefined"&&Array.isArray(subjects)){
+subjects.forEach(function(row){
+if(!row||String(row.name||"")!==String(subject))
+return;
+(row.lessons||[]).forEach(function(lesson){push(lesson.name);});
+});
+}
+}catch(error){}
+try{
+qbGet().forEach(function(row){
+if(String(row.subject||"")===String(subject))
+push(row.lesson);
+});
+}catch(error){}
+try{
+summariesGet().forEach(function(row){
+if(String(row.subject||"")===String(subject))
+push(row.lesson);
+});
+}catch(error){}
+return out;
+}
+
+function asksumRender(){
+const box=document.getElementById("asksumBox");
+if(!box)
+return;
+const track=trackGet();
+let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">مواد '+escText(track.sub)+'</div>'+
+'<div class="mini-sub">دي المواد اللي بتدرسها. اختار واحدة.</div></div>'+
+'<span class="mini-tag">'+escText(track.sub)+'</span></div>'+
+'<div class="sum-chip-row">'+treeSubjectNames().map(function(name){
+return '<button class="sum-chip'+(asksumSubject===name?" on":"")+'" onclick="asksumPickSubject(\''+escText(name)+'\')">'+escText(name)+'</button>';
+}).join("")+'</div></div>';
+if(asksumSubject){
+const lessons=asksumLessons(asksumSubject);
+html+='<div class="mini-card" style="margin-top:12px"><div class="mini-head"><div><div class="mini-title">دروس '+escText(asksumSubject)+'</div>'+
+'<div class="mini-sub">'+(lessons.length?"اختار الدرس اللي عايز ملخصه.":"لسه مفيش دروس متسجلة للمادة دي، تقدر تطلب المادة كلها.")+'</div></div></div>'+
+(lessons.length?'<div class="sum-chip-row">'+lessons.map(function(name){
+return '<button class="sum-chip" onclick="asksumGo(\''+escText(name)+'\')">'+escText(name)+'</button>';
+}).join("")+'</div>':"")+
+'<div class="sum-chip-row"><button class="sum-chip" onclick="asksumGo(\'__book__\')">📚 '+escText(asksumSubject)+' كلها</button></div></div>';
+}
+box.innerHTML=html;
+}
+
+function asksumPickSubject(name){
+asksumSubject=String(name||"");
+asksumLesson="";
+asksumRender();
+}
+
+function asksumGo(lesson){
+if(!asksumSubject){
+instinctFlash("اختار المادة الأول");
+return;
+}
+const isBook=lesson==="__book__";
+sumPick.year=sumPick.year||"تالتة ثانوي";
+sumPick.subject=asksumSubject;
+sumPick.scope=isBook?"book":"lesson";
+sumPickSave();
+openPage("sumtool");
+sumMode("ask");
+if(!isBook){
+const field=document.getElementById("summaryLesson");
+if(field){
+field.value=String(lesson||"");
+}
+}
+summaryPreview();
+const saved=isBook?
+summariesGet().filter(function(row){return String(row.subject||"")===sumPick.subject;})[0]:
+sumFindSaved(String(lesson||""));
+if(!saved)
+summaryRequest();
+}
+
 function sumSubjects(){
 const out=[];
 const push=function(name){
@@ -20955,6 +21090,7 @@ const clean=String(name==null?"":name).trim();
 if(clean&&out.indexOf(clean)<0)
 out.push(clean);
 };
+treeSubjectNames().forEach(push);
 try{
 if(typeof subjects!=="undefined"&&Array.isArray(subjects)){
 subjects.forEach(function(row){
@@ -22896,6 +23032,46 @@ showHelp();
 
 const TITLES=["دكتور","بشمهندس","أستاذ","كابتن","من غير لقب"];
 
+const SUBJECT_TREE={
+"علمي علوم":[
+{name:"لغة عربية"},
+{name:"إنجليزي"},
+{name:"كيمياء"},
+{name:"فيزياء"},
+{name:"أحياء",branches:["بيولوجي"]}
+],
+"علمي رياضة":[
+{name:"لغة عربية"},
+{name:"إنجليزي"},
+{name:"كيمياء"},
+{name:"فيزياء"},
+{name:"رياضة بحتة",branches:["جبر","هندسة فراغية","تفاضل وتكامل"]},
+{name:"رياضة تطبيقية",branches:["استاتيكا","ديناميكا"]}
+],
+"أدبي":[
+{name:"لغة عربية"},
+{name:"إنجليزي"},
+{name:"تاريخ"},
+{name:"جغرافيا"},
+{name:"فلسفة"},
+{name:"علم نفس"}
+]
+};
+
+function treeSubjects(){
+const track=trackGet();
+return SUBJECT_TREE[track.sub]||SUBJECT_TREE["علمي رياضة"];
+}
+
+function treeSubjectNames(){
+return treeSubjects().map(function(row){return row.name;});
+}
+
+function treeBranchesOf(name){
+const found=treeSubjects().filter(function(row){return row.name===String(name||"");})[0];
+return (found&&Array.isArray(found.branches))?found.branches.slice():[];
+}
+
 const TRACK_SUBJECTS={
 "علمي علوم":["لغة عربية","إنجليزي","أحياء","كيمياء","فيزياء"],
 "علمي رياضة":["لغة عربية","إنجليزي","رياضة","كيمياء","فيزياء"],
@@ -22953,8 +23129,7 @@ instinctFlash("المسار اتغير ✓");
 }
 
 function trackSubjects(){
-const track=trackGet();
-return TRACK_SUBJECTS[track.sub]||TRACK_SUBJECTS["علمي علوم"];
+return treeSubjectNames();
 }
 
 function trackRender(){
@@ -23016,6 +23191,19 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(startPitchRun
 ===================================================== */
 
 const HELP_TIPS={
+"رياضة بحتة":"جبر: حل مسألة من كل نوع. هندسة فراغية: ارسم الشكل قبل أي خطوة. تفاضل: اشتغل على قواعد الاشتقاق كل يوم شوية.",
+"رياضة تطبيقية":"استاتيكا: ارسم القوى الأول. ديناميكا: اكتب المعطيات قبل القانون.",
+"أحياء":"ارسم الشكل وسمّ أجزاءه من دماغك، بعدها اقرا التعريفات.",
+"بيولوجي":"ركّز على المصطلحات، واربط كل مصطلح بمثال من الجسم.",
+"جبر":"مسألة واحدة من كل نوع كل يوم أحسن من عشرة من نفس النوع.",
+"هندسة فراغية":"ارسم كل مسألة. الشكل الصح بيحل نص المسألة.",
+"تفاضل وتكامل":"قواعد الاشتقاق والتكامل لازم تكون محفوظة قبل المسائل.",
+"استاتيكا":"قبل أي حساب: ارسم القوى وحدد الاتجاهات.",
+"ديناميكا":"اكتب المعطيات والمطلوب، بعدين اختار القانون.",
+"تاريخ":"رتّب الأحداث على خط زمني، واربط كل حدث بسببه.",
+"جغرافيا":"الخرايط والجداول بتثبت أسرع من القراءة.",
+"فلسفة":"افهم الموقف والرد عليه، واكتب بمصطلحات الفيلسوف.",
+"علم نفس":"اربط كل نظرية بصاحبها وبمثال من حياتك.",
 "لغة عربية":"اقرا النص بصوت عالي مرة، وبعدها اكتب الأفكار من دماغك.",
 "إنجليزي":"Vocabulary كل يوم ١٠ كلمات، والترجمة بعدين.",
 "رياضة":"حل بإيدك على الورق، مش بالعين على الحل.",
@@ -23092,8 +23280,7 @@ html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title
 '<div class="mini-sub">'+escText(tip)+'</div></div></div>'+
 (lines.length?'<div class="mini-sub">'+lines.map(function(line){return escText(line);}).join(" · ")+'</div>':"")+
 '<div class="plan-row" style="margin-top:10px">'+
-'<button class="plan-btn" onclick="helpSummary(\''+escText(subject)+'\')">ملخص المادة</button>'+
-'<button class="plan-btn ghost" onclick="helpPractice(\''+escText(subject)+'\')">اتمرّن عليها</button>'+
+'<button class="plan-btn" onclick="helpPractice(\''+escText(subject)+'\')">اتمرّن عليها</button>'+
 '</div></div>';
 });
 box.innerHTML=html;
