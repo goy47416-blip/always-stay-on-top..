@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2130";
+window.__BUILD_STAMP="2026-12-14T2138";
 (function(){
 try{
 var seen="";
@@ -2663,6 +2663,17 @@ display:block;
 
 body.pdf-scroll #pdfStage{
 display:none !important;
+}
+
+.asst-net{
+margin:0;
+padding:8px 10px;
+border-radius:10px;
+background:rgba(220,38,38,.14);
+border:1px solid rgba(220,38,38,.4);
+color:#fca5a5;
+font-size:12px;
+font-weight:700;
 }
 
 .asst-card{
@@ -8702,6 +8713,7 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <b>مساعدك الذكي</b>
 <button type="button" class="asst-close" onclick="asstClose()">✕</button>
 </div>
+<p id="asstNetRow" class="asst-net" style="display:none">الاتصال بالقناة واقف دلوقتي، بنحاول نوصّل تاني. لو الكلام ده فضل كتير اتأكد من النت.</p>
 <div id="asstThread"></div>
 <div class="asst-input-row">
 <input id="asstInput" placeholder="اكتب سؤالك" onkeydown="if(event.key==='Enter')asstAsk()">
@@ -12195,7 +12207,7 @@ qbBookRender();
 showQb();
 showQuizzes();
 
-pollInbox();
+feedStart();
 
 }
 
@@ -24292,29 +24304,46 @@ return false;
 return true;
 }
 
-function feedPoll(){
-let since=0;
+var FEED_NET={es:null,fails:0,lastOk:Date.now(),retry:null};
+
+function feedLastIdGet(){
 try{
-since=Number(localStorage.getItem("astot-feed-since")||0)||0;
-}catch(error){}
-const url=QUIZ_FEED.url+"/json?poll=1&since="+(since||Math.floor(Date.now()/1000));
-fetch(url,{cache:"no-store"}).then(function(response){
-if(!response.ok)
-throw new Error("feed");
-return response.text();
-}).then(function(text){
-String(text||"").split("\n").forEach(async function(line){
-line=line.trim();
-if(!line)
-return;
-let msg=null;
-try{
-msg=JSON.parse(line);
+return String(localStorage.getItem("astot-feed-last-id")||"");
 }catch(error){
-return;
+return "";
 }
+}
+
+function feedLastIdSet(id){
+try{
+localStorage.setItem("astot-feed-last-id",String(id||""));
+}catch(error){}
+}
+
+function feedDeliver(payload){
+if(!payload)
+return;
+if(!feedAccept(payload))
+return;
+FEED_NET.lastOk=Date.now();
+if(payload.kind==="assistant-answer"){
+try{
+asstReceive(payload);
+}catch(error){}
+}
+if(payload.kind==="assistant-answer"||payload.kind==="answer")
+feedPendingDrop(String(payload.req||payload.id||""));
+try{
+importInbox({items:[payload]});
+}catch(error){}
+feedNetPaint();
+}
+
+function feedHandleMsg(msg){
 if(!msg||(msg.event&&msg.event!=="message"))
 return;
+if(msg.id)
+feedLastIdSet(msg.id);
 if(msg.time){
 try{
 localStorage.setItem("astot-feed-since",String(msg.time));
@@ -24326,34 +24355,126 @@ payload=JSON.parse(String(msg.message||""));
 }catch(error){
 payload=null;
 }
-if(!payload&&msg.attachment&&msg.attachment.url){
-try{
-const fileText=await fetch(msg.attachment.url,{cache:"no-store"}).then(function(response){
+if(payload){
+feedDeliver(payload);
+return;
+}
+if(msg.attachment&&msg.attachment.url){
+fetch(msg.attachment.url,{cache:"no-store"}).then(function(response){
 if(!response.ok)
 throw new Error("attach");
 return response.text();
-});
-payload=JSON.parse(fileText);
-}catch(error){
-payload=null;
-}
-}
-if(!payload)
-return;
-if(!feedAccept(payload))
-return;
-if(payload.kind==="assistant-answer"){
-try{
-asstReceive(payload);
-}catch(error){}
-}
-if(payload.kind==="assistant-answer"||payload.kind==="answer")
-feedPendingDrop(String(payload.req||payload.id||""));
-try{
-importInbox({items:[payload]});
-}catch(error){}
-});
+}).then(function(text){
+feedDeliver(JSON.parse(text));
 }).catch(function(){});
+}
+}
+
+function feedNetPaint(){
+try{
+const row=document.getElementById("asstNetRow");
+if(!row)
+return;
+const stale=(Date.now()-FEED_NET.lastOk)>90000;
+row.style.display=stale?"block":"none";
+}catch(error){}
+}
+
+function feedStreamStop(){
+try{
+if(FEED_NET.es)
+FEED_NET.es.close();
+}catch(error){}
+FEED_NET.es=null;
+try{
+if(FEED_NET.retry)
+clearTimeout(FEED_NET.retry);
+}catch(error){}
+FEED_NET.retry=null;
+}
+
+function feedStreamStart(){
+const cfg=feedCfg();
+if(!cfg||typeof EventSource==="undefined")
+return;
+feedStreamStop();
+const since=feedLastIdGet()||"30s";
+let source=null;
+try{
+source=new EventSource(cfg.url+"/sse?since="+encodeURIComponent(since));
+}catch(error){
+return;
+}
+FEED_NET.es=source;
+source.onopen=function(){
+FEED_NET.lastOk=Date.now();
+FEED_NET.fails=0;
+feedNetPaint();
+};
+source.onmessage=function(event){
+FEED_NET.lastOk=Date.now();
+let msg=null;
+try{
+msg=JSON.parse(event.data);
+}catch(error){
+return;
+}
+feedHandleMsg(msg);
+};
+source.onerror=function(){
+FEED_NET.fails++;
+feedNetPaint();
+try{
+source.close();
+}catch(error){}
+if(FEED_NET.es===source)
+FEED_NET.es=null;
+if(FEED_NET.retry)
+return;
+const wait=Math.min(30000,3000*Math.max(1,FEED_NET.fails));
+FEED_NET.retry=setTimeout(function(){
+FEED_NET.retry=null;
+feedStreamStart();
+},wait);
+};
+}
+
+function feedPoll(){
+const cfg=feedCfg();
+if(!cfg)
+return;
+let since=0;
+try{
+since=Number(localStorage.getItem("astot-feed-since")||0)||0;
+}catch(error){}
+const url=cfg.url+"/json?poll=1&since="+(since||Math.floor(Date.now()/1000));
+fetch(url,{cache:"no-store"}).then(function(response){
+if(!response.ok)
+throw new Error("feed");
+return response.text();
+}).then(function(text){
+String(text||"").split("\n").forEach(function(line){
+line=line.trim();
+if(!line)
+return;
+let msg=null;
+try{
+msg=JSON.parse(line);
+}catch(error){
+return;
+}
+feedHandleMsg(msg);
+});
+FEED_NET.lastOk=Math.max(FEED_NET.lastOk,Date.now());
+feedNetPaint();
+}).catch(function(){
+feedNetPaint();
+});
+}
+
+function feedStart(){
+feedStreamStart();
+feedPoll();
 }
 
 function pollInbox(){
@@ -25871,7 +25992,7 @@ quizPostRequest(request);
 setTimeout(function(){
 try{dedupeAnswers();}catch(error){}
 try{roleApply();}catch(error){}
-try{pollInbox();setInterval(pollInbox,10000);repostPending();}catch(error){}
+try{feedStart();setInterval(feedPoll,60000);repostPending();}catch(error){}
 },1500);
 
 
