@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0650";
+window.__BUILD_STAMP="2026-12-15T0710";
 (function(){
 try{
 var seen="";
@@ -13859,6 +13859,46 @@ if(cursor>=loose.length)break;
 }
 return out;
 }
+function planTodayItems(){
+var data=planCollect();
+var spread=planSpread(data.loose.slice(),planSpanDays());
+var todayNum=new Date().getDay();
+return (data.fixed[todayNum]||[]).concat(spread[todayNum]||[]);
+}
+function planTodaySentence(){
+var rows=planTodayItems();
+if(!rows.length)return "";
+var names=rows.map(function(row){return row.name;}).join("، ");
+return "النهاردة عليك: "+names+".";
+}
+var DAILY_NOTIFY_KEY="astot-daily-notify-v1";
+function dailyNotifyCheck(force){
+try{
+var rows=planTodayItems();
+if(!rows.length)return false;
+var hour=new Date().getHours();
+if(!force&&hour<8)return false;
+var stamp=todayString();
+if(!force&&localStorage.getItem(DAILY_NOTIFY_KEY)===stamp)return false;
+localStorage.setItem(DAILY_NOTIFY_KEY,stamp);
+var text=planTodaySentence();
+try{
+if("Notification" in window&&Notification.permission==="granted"&&navigator.serviceWorker&&navigator.serviceWorker.ready){
+navigator.serviceWorker.ready.then(function(reg){
+try{
+reg.showNotification("Always Stay on Top",{body:text,tag:"daily-tasks",icon:"assets/app/icon-192.png",badge:"assets/app/icon-192.png"});
+}catch(error){}
+}).catch(function(){});
+}
+}catch(error){}
+try{instinctFlash(text);}catch(error){}
+return true;
+}catch(error){return false;}
+}
+function dailyNotifyStart(){
+setTimeout(function(){try{dailyNotifyCheck(false);}catch(error){}},4000);
+setInterval(function(){try{dailyNotifyCheck(false);}catch(error){}},30*60*1000);
+}
 function planRowHtml(row,withDay){
 var dayOptions='<option value="">يوم؟</option>';
 for(var i=0;i<7;i++){
@@ -13911,8 +13951,7 @@ body.innerHTML=out;
 var todayRows=(data.fixed[todayNum]||[]).concat(spread[todayNum]||[]);
 if(line){
 if(todayRows.length){
-var names=todayRows.map(function(row){return row.name;}).join("، ");
-line.textContent="وراك النهاردة "+todayRows.length+" حاجة: "+names+" — علّم على اللي خلصته والبلان بيرتب نفسه.";
+line.textContent=planTodaySentence()+" علّم على اللي خلصته والبلان بيرتب نفسه.";
 }else{
 line.textContent="مفيش حاجة عليك النهاردة — فاضل "+total+" درس في الفترة الجاية.";
 }
@@ -25296,6 +25335,10 @@ try{asstRender();}catch(error){}
 setTimeout(function(){
 try{qzResume();}catch(error){}
 },1600);
+
+setTimeout(function(){
+try{dailyNotifyStart();}catch(error){}
+},2200);
 
 setInterval(function(){
 try{
