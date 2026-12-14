@@ -1132,11 +1132,147 @@
          }
         ]
        }
+      ],
+      "صعب": [
+       {
+        "id": "en-3sec-cond-hard-01",
+        "level": "صعب",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If she ______ the earlier train, she would be in Cairo now.",
+          "options": [
+           "had taken",
+           "took",
+           "takes",
+           "would take"
+          ],
+          "ci": 0,
+          "a": "had taken",
+          "why": "المطلوب هنا الشرط المختلط: ماضٍ في الشق الشرطي ونتيجة في الحاضر. had taken مع would be الآن. الفخ: تختار took فتخلط بين النوع الثاني والثالث."
+         },
+         {
+          "no": 2,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If I were to accept the offer, I ______ relocate to another city.",
+          "options": [
+           "would have to",
+           "will have to",
+           "had to",
+           "would have had to"
+          ],
+          "ci": 0,
+          "a": "would have to",
+          "why": "المطلوب هنا صيغة were to للافتراض الرسمي. تعمل عمل النوع الثاني فيأخذ الجواب would + مصدر. الفخ: تختار will لأن القرار مستقبلي، والتركيب افتراضي."
+         },
+         {
+          "no": 3,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "But for your help, I ______ finished the project.",
+          "options": [
+           "wouldn't have",
+           "wouldn't",
+           "didn't",
+           "hadn't"
+          ],
+          "ci": 0,
+          "a": "wouldn't have",
+          "why": "المطلوب هنا معنى but for. but for = if it had not been for، فالمطلوب جواب شرط ثالث: wouldn't have + التصريف الثالث. الفخ: تختار wouldn't وحدها فتخسر التركيب التام."
+         },
+         {
+          "no": 4,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If he ______ harder at school, he would be a doctor today.",
+          "options": [
+           "had worked",
+           "worked",
+           "works",
+           "would work"
+          ],
+          "ci": 0,
+          "a": "had worked",
+          "why": "المطلوب هنا شرط مختلط آخر: ماضٍ بعيد الأثر على حاضر. had worked مع نتيجة في الحاضر would be. الفخ: تختار worked، والنتيجة الحاضرة تتطلب ماضياً تاماً في الشرط."
+         },
+         {
+          "no": 5,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "______ you need anything, please contact me.",
+          "options": [
+           "Should",
+           "Would",
+           "If",
+           "Had"
+          ],
+          "ci": 0,
+          "a": "Should",
+          "why": "المطلوب هنا القلب بـ Should للشرط الرسمي. Should you need = If you should need، ويأتي بلا if. الفخ: تختار If لأنها الأشهر، والفراغ يطلب صيغة قلب لأن if غير موجودة."
+         },
+         {
+          "no": 6,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "I'd rather you ______ smoke here.",
+          "options": [
+           "didn't",
+           "don't",
+           "won't",
+           "wouldn't"
+          ],
+          "ci": 0,
+          "a": "didn't",
+          "why": "المطلوب هنا تركيب I'd rather you. يأخذ ماضياً بسيطاً للدلالة على تمنٍّ عن الحاضر. الفخ: تختار don't لأن المعنى نهي حاضر، والتركيب يطلب ماضياً."
+         },
+         {
+          "no": 7,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If it ______ for the traffic, we would have arrived on time.",
+          "options": [
+           "hadn't been",
+           "wasn't",
+           "isn't",
+           "weren't"
+          ],
+          "ci": 0,
+          "a": "hadn't been",
+          "why": "المطلوب هنا التركيب if it hadn't been for. يعبر عن سبب ماضٍ منع نتيجة، ويأخذ ماضياً تاماً. الفخ: تختار wasn't لأنها الأبسط، والتركيب الاصطلاحي يطلب التام."
+         },
+         {
+          "no": 8,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Provided that he ______ on time, the plan will succeed.",
+          "options": [
+           "arrives",
+           "will arrive",
+           "arrived",
+           "would arrive"
+          ],
+          "ci": 0,
+          "a": "arrives",
+          "why": "المطلوب هنا provided that كأداة شرط. تعمل عمل if فتأخذ مضارعاً بسيطاً مع جواب will. الفخ: تضع will arrive بعد provided that كما تفعل مع if خطأً."
+         },
+         {
+          "no": 9,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Rewrite as a third conditional: 'He didn't study, so he failed the exam.'",
+          "a": "If he had studied, he would have passed the exam. الشق الأول ماضٍ تام منفي في الأصل، والنتيجة would have + التصريف الثالث.",
+          "why": "المطلوب هنا تحويل سبب ونتيجة إلى شرط ثالث. الفخ: تكتب If he studied, he would pass وهي نوع ثانٍ عن الحاضر لا عن الماضي الفائت."
+         },
+         {
+          "no": 10,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Explain the mixed conditional in: 'If I had invested in that company, I would be rich now.'",
+          "a": "الشرط مختلط: السبب في الماضي (الاستثمار الذي لم يحدث) والنتيجة في الحاضر (الثروة الآن). ولذلك جاء الشق الشرطي ماضياً تاماً had invested، والجواب would be بلا have لأن النتيجة حاضرة. والفرق عن النوع الثالث الخالص أن نتيجته في الماضي لا في الحاضر.",
+          "why": "المطلوب هنا تعليل اختلاف زمن الشقين. الفخ: تعتبره خطأ لأن الشقين مختلفان، والاختلاف مقصود في الشرط المختلط."
+         }
+        ]
+       }
       ]
      }
     }
    ]
   }
  ],
- "updated": "2026-12-14T22:02:03Z"
+ "updated": "2026-12-14T22:02:05Z"
 }
