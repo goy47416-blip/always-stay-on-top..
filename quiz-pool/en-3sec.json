@@ -156,11 +156,154 @@
          }
         ]
        }
+      ],
+      "متوسط": [
+       {
+        "id": "en-3sec-tenses-mid-01",
+        "level": "متوسط",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Tenses",
+          "q": "I ______ in Cairo since 2019.",
+          "options": [
+           "have lived",
+           "live",
+           "lived",
+           "am living"
+          ],
+          "ci": 0,
+          "a": "have lived",
+          "why": "المطلوب هنا since مع Present Perfect. since يحدد نقطة بداية ممتدة إلى الحاضر، فيأخذ Perfect لا Simple. الفخ: تختار live لأن الحال مستمر الآن، والامتداد من نقطة في الماضي يحتاج perfect."
+         },
+         {
+          "no": 2,
+          "group": "Tenses",
+          "q": "She ______ her homework two hours ago.",
+          "options": [
+           "finished",
+           "has finished",
+           "finishes",
+           "was finishing"
+          ],
+          "ci": 0,
+          "a": "finished",
+          "why": "المطلوب هنا ago مع Past Simple. ago زمن منتهٍ محدد فلا يقبل Present Perfect. الفخ: تختار has finished لأن الحدث قريب، والقاعدة على الظرف لا على القرب."
+         },
+         {
+          "no": 3,
+          "group": "Tenses",
+          "q": "They ______ for three hours when the lights went out.",
+          "options": [
+           "had been studying",
+           "were studying",
+           "have studied",
+           "study"
+          ],
+          "ci": 0,
+          "a": "had been studying",
+          "why": "المطلوب هنا مدة مستمرة قبل حدث ماضٍ آخر. Past Perfect Continuous يعبّر عن استمرار مدة قبل نقطة ماضية. الفخ: تختار were studying وهي تصف الاستمرار لحظياً لا مدة ممتدة قبل الحدث."
+         },
+         {
+          "no": 4,
+          "group": "Tenses",
+          "q": "This is the best film I ______ ever ______.",
+          "options": [
+           "have / seen",
+           "did / see",
+           "am / seeing",
+           "had / seen"
+          ],
+          "ci": 0,
+          "a": "have / seen",
+          "why": "المطلوب هنا الخبرة الحياتية مع ever في سياق حاضر. التركيب This is the best ... I have ever seen قاعدة ثابتة. الفخ: تختار did / see لأنك ترى فعلاً ماضياً، والتركيب حاضر فالمطلوب perfect."
+         },
+         {
+          "no": 5,
+          "group": "Tenses",
+          "q": "He ______ smoke when he was young, but now he doesn't.",
+          "options": [
+           "used to",
+           "is used to",
+           "uses to",
+           "was used to"
+          ],
+          "ci": 0,
+          "a": "used to",
+          "why": "المطلوب هنا التعبير عن عادة ماضية انتهت. used to + مصدر تفيد عادة سابقة لم تستمر. الفخ: تختار is used to وهي تعني معتاد على شيء، والمعنى مختلف تماماً."
+         },
+         {
+          "no": 6,
+          "group": "Tenses",
+          "q": "Look at those clouds! It ______ rain.",
+          "options": [
+           "is going to",
+           "will",
+           "is raining",
+           "rains"
+          ],
+          "ci": 0,
+          "a": "is going to",
+          "why": "المطلوب هنا التوقع المبني على دليل حاضر. وجود دليل مرئي (clouds) يرجّح be going to على will. الفخ: تختار will لأنها الأسهل، وwill للتوقع بلا دليل حاضر أو للقرار اللحظي."
+         },
+         {
+          "no": 7,
+          "group": "Tenses",
+          "q": "While I ______ dinner, my brother was doing his homework.",
+          "options": [
+           "was cooking",
+           "cooked",
+           "cook",
+           "have cooked"
+          ],
+          "ci": 0,
+          "a": "was cooking",
+          "why": "المطلوب هنا فعلين مستمرين متوازيين في الماضي. while يربط حدثين جاريين، وكلاهما Past Continuous. الفخ: تضع أحدهما Past Simple فتقطع استمرار الحدث."
+         },
+         {
+          "no": 8,
+          "group": "Tenses",
+          "q": "She ______ her keys yet, so we can't leave.",
+          "options": [
+           "hasn't found",
+           "didn't find",
+           "doesn't find",
+           "isn't finding"
+          ],
+          "ci": 0,
+          "a": "hasn't found",
+          "why": "المطلوب هنا yet في النفي مع Present Perfect. yet في النفي تعني حتى الآن، والمطلوب perfect. الفخ: تختار didn't find، وyet مع النفي تحتاج perfect في هذا السياق."
+         },
+         {
+          "no": 9,
+          "group": "Tenses",
+          "q": "By the time we arrived, the match ______.",
+          "options": [
+           "had finished",
+           "finished",
+           "has finished",
+           "was finishing"
+          ],
+          "ci": 0,
+          "a": "had finished",
+          "why": "المطلوب هنا حدث سبق حدثاً ماضياً آخر. By the time + past simple يحتاج Past Perfect للحدث الأسبق. الفخ: تضع الفعلين في Past Simple فتضيع الترتيب الزمني."
+         },
+         {
+          "no": 10,
+          "group": "Tenses",
+          "q": "Choose the correct form: 'I have been learning English for five years' or 'I am learning English for five years'? Explain.",
+          "a": "الصحيحة هي الأولى: I have been learning English for five years. السبب أن المدة الممتدة من الماضي إلى الحاضر تحتاج Present Perfect Continuous، أما am learning فتصف حدثاً يجري الآن ولا تُستخدم مع for + مدة.",
+          "why": "المطلوب هنا التعليل لا الاختيار فقط. الكلمة الحاكمة هي for + مدة. الفخ: تختار المضارع المستمر لأن الفعل مستمر فعلاً، والاستمرار الممتد يحتاج perfect."
+         }
+        ]
+       }
       ]
      }
     }
    ]
   }
  ],
- "updated": "2026-12-14T21:51:59Z"
+ "updated": "2026-12-14T21:52:01Z"
 }
