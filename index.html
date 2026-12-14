@@ -4457,6 +4457,204 @@ color:#9fb3a6;
 margin-top:6px;
 }
 
+
+/* =========================
+   خطة اليوم + التحدي + المراجعة + المحاكاة
+========================= */
+
+.plan-card{
+border:1px solid rgba(233,185,73,.3);
+background:linear-gradient(150deg,#1a2b22,#111c17 70%);
+border-radius:18px;
+padding:13px 14px;
+margin:0 0 10px;
+}
+
+.plan-kicker{
+font-size:11.5px;
+font-weight:900;
+color:#e9b949;
+letter-spacing:.3px;
+}
+
+.plan-line{
+font-size:15px;
+font-weight:900;
+color:#f2f3e4;
+line-height:1.7;
+margin:6px 0 8px;
+}
+
+.plan-row{
+display:flex;
+gap:7px;
+}
+
+.plan-btn{
+flex:1;
+border:0;
+border-radius:12px;
+padding:11px 8px;
+font-family:inherit;
+font-size:13px;
+font-weight:800;
+cursor:pointer;
+background:#17876d;
+color:#fff;
+}
+
+.plan-btn.ghost{
+background:#1c2f27;
+color:#dfe7e3;
+}
+
+.mini-card{
+border:1px solid rgba(255,255,255,.09);
+background:#0f1a16;
+border-radius:18px;
+padding:13px 14px;
+margin:0 0 10px;
+}
+
+.mini-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+}
+
+.mini-title{
+font-size:14px;
+font-weight:900;
+color:#f2f3e4;
+}
+
+.mini-sub{
+font-size:12px;
+color:#9fb3a6;
+margin-top:4px;
+line-height:1.7;
+}
+
+.mini-tag{
+font-size:11.5px;
+font-weight:900;
+color:#e9b949;
+background:rgba(233,185,73,.14);
+border-radius:999px;
+padding:5px 10px;
+white-space:nowrap;
+}
+
+.sr-item,.ch-item{
+border:1px solid rgba(255,255,255,.08);
+background:#0d1713;
+border-radius:14px;
+padding:11px 12px;
+margin-bottom:8px;
+}
+
+.sr-q,.ch-q{
+font-size:13.5px;
+font-weight:800;
+color:#f2f3e4;
+line-height:1.8;
+}
+
+.sr-a,.ch-a{
+display:none;
+font-size:13px;
+color:#bfe6d8;
+line-height:1.85;
+margin-top:7px;
+padding-top:7px;
+border-top:1px dashed rgba(255,255,255,.14);
+}
+
+.sr-item.open .sr-a,.ch-item.open .ch-a{display:block;}
+
+.sr-row{
+display:flex;
+gap:7px;
+margin-top:9px;
+}
+
+.sr-row button{
+flex:1;
+border:0;
+border-radius:11px;
+padding:9px 6px;
+font-family:inherit;
+font-size:12.5px;
+font-weight:800;
+cursor:pointer;
+background:#1c2f27;
+color:#dfe7e3;
+}
+
+.sr-row button.ok{background:#17876d;color:#fff;}
+.sr-row button.no{background:#7f2b2b;color:#ffe3e3;}
+
+.mock-clock{
+font-size:26px;
+font-weight:900;
+color:#e9b949;
+font-variant-numeric:tabular-nums;
+}
+
+.mock-q{
+font-size:15px;
+font-weight:900;
+color:#f2f3e4;
+line-height:1.8;
+margin:10px 0;
+}
+
+.mock-opt{
+display:block;
+width:100%;
+text-align:right;
+border:1px solid rgba(255,255,255,.14);
+background:#0d1713;
+color:#e6ece9;
+border-radius:12px;
+padding:12px;
+margin-bottom:7px;
+font-family:inherit;
+font-size:13.5px;
+font-weight:700;
+cursor:pointer;
+}
+
+.mock-opt.on{
+border-color:#17876d;
+background:rgba(23,135,109,.22);
+}
+
+.mock-select{
+display:flex;
+gap:8px;
+margin-top:9px;
+}
+
+.mock-select select{flex:1;}
+
+.mock-result-line{
+font-size:15px;
+font-weight:900;
+color:#f2f3e4;
+margin:8px 0;
+}
+
+.mock-answer{
+font-size:12.5px;
+color:#bfe6d8;
+line-height:1.8;
+margin-top:5px;
+}
+
+.mock-answer.bad{color:#ffb4b4;}
+
 </style>
 
 </head>
@@ -7700,6 +7898,8 @@ renderHomeTeachers();
 }
 
 currentPage=page;
+
+homeExtrasIfNeeded(page);
 
 syncFabVisibility();
 
@@ -21092,6 +21292,551 @@ recMetaSet((take.chunks||0)+" جزء · "+recSizeText(take.bytes||0));
 
 if(typeof window!=="undefined"){
 setTimeout(recRecover,1200);
+}
+
+
+/* =====================================================
+   خطة اليوم · تحدي اليوم · مراجعة الأخطاء · امتحان محاكاة
+===================================================== */
+
+function todayKey(){
+const now=new Date();
+return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+}
+
+function srSteps(){
+return [1,3,7];
+}
+
+function srMigrate(){
+const list=mistakesGet();
+let changed=false;
+const day=86400000;
+list.forEach(function(row){
+if(!row.sr){
+const base=Number(row.at)||Date.now();
+row.sr={step:0,streak:0,due:base+day};
+changed=true;
+}
+});
+if(changed)
+writeList("mistakes-v1",list);
+return list;
+}
+
+function srDue(){
+const now=Date.now();
+return srMigrate().filter(function(row){
+return row.sr&&Number(row.sr.due)<=now;
+});
+}
+
+function srAnswer(id,known){
+const list=srMigrate();
+const row=list.filter(function(item){return String(item.id)===String(id);})[0];
+if(!row)
+return;
+const steps=srSteps();
+const day=86400000;
+if(known){
+row.sr.streak=Number(row.sr.streak||0)+1;
+if(row.sr.streak>=2){
+writeList("mistakes-v1",list.filter(function(item){return String(item.id)!==String(id);}));
+instinctFlash("خلاص، السؤال ده خرج من المراجعة ✓");
+}else{
+row.sr.step=Math.min(steps.length-1,Number(row.sr.step||0)+1);
+row.sr.due=Date.now()+steps[row.sr.step]*day;
+writeList("mistakes-v1",list);
+instinctFlash("تمام، هيرجع بعد "+steps[row.sr.step]+" يوم");
+}
+}else{
+row.sr.streak=0;
+row.sr.step=0;
+row.sr.due=Date.now()+day;
+writeList("mistakes-v1",list);
+instinctFlash("معلش، هيرجع تاني بكرة");
+}
+srRender();
+if(typeof showMistakes==="function")
+showMistakes();
+homeExtras();
+}
+
+let srOpen=false;
+
+function srRender(){
+const box=document.getElementById("srBox");
+if(!box)
+return;
+const due=srDue();
+if(!due.length){
+box.innerHTML='';
+return;
+}
+let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🔁 مراجعة النهاردة</div>'+
+'<div class="mini-sub">'+arCount(due.length,"سؤال واحد","سؤالين","أسئلة","سؤال")+' مستنية تراجعها.</div></div>'+
+'<span class="mini-tag">'+due.length+'</span></div>';
+if(srOpen){
+html+=due.map(function(row){
+return '<div class="sr-item" style="margin-top:9px"><div class="sr-q">'+escText(row.text||"")+'</div>'+
+(row.answer?'<div class="sr-a">'+escText(row.answer)+'</div>':"")+
+'<div class="sr-row"><button onclick="this.parentElement.parentElement.classList.add(\'open\')">شوف الإجابة</button>'+
+'<button class="ok" onclick="srAnswer('+row.id+',true)">عرفت ✓</button>'+
+'<button class="no" onclick="srAnswer('+row.id+',false)">نسيت</button></div></div>';
+}).join("");
+}else{
+html+='<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="srOpen=true;srRender();">ابدأ المراجعة</button></div>';
+}
+html+='</div>';
+box.innerHTML=html;
+}
+
+function srToggleAtPage(){
+const host=document.getElementById("mistakesList");
+if(!host)
+return;
+let box=document.getElementById("srBox");
+if(!box){
+box=document.createElement("div");
+box.id="srBox";
+host.parentElement.insertBefore(box,host);
+}
+srOpen=false;
+srRender();
+}
+
+/* ---------- خطة اليوم ---------- */
+
+function planPick(){
+let target=null;
+try{
+const exams=(examsGet()||[]).filter(function(row){return row&&row.date;}).sort(function(a,b){
+return String(a.date)<String(b.date)?-1:1;
+});
+const nearest=exams[0];
+if(nearest&&nearest.subject){
+(subjects||[]).forEach(function(subject){
+if(subject&&String(subject.name)===String(nearest.subject)&&!target){
+(subject.lessons||[]).forEach(function(lesson){
+if(!target&&lesson&&!lesson.done)
+target={subject:subject.name,lesson:lesson.name,id:lesson.id,subjectId:subject.id,exam:nearest};
+});
+}
+});
+}
+if(!target){
+(subjects||[]).forEach(function(subject){
+if(!target&&subject){
+(subject.lessons||[]).forEach(function(lesson){
+if(!target&&lesson&&!lesson.done)
+target={subject:subject.name,lesson:lesson.name,id:lesson.id,subjectId:subject.id,exam:null};
+});
+}
+});
+}
+}catch(error){}
+return target;
+}
+
+function planDone(subjectId,lessonId){
+try{
+const subject=(subjects||[]).filter(function(row){return row&&row.id===subjectId;})[0];
+if(!subject)
+return;
+(subject.lessons||[]).forEach(function(lesson){
+if(lesson&&lesson.id===lessonId)
+lesson.done=true;
+});
+saveSubjects();
+if(typeof showSubjects==="function")
+showSubjects();
+cheer();
+instinctFlash("الدرس اتعلّم ✓");
+}catch(error){}
+homeExtras();
+}
+
+function homeExtras(){
+const home=document.getElementById("home");
+if(!home)
+return;
+let box=document.getElementById("homeExtras");
+if(!box){
+box=document.createElement("div");
+box.id="homeExtras";
+const first=home.firstElementChild;
+if(first&&first.parentElement===home)
+home.insertBefore(box,first.nextSibling);
+else
+home.appendChild(box);
+}
+let html="";
+const plan=planPick();
+if(plan){
+const examLine=plan.exam?("قرب امتحان "+escText(plan.exam.subject||"")+" — "):"";
+html+='<div class="plan-card"><div class="plan-kicker">📌 خطة النهاردة</div>'+
+'<div class="plan-line">'+examLine+'راجع «'+escText(plan.lesson)+'» لمدة ٢٥ دقيقة.</div>'+
+'<div class="plan-row"><button class="plan-btn" onclick="openPage(\'lessons\');">افتح دروسي</button>'+
+'<button class="plan-btn ghost" onclick="planDone('+plan.subjectId+','+plan.id+')">خلصته ✓</button></div></div>';
+}
+const due=srDue();
+const challenge=challengeState();
+if(due.length){
+html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🔁 مراجعة النهاردة</div>'+
+'<div class="mini-sub">'+arCount(due.length,"سؤال واحد","سؤالين","أسئلة","سؤال")+' من أخطائك مستنية.</div></div>'+
+'<span class="mini-tag">'+due.length+'</span></div>'+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="openPage(\'mistakes\');">ابدأ المراجعة</button></div></div>';
+}
+html+='<div class="mini-card" id="challengeCard"><div class="mini-head"><div><div class="mini-title">⚡ تحدي اليوم</div>'+
+'<div class="mini-sub">'+(challenge.done?("خلصت النهاردة: "+challenge.score+" من "+challenge.total):"٥ أسئلة سريعة من اللي ذاكرته.")+'</div></div>'+
+'<span class="mini-tag">'+(challenge.done?"تم ✓":"جديد")+'</span></div>'+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="challengeStart()">'+(challenge.done?"شوف تاني":"يلا بينا")+'</button></div></div>';
+box.innerHTML=html;
+}
+
+/* ---------- تحدي اليوم ---------- */
+
+function challengeState(){
+try{
+const raw=JSON.parse(localStorage.getItem("challenge-v1"));
+if(raw&&raw.date===todayKey())
+return {date:raw.date,score:Number(raw.score)||0,total:Number(raw.total)||0,done:!!raw.done,answers:raw.answers||{}};
+}catch(error){}
+return {date:todayKey(),score:0,total:0,done:false,answers:{}};
+}
+
+function challengeSave(state){
+try{
+localStorage.setItem("challenge-v1",JSON.stringify(state));
+}catch(error){}
+}
+
+function challengeQuestions(){
+const pool=[];
+try{
+quizzesGet().forEach(function(quiz){
+(quiz.questions||[]).forEach(function(question){
+if(question&&question.q)
+pool.push({q:String(question.q),a:String(question.a||""),options:Array.isArray(question.options)?question.options:null,ci:(typeof question.ci==="number")?question.ci:null});
+});
+});
+}catch(error){}
+if(pool.length<5){
+try{
+qbGet().forEach(function(row){
+if(row&&row.text)
+pool.push({q:String(row.text),a:String(row.answer||""),options:null,ci:null});
+});
+}catch(error){}
+}
+const seed=todayKey().replace(/-/g,"");
+let number=0;
+for(let i=0;i<seed.length;i++)
+number=(number*31+seed.charCodeAt(i))%99991;
+const picked=[];
+const used={};
+while(picked.length<5&&picked.length<pool.length){
+number=(number*1103515245+12345)%2147483647;
+const index=number%pool.length;
+if(!used[index]){
+used[index]=true;
+picked.push(pool[index]);
+}
+}
+return picked;
+}
+
+function challengeStart(){
+const questions=challengeQuestions();
+if(!questions.length){
+instinctFlash("لسه مفيش أسئلة في بنكك");
+return;
+}
+let box=document.getElementById("challengePanel");
+if(!box){
+box=document.createElement("div");
+box.id="challengePanel";
+document.body.appendChild(box);
+}
+const state=challengeState();
+state.total=questions.length;
+state.done=false;
+challengeSave(state);
+openPage("qbank");
+box.style.display="block";
+box.className="page";
+box.innerHTML='<button class="back" onclick="document.getElementById(\'challengePanel\').style.display=\'none\'">← رجوع</button>'+
+'<div class="page-title"><h2>⚡ تحدي اليوم</h2><p>٥ أسئلة على السريع، من غير ضغط.</p></div>'+
+'<div class="home-block" id="challengeList">'+questions.map(function(question,index){
+return '<div class="ch-item" id="chq'+index+'"><div class="ch-q">'+(index+1)+'. '+escText(question.q)+'</div>'+
+'<div class="ch-a">'+escText(question.a||"مفيش إجابة محفوظة")+'</div>'+
+'<div class="sr-row"><button onclick="this.parentElement.parentElement.classList.add(\'open\')">شوف الإجابة</button>'+
+'<button class="ok" onclick="challengeMark('+index+',true)">عرفت ✓</button>'+
+'<button class="no" onclick="challengeMark('+index+',false)">محصلتش</button></div></div>';
+}).join("")+'<div id="challengeScore" class="mock-result-line"></div></div>';
+box.style.display="block";
+}
+
+function challengeMark(index,known){
+const state=challengeState();
+state.answers[index]=known?1:0;
+state.score=Object.keys(state.answers).filter(function(key){return state.answers[key]===1;}).length;
+state.total=Math.max(state.total,Object.keys(state.answers).length);
+state.done=Object.keys(state.answers).length>=state.total;
+challengeSave(state);
+const line=document.getElementById("challengeScore");
+if(line)
+line.textContent="نتيجتك: "+state.score+" من "+state.total+(state.done?" — خلصت التحدي ✓":"");
+const card=document.getElementById("chq"+index);
+if(card)card.classList.add("open");
+if(state.done)
+instinctFlash("خلصت تحدي النهاردة ✓");
+}
+
+/* ---------- امتحان محاكاة ---------- */
+
+let mockState=null;
+let mockTimer=null;
+
+function mockHost(){
+const page=document.getElementById("exhub");
+if(!page)
+return null;
+let box=document.getElementById("mockCard");
+if(!box){
+box=document.createElement("div");
+box.id="mockCard";
+box.className="mini-card";
+page.insertBefore(box,page.children[1]||null);
+}
+return box;
+}
+
+function mockRenderHome(){
+const box=mockHost();
+if(!box)
+return;
+const subjectsList=sumSubjects();
+box.innerHTML='<div class="mini-head"><div><div class="mini-title">⏱️ امتحان محاكاة</div>'+
+'<div class="mini-sub">وقت محدود، من غير رجوع لسؤال فات، وبيسلّم لوحده.</div></div></div>'+
+'<div class="mock-select"><select id="mockSubject">'+subjectsList.map(function(name){
+return '<option value="'+escText(name)+'">'+escText(name)+'</option>';
+}).join("")+'</select>'+
+'<select id="mockMinutes"><option value="10">١٠ دقايق</option><option value="20" selected>٢٠ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="45">٤٥ دقيقة</option></select></div>'+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="mockStart()">ابدأ المحاكاة</button></div>';
+}
+
+function mockPool(subject){
+const pool=[];
+try{
+quizzesGet().forEach(function(quiz){
+if(subject&&String(quiz.subject||"")!==String(subject))
+return;
+(quiz.questions||[]).forEach(function(question){
+if(question&&question.q)
+pool.push({q:String(question.q),a:String(question.a||""),options:Array.isArray(question.options)?question.options:null,ci:(typeof question.ci==="number")?question.ci:null});
+});
+});
+}catch(error){}
+if(!pool.length){
+try{
+qbGet().forEach(function(row){
+if(!row||!row.text)
+return;
+if(subject&&String(row.subject||"")&&String(row.subject)!==String(subject))
+return;
+pool.push({q:String(row.text),a:String(row.answer||""),options:null,ci:null});
+});
+}catch(error){}
+}
+return pool.slice(0,20);
+}
+
+function mockStart(){
+const subjectBox=document.getElementById("mockSubject");
+const minutesBox=document.getElementById("mockMinutes");
+const subject=subjectBox?subjectBox.value:"";
+const minutes=minutesBox?Number(minutesBox.value)||20:20;
+const questions=mockPool(subject);
+if(!questions.length){
+instinctFlash("مفيش أسئلة للمادة دي لسه");
+return;
+}
+mockState={subject:subject,minutes:minutes,questions:questions,index:0,answers:{},endsAt:Date.now()+minutes*60000};
+const box=mockHost();
+if(!box)
+return;
+mockRender();
+if(mockTimer)
+clearInterval(mockTimer);
+mockTimer=setInterval(function(){
+if(!mockState)
+return;
+const left=mockState.endsAt-Date.now();
+const clock=document.getElementById("mockClock");
+if(clock)clock.textContent=recFmt(Math.max(0,left));
+if(left<=0)
+mockFinish(true);
+},1000);
+}
+
+function mockRender(){
+const box=mockHost();
+if(!box||!mockState)
+return;
+const question=mockState.questions[mockState.index];
+const total=mockState.questions.length;
+let options="";
+if(question.options&&question.options.length){
+options=question.options.map(function(option,index){
+const picked=mockState.answers[mockState.index]===index;
+return '<button class="mock-opt'+(picked?" on":"")+'" onclick="mockPick('+index+')">'+escText(option)+'</button>';
+}).join("");
+}else{
+options='<button class="mock-opt'+(mockState.answers[mockState.index]!==undefined?" on":"")+'" onclick="mockPick(1)">حليتها في دماغي</button>';
+}
+box.innerHTML='<div class="mini-head"><div><div class="mini-title">⏱️ '+escText(mockState.subject||"محاكاة")+'</div>'+
+'<div class="mini-sub">سؤال '+(mockState.index+1)+' من '+total+' — مفيش رجوع.</div></div>'+
+'<div class="mock-clock" id="mockClock">'+recFmt(Math.max(0,mockState.endsAt-Date.now()))+'</div></div>'+
+'<div class="mock-q">'+escText(question.q)+'</div>'+options+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="mockNext()">'+(mockState.index+1>=total?"سلّم":"التالي")+'</button></div>';
+}
+
+function mockPick(index){
+if(!mockState)
+return;
+mockState.answers[mockState.index]=index;
+mockRender();
+}
+
+function mockNext(){
+if(!mockState)
+return;
+if(mockState.answers[mockState.index]===undefined){
+instinctFlash("اختار إجابة الأول");
+return;
+}
+if(mockState.index+1>=mockState.questions.length){
+mockFinish(false);
+return;
+}
+mockState.index++;
+mockRender();
+}
+
+function mockFinish(auto){
+if(!mockState)
+return;
+if(mockTimer){
+clearInterval(mockTimer);
+mockTimer=null;
+}
+const state=mockState;
+mockState=null;
+let score=0;
+state.questions.forEach(function(question,index){
+const picked=state.answers[index];
+if(question.ci!==null&&question.ci!==undefined&&picked===question.ci)
+score++;
+});
+const answered=Object.keys(state.answers).length;
+try{
+const list=readList("mock-v1");
+list.push({at:Date.now(),subject:state.subject,minutes:state.minutes,score:score,total:state.questions.length,answered:answered});
+writeList("mock-v1",list.slice(-20));
+}catch(error){}
+const box=mockHost();
+if(box){
+box.innerHTML='<div class="mini-head"><div><div class="mini-title">⏱️ نتيجة المحاكاة</div>'+
+'<div class="mini-sub">'+(auto?"الوقت خلص والتسليم حصل لوحده.":"سلّمت بإيدك.")+'</div></div></div>'+
+'<div class="mock-result-line">'+score+' من '+state.questions.length+' · جاوبت '+answered+' سؤال</div>'+
+state.questions.map(function(question,index){
+const picked=state.answers[index];
+const right=(question.ci!==null&&question.ci!==undefined)?(picked===question.ci):null;
+return '<div class="mock-answer'+(right===false?" bad":"")+'">'+(index+1)+'. '+escText(question.q)+
+' — '+(right===null?"مفيش تصحيح محفوظ":(right?"صح ✓":"غلط ✗"))+
+(question.a?'<br>'+escText(question.a):"")+'</div>';
+}).join("")+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="mockRenderHome()">محاكاة تانية</button></div>';
+}
+if(typeof cheer==="function")
+cheer();
+}
+
+/* ---------- ملخص المادة كله ---------- */
+
+function subjectSummaryHost(){
+const host=document.getElementById("summariesList");
+if(!host)
+return null;
+let box=document.getElementById("subjectSummaryBox");
+if(!box){
+box=document.createElement("div");
+box.id="subjectSummaryBox";
+host.parentElement.insertBefore(box,host);
+}
+return box;
+}
+
+function subjectSummaryRender(){
+const box=subjectSummaryHost();
+if(!box)
+return;
+const subjectsList=sumSubjects();
+if(!subjectsList.length){
+box.innerHTML="";
+return;
+}
+box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">📚 ملخص المادة كله</div>'+
+'<div class="mini-sub">صفحة واحدة فيها ملخصات كل دروس المادة، قبل الامتحان.</div></div></div>'+
+'<div class="mock-select"><select id="subjectSummaryPick">'+subjectsList.map(function(name){
+return '<option value="'+escText(name)+'">'+escText(name)+'</option>';
+}).join("")+'</select></div>'+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="subjectSummaryOpen()">اجمعها</button></div></div>';
+}
+
+function subjectSummaryOpen(){
+const pick=document.getElementById("subjectSummaryPick");
+const subject=pick?pick.value:"";
+const list=summariesGet().filter(function(row){
+return !subject||String(row.subject||"")===String(subject);
+});
+if(!list.length){
+instinctFlash("مفيش ملخصات محفوظة للمادة دي");
+return;
+}
+const merged={explain:[],recap:[],pass2:[],questions:[]};
+list.forEach(function(row){
+const doc=sumFromStored(row);
+merged.explain=merged.explain.concat(doc.sections.explain.map(function(line){
+return doc.lesson+": "+line;
+}));
+merged.recap=merged.recap.concat(doc.sections.recap);
+merged.pass2=merged.pass2.concat(doc.sections.pass2);
+merged.questions=merged.questions.concat(doc.sections.questions);
+});
+openPage("sumtool");
+sumMode("ask");
+sumShow({
+lesson:"ملخص "+subject+" كله",
+subject:subject,
+year:sumPick.year,
+at:Date.now(),
+sections:merged
+});
+}
+
+function homeExtrasIfNeeded(page){
+try{
+if(page==="home")
+homeExtras();
+if(page==="mistakes")
+srToggleAtPage();
+if(page==="summaries")
+subjectSummaryRender();
+if(page==="exhub")
+mockRenderHome();
+}catch(error){}
 }
 
 </script>
