@@ -4442,6 +4442,41 @@ body[data-pg]:not([data-pg="home"]) .bar-tab.active{
 color:var(--pg-accent) !important;
 }
 
+.tab-row{
+display:flex;
+gap:8px;
+margin:12px 0 4px;
+}
+
+.tab-btn{
+flex:1;
+border:1px solid rgba(255,255,255,.16);
+background:rgba(255,255,255,.05);
+color:#dfe7e3;
+border-radius:12px;
+padding:11px 8px;
+font-family:inherit;
+font-size:13.5px;
+font-weight:bold;
+}
+
+.tab-btn.active{
+background:#17876d;
+border-color:#17876d;
+color:#fff;
+}
+
+body[data-pg]:not([data-pg="home"]) .page .tab-btn{
+background:var(--pg-soft) !important;
+color:var(--pg-text) !important;
+border:1px solid var(--pg-line) !important;
+}
+
+body[data-pg]:not([data-pg="home"]) .page .tab-btn.active{
+background:var(--pg-accent) !important;
+color:var(--pg-on) !important;
+}
+
 .files-block{
 margin-top:14px;
 }
@@ -7799,23 +7834,89 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </h2>
 
 <p>
-اختار المادة والدرس، وحدد دروس ولا شوامل
+أسئلتك بجوابها، وأسئلة المنهج الحقيقية
 </p>
 
 </div>
 
+<div class="tab-row" id="qbTabs">
 
+<button class="tab-btn active" id="qbTabMine" onclick="qbTab('mine')">
+💬 أسئلتي
+</button>
 
+<button class="tab-btn" id="qbTabBook" onclick="qbTab('book')">
+📚 بنك المنهج
+</button>
+
+</div>
+
+<div id="qbMinePane">
+
+<div class="home-block">
 
 <button class="add-btn" onclick="openPage('askquiz')">
 📝 اطلب كويز جديد
 </button>
 
+<button class="secondary-btn" style="margin-top:8px" onclick="qbClearAll()">
+🗑️ امسح سجل أسئلتي
+</button>
 
 <p class="hint-text">
-سجل الأسئلة في الأيقونة اللي تحت على الشمال.
+سجل الكويزات في الأيقونة اللي تحت على الشمال.
 </p>
 
+</div>
+
+<div id="qbList"></div>
+
+</div>
+
+<div id="qbBookPane" style="display:none">
+
+<div class="home-block">
+
+<h3 class="block-title">
+📚 بنك المنهج
+</h3>
+
+<label class="quiz-label" for="qbYear">
+السنة
+</label>
+
+<select id="qbYear" onchange="qbBookRender()"></select>
+
+<label class="quiz-label" for="qbSubject">
+المادة
+</label>
+
+<select id="qbSubject" onchange="qbBookRender()"></select>
+
+<label class="quiz-label" for="qbScope">
+النطاق
+</label>
+
+<select id="qbScope" onchange="qbBookRender()">
+<option value="all" selected>شامل المادة</option>
+<option value="lesson">درس أو باب أو وحدة</option>
+</select>
+
+<div id="qbLessonWrap" style="display:none">
+
+<label class="quiz-label" for="qbLesson">
+الدرس / الباب / الوحدة
+</label>
+
+<select id="qbLesson" onchange="qbBookRender()"></select>
+
+</div>
+
+</div>
+
+<div id="qbBookList"></div>
+
+</div>
 
 <div id="askStrip" class="ask-strip">
 
@@ -7824,8 +7925,6 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </button>
 
 </div>
-
-<div id="qbList"></div>
 
 </section>
 
@@ -8669,6 +8768,8 @@ renderAdhkar();
 
 mixCheckCleanup();
 
+roleResetOnce();
+
 loadTimerData();
 
 startLessonWatcher();
@@ -8882,6 +8983,7 @@ const quizFab=document.getElementById("quizFab");
 if(quizFab)
 quizFab.style.display="block";
 }catch(error){}
+qbTab(qbTabCurrent);
 fillQuizSubjects();
 showQb();
 showQuizzes();
@@ -16787,6 +16889,22 @@ if(roleButtons)
 roleButtons.style.display=locked?"none":"flex";
 }
 
+const ROLE_RESET_TOKEN="reset-2026-12-14-1";
+
+function roleResetOnce(){
+try{
+if(localStorage.getItem("roleResetDone-v1")===ROLE_RESET_TOKEN)
+return;
+localStorage.removeItem("roleLock-v1");
+localStorage.setItem("roleResetDone-v1",ROLE_RESET_TOKEN);
+roleApply();
+setTimeout(function(){
+openPage("settings");
+instinctFlash("اختار نوعك دلوقتي: طالب ولا مدرس. أول اختيار بيتقفل خلاص ومش هيتغير تاني.");
+},900);
+}catch(error){}
+}
+
 function roleLockGet(){
 try{
 const locked=localStorage.getItem("roleLock-v1");
@@ -17085,6 +17203,119 @@ const message=
 
 instinctRequest(message);
 
+}
+
+let qbTabCurrent="mine";
+
+function qbClearAll(){
+if(!qbGet().length){
+instinctFlash("مفيش أسئلة في السجل");
+return;
+}
+confirmDialog("أمسح كل أسئلتي من بنك الأسئلة؟ مش هقدر أرجّعها.",function(){
+try{
+localStorage.setItem("qbank-v1",JSON.stringify([]));
+}catch(error){}
+showQb();
+instinctFlash("اتمسح السجل");
+});
+}
+
+function qbTab(which){
+qbTabCurrent=(which==="book")?"book":"mine";
+const mine=document.getElementById("qbMinePane");
+const book=document.getElementById("qbBookPane");
+const mineBtn=document.getElementById("qbTabMine");
+const bookBtn=document.getElementById("qbTabBook");
+if(mine)mine.style.display=(qbTabCurrent==="mine")?"block":"none";
+if(book)book.style.display=(qbTabCurrent==="book")?"block":"none";
+if(mineBtn)mineBtn.classList.toggle("active",qbTabCurrent==="mine");
+if(bookBtn)bookBtn.classList.toggle("active",qbTabCurrent==="book");
+if(qbTabCurrent==="book")
+qbBookRender();
+else
+showQb();
+}
+
+function qbBookQuestions(subject,lesson){
+const out=[];
+try{
+quizzesGet().forEach(function(quiz){
+if(subject&&String(quiz.subject||"")!==String(subject))
+return;
+if(lesson&&String(quiz.lesson||"")!==String(lesson))
+return;
+(quiz.questions||[]).forEach(function(question,index){
+if(!question||!question.q)
+return;
+out.push({q:String(question.q),a:String(question.a||""),why:String(question.why||""),options:question.options||null,ci:(typeof question.ci==="number")?question.ci:null,lesson:String(quiz.lesson||""),subject:String(quiz.subject||"")});
+});
+});
+}catch(error){}
+return out;
+}
+
+function qbBookLessons(subject){
+const out=[];
+treeBranchesOf(subject).forEach(function(name){if(out.indexOf(name)<0)out.push(name);});
+try{
+quizzesGet().forEach(function(quiz){
+if(String(quiz.subject||"")!==String(subject))
+return;
+const lesson=String(quiz.lesson||"").trim();
+if(lesson&&out.indexOf(lesson)<0)
+out.push(lesson);
+});
+}catch(error){}
+return out;
+}
+
+function qbBookRender(){
+const yearBox=document.getElementById("qbYear");
+const subjectBox=document.getElementById("qbSubject");
+const scopeBox=document.getElementById("qbScope");
+const lessonWrap=document.getElementById("qbLessonWrap");
+const lessonBox=document.getElementById("qbLesson");
+const listBox=document.getElementById("qbBookList");
+if(!subjectBox||!listBox)
+return;
+if(yearBox&&!yearBox.options.length){
+yearBox.innerHTML=STUDY_YEARS.map(function(year){
+return '<option value="'+escText(year)+'">'+escText(year)+'</option>';
+}).join("");
+yearBox.value=sumPick.year||"تالتة ثانوي";
+}
+if(!subjectBox.options.length){
+subjectBox.innerHTML=treeSubjectNames().map(function(name){
+return '<option value="'+escText(name)+'">'+escText(name)+'</option>';
+}).join("");
+}
+const subject=subjectBox.value||treeSubjectNames()[0]||"";
+const scope=scopeBox?scopeBox.value:"all";
+if(lessonWrap)
+lessonWrap.style.display=(scope==="lesson")?"block":"none";
+if(lessonBox){
+const lessons=qbBookLessons(subject);
+const current=lessonBox.value;
+lessonBox.innerHTML=lessons.length?lessons.map(function(name){
+return '<option value="'+escText(name)+'">'+escText(name)+'</option>';
+}).join(""):'<option value="">مفيش دروس لسه</option>';
+if(current&&lessons.indexOf(current)>=0)
+lessonBox.value=current;
+}
+const lesson=(scope==="lesson"&&lessonBox)?lessonBox.value:"";
+const questions=qbBookQuestions(subject,lesson);
+if(!questions.length){
+listBox.innerHTML='<div class="home-block"><p class="hint-text">مفيش أسئلة منهج محفوظة لـ'+escText(lesson||subject)+' لسه. اطلب كويز على المادة دي، وأسئلته بتنزل هنا تلقائي.</p></div>';
+return;
+}
+listBox.innerHTML='<div class="home-block"><h3 class="block-title">📚 '+escText(lesson||subject)+' ('+questions.length+')</h3>'+
+questions.map(function(question){
+return '<div class="qb-item"><div class="qb-lesson">'+escText(question.lesson)+'</div><div class="qb-text">'+escText(question.q)+'</div>'+
+(question.options?'<div class="qb-meta">'+escText(question.options.join(" · "))+'</div>':"")+
+(question.a?'<div class="qb-answer">الإجابة: '+escText(question.a)+'</div>':'')+
+(question.why?'<div class="qb-meta">'+escText(question.why)+'</div>':"")+'</div>';
+}).join("")+'</div>';
 }
 
 function showQb(){
