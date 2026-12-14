@@ -1796,7 +1796,8 @@ display:flex;
 flex-direction:column;
 align-items:center;
 gap:8px;
-padding:calc(8px + env(safe-area-inset-top)) 12px 0;
+padding:calc(16px + env(safe-area-inset-top)) 12px 0;
+overflow:visible;
 pointer-events:none;
 }
 
@@ -1961,6 +1962,97 @@ box-shadow:0 0 0 2px rgba(255,255,255,.9),0 6px 14px rgba(15,23,42,.22);
 .pdf-draw-bar .wb-btn.size-btn.active{
 background:var(--theme-primary);
 color:#fff;
+}
+
+.file-hidden{display:none;}
+
+.pdf-draw-bar .picker{
+order:-1;
+}
+
+.switch-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-top:10px;
+font-size:14px;
+color:#334155;
+}
+
+.switch-row select{
+width:auto;
+min-width:120px;
+}
+
+.switch-row input[type="checkbox"]{
+width:22px;
+height:22px;
+accent-color:var(--theme-primary);
+}
+
+.timer-custom{
+display:flex;
+gap:8px;
+margin-top:10px;
+}
+
+.timer-custom input{
+flex:1;
+min-width:0;
+}
+
+.timer-custom button{
+flex:0 0 auto;
+width:auto;
+padding-left:18px;
+padding-right:18px;
+}
+
+.pdf-draw-bar{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:64;
+flex-wrap:nowrap;
+overflow-x:auto;
+overflow-y:hidden;
+-webkit-overflow-scrolling:touch;
+background:rgba(243,246,251,.98);
+border-bottom:1px solid #e2e8f0;
+border-radius:0;
+margin:0;
+padding:8px 8px 10px;
+box-shadow:0 8px 20px rgba(15,23,42,.1);
+}
+
+.pdf-draw-bar .wb-btn{
+flex:0 0 auto;
+}
+
+.pdf-draw-bar .picker{
+flex:0 0 auto;
+order:0;
+width:auto;
+max-width:none;
+flex-direction:row;
+align-items:center;
+gap:8px;
+}
+
+.pdf-draw-bar .hue-canvas{
+width:120px;
+max-width:120px;
+}
+
+.pdf-draw-bar .sv-canvas{
+width:120px;
+max-width:120px;
+}
+
+#pdf{
+transition:padding-top .15s;
 }
 </style>
 
@@ -3053,11 +3145,20 @@ onchange="showGoals()">
 اختار ملف PDF
 </label>
 
+<label class="file-label" for="pdfFile">
+📄 اختار ملف PDF
+</label>
+
 <input
 id="pdfFile"
+class="file-hidden"
 type="file"
 accept="application/pdf"
 onchange="pdfPick(this)">
+
+<p id="pdfFileName" class="hint-text">
+لسه مفيش ملف مختار
+</p>
 
 </div>
 
@@ -3146,6 +3247,49 @@ onchange="pdfPick(this)">
 <button class="add-btn" onclick="showWelcome()">
 شوفه تاني
 </button>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+🔔 إشعارات الأذكار
+</h3>
+
+<label class="switch-row">
+<span>
+تظهر في أعلى الشاشة
+</span>
+<input type="checkbox" id="toastOn" onchange="toastSettingsSave()">
+</label>
+
+<label class="switch-row">
+<span>
+كل قد إيه
+</span>
+<select id="toastEvery" onchange="toastSettingsSave()">
+<option value="30">
+نص دقيقة
+</option>
+<option value="60">
+دقيقة
+</option>
+<option value="120">
+دقيقتين
+</option>
+<option value="300">
+٥ دقايق
+</option>
+<option value="600">
+١٠ دقايق
+</option>
+</select>
+</label>
+
+<p class="hint-text">
+الاختيار بيتحفظ على الموبايل.
+</p>
 
 </div>
 
@@ -3321,6 +3465,16 @@ placeholder="اسم الفيديو - اختياري">
 <p id="timerStatus" class="timer-sub">
 جاهز لما تدوس ابدأ
 </p>
+
+<div class="timer-custom">
+
+<input id="timerCustomMin" type="number" min="1" max="180" inputmode="numeric" placeholder="عدد الدقايق">
+
+<button class="add-btn" onclick="timerStartCustom()">
+ابدأ
+</button>
+
+</div>
 
 <div class="timer-buttons">
 
@@ -3521,6 +3675,8 @@ wbFabInit();
 document.getElementById("platform")
 .classList.remove("hidden");
 
+pdfBarLift();
+
 try{
 if(!history.state)history.pushState({page:"home"},"");
 }catch(error){}
@@ -3690,6 +3846,28 @@ showGymWeeks();
 
 if(page==="lessons"){
 showSubjects();
+}
+
+if(page==="settings"){
+toastSettingsFill();
+}
+
+if(page!=="pdf"){
+
+const pdfBar=
+document.getElementById("pdfDrawBar");
+
+if(pdfBar)
+pdfBar.style.display="none";
+
+syncFabVisibility();
+
+}
+
+pdfBarPad();
+
+if(page==="timer"){
+timerFillCustom();
 }
 
 navPush(page);
@@ -8407,6 +8585,39 @@ var wbCtx=null;
 
 var wbReady=false;
 
+function pdfBarLift(){
+
+const bar=
+document.getElementById("pdfDrawBar");
+
+if(!bar)
+return;
+
+if(bar.parentElement!==document.body){
+document.body.appendChild(bar);
+}
+
+}
+
+function pdfBarPad(){
+
+const bar=
+document.getElementById("pdfDrawBar");
+
+const section=
+document.getElementById("pdf");
+
+if(!bar||!section)
+return;
+
+const shown=
+bar.style.display&&bar.style.display!=="none";
+
+section.style.paddingTop=
+shown?(bar.offsetHeight+6)+"px":"0px";
+
+}
+
 function syncFabVisibility(){
 
 const fab=
@@ -8442,6 +8653,8 @@ const open=
 panel.classList.toggle("open");
 
 syncFabVisibility();
+
+pdfBarPad();
 
 if(open){
 
@@ -8490,6 +8703,8 @@ if(document.getElementById("whiteboardPanel")
 .classList.contains("open")){
 wbResize();
 }
+
+pdfBarPad();
 
 });
 
@@ -8633,6 +8848,12 @@ input.files&&input.files[0];
 
 if(!file)
 return;
+
+const label=
+document.getElementById("pdfFileName");
+
+if(label)
+label.textContent=file.name;
 
 pdfOpenFile(file);
 
@@ -9836,13 +10057,14 @@ const data=
 authData();
 
 const name=
-data&&data.user?data.user:"يوسف";
+data&&data.user?data.user:"";
 
 const heading=
 document.getElementById("welcomeName");
 
 if(heading)
-heading.textContent="أهلاً يا "+name+" 👋";
+heading.textContent=
+name?"أهلاً يا "+name+" 👋":"أهلاً بيك 👋";
 
 }
 
@@ -10505,6 +10727,28 @@ select.value=current;
 
 }
 
+function timerStartCustom(){
+const box=document.getElementById("timerCustomMin");
+const value=Math.round(Number(box?box.value:0));
+if(!value||value<1||value>180){
+if(box)box.focus();
+return;
+}
+try{
+localStorage.setItem("timerCustom-v1",String(value));
+}catch(error){}
+timerStart(value);
+}
+
+function timerFillCustom(){
+let value=25;
+try{
+value=Number(localStorage.getItem("timerCustom-v1"))||25;
+}catch(error){}
+const box=document.getElementById("timerCustomMin");
+if(box&&!box.value)box.value=String(value);
+}
+
 function timerStart(minutes){
 
 if(timerRun.active){
@@ -11145,8 +11389,44 @@ setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},430);
 },4600);
 }
 
+function toastSettings(){
+try{
+const saved=JSON.parse(localStorage.getItem("toastCfg-v1"));
+if(saved){
+return {
+on:saved.on!==false,
+every:Number(saved.every)||60
+};
+}
+}catch(error){}
+return {on:true,every:60};
+}
+
+function toastSettingsSave(){
+const onBox=document.getElementById("toastOn");
+const everyBox=document.getElementById("toastEvery");
+const on=onBox?!!onBox.checked:true;
+const every=everyBox?Number(everyBox.value)||60:60;
+try{
+localStorage.setItem("toastCfg-v1",JSON.stringify({on:on,every:every}));
+}catch(error){}
+topToastsStop();
+const box=document.getElementById("topToasts");
+if(box)box.innerHTML="";
+if(on)topToastsStart();
+}
+
+function toastSettingsFill(){
+const cfg=toastSettings();
+const onBox=document.getElementById("toastOn");
+const everyBox=document.getElementById("toastEvery");
+if(onBox)onBox.checked=cfg.on;
+if(everyBox)everyBox.value=String(cfg.every);
+}
+
 function topToastsStart(){
 if(toastTimer)return;
+if(!toastSettings().on)return;
 toastQueue=buildToastQueue();
 if(!toastQueue.length)return;
 toastIndex=0;
@@ -11155,7 +11435,7 @@ toastIndex=1;
 toastTimer=setInterval(function(){
 showToastItem(toastQueue[toastIndex%toastQueue.length]);
 toastIndex++;
-},12000);
+},(toastSettings().every||60)*1000);
 }
 
 function topToastsStop(){
