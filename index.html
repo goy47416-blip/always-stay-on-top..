@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2226";
+window.__BUILD_STAMP="2026-12-14T2233";
 (function(){
 try{
 var seen="";
@@ -10832,6 +10832,45 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="home-block">
 
 <h3 class="block-title">
+📚 بنك المنهج
+</h3>
+
+<label class="quiz-label" for="qbYear">
+السنة
+</label>
+
+<select id="qbYear" onchange="qbBookRender()"></select>
+
+<label class="quiz-label" for="qbSubject">
+المادة
+</label>
+
+<select id="qbSubject" onchange="qbBookRender()"></select>
+
+<label class="quiz-label" for="qbScope">
+النطاق
+</label>
+
+<select id="qbScope" onchange="qbBookRender()">
+<option value="all" selected>شامل المادة</option>
+<option value="lesson">درس أو باب أو وحدة</option>
+</select>
+
+<div id="qbLessonWrap" style="display:none">
+
+<label class="quiz-label" for="qbLesson">
+الدرس / الباب / الوحدة
+</label>
+
+<select id="qbLesson" onchange="qbBookRender()"></select>
+
+</div>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
 عايز أسئلة ولا امتحان؟
 </h3>
 
@@ -10892,45 +10931,6 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 <div id="qbExamLogBox" style="display:none"></div>
-
-</div>
-
-<div class="home-block">
-
-<h3 class="block-title">
-📚 بنك المنهج
-</h3>
-
-<label class="quiz-label" for="qbYear">
-السنة
-</label>
-
-<select id="qbYear" onchange="qbBookRender()"></select>
-
-<label class="quiz-label" for="qbSubject">
-المادة
-</label>
-
-<select id="qbSubject" onchange="qbBookRender()"></select>
-
-<label class="quiz-label" for="qbScope">
-النطاق
-</label>
-
-<select id="qbScope" onchange="qbBookRender()">
-<option value="all" selected>شامل المادة</option>
-<option value="lesson">درس أو باب أو وحدة</option>
-</select>
-
-<div id="qbLessonWrap" style="display:none">
-
-<label class="quiz-label" for="qbLesson">
-الدرس / الباب / الوحدة
-</label>
-
-<select id="qbLesson" onchange="qbBookRender()"></select>
-
-</div>
 
 </div>
 
