@@ -1450,15 +1450,7 @@ color:var(--theme-primary);
 margin-bottom:10px;
 }
 
-.motivation-line{
-background:var(--theme-soft);
-color:var(--theme-primary);
-border-radius:12px;
-padding:10px 12px;
-font-weight:bold;
-font-size:14px;
-margin-bottom:12px;
-}
+
 
 .adhkar-list{display:flex;flex-direction:column;gap:8px;}
 
@@ -3132,9 +3124,14 @@ border:2px solid rgba(255,255,255,.22);
 box-shadow:0 8px 18px rgba(0,0,0,.32);
 }
 
+.teacher-avatar{overflow:hidden;position:relative;}
+.teacher-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;border-radius:50%;}
+.teacher-avatar{background:linear-gradient(160deg,#16233b,#0f1a2c);border-color:rgba(148,163,184,.35);}
+.teacher-add .teacher-avatar{background:#111c31;border:2px dashed rgba(148,163,184,.45);}
+
 .teacher-chip-name{
 font-size:11px;
-color:#cfe3d8;
+color:#c9d6e8;
 line-height:1.35;
 overflow:hidden;
 text-overflow:ellipsis;
@@ -7719,6 +7716,8 @@ box-shadow:0 6px 18px rgba(201,162,39,.3);
 
 <section id="home">
 
+<div id="homeTeachers" class="teacher-strip"></div>
+
 <div class="welcome home-hero" id="homeHero">
 
 <div class="hero-avatar" id="heroAvatar">🧑<span class="hero-crown" id="heroCrown" aria-hidden="true">👑</span></div>
@@ -7738,6 +7737,7 @@ box-shadow:0 6px 18px rgba(201,162,39,.3);
 </div>
 
 </div>
+
 
 <div class="dash" id="homeDash">
 
@@ -7859,7 +7859,6 @@ box-shadow:0 6px 18px rgba(201,162,39,.3);
 </div>
 
 
-<div id="homeTeachers" class="teacher-strip"></div>
 
 
 <div class="focus-row">
@@ -19079,25 +19078,7 @@ const ADHKAR=[
 "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ. (سبع مرات)"
 ];
 
-const MOTIVATION=[
-"النجاح مش صدفة، هو تكرار صغير كل يوم.",
-"مش لازم تكون الأفضل النهاردة، لازم تكون أحسن من إمبارح.",
-"ساعة مذاكرة بتركيز أحسن من أربع ساعات مشتتة.",
-"اللي بتعمله كل يوم هو اللي بيصنع نتيجتك.",
-"ابدأ صغير، بس ما تقفش.",
-"التعب النهاردة راحة بكرة.",
-"كل صفحة بتخلصها بتقربك خطوة.",
-"مفيش حد بيذاكر لك، ومفيش حد بينجح لك."
-];
 
-function motivationForToday(){
-
-const day=
-Math.floor(Date.now()/86400000);
-
-return MOTIVATION[day%MOTIVATION.length];
-
-}
 
 const MIXCHECK_IDS=["mixcheck-1797229226"];
 
@@ -19133,13 +19114,6 @@ function renderAdhkar(){
 
 const list=
 document.getElementById("adhkarList");
-
-const line=
-document.getElementById("motivationLine");
-
-if(line)
-line.textContent=
-"\u2728 "+motivationForToday();
 
 if(!list)
 return;
@@ -20032,22 +20006,47 @@ getTeachers().filter(function(item){
 return item.followed;
 });
 
-let html="";
+function teacherIdOf(item){
+const direct=String(item&&item.channelId||"");
+if(/^UC[a-zA-Z0-9_-]{22}$/.test(direct))
+return direct;
+const fromUrl=channelIdOf(item&&item.channel);
+return /^UC[a-zA-Z0-9_-]{22}$/.test(String(fromUrl||""))?String(fromUrl):"";
+}
 
-html+='<a class="teacher-chip teacher-add" onclick="openPage(\'teachers\')"><div class="teacher-avatar">+</div><div class="teacher-chip-name">ضيف مدرس</div></a>';
+let html="";
 
 list.slice(0,8).forEach(function(item){
 
-const initial=
-String(item.name).replace(/^أ\.\s*/,"").trim().charAt(0)||"م";
+const name=String(item.name||"").replace(/^أ\.\s*/,"").trim();
 
-html+='<div class="teacher-chip" onclick="openChannelByName(\''+String(item.name).replace(/'/g,"")+'\')"><div class="teacher-avatar">'+escText(initial)+'</div><div class="teacher-chip-name">'+
-escText(item.name)+'</div></div>';
+const initial=name.charAt(0)||"م";
+
+const tid=teacherIdOf(item);
+
+const label=escText(String(item.name||""));
+
+const click='onclick="openChannelByName(\''+String(item.name||"").replace(/'/g,"")+'\')"';
+
+if(tid){
+html+='<div class="teacher-chip" '+click+'><div class="teacher-avatar"><img src="teachers/avatars/'+tid+'.jpg" alt="" loading="lazy" onerror="avatarFallback(this,\''+escText(initial)+'\')"></div><div class="teacher-chip-name">'+label+'</div></div>';
+}else{
+html+='<div class="teacher-chip" '+click+'><div class="teacher-avatar">'+escText(initial)+'</div><div class="teacher-chip-name">'+label+'</div></div>';
+}
 
 });
 
+html+='<a class="teacher-chip teacher-add" onclick="openPage(\'teachers\')"><div class="teacher-avatar">+</div><div class="teacher-chip-name">ضيف مدرس</div></a>';
+
 box.innerHTML=html;
 
+}
+
+function avatarFallback(img,letter){
+const holder=img&&img.parentNode;
+if(!holder)
+return;
+holder.textContent=String(letter||"م");
 }
 
 function followRailOpenGet(){
@@ -23078,6 +23077,10 @@ quizState.anchor=saved.anchor||null;
 }catch(error){}
 
 quizState.exam=!!quiz.exam;
+try{
+const runner=document.getElementById("quizRunner");
+if(runner)runner.setAttribute("data-subject",qSubjectKey(quiz.subject||quiz.lesson||""));
+}catch(error){}
 quizState.minutes=Number(quiz.minutes)||0;
 quizState.deadline=(quizState.exam&&quizState.minutes)?(Date.now()+quizState.minutes*60000):0;
 quizState.forceSubmit=false;
@@ -23490,7 +23493,7 @@ let html='<div class="qr-head"><div class="qr-title">'+escText(quiz.lesson)+'</d
 (quizState.practice?'<div class="qr-count">تدريب</div>':'<div class="qr-count">'+quiz.questions.length+' سؤال</div>')+'</div>';
 
 if(submitted){
-html+='<div class="qr-score">'+quizState.right+' صح من '+quiz.questions.length+'</div>'+
+html+='<div class="qr-score" style="background:linear-gradient(168deg,#111c31,#0d1526);border:1px solid '+qAccentColour(quiz.subject||quiz.lesson||"")+';border-radius:12px;padding:10px 12px;color:#f1f5fb">'+quizState.right+' صح من '+quiz.questions.length+'</div>'+
 '<p class="hint-text">تحت كل سؤال: اللي اخترته، الصح، والسبب.</p>';
 }
 
@@ -23500,7 +23503,7 @@ const question=quiz.questions[qi];
 
 const mine=quizState.answers[qi]||{};
 
-html+='<div class="qr-review-item" id="qrQ'+qi+'">'+
+html+='<div class="qr-review-item" id="qrQ'+qi+'" data-type="'+escText(question.type||"mcq")+'">'+
 '<div class="qr-qcard">'+
 '<div class="qr-qhead"><span class="qr-qnum">'+(position+1)+'</span>'+
 '<div class="qr-review-q">'+escText(question.q)+'</div></div>'+
@@ -23623,6 +23626,23 @@ body.innerHTML=html;
 
 }
 
+
+function qAccentColour(name){
+const key=qSubjectKey(name);
+const map={ar:"#38bdf8",chem:"#a78bfa",physics:"#f472b6",math:"#22d3ee",bio:"#fb923c",en:"#e879f9"};
+return map[key]||map.ar;
+}
+
+function qSubjectKey(name){
+const text=String(name||"");
+if(/لغة عربية|عربي|نحو|أدب/.test(text))return "ar";
+if(/كيمياء/.test(text))return "chem";
+if(/فيزياء/.test(text))return "physics";
+if(/رياضة|رياضيات/.test(text))return "math";
+if(/أحياء|بيولوجي/.test(text))return "bio";
+if(/إنجليزي|انجليزي|english/i.test(text))return "en";
+return "ar";
+}
 
 function qType(question){
 return String((question&&question.type)||"mcq");
@@ -25844,7 +25864,6 @@ catch(error){}
 
 function buildToastQueue(){
 const queue=[];
-queue.push({tag:"همسة النهاردة",ico:"✨",text:motivationForToday()});
 ADHKAR.forEach(function(text){
 queue.push({tag:"ذكر",ico:"🕌",text:text});
 });
@@ -28079,8 +28098,13 @@ home.appendChild(box);
 }
 box.innerHTML='<div class="home-block" id="homeTeachBlock"><h3 class="block-title">👨‍🏫 المدرسين</h3>'+
 '<div id="teachListHome"></div></div>';
-if(home.firstElementChild!==box)
+const hero=document.getElementById("homeHero");
+if(hero&&hero.parentNode===home){
+if(box.previousElementSibling!==hero||box.parentNode!==home)
+home.insertBefore(box,hero.nextSibling);
+}else if(home.firstElementChild!==box){
 home.insertBefore(box,home.firstElementChild);
+}
 try{teachRenderHome();}catch(error){}
 }
 
@@ -30424,9 +30448,10 @@ wrong++;
 const pct=total?Math.round(right/total*100):0;
 const C=251.3;
 const dash=Math.round(C*pct/100*100)/100;
+const ringAccent=qAccentColour(quiz.subject||quiz.lesson||"");
 const ring='<div class="exam-ring"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">'+
 '<circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="9"/>'+
-'<circle cx="48" cy="48" r="40" fill="none" stroke="#4fae74" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+dash+' '+C+'"/></svg>'+
+'<circle cx="48" cy="48" r="40" fill="none" stroke="'+ringAccent+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+dash+' '+C+'"/></svg>'+
 '<b>'+right+'<small>من '+total+'</small></b></div>';
 let html='<div class="exam-perf"><h4>أداء الامتحان</h4><div class="exam-top">'+ring+
 '<div class="exam-lines">'+
@@ -30829,6 +30854,109 @@ return '<div class="home-block"><h3 class="block-title">📝 امتحان أو �
 .qo-chip.bad{background:rgba(255,90,90,.16);border-color:rgba(255,90,90,.5);}
 .qo-rest{display:flex;flex-wrap:wrap;gap:6px;}
 .qo-btn{flex:1 1 100%;text-align:start;font-family:inherit;font-size:11.5px;color:#e7eee7;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 10px;cursor:pointer;line-height:1.55;}
+</style>
+<style>
+#quizRunner{--q-accent:#38bdf8;--q-accent-soft:rgba(56,189,248,.16);--q-ok:#22c55e;--q-bad:#ef4444;background:#0b1220 !important;color:#e8eef7 !important;}
+#quizRunner[data-subject="ar"]{--q-accent:#38bdf8;--q-accent-soft:rgba(56,189,248,.16);}
+#quizRunner[data-subject="chem"]{--q-accent:#a78bfa;--q-accent-soft:rgba(167,139,250,.16);}
+#quizRunner[data-subject="physics"]{--q-accent:#f472b6;--q-accent-soft:rgba(244,114,182,.16);}
+#quizRunner[data-subject="math"]{--q-accent:#22d3ee;--q-accent-soft:rgba(34,211,238,.16);}
+#quizRunner[data-subject="bio"]{--q-accent:#fb923c;--q-accent-soft:rgba(251,146,60,.16);}
+#quizRunner[data-subject="en"]{--q-accent:#e879f9;--q-accent-soft:rgba(232,121,249,.16);}
+
+#quizRunner .qr-head{border-color:rgba(255,255,255,.08) !important;background:transparent !important;}
+#quizRunner .qr-title{color:#f1f5fb !important;}
+#quizRunner .qr-count{background:var(--q-accent-soft) !important;border:1px solid var(--q-accent) !important;color:#f1f5fb !important;}
+#quizRunner .qr-score{background:linear-gradient(168deg,#111c31,#0d1526) !important;border:1px solid var(--q-accent) !important;color:#f1f5fb !important;}
+#quizRunner .qr-review-item{background:transparent !important;border-color:rgba(255,255,255,.07) !important;}
+#quizRunner .qr-qcard{background:#111c31 !important;border:1px solid rgba(255,255,255,.08) !important;border-inline-start:3px solid var(--q-accent) !important;border-radius:14px !important;}
+#quizRunner .qr-review-q{color:#f1f5fb !important;}
+#quizRunner .q-src{color:#8b9ab0 !important;}
+#quizRunner .qr-qnum{background:var(--q-accent-soft) !important;border:1px solid var(--q-accent) !important;color:#f1f5fb !important;}
+#quizRunner .qr-option{background:#111c31 !important;border:1px solid rgba(255,255,255,.12) !important;color:#e8eef7 !important;}
+#quizRunner .qr-option.picked{border-color:var(--q-accent) !important;background:var(--q-accent-soft) !important;}
+#quizRunner .qr-option.right{border-color:var(--q-ok) !important;background:rgba(34,197,94,.16) !important;}
+#quizRunner .qr-option.wrong{border-color:var(--q-bad) !important;background:rgba(239,68,68,.14) !important;}
+#quizRunner .qr-letter{background:rgba(255,255,255,.08) !important;color:#cfdaea !important;}
+#quizRunner .qr-option.picked .qr-letter{background:var(--q-accent) !important;color:#0b1220 !important;}
+#quizRunner .qr-option.right .qr-letter{background:var(--q-ok) !important;color:#08150d !important;}
+#quizRunner .qr-option.wrong .qr-letter{background:var(--q-bad) !important;color:#1a0808 !important;}
+#quizRunner .qr-mark.ok{color:var(--q-ok) !important;}
+#quizRunner .qr-mark.bad{color:var(--q-bad) !important;}
+#quizRunner .qr-text{background:#111c31 !important;border:1px solid rgba(255,255,255,.14) !important;color:#e8eef7 !important;}
+#quizRunner .qr-review-line{color:#b6c4d6 !important;}
+#quizRunner .qr-review-line b{color:#f1f5fb !important;}
+#quizRunner .add-btn{background:var(--q-accent) !important;border:0 !important;color:#0b1220 !important;font-weight:700 !important;}
+#quizRunner .secondary-btn{background:#111c31 !important;border:1px solid rgba(255,255,255,.14) !important;color:#e8eef7 !important;}
+#quizRunner .qr-select{background:#0f1a2c !important;border:1px solid rgba(255,255,255,.16) !important;color:#e8eef7 !important;}
+#quizRunner .qo-chip{background:var(--q-accent-soft) !important;border:1px solid var(--q-accent) !important;color:#f1f5fb !important;}
+#quizRunner .qo-chip.ok{background:rgba(34,197,94,.18) !important;border-color:var(--q-ok) !important;}
+#quizRunner .qo-chip.bad{background:rgba(239,68,68,.16) !important;border-color:var(--q-bad) !important;}
+#quizRunner .qo-btn{background:#111c31 !important;border:1px solid rgba(255,255,255,.14) !important;color:#e8eef7 !important;}
+#quizRunner .qo-hint{color:#8b9ab0 !important;}
+
+#quizRunner .exam-bar{background:linear-gradient(180deg,#0b1220 72%,rgba(11,18,32,0)) !important;}
+#quizRunner .exam-cell{background:#111c31 !important;border:1px solid rgba(255,255,255,.12) !important;color:#cfdaea !important;}
+#quizRunner .exam-cell.on{background:var(--q-accent-soft) !important;border-color:var(--q-accent) !important;color:#f1f5fb !important;}
+#quizRunner .exam-time span{color:#ff6b6b !important;}
+#quizRunner .exam-perf{background:#111c31 !important;border:1px solid rgba(255,255,255,.08) !important;border-top:2px solid var(--q-accent) !important;}
+#quizRunner .exam-perf h4{color:#f1f5fb !important;}
+#quizRunner .exam-ring b{color:#f1f5fb !important;}
+#quizRunner .exam-ring b small{color:#8b9ab0 !important;}
+#quizRunner .exam-line{color:#b6c4d6 !important;}
+#quizRunner .exam-line b{color:#f1f5fb !important;}
+#quizRunner .exam-line.good b{color:var(--q-ok) !important;}
+#quizRunner .exam-line.bad b{color:var(--q-bad) !important;}
+#quizRunner .exam-srow{color:#b6c4d6 !important;}
+#quizRunner .exam-srow i b{background:var(--q-accent) !important;}
+#quizRunner .exam-empty{color:#8b9ab0 !important;}
+#quizRunner .wrong-item .wr-block{background:#111c31 !important;border:1px solid rgba(255,255,255,.08) !important;}
+#quizRunner .wr-his{border-inline-start:3px solid var(--q-bad) !important;}
+#quizRunner .wr-why-good{border-inline-start:3px solid var(--q-ok) !important;}
+#quizRunner .wr-why-bad{border-inline-start:3px solid var(--q-bad) !important;}
+
+#quizRunner .qr-review-item[data-type="tf"] .qr-qcard{border-inline-start-color:#38bdf8 !important;}
+#quizRunner .qr-review-item[data-type="fill"] .qr-qcard{border-inline-start-color:#a78bfa !important;}
+#quizRunner .qr-review-item[data-type="error"] .qr-qcard{border-inline-start-color:#fb923c !important;}
+#quizRunner .qr-review-item[data-type="match"] .qr-qcard{border-inline-start-color:#22d3ee !important;}
+#quizRunner .qr-review-item[data-type="order"] .qr-qcard{border-inline-start-color:#f472b6 !important;}
+#quizRunner .qr-review-item[data-type="tf"] .q-src::before{content:"صح/غلط · ";color:#38bdf8;}
+#quizRunner .qr-review-item[data-type="fill"] .q-src::before{content:"كمّل الفراغ · ";color:#a78bfa;}
+#quizRunner .qr-review-item[data-type="error"] .q-src::before{content:"صحّح الخطأ · ";color:#fb923c;}
+#quizRunner .qr-review-item[data-type="match"] .q-src::before{content:"توصيل · ";color:#22d3ee;}
+#quizRunner .qr-review-item[data-type="order"] .q-src::before{content:"ترتيب · ";color:#f472b6;}
+</style>
+
+<style>
+#quizRunner .qr-qcard .qr-qnum{background:var(--q-accent-soft) !important;border:1px solid var(--q-accent) !important;color:#f1f5fb !important;}
+#quizRunner .qr-toolbar .qr-home{background:#111c31 !important;border:1px solid rgba(255,255,255,.14) !important;color:#cfdaea !important;}
+#quizRunner .qr-toolbar .qr-close{background:#111c31 !important;border:1px solid rgba(255,255,255,.14) !important;color:#cfdaea !important;}
+</style>
+
+<style>
+#quizRunner #quizRunnerBody .qr-option{background:#f3ecdf !important;border:1px solid #ddd0b6 !important;color:#3b352b !important;box-shadow:0 2px 6px rgba(0,0,0,.18) !important;}
+#quizRunner #quizRunnerBody .qr-option .qr-opt-text{color:#3b352b !important;}
+#quizRunner #quizRunnerBody .qr-option .qr-letter{background:#e2d4b8 !important;color:#4a4234 !important;}
+#quizRunner #quizRunnerBody .qr-option.picked{background:#e9dcc2 !important;border:2px solid var(--q-accent) !important;}
+#quizRunner #quizRunnerBody .qr-option.picked .qr-letter{background:var(--q-accent) !important;color:#0b1220 !important;}
+#quizRunner #quizRunnerBody .qr-option.right{background:#d9f0df !important;border:2px solid #22c55e !important;}
+#quizRunner #quizRunnerBody .qr-option.right .qr-opt-text{color:#1d3a26 !important;}
+#quizRunner #quizRunnerBody .qr-option.right .qr-letter{background:#22c55e !important;color:#08150d !important;}
+#quizRunner #quizRunnerBody .qr-option.wrong{background:#fadede !important;border:2px solid #ef4444 !important;}
+#quizRunner #quizRunnerBody .qr-option.wrong .qr-opt-text{color:#41201f !important;}
+#quizRunner #quizRunnerBody .qr-option.wrong .qr-letter{background:#ef4444 !important;color:#1a0808 !important;}
+#quizRunner #quizRunnerBody .qr-option[disabled]{opacity:1 !important;}
+#quizRunner #quizRunnerBody .qr-text{background:#f7f1e6 !important;border:1px solid #ddd0b6 !important;color:#3b352b !important;}
+#quizRunner #quizRunnerBody .qr-text::placeholder{color:#8a8071 !important;}
+#quizRunner #quizRunnerBody .qm-row{background:#f3ecdf !important;border:1px solid #ddd0b6 !important;}
+#quizRunner #quizRunnerBody .qm-left{color:#3b352b !important;}
+#quizRunner #quizRunnerBody .qr-select{background:#f7f1e6 !important;border:1px solid #d6c8ad !important;color:#3b352b !important;}
+#quizRunner #quizRunnerBody .qo-btn{background:#f3ecdf !important;border:1px solid #ddd0b6 !important;color:#3b352b !important;}
+#quizRunner #quizRunnerBody .wr-block{background:#f3ecdf !important;border:1px solid #ddd0b6 !important;color:#3b352b !important;}
+#quizRunner #quizRunnerBody .wr-block b{color:#2f2a22 !important;}
+#quizRunner #quizRunnerBody .wr-his{border-inline-start:4px solid #ef4444 !important;}
+#quizRunner #quizRunnerBody .wr-why-bad{border-inline-start:4px solid #ef4444 !important;}
+#quizRunner #quizRunnerBody .wr-why-good{border-inline-start:4px solid #22c55e !important;}
 </style>
 </body>
 

@@ -1,0 +1,255 @@
+{
+ "updated": "2026-12-14T08:03:59Z",
+ "count": 31,
+ "note": "Channel avatars fetched from each teacher's own YouTube channel and cropped to a square face circle. photo=false means no face photo was usable, so the app shows the letter tile.",
+ "avatars": [
+  {
+   "id": "UCdur25RCItdfoXA89ORWSkw",
+   "name": "أ. محمد صلاح — بسطتهالك",
+   "subject": "لغة عربية",
+   "file": "teachers/avatars/UCdur25RCItdfoXA89ORWSkw.jpg",
+   "source": "https://yt3.googleusercontent.com/VwiiU3UV7L-bGy-XmUeR8kXUleLhosdN_intRpn-qYWd9ptxLlONabZx_6bhvZgDhDzXBbQEzA=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UC7fHSfm6zxGJYC-P7RMzX7w",
+   "name": "أ. رضا الفاروق",
+   "subject": "لغة عربية",
+   "file": "teachers/avatars/UC7fHSfm6zxGJYC-P7RMzX7w.jpg",
+   "source": "https://yt3.googleusercontent.com/75hrm3Dqk5xOF9RTv9cR1eSlR58vHpurntP9QnwRfog1HqvGUvcPAuM2oIjbeqkoeT-MQ64O=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UC-o4Nbu_f9wtSXaeXdhIVLg",
+   "name": "أ. وليد محسن",
+   "subject": "لغة عربية",
+   "file": "teachers/avatars/UC-o4Nbu_f9wtSXaeXdhIVLg.jpg",
+   "source": "https://yt3.googleusercontent.com/IgTKe-0CW8yULNMNxGDPb3dOXGo2FwG89zOTL0baKdVVUrRvhDbEwVdSEGeWHooEAScEZIiF9n8=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UClvucpj2qZ3OUM2not9YVpA",
+   "name": "م. خالد صقر",
+   "subject": "كيمياء",
+   "file": "teachers/avatars/UClvucpj2qZ3OUM2not9YVpA.jpg",
+   "source": "https://yt3.googleusercontent.com/4ovCqVPmO1hgvDc-okbbMxmaG_binRMHyN3aKkf6JUhCvmY7GfbPcWdwYMrysXxGImfvTfWAcQ=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCTib8CEIyLvZhZZQw0u05XQ",
+   "name": "م. عبدالفتاح سلامة",
+   "subject": "كيمياء",
+   "file": "teachers/avatars/UCTib8CEIyLvZhZZQw0u05XQ.jpg",
+   "source": "https://yt3.googleusercontent.com/PGGAqoNyP1tfQOEeOr9LEK171R2IVAiRWiQZJNM2UcvDPyvA8sNnENC4UXCZEHlBFWDR7Mm0PXE=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCIflVe3FEsJ2XTBGf4R-wcQ",
+   "name": "أ. محمد علي حسين",
+   "subject": "كيمياء",
+   "file": "teachers/avatars/UCIflVe3FEsJ2XTBGf4R-wcQ.jpg",
+   "source": "https://yt3.googleusercontent.com/b01BxuLuMWsxyuk6w1-2i1qZy8xCMDOeGEHxABhi4IXGrs-0PTHgN4tND9J06b6BSMxON8rAtg=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCuFTsaKokXaSn3LlbvA9tdg",
+   "name": "أ. محمد عبد المعبود",
+   "subject": "فيزياء",
+   "file": "teachers/avatars/UCuFTsaKokXaSn3LlbvA9tdg.jpg",
+   "source": "https://yt3.googleusercontent.com/ytc/AIdro_ljVUgpcQpDaqUpWC1InEXY6ez0g7N74i4Zrym33dGWD7w=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCyW17NZf7bVW1w6sZ4BDbbQ",
+   "name": "م. أشرف حسام",
+   "subject": "فيزياء",
+   "file": "teachers/avatars/UCyW17NZf7bVW1w6sZ4BDbbQ.jpg",
+   "source": "https://yt3.googleusercontent.com/ZjKWW0LaKQNA9NsSHnhtXl5Q9l1dhZXcTQmA77X71PcnO64GU9BUZCGM-PMq3rjPjfJCiPdjnw=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCJoC_OegvL5sWOu8XshVEjA",
+   "name": "الفيزيائي أحمد خالد",
+   "subject": "فيزياء",
+   "file": "teachers/avatars/UCJoC_OegvL5sWOu8XshVEjA.jpg",
+   "source": "https://yt3.googleusercontent.com/FP7mPh_XZ8vTrmIH-eKMYOuj4q4zxvF5SaSVUB42cGKFvqsYori3RVY8qKJxtKONPzi4X6cI=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCmxZ23WANGXHLn4KxvJa1fQ",
+   "name": "عبقري فيزياء — مستر حامد الصوفاني",
+   "subject": "فيزياء",
+   "file": "teachers/avatars/UCmxZ23WANGXHLn4KxvJa1fQ.jpg",
+   "source": "https://yt3.googleusercontent.com/kh2mZvv8UkQEkStrMSIJCdQZUyPSskqD-k5YSZbvdXkVAc5c0AmMQKwzc_66-MkdUHJ0ZaQ=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCnQFCDDb3NnfagnxKqpcgBA",
+   "name": "المهندس محمد صلاح — الفيزياء",
+   "subject": "فيزياء",
+   "file": "teachers/avatars/UCnQFCDDb3NnfagnxKqpcgBA.jpg",
+   "source": "https://yt3.googleusercontent.com/PEIHWWhlAvKJEWytAK4wOGeoa1Eu2_Eckmqk0XZkgr6N9Avv5ygYuRXgm_ChaoPr5WQgQ8jx=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCG6UIr00o9_DghJmKszjW-g",
+   "name": "أ. عادل بسيوني",
+   "subject": "فيزياء",
+   "file": "teachers/avatars/UCG6UIr00o9_DghJmKszjW-g.jpg",
+   "source": "https://yt3.googleusercontent.com/CMsOtjtQ-Q15plu5F6P3vQO14GqoW2zbjTxq7qve32hB5ukpW367ylKsXdAL0d7wyznGRzyi_Lo=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCE6-wNNLfYJnvsOFXvF33fw",
+   "name": "أ. حسام خليل",
+   "subject": "فيزياء",
+   "file": "teachers/avatars/UCE6-wNNLfYJnvsOFXvF33fw.jpg",
+   "source": "https://yt3.googleusercontent.com/QNxsILgizXcNcRwdFEWoRTZJVU52_Phr5o7NGegB5SXYEs6ehZZbRUmPXo0nz8C7AL389JpHYw=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCuBEhySbnVUQhkWhQMCKsxA",
+   "name": "مستر لطفي زهران",
+   "subject": "رياضة بحتة وتطبيقية",
+   "file": "teachers/avatars/UCuBEhySbnVUQhkWhQMCKsxA.jpg",
+   "source": "https://yt3.googleusercontent.com/OS4H1TbdVhp7e3BKbU_JDhIqYr60FHhhikuZkl3PqKZomkCjMbHIPZ8mPIizhw1gL2V_e7NIAhg=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCi5YHl00IU-v6IO_n7DGS0g",
+   "name": "السير الشامي",
+   "subject": "رياضة بحتة وتطبيقية",
+   "file": "teachers/avatars/UCi5YHl00IU-v6IO_n7DGS0g.jpg",
+   "source": "https://yt3.googleusercontent.com/SkHIEGkrai8lc-s8050BgyheSjC2b7PoscrG0mc2Byu_Y_4mGRYz2Cxh5MpHo_FKopgjcYR6rg=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCgs0CySkj_a0-eoGAs-lAfg",
+   "name": "الساحر سامي مسعد",
+   "subject": "رياضة بحتة وتطبيقية",
+   "file": "teachers/avatars/UCgs0CySkj_a0-eoGAs-lAfg.jpg",
+   "source": "https://yt3.googleusercontent.com/D7xQ6WqVMwMMOnWxVsHPy1C8f1-IuR0pLxBvVXhb2pGXQNqVQhkPZK0XF1jWe4xdVtmoSKR9=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCQ0ad9CR0HKUVu7E0xVGEdw",
+   "name": "أ. أحمد جعفر",
+   "subject": "رياضة بحتة وتطبيقية",
+   "file": "teachers/avatars/UCQ0ad9CR0HKUVu7E0xVGEdw.jpg",
+   "source": "https://yt3.googleusercontent.com/2UTCdbZnLBDE6r87DSeuDZZcAro7vlBbz7jvldZTPm27yxmxjW2lYzKkKxNBG9tY8MId8HkmFKE=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UC4zaGCqT-YYnbwpOO1x0-rg",
+   "name": "أ. أسامة سعدالله",
+   "subject": "رياضة بحتة وتطبيقية",
+   "file": "teachers/avatars/UC4zaGCqT-YYnbwpOO1x0-rg.jpg",
+   "source": "https://yt3.googleusercontent.com/8Wd8Fq7oWwuuRkbDYKAMcy3wykjGAc1ZQ0WpLj4GYcuSbTrQqQYLw_nroZ5MTD-LIRAOjahm=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCb9tJGXwsP74jvoapTFoVUw",
+   "name": "مستر هندسة",
+   "subject": "رياضة بحتة وتطبيقية",
+   "file": "",
+   "source": "https://yt3.googleusercontent.com/wUp4U7ITJ_C8umNXnz_6z4XHN-7VsBVFgeFwpBpm46CyZsoylaSQdVgTzmJUirFPrhPvW_i6=s900-c-k-c0x00ffffff-no-rj",
+   "photo": false
+  },
+  {
+   "id": "UCwosrv5OsO8ex3wHlpuh76Q",
+   "name": "ذاكرلي رياضيات — مستر أحمد الفواخري",
+   "subject": "رياضة بحتة وتطبيقية",
+   "file": "teachers/avatars/UCwosrv5OsO8ex3wHlpuh76Q.jpg",
+   "source": "https://yt3.googleusercontent.com/79Kq1ov8PQY6Ign7UIh8kKObxGn3vL4SIIrcndY61ichveDzMHdrGLRFhK1CaOPgUv-nnfnlfg8=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UC5e18zC5G2yUJ6XsZq0g34g",
+   "name": "التميز في الرياضيات — أ. محمود رجب",
+   "subject": "رياضة بحتة وتطبيقية",
+   "file": "teachers/avatars/UC5e18zC5G2yUJ6XsZq0g34g.jpg",
+   "source": "https://yt3.googleusercontent.com/PTPZQA-mnishDvN1czVEQrr9rjA46SNX6bfpZk83Ao6Tjxp8Ds4dEki2_Fw9q0aW5BRFHSC1=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UChF4j3TSfNn3fu_WfhUw6aw",
+   "name": "د. محمد أيمن",
+   "subject": "أحياء",
+   "file": "teachers/avatars/UChF4j3TSfNn3fu_WfhUw6aw.jpg",
+   "source": "https://yt3.googleusercontent.com/ACzCWij9kUPl7zvzriSQkbjyeB1MS_wsxrbvvrfi4510EztjrBVOnRzK3XDTGxeGLG9xiukS=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCN6hQCg6tIs5x6CoYLwXlhQ",
+   "name": "د. أحمد الجوهري",
+   "subject": "أحياء",
+   "file": "teachers/avatars/UCN6hQCg6tIs5x6CoYLwXlhQ.jpg",
+   "source": "https://yt3.googleusercontent.com/RnfMJaZiPESDxQDqjUqCj6TiDePQKZw1Nyz2RiO6-7Au908fI4Xb755iTVimV6_NZGeHdEM9=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCJc-17ICfWrzf6edHEBwDDA",
+   "name": "د. أحمد مختار",
+   "subject": "أحياء",
+   "file": "teachers/avatars/UCJc-17ICfWrzf6edHEBwDDA.jpg",
+   "source": "https://yt3.googleusercontent.com/HcnNv0-EcA5A8I6C48qzIqA2NQrup72BfdvIpFz08G5HP3IfyYrha7E4wGVE-cJdltWja3BEaw=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCErGkV7sOvE3ZQJWm1j12jg",
+   "name": "مستر إسلام رمضان",
+   "subject": "أحياء",
+   "file": "teachers/avatars/UCErGkV7sOvE3ZQJWm1j12jg.jpg",
+   "source": "https://yt3.googleusercontent.com/6GXcx3D2QZVFTHkI2saUuOq_Dx9cYnY4t-NxdflrLhaDzOOLhFLnVVwTfvB7AD5Fq8rDLKEU=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCZJdmjp4Mt-wU7miDGMEOuA",
+   "name": "مستر عبدالرحمن الباز",
+   "subject": "أحياء",
+   "file": "teachers/avatars/UCZJdmjp4Mt-wU7miDGMEOuA.jpg",
+   "source": "https://yt3.googleusercontent.com/Ut1agdCWJiv6CCokucR1kLokTYvJlxtKWuYauuQuIxZzTRWHCZR1ev2z1S_6MH96-OMRYtVV=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCOzXBSM10iW-yRNQBxSA6vw",
+   "name": "د. أحمد سمير",
+   "subject": "أحياء",
+   "file": "teachers/avatars/UCOzXBSM10iW-yRNQBxSA6vw.jpg",
+   "source": "https://yt3.googleusercontent.com/o-NCHPpSyMM_X-cZR8BEO6g4UKVkHQ9uZHAEjn6CcetF8hvWlNyIDKThP0ElAGahqHjllITK=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCg1WfMyUrjOcIvdGN7SBEIQ",
+   "name": "مستر أحمد حسام",
+   "subject": "أحياء",
+   "file": "teachers/avatars/UCg1WfMyUrjOcIvdGN7SBEIQ.jpg",
+   "source": "https://yt3.googleusercontent.com/k6hTLqHxvF_TQ4wpgN1qfGb4oyuz6q3R6ua7eLFCPVGirucrG7H0nlrx8ZatfNGvmKVtP7bq=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCYs14j2k8VTTc_OcGAqBs9A",
+   "name": "مستر شريف المصري — Sherif El Massry",
+   "subject": "إنجليزي",
+   "file": "teachers/avatars/UCYs14j2k8VTTc_OcGAqBs9A.jpg",
+   "source": "https://yt3.googleusercontent.com/sZLpDxXb8H3minHmHjxQWQ3eXH4moxfjBBy9ClCyTYrzjgdezOpKi9ijUGp3FaeN0GWCP2ErPg=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCndPJfSCMRiJTI2QuCqjn_Q",
+   "name": "مستر محمود رضوان — إنجلشاوي",
+   "subject": "إنجليزي",
+   "file": "teachers/avatars/UCndPJfSCMRiJTI2QuCqjn_Q.jpg",
+   "source": "https://yt3.googleusercontent.com/Sz-2VfzbmCGRDtAFDqf3Cnqh_CFR2DkTTYuDREa3iPrn9ZDFESCxbBIVeYWQmIKC_Ea9j-7vCA=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  },
+  {
+   "id": "UCr8ww_CG194ATkyyyYFcIjQ",
+   "name": "مستر أحمد طارق — عبقري لغة",
+   "subject": "إنجليزي",
+   "file": "teachers/avatars/UCr8ww_CG194ATkyyyYFcIjQ.jpg",
+   "source": "https://yt3.googleusercontent.com/fwOMHsXFis4DFiaJTfnvfiNy_uv2deQZcj0i0lOgLDjCGhsIGM5ibb6q4_2QZ0BGxvXu8YYB=s900-c-k-c0x00ffffff-no-rj",
+   "photo": true
+  }
+ ]
+}
