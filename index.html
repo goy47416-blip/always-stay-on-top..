@@ -4754,6 +4754,40 @@ box-shadow:0 6px 16px rgba(0,0,0,.22);
 
 .pdf-nav:active{transform:translateY(-50%) scale(.94);}
 
+
+.size-slider{
+display:flex;
+align-items:center;
+gap:6px;
+background:rgba(255,255,255,.1);
+border-radius:10px;
+padding:4px 10px;
+}
+
+.size-slider input[type=range]{
+width:92px;
+accent-color:#17876d;
+}
+
+.size-slider b{
+font-size:11.5px;
+color:#e9e5da;
+min-width:14px;
+text-align:center;
+}
+
+
+.pdf-note{
+margin:8px 2px 0;
+font-size:11.5px;
+line-height:1.7;
+color:#6b6759;
+background:rgba(233,185,73,.16);
+border:1px solid rgba(233,185,73,.4);
+border-radius:10px;
+padding:7px 10px;
+}
+
 body[data-pg="settings"] .page .set-1{
 background:#ffffff !important;
 border:1px solid #eaf2ec !important;
@@ -7605,6 +7639,8 @@ onchange="filesPick(this)">
 <canvas id="pdfMarks"></canvas>
 
 </div>
+
+<p id="pdfNote" class="pdf-note" style="display:none"></p>
 
 <button class="pdf-nav pdf-nav-prev" onclick="pdfStep(-1)" aria-label="السابق">›</button>
 <button class="pdf-nav pdf-nav-next" onclick="pdfStep(1)" aria-label="التالي">‹</button>
@@ -13944,13 +13980,14 @@ return `
 
 <button class="wb-btn tool-btn" data-surface="${surface}" data-tool="triangle" onclick="drawSetTool('${surface}','triangle')">△ مثلث</button>
 
+<button class="wb-btn tool-btn" data-surface="${surface}" data-tool="arrow" onclick="drawSetTool('${surface}','arrow')">➜ سهم</button>
+
 <button class="wb-btn tool-btn" data-surface="${surface}" data-tool="text" onclick="drawSetTool('${surface}','text')">🅰️ كلام</button>
 
-<button class="wb-btn size-btn" data-surface="${surface}" data-size="2" onclick="drawSetSize('${surface}',2)">رفيع</button>
-
-<button class="wb-btn size-btn" data-surface="${surface}" data-size="5" onclick="drawSetSize('${surface}',5)">وسط</button>
-
-<button class="wb-btn size-btn" data-surface="${surface}" data-size="10" onclick="drawSetSize('${surface}',10)">تخين</button>
+<span class="size-slider">
+<input type="range" min="1" max="26" step="1" value="${(drawState[surface]&&drawState[surface].size)||5}" oninput="drawSetSize('${surface}',parseInt(this.value,10))">
+<b id="sizeVal_${surface}">${(drawState[surface]&&drawState[surface].size)||5}</b>
+</span>
 
 <div class="picker">
 
@@ -14029,6 +14066,9 @@ drawSyncUI();
 }
 
 function drawSetSize(surface,size){
+const label=document.getElementById("sizeVal_"+surface);
+if(label)
+label.textContent=String(size);
 
 drawState[surface].size=size;
 
@@ -14427,6 +14467,12 @@ context.moveTo(from.x,from.y);
 
 context.lineTo(to.x,to.y);
 
+}else if(state.tool==="arrow"){
+
+context.moveTo(from.x,from.y);
+
+context.lineTo(to.x,to.y);
+
 }else{
 
 context.moveTo(from.x,to.y);
@@ -14440,6 +14486,17 @@ context.closePath();
 }
 
 context.stroke();
+
+if(state.tool==="arrow"){
+const angle=Math.atan2(to.y-from.y,to.x-from.x);
+const head=Math.max(9,state.size*2.6);
+context.beginPath();
+context.moveTo(to.x,to.y);
+context.lineTo(to.x-head*Math.cos(angle-0.42),to.y-head*Math.sin(angle-0.42));
+context.moveTo(to.x,to.y);
+context.lineTo(to.x-head*Math.cos(angle+0.42),to.y-head*Math.sin(angle+0.42));
+context.stroke();
+}
 
 context.globalAlpha=1;
 
@@ -15181,6 +15238,33 @@ status.textContent=error.message;
 
 let pdfZoom=1;
 
+
+function pdfNoteCheck(){
+const note=document.getElementById("pdfNote");
+if(!note||!pdfDoc)
+return;
+note.style.display="none";
+pdfDoc.getPage(pdfPage).then(function(page){
+return page.getTextContent();
+}).then(function(text){
+const items=(text&&text.items)?text.items.filter(function(row){return row&&String(row.str||"").trim();}):[];
+if(!items.length){
+note.textContent="الصفحة دي صورة مسح ضوئي من غير نص، فبنعرضها زي ما هي من الملف نفسه.";
+note.style.display="block";
+return;
+}
+let arabic=0;
+items.forEach(function(row){
+if(/[\u0600-\u06FF]/.test(String(row.str||"")))
+arabic++;
+});
+if(!arabic&&items.length>3){
+note.textContent="الصفحة دي نصها مش عربي متعرّف عليه، بنعرضها كصورة من الملف زي ما هي.";
+note.style.display="block";
+}
+}).catch(function(){});
+}
+
 function pdfRender(){
 
 if(!pdfDoc)
@@ -15234,6 +15318,8 @@ viewport:viewport
 
 })
 .then(function(){
+
+pdfNoteCheck();
 
 document.getElementById("pdfPageInfo")
 .textContent=
