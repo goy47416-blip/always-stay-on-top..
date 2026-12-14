@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1204";
+window.__BUILD_STAMP="2026-12-15T1212";
 (function(){
 try{
 var seen="";
@@ -1988,7 +1988,7 @@ margin:10px 0 0 !important;
 box-shadow:0 6px 16px rgba(var(--gold-rgb),.28);
 }
 
-#lessons,#sumtool,#txexam,#exhub,#testhub,#speedtest{
+#lessons,#sumtool,#txexam,#exhub,#testhub,#speedtest,#miniexam{
 padding-bottom:112px;
 }
 
@@ -10527,6 +10527,34 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <p class="sp-hint" id="speedHint">اختار المادة الأول</p>
 
 <div id="speedStage"></div>
+
+</section>
+
+<section id="miniexam" class="page">
+
+<button class="back" onclick="openPage('missions')">
+← المهام
+</button>
+
+<div class="page-title">
+
+<h2>
+📝 امتحان صغير
+</h2>
+
+<p>
+١٠ أسئلة من الدرس اللي تختاره
+</p>
+
+</div>
+
+<div class="sp-chips" id="miniPick"></div>
+
+<div class="sp-chips" id="miniLessons"></div>
+
+<p class="sp-hint" id="miniHint">اختار المادة الأول</p>
+
+<div id="miniStage"></div>
 
 </section>
 
@@ -33928,6 +33956,7 @@ var MISSIONS=[
 {key:"side",title:"المهام الجانبية",desc:"مهام صغيرة وسريعة، زي مراجعة قانون أو حفظ كلمات.",ico:"layers",go:"schedule"},
 {key:"secret",title:"المهمة السرية",desc:"تظهر لك مفاجئة: سؤال صعب أو مراجعة درس قديم.",ico:"key",go:"quiz"},
 {key:"boss",title:"تحدي الزعيم",desc:"اختبار أقوى من المعتاد في نهاية كل باب أو وحدة.",ico:"crossed",go:"exams"},
+{key:"mini",title:"امتحان صغير",desc:"١٠ أسئلة من أي درس تختاره.",ico:"flag",go:"miniexam"},
 {key:"knowledge",title:"مهمة المعرفة",desc:"أسئلة معلومات ومراجعة سريعة من موادك.",ico:"brain",go:"quiz"},
 {key:"speed",title:"تحدي السرعة",desc:"١٠ أسئلة في ٥ دقائق.",ico:"bolt",go:"quiz"},
 {key:"review",title:"تحدي المراجعة",desc:"أسئلة من دروس سابقة.",ico:"target",go:"quiz"},
@@ -33969,7 +33998,69 @@ if(key==="save"){var n=missionOverdue();alert?0:0;return missionRouteSave();}
 return null;
 }
 
-var SPEED={key:"",pool:[],i:0,score:0,timer:null,left:0,total:0,locked:false};
+var MINI={lessons:[]};
+function miniOpen(){
+SPEED.mode="mini";SPEED.stage="miniStage";SPEED.key="";SPEED.lesson="";
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+try{openPage("miniexam");}catch(error){}
+var st=document.getElementById("miniStage");if(st)st.innerHTML="";
+var ls=document.getElementById("miniLessons");if(ls)ls.innerHTML="";
+var hint=document.getElementById("miniHint");if(hint)hint.textContent="اختار المادة الأول";
+miniPaintSubjects();
+}
+function miniPaintSubjects(){
+var box=document.getElementById("miniPick");
+if(!box)return;
+box.innerHTML=BANK_SUBJECTS.map(function(row){
+return '<button type="button" class="sp-chip'+(SPEED.key===row[0]?" on":"")+'" onclick="miniChoose(\''+row[0]+'\')">'+escText(row[1])+'</button>';
+}).join("");
+}
+function miniChoose(key){
+SPEED.key=key;SPEED.lesson="";
+miniPaintSubjects();
+var hint=document.getElementById("miniHint");if(hint)hint.textContent="بجيب الدروس...";
+bankFetch(key).then(function(data){
+var lessons=bankLessons(data);
+MINI.lessons=Object.keys(lessons);
+var html='<button type="button" class="sp-chip'+(SPEED.lesson?"":" on")+'" onclick="miniChooseLesson(-1)">كل المادة</button>';
+MINI.lessons.forEach(function(name,i){
+html+='<button type="button" class="sp-chip'+(SPEED.lesson===name?" on":"")+'" onclick="miniChooseLesson('+i+')">'+escText(name)+'</button>';
+});
+var box=document.getElementById("miniLessons");
+if(box)box.innerHTML=html;
+var h=document.getElementById("miniHint");if(h)h.textContent="اختار الدرس، أو خد من كل المادة";
+}).catch(function(){
+var h=document.getElementById("miniHint");if(h)h.textContent="مش قادر أحمّل دروس المادة دي دلوقتي.";
+});
+}
+function miniChooseLesson(idx){
+SPEED.lesson=idx<0?"":MINI.lessons[idx];
+miniChooseLessonPaint();
+miniStart();
+}
+function miniChooseLessonPaint(){
+var box=document.getElementById("miniLessons");
+if(!box)return;
+Array.prototype.forEach.call(box.querySelectorAll(".sp-chip"),function(btn,i){
+btn.classList.toggle("on",(i===0&&!SPEED.lesson)||(i>0&&MINI.lessons[i-1]===SPEED.lesson));
+});
+}
+function miniStart(){
+if(!SPEED.key)return;
+SPEED.mode="mini";SPEED.stage="miniStage";
+var hint=document.getElementById("miniHint");if(hint)hint.textContent="بجيب الأسئلة...";
+bankFetch(SPEED.key).then(function(data){
+var pool=bankPool(data,SPEED.lesson?"lesson":"all","",SPEED.lesson||"");
+if(!pool.length)throw new Error("empty");
+for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+SPEED.pool=pool.slice(0,10);SPEED.i=0;SPEED.score=0;SPEED.locked=false;
+if(hint)hint.textContent=SPEED.lesson?SPEED.lesson:"كل المادة";
+speedQuestion();
+}).catch(function(){
+if(hint)hint.textContent="الدرس ده مفيهوش أسئلة كفاية دلوقتي.";
+});
+}
+var SPEED={key:"",pool:[],i:0,score:0,timer:null,left:0,total:0,locked:false,stage:"speedStage",mode:"speed",lesson:""};
 
 function speedSubjectName(key){
 var row=BANK_SUBJECTS.filter(function(r){return r[0]===key;})[0];
@@ -33984,6 +34075,7 @@ return '<button type="button" class="sp-chip'+(SPEED.key===row[0]?" on":"")+'" o
 }
 function speedOpen(){
 if(!document.getElementById("speedtest"))return;
+SPEED.mode="speed";SPEED.stage="speedStage";
 try{openPage("speedtest");}catch(error){}
 speedPaintSubjects();
 var hint=document.getElementById("speedHint");
@@ -34034,8 +34126,9 @@ if(src.indexOf("سهل")>=0||src.indexOf("easy")>=0)return 25;
 if(src.indexOf("صعب")>=0||src.indexOf("hard")>=0)return 150;
 return 60;
 }
+function speedStageEl(){return document.getElementById(SPEED.stage||"speedStage");}
 function speedQuestion(){
-var stage=document.getElementById("speedStage");
+var stage=speedStageEl();
 if(!stage)return;
 var q=SPEED.pool[SPEED.i];
 if(!q){speedEnd();return;}
@@ -34044,7 +34137,7 @@ SPEED.total=speedSecs(q);
 SPEED.left=SPEED.total;
 var opts=(q.options&&q.options.length)?q.options:[q.a];
 var html='<div class="sp-top"><span>سؤال '+(SPEED.i+1)+' من ١٠</span><span class="sp-score">صح: '+SPEED.score+'</span></div>'+
-'<div class="sp-bar"><i id="speedBar" style="width:100%"></i><b id="speedClock">'+SPEED.total+'ث</b></div>'+
+(SPEED.mode==="mini"?'':'<div class="sp-bar"><i id="speedBar" style="width:100%"></i><b id="speedClock">'+SPEED.total+'ث</b></div>')+
 '<div class="sp-q">'+escText(String(q.q||""))+'</div><div class="sp-opts">';
 opts.forEach(function(op,idx){
 html+='<button type="button" class="sp-opt" data-idx="'+idx+'" onclick="speedPick('+idx+')">'+escText(String(op))+'</button>';
@@ -34052,6 +34145,7 @@ html+='<button type="button" class="sp-opt" data-idx="'+idx+'" onclick="speedPic
 html+='</div><p class="sp-hint" id="speedWhy"></p>';
 stage.innerHTML=html;
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+if(SPEED.mode!=="mini"){
 SPEED.timer=setInterval(function(){
 SPEED.left-=1;
 var bar=document.getElementById("speedBar");
@@ -34061,13 +34155,14 @@ if(clock)clock.textContent=Math.max(0,SPEED.left)+"ث";
 if(SPEED.left<=0){speedTimeUp();}
 },1000);
 }
+}
 function speedTimeUp(){
 if(SPEED.locked)return;
 SPEED.locked=true;
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 var q=SPEED.pool[SPEED.i]||{};
 var ci=speedCorrectIndex(q);
-var stage=document.getElementById("speedStage");
+var stage=speedStageEl();
 if(stage){
 Array.prototype.forEach.call(stage.querySelectorAll(".sp-opt"),function(btn,idx){
 btn.disabled=true;
@@ -34080,11 +34175,12 @@ setTimeout(function(){SPEED.i+=1;if(SPEED.i>=10){speedEnd();}else{speedQuestion(
 }
 function speedPick(idx){
 if(SPEED.locked)return;
+if(SPEED.mode==="mini"&&SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 SPEED.locked=true;
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 var q=SPEED.pool[SPEED.i]||{};
 var ci=speedCorrectIndex(q);
-var stage=document.getElementById("speedStage");
+var stage=speedStageEl();
 if(stage){
 Array.prototype.forEach.call(stage.querySelectorAll(".sp-opt"),function(btn,i){
 btn.disabled=true;
@@ -34099,15 +34195,17 @@ setTimeout(function(){SPEED.i+=1;if(SPEED.i>=10){speedEnd();}else{speedQuestion(
 }
 function speedEnd(){
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
-var stage=document.getElementById("speedStage");
+var stage=speedStageEl();
 if(!stage)return;
 var award=0;
+if(SPEED.mode!=="mini"){
 try{award=xpAward(45,"تحدي السرعة","خلصت تحدي السرعة — "+speedSubjectName(SPEED.key)+" ("+SPEED.score+"/10)","speed-"+SPEED.key+"-"+todayString());}catch(error){}
-var msg=award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم لكل مادة';
+}
+var msg=SPEED.mode==="mini"?"امتحان تدريبي — النتيجة من ١٠":(award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم لكل مادة');
 stage.innerHTML='<div class="sp-done"><div class="sp-done-score">'+SPEED.score+' / ١٠</div>'+
 '<p>'+escText(speedSubjectName(SPEED.key))+' — '+msg+'</p>'+
-'<button type="button" class="sp-start" onclick="speedStart()">جرّب تاني</button>'+
-'<button type="button" class="sp-again" onclick="speedOpen()">اختار مادة تانية</button></div>';
+'<button type="button" class="sp-start" onclick="'+(SPEED.mode==="mini"?"miniStart()":"speedStart()")+'">جرّب تاني</button>'+
+'<button type="button" class="sp-again" onclick="'+(SPEED.mode==="mini"?"miniOpen()":"speedOpen()")+'">اختار حاجة تانية</button></div>';
 var btn=document.getElementById("speedStartBtn");
 if(btn)btn.disabled=false;
 }
@@ -34115,6 +34213,7 @@ function missionGo(key){
 var row=MISSIONS.filter(function(item){return item.key===key;})[0];
 if(!row)return;
 if(key==="speed"){speedOpen();return;}
+if(key==="mini"){miniOpen();return;}
 var status=missionStatus(key);
 if(status==="locked"){missionLockedWhy(key);return;}
 try{
