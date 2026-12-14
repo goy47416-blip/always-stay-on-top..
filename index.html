@@ -1532,42 +1532,224 @@ position:fixed;
 inset:0;
 z-index:95;
 display:none;
+align-items:flex-start;
+justify-content:center;
+padding:max(64px,11vh) 16px 24px;
+background:rgba(15,23,42,.44);
+-webkit-backdrop-filter:blur(3px);
+backdrop-filter:blur(3px);
+opacity:0;
+transition:opacity .22s;
+}
+
+#welcomeOverlay.show{display:flex;opacity:1;}
+
+.welcome-card{
+position:relative;
+width:100%;
+max-width:340px;
+background:#fff;
+border-radius:24px;
+overflow:hidden;
+box-shadow:0 26px 60px rgba(15,23,42,.38);
+transform:translateY(-16px) scale(.94);
+opacity:0;
+}
+
+#welcomeOverlay.show .welcome-card{
+animation:welcomePop .48s cubic-bezier(.2,1.25,.4,1) forwards;
+}
+
+@keyframes welcomePop{to{transform:none;opacity:1;}}
+
+.welcome-top{
+position:relative;
+height:136px;
+display:flex;
 align-items:center;
 justify-content:center;
 background:linear-gradient(135deg,var(--theme-primary),var(--theme-accent));
+overflow:hidden;
+}
+
+.welcome-top:before{
+content:"";
+position:absolute;
+top:-80px;
+width:240px;
+height:240px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 68%);
+}
+
+.welcome-top:after{
+content:"";
+position:absolute;
+bottom:-46px;
+left:-20px;
+right:-20px;
+height:70px;
+background:rgba(255,255,255,.08);
+border-radius:50%;
+}
+
+.welcome-close{
+position:absolute;
+top:10px;
+left:10px;
+width:32px;
+height:32px;
+border:0;
+border-radius:50%;
+background:rgba(255,255,255,.22);
 color:#fff;
-opacity:0;
-transition:opacity .25s;
+font-size:19px;
+line-height:30px;
+text-align:center;
+padding:0;
+cursor:pointer;
+z-index:5;
+font-family:inherit;
 }
 
-#welcomeOverlay.show{
+.welcome-flame{
+font-size:58px;
+line-height:1;
+filter:drop-shadow(0 8px 14px rgba(0,0,0,.28));
+animation:flamePulse 1.9s ease-in-out infinite;
+z-index:2;
+}
+
+@keyframes flamePulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.12);}
+}
+
+.egg-stage{
+position:relative;
+width:110px;
+height:110px;
 display:flex;
-opacity:1;
+align-items:center;
+justify-content:center;
+z-index:2;
+transition:opacity .4s;
 }
 
-.welcome-card{text-align:center;padding:20px;}
+.egg{
+position:absolute;
+width:64px;
+height:80px;
+border-radius:50% 50% 48% 48%/62% 62% 40% 40%;
+background:linear-gradient(160deg,#fffdf7,#f7e9cf 55%,#e6cda3);
+box-shadow:inset -7px -9px 16px rgba(178,138,78,.3),0 12px 20px rgba(15,23,42,.22);
+transform-origin:50% 92%;
+animation:eggWobble 1.05s ease-in-out 3;
+}
+
+.egg:after{
+content:"";
+position:absolute;
+left:15px;
+top:34px;
+width:34px;
+height:22px;
+border-top:2px solid rgba(140,95,35,.45);
+border-radius:50%;
+transform:rotate(-8deg);
+opacity:0;
+animation:eggCrack 1.5s .5s forwards;
+}
+
+@keyframes eggWobble{
+0%,100%{transform:rotate(0);}
+25%{transform:rotate(-8deg);}
+75%{transform:rotate(8deg);}
+}
+
+@keyframes eggCrack{
+0%{opacity:0;}
+50%{opacity:1;}
+100%{opacity:1;}
+}
+
+.egg.shell-open{
+animation:eggSplit .55s 1.05s forwards;
+}
+
+@keyframes eggSplit{
+to{opacity:0;transform:scale(1.14) translateY(10px);}
+}
+
+.hatchling{
+position:absolute;
+font-size:46px;
+line-height:1;
+opacity:0;
+transform:scale(.2) translateY(12px);
+}
+
+.hatchling.pop{
+animation:hatchPop .75s 1.05s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+
+@keyframes hatchPop{
+0%{opacity:0;transform:scale(.2) translateY(12px);}
+60%{opacity:1;transform:scale(1.14) translateY(-6px);}
+100%{opacity:1;transform:scale(1) translateY(0);}
+}
+
+.welcome-body{padding:16px 18px 18px;text-align:center;}
 
 .welcome-big{
-font-size:40px;
+font-size:19px;
 font-weight:bold;
-letter-spacing:1px;
+color:#0f172a;
+line-height:1.5;
 }
 
 .welcome-streak{
-margin-top:12px;
-font-size:22px;
+margin-top:10px;
+display:inline-flex;
+align-items:center;
+gap:6px;
+background:linear-gradient(135deg,#fff7ed,#ffedd5);
+border:1px solid #fed7aa;
+color:#b45309;
 font-weight:bold;
-background:rgba(255,255,255,.16);
-display:inline-block;
-padding:8px 18px;
-border-radius:14px;
+font-size:14px;
+padding:7px 15px;
+border-radius:999px;
+transition:opacity .4s;
+}
+
+.welcome-streak .flame{
+font-size:16px;
+animation:flamePulse 1.9s ease-in-out infinite;
 }
 
 .welcome-sub{
-margin-top:14px;
-font-size:14px;
-opacity:.85;
+margin-top:12px;
+font-size:13.5px;
+color:#64748b;
+line-height:1.6;
 }
+
+.welcome-ok{
+margin-top:15px;
+width:100%;
+border:0;
+border-radius:14px;
+padding:12px;
+background:linear-gradient(135deg,var(--theme-primary),var(--theme-accent));
+color:#fff;
+font-family:inherit;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 8px 18px rgba(15,23,42,.16);
+}
+
 
 .page-in{animation:pageIn .3s ease-out;}
 
@@ -1602,6 +1784,169 @@ line-height:1.7;
 margin-top:12px !important;
 font-size:15px;
 opacity:.9;
+}
+
+#topToasts{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:70;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:8px;
+padding:calc(8px + env(safe-area-inset-top)) 12px 0;
+pointer-events:none;
+}
+
+.top-toast{
+position:relative;
+width:100%;
+max-width:420px;
+display:flex;
+gap:9px;
+align-items:flex-start;
+background:rgba(255,255,255,.97);
+border:1px solid rgba(15,23,42,.07);
+border-right:4px solid var(--theme-accent);
+border-radius:14px;
+box-shadow:0 12px 28px rgba(15,23,42,.2);
+padding:9px 12px 11px;
+overflow:hidden;
+transform:translateY(-140%);
+opacity:0;
+transition:transform .42s cubic-bezier(.2,1.2,.4,1),opacity .3s;
+}
+
+.top-toast.in{transform:none;opacity:1;}
+
+.top-toast{cursor:pointer;pointer-events:auto;}
+
+.top-toast .t-ico{font-size:16px;line-height:1.35;}
+
+.top-toast .t-body{flex:1;min-width:0;}
+
+.top-toast .t-tag{
+font-size:10.5px;
+font-weight:bold;
+color:var(--theme-primary);
+opacity:.75;
+letter-spacing:.3px;
+}
+
+.top-toast .t-text{
+font-size:13px;
+color:#334155;
+line-height:1.6;
+margin-top:1px;
+}
+
+.top-toast .t-bar{
+position:absolute;
+bottom:0;
+right:0;
+height:2.5px;
+width:100%;
+background:var(--theme-accent);
+opacity:.55;
+transform-origin:right center;
+}
+
+.home-hero{
+display:flex;
+align-items:center;
+gap:12px;
+padding:14px 16px;
+}
+
+.hero-avatar{
+flex:0 0 auto;
+width:46px;
+height:46px;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+background:linear-gradient(135deg,var(--theme-primary),var(--theme-accent));
+box-shadow:0 8px 16px rgba(15,23,42,.18);
+}
+
+.hero-info{min-width:0;}
+
+.hero-info h2{
+font-size:17px;
+margin:0 0 3px;
+color:#0f172a;
+}
+
+.hero-info p{
+font-size:12.5px;
+color:#64748b;
+margin:0;
+}
+
+.dash-group-title{
+display:flex;
+align-items:center;
+gap:7px;
+}
+
+.dash-group-title:before{
+content:"";
+width:4px;
+height:14px;
+border-radius:3px;
+background:var(--theme-accent);
+}
+
+
+/* ===== منع أي حاجة تخرج برة شاشة الموبايل ===== */
+html,body{
+max-width:100%;
+overflow-x:hidden;
+}
+
+.pdf-draw-bar,
+.wb-toolbar{
+width:100%;
+max-width:100%;
+box-sizing:border-box;
+}
+
+.pdf-draw-bar .wb-btn,
+.wb-toolbar .wb-btn{
+flex:0 0 auto;
+white-space:nowrap;
+}
+
+.picker{
+flex:0 1 auto;
+width:min(170px,100%);
+max-width:100%;
+box-sizing:border-box;
+}
+
+.hue-canvas,
+.sv-canvas{
+width:100%;
+max-width:170px;
+height:auto;
+}
+
+.pdf-draw-bar .picker{
+flex:1 1 150px;
+}
+
+#pdfStage,
+#pdfMarks{
+max-width:100%;
+}
+
+#pdfViewer{
+max-width:100%;
+box-sizing:border-box;
 }
 
 </style>
@@ -1676,7 +2021,11 @@ Always Stay on Top.
 
 <section id="home">
 
-<div class="welcome">
+<div class="welcome home-hero">
+
+<div class="hero-avatar" id="heroAvatar">🔥</div>
+
+<div class="hero-info">
 
 <h2 id="welcomeName">
 أهلاً يا يوسف 👋
@@ -1685,6 +2034,8 @@ Always Stay on Top.
 <p>
 نظم يومك وأنجز أهدافك 💪
 </p>
+
+</div>
 
 </div>
 
@@ -1840,19 +2191,6 @@ Always Stay on Top.
 
 </button>
 
-
-</div>
-
-
-<div class="home-block">
-
-<h3 class="block-title">
-🕌 أذكار وعبارات
-</h3>
-
-<p id="motivationLine" class="motivation-line"></p>
-
-<div id="adhkarList" class="adhkar-list"></div>
 
 </div>
 
@@ -2782,6 +3120,22 @@ onchange="pdfPick(this)">
 
 </div>
 
+<div class="home-block">
+
+<h3 class="block-title">
+👋 كارت الترحيب
+</h3>
+
+<p class="hint-text">
+لو قفلته، تقدر تفتحه تاني من هنا.
+</p>
+
+<button class="add-btn" onclick="showWelcome()">
+شوفه تاني
+</button>
+
+</div>
+
 
 <div class="home-block">
 
@@ -3059,23 +3413,41 @@ placeholder="اسم الفيديو - اختياري">
 
 <div id="welcomeOverlay">
 
-<div class="welcome-card">
+<div class="welcome-card" id="welcomeCard">
+
+<button class="welcome-close" onclick="hideWelcome()" aria-label="إغلاق">×</button>
+
+<div class="welcome-top" id="welcomeTop">
+<div class="egg-stage" id="eggStage"><div class="welcome-flame">🔥</div></div>
+</div>
+
+<div class="welcome-body">
 
 <div class="welcome-big" id="welcomeGreeting">
 نورت
 </div>
 
 <div class="welcome-streak" id="welcomeStreak">
-١ يوم
+<span class="flame">🔥</span>
+<span id="welcomeStreakText">يوم واحد</span>
 </div>
 
-<p class="welcome-sub">
-يلا نكمل
+<p class="welcome-sub" id="welcomeSub">
+استمر، إنت أقرب مما بتفتكر.
 </p>
 
+<button class="welcome-ok" onclick="hideWelcome()">
+يلا نكمل
+</button>
+
 </div>
 
 </div>
+
+</div>
+
+
+<div id="topToasts"></div>
 
 
 <div id="lessonAlert"></div>
@@ -7990,6 +8362,29 @@ var wbCtx=null;
 
 var wbReady=false;
 
+function syncFabVisibility(){
+
+const fab=
+document.getElementById("wbFab");
+
+if(!fab)
+return;
+
+const board=
+document.getElementById("whiteboardPanel");
+
+const bar=
+document.getElementById("pdfDrawBar");
+
+const busy=
+(board&&board.classList.contains("open"))||
+(bar&&bar.style.display&&bar.style.display!=="none");
+
+fab.style.visibility=
+busy?"hidden":"visible";
+
+}
+
 function wbToggle(){
 
 const panel=
@@ -8000,6 +8395,8 @@ return;
 
 const open=
 panel.classList.toggle("open");
+
+syncFabVisibility();
 
 if(open){
 
@@ -8246,6 +8643,8 @@ document.getElementById("pdfTools")
 
 document.getElementById("pdfDrawBar")
 .style.display="flex";
+
+syncFabVisibility();
 
 document.getElementById("pdfViewer")
 .style.display="block";
@@ -10619,57 +11018,166 @@ try{context.close();}catch(error){}
 
 }
 
-function showWelcome(){
+function streakWords(n){
+n=Number(n)||1;
+if(n===1)return "يوم واحد";
+if(n===2)return "يومين";
+if(n>=3&&n<=10)return Number(n).toLocaleString("ar-EG")+" أيام";
+return Number(n).toLocaleString("ar-EG")+" يوم";
+}
 
-const overlay=
-document.getElementById("welcomeOverlay");
+let welcomeTimer=null;
 
-if(!overlay)
+let toastTimer=null;
+
+let toastQueue=[];
+
+let toastIndex=0;
+
+function hideWelcome(){
+const overlay=document.getElementById("welcomeOverlay");
+if(overlay)overlay.classList.remove("show");
+if(welcomeTimer){clearTimeout(welcomeTimer);welcomeTimer=null;}
+topToastsStart();
+}
+
+function eggSeenToday(){
+try{return localStorage.getItem("eggHatch-v1")===todayString();}
+catch(error){return true;}
+}
+
+function markEggSeen(){
+try{localStorage.setItem("eggHatch-v1",todayString());}
+catch(error){}
+}
+
+function buildToastQueue(){
+const queue=[];
+queue.push({tag:"همسة النهاردة",ico:"✨",text:motivationForToday()});
+ADHKAR.forEach(function(text){
+queue.push({tag:"ذكر",ico:"🕌",text:text});
+});
+return queue;
+}
+
+function showToastItem(item){
+const box=document.getElementById("topToasts");
+if(!box)return;
+box.innerHTML="";
+const el=document.createElement("div");
+el.className="top-toast";
+const ico=document.createElement("div");
+ico.className="t-ico";
+ico.textContent=item.ico;
+const body=document.createElement("div");
+body.className="t-body";
+const tag=document.createElement("div");
+tag.className="t-tag";
+tag.textContent=item.tag;
+const text=document.createElement("div");
+text.className="t-text";
+text.textContent=item.text;
+body.appendChild(tag);
+body.appendChild(text);
+const bar=document.createElement("div");
+bar.className="t-bar";
+el.appendChild(ico);
+el.appendChild(body);
+el.appendChild(bar);
+box.appendChild(el);
+setTimeout(function(){el.classList.add("in");},30);
+requestAnimationFrame(function(){el.classList.add("in");});
+el.addEventListener("click",function(){
+if(el.parentNode)el.parentNode.removeChild(el);
+});
+setTimeout(function(){
+bar.style.transition="transform 4.2s linear";
+bar.style.transform="scaleX(0)";
+},90);
+setTimeout(function(){
+el.classList.remove("in");
+setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},430);
+},4600);
+}
+
+function topToastsStart(){
+if(toastTimer)return;
+toastQueue=buildToastQueue();
+if(!toastQueue.length)return;
+toastIndex=0;
+showToastItem(toastQueue[0]);
+toastIndex=1;
+toastTimer=setInterval(function(){
+showToastItem(toastQueue[toastIndex%toastQueue.length]);
+toastIndex++;
+},12000);
+}
+
+function topToastsStop(){
+if(toastTimer){clearInterval(toastTimer);toastTimer=null;}
+}
+
+document.addEventListener("visibilitychange",function(){
+if(document.hidden){
+topToastsStop();
 return;
-
-const days=
-updateStreak();
-
-const greeting=
-document.getElementById("welcomeGreeting");
-
-if(greeting){
-
-const data=
-authData();
-
-greeting.textContent=
-data&&data.user?
-"نورت يا "+data.user:
-"نورت";
-
 }
+const platform=document.getElementById("platform");
+if(platform&&!platform.classList.contains("hidden"))topToastsStart();
+});
 
-const label=
-document.getElementById("welcomeStreak");
-
-if(label){
-
-label.textContent=
-(days===1?"١ يوم":Number(days).toLocaleString("ar-EG")+" يوم");
-
+function showWelcome(){
+const overlay=document.getElementById("welcomeOverlay");
+if(!overlay)return;
+const days=updateStreak();
+const data=authData();
+const name=data&&data.user?data.user:"";
+const greeting=document.getElementById("welcomeGreeting");
+if(greeting)greeting.textContent=name?"نورت يا "+name:"نورت";
+const streakText=document.getElementById("welcomeStreakText");
+if(streakText)streakText.textContent=streakWords(days);
+const sub=document.getElementById("welcomeSub");
+if(sub)sub.textContent=name?"استمر يا "+name+"، إنت أقرب مما بتفتكر.":"استمر، إنت أقرب مما بتفتكر.";
+const stage=document.getElementById("eggStage");
+const pill=document.getElementById("welcomeStreak");
+const firstDay=Number(days)===1&&!eggSeenToday();
+if(stage){
+if(firstDay){
+stage.innerHTML="";
+const egg=document.createElement("div");
+egg.className="egg";
+const hatch=document.createElement("div");
+hatch.className="hatchling";
+hatch.textContent="🐉";
+stage.appendChild(egg);
+stage.appendChild(hatch);
+if(pill)pill.style.opacity="0";
+markEggSeen();
+setTimeout(function(){
+egg.classList.add("shell-open");
+hatch.classList.add("pop");
+},560);
+setTimeout(function(){
+if(pill)pill.style.opacity="1";
+},3000);
+}else{
+stage.innerHTML="";
+const flame=document.createElement("div");
+flame.className="welcome-flame";
+flame.textContent="🔥";
+stage.appendChild(flame);
+if(pill)pill.style.opacity="1";
 }
-
+}
 overlay.classList.add("show");
-
 playWelcomeSound();
-
-const hide=function(){
-
-overlay.classList.remove("show");
-
+if(welcomeTimer)clearTimeout(welcomeTimer);
+welcomeTimer=setTimeout(hideWelcome,firstDay?8200:6500);
+overlay.onclick=function(event){
+if(event.target===overlay)hideWelcome();
 };
-
-setTimeout(hide,1900);
-
-overlay.onclick=hide;
-
 }
+
 
 
 window.addEventListener(
