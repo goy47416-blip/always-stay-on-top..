@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2158";
+window.__BUILD_STAMP="2026-12-14T2206";
 (function(){
 try{
 var seen="";
@@ -1929,7 +1929,16 @@ margin-bottom:8px;
 .live-row .live-who{display:flex;flex-direction:column;gap:3px;}
 
 #qbank{
-padding-bottom:158px;
+padding-bottom:112px;
+}
+#qbank .act-dock{
+position:static !important;
+left:auto !important;
+right:auto !important;
+bottom:auto !important;
+width:100% !important;
+margin:10px 0 0 !important;
+box-shadow:0 6px 16px rgba(var(--gold-rgb),.28);
 }
 
 #lessons,#sumtool,#txexam,#exhub{
@@ -32908,7 +32917,7 @@ return html;
 <div class="es-card"><div id="examSetupBody"></div></div>
 </div>
 <script>
-const BANK_SUBJECTS=[["ar","لغة عربية"],["chem","كيمياء"],["physics","فيزياء"],["math","رياضة"],["bio","أحياء"],["en","إنجليزي"]];
+const BANK_SUBJECTS=[["ar","عربي"],["chem","كيمياء"],["physics","فيزياء"],["math","رياضيات"],["bio","أحياء"],["en","إنجليزي"]];
 let bankMemory={};
 let examSetup={key:"",mode:"exam",scope:"all",bab:"",lesson:"",count:0,minutes:0,loaded:null,busy:false,note:""};
 
