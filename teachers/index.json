@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-14T08:03:59Z",
- "count": 21,
+ "count": 28,
  "teachers": [
   {
    "id": "UCdur25RCItdfoXA89ORWSkw",
@@ -358,6 +358,125 @@
     "ثانية ثانوي": 356,
     "أولى ثانوي": 124,
     "غير معروف": 137
+   }
+  },
+  {
+   "id": "UChF4j3TSfNn3fu_WfhUw6aw",
+   "name": "د. محمد أيمن",
+   "subject": "أحياء",
+   "channelId": "UChF4j3TSfNn3fu_WfhUw6aw",
+   "handle": "@DrMohamedAyman",
+   "channel": "https://www.youtube.com/channel/UChF4j3TSfNn3fu_WfhUw6aw",
+   "avatar": "https://yt3.googleusercontent.com/ACzCWij9kUPl7zvzriSQkbjyeB1MS_wsxrbvvrfi4510EztjrBVOnRzK3XDTGxeGLG9xiukS=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UChF4j3TSfNn3fu_WfhUw6aw.json",
+   "videos": 353,
+   "grades": {
+    "ثالثة ثانوي": 91,
+    "أولى ثانوي": 74,
+    "غير معروف": 124,
+    "ثانية ثانوي": 64
+   }
+  },
+  {
+   "id": "UCN6hQCg6tIs5x6CoYLwXlhQ",
+   "name": "د. أحمد الجوهري",
+   "subject": "أحياء",
+   "channelId": "UCN6hQCg6tIs5x6CoYLwXlhQ",
+   "handle": "@Gohary",
+   "channel": "https://www.youtube.com/channel/UCN6hQCg6tIs5x6CoYLwXlhQ",
+   "avatar": "https://yt3.googleusercontent.com/RnfMJaZiPESDxQDqjUqCj6TiDePQKZw1Nyz2RiO6-7Au908fI4Xb755iTVimV6_NZGeHdEM9=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCN6hQCg6tIs5x6CoYLwXlhQ.json",
+   "videos": 883,
+   "grades": {
+    "ثالثة ثانوي": 26,
+    "غير معروف": 724,
+    "أولى ثانوي": 45,
+    "ثانية ثانوي": 84,
+    "جامعة": 4
+   }
+  },
+  {
+   "id": "UCJc-17ICfWrzf6edHEBwDDA",
+   "name": "د. أحمد مختار",
+   "subject": "أحياء",
+   "channelId": "UCJc-17ICfWrzf6edHEBwDDA",
+   "handle": "@AhmedMokhtarAM",
+   "channel": "https://www.youtube.com/channel/UCJc-17ICfWrzf6edHEBwDDA",
+   "avatar": "https://yt3.googleusercontent.com/HcnNv0-EcA5A8I6C48qzIqA2NQrup72BfdvIpFz08G5HP3IfyYrha7E4wGVE-cJdltWja3BEaw=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCJc-17ICfWrzf6edHEBwDDA.json",
+   "videos": 352,
+   "grades": {
+    "ثالثة ثانوي": 100,
+    "أولى ثانوي": 96,
+    "غير معروف": 100,
+    "ثانية ثانوي": 56
+   }
+  },
+  {
+   "id": "UCErGkV7sOvE3ZQJWm1j12jg",
+   "name": "مستر إسلام رمضان",
+   "subject": "أحياء",
+   "channelId": "UCErGkV7sOvE3ZQJWm1j12jg",
+   "handle": "@Mr.Islam.Ramadan",
+   "channel": "https://www.youtube.com/channel/UCErGkV7sOvE3ZQJWm1j12jg",
+   "avatar": "https://yt3.googleusercontent.com/6GXcx3D2QZVFTHkI2saUuOq_Dx9cYnY4t-NxdflrLhaDzOOLhFLnVVwTfvB7AD5Fq8rDLKEU=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCErGkV7sOvE3ZQJWm1j12jg.json",
+   "videos": 73,
+   "grades": {
+    "ثالثة ثانوي": 14,
+    "غير معروف": 56,
+    "أولى ثانوي": 3
+   }
+  },
+  {
+   "id": "UCZJdmjp4Mt-wU7miDGMEOuA",
+   "name": "مستر عبدالرحمن الباز",
+   "subject": "أحياء",
+   "channelId": "UCZJdmjp4Mt-wU7miDGMEOuA",
+   "handle": "@mr.abdelrahmanelbaz",
+   "channel": "https://www.youtube.com/channel/UCZJdmjp4Mt-wU7miDGMEOuA",
+   "avatar": "https://yt3.googleusercontent.com/Ut1agdCWJiv6CCokucR1kLokTYvJlxtKWuYauuQuIxZzTRWHCZR1ev2z1S_6MH96-OMRYtVV=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCZJdmjp4Mt-wU7miDGMEOuA.json",
+   "videos": 174,
+   "grades": {
+    "ثالثة ثانوي": 22,
+    "غير معروف": 91,
+    "أولى ثانوي": 61
+   }
+  },
+  {
+   "id": "UCOzXBSM10iW-yRNQBxSA6vw",
+   "name": "د. أحمد سمير",
+   "subject": "أحياء",
+   "channelId": "UCOzXBSM10iW-yRNQBxSA6vw",
+   "handle": "@ahmedsamirbio",
+   "channel": "https://www.youtube.com/channel/UCOzXBSM10iW-yRNQBxSA6vw",
+   "avatar": "https://yt3.googleusercontent.com/o-NCHPpSyMM_X-cZR8BEO6g4UKVkHQ9uZHAEjn6CcetF8hvWlNyIDKThP0ElAGahqHjllITK=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCOzXBSM10iW-yRNQBxSA6vw.json",
+   "videos": 331,
+   "grades": {
+    "ثالثة ثانوي": 56,
+    "غير معروف": 195,
+    "أولى ثانوي": 39,
+    "ثانية ثانوي": 36,
+    "جامعة": 5
+   }
+  },
+  {
+   "id": "UCg1WfMyUrjOcIvdGN7SBEIQ",
+   "name": "مستر أحمد حسام",
+   "subject": "أحياء",
+   "channelId": "UCg1WfMyUrjOcIvdGN7SBEIQ",
+   "handle": "@mr-ahmedhossam",
+   "channel": "https://www.youtube.com/channel/UCg1WfMyUrjOcIvdGN7SBEIQ",
+   "avatar": "https://yt3.googleusercontent.com/k6hTLqHxvF_TQ4wpgN1qfGb4oyuz6q3R6ua7eLFCPVGirucrG7H0nlrx8ZatfNGvmKVtP7bq=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCg1WfMyUrjOcIvdGN7SBEIQ.json",
+   "videos": 228,
+   "grades": {
+    "ثالثة ثانوي": 38,
+    "غير معروف": 69,
+    "أولى ثانوي": 91,
+    "ثانية ثانوي": 30
    }
   }
  ]
