@@ -299,11 +299,154 @@
          }
         ]
        }
+      ],
+      "صعب": [
+       {
+        "id": "en-3sec-tenses-hard-01",
+        "level": "صعب",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Tenses",
+          "q": "He ______ for the company for ten years when he was promoted.",
+          "options": [
+           "had been working",
+           "has been working",
+           "was working",
+           "worked"
+          ],
+          "ci": 0,
+          "a": "had been working",
+          "why": "المطلوب هنا مدة سبقت حدثاً ماضياً. الترقية حدث ماضٍ، والمدة قبله تحتاج Past Perfect Continuous. الفخ: تختار has been working لأن الجملة تبدو خبرة، والترقية تنقل السياق إلى الماضي."
+         },
+         {
+          "no": 2,
+          "group": "Tenses",
+          "q": "By next June, we ______ this project for two years.",
+          "options": [
+           "will have been working on",
+           "will work on",
+           "have worked on",
+           "are working on"
+          ],
+          "ci": 0,
+          "a": "will have been working on",
+          "why": "المطلوب هنا مدة تكتمل عند نقطة في المستقبل. التركيب By + زمن مستقبلي + مدة يحتاج Future Perfect Continuous. الفخ: تختار will work، وهي تعبّر عن حدث مستقبلي بسيط لا عن مدة مكتملة."
+         },
+         {
+          "no": 3,
+          "group": "Tenses",
+          "q": "If it ______ tomorrow, we will cancel the trip.",
+          "options": [
+           "rains",
+           "will rain",
+           "rained",
+           "is raining"
+          ],
+          "ci": 0,
+          "a": "rains",
+          "why": "المطلوب هنا الزمن في جملة الشرط الأول. بعد if لا نستخدم will، بل المضارع البسيط للدلالة على المستقبل. الفخ: تختار will rain لأن المعنى مستقبلي، والقاعدة تمنع will بعد if الشرطية."
+         },
+         {
+          "no": 4,
+          "group": "Tenses",
+          "q": "I ______ TV when the electricity went off, so I missed the end.",
+          "options": [
+           "was watching",
+           "watched",
+           "had watched",
+           "have watched"
+          ],
+          "ci": 0,
+          "a": "was watching",
+          "why": "المطلوب هنا الحدث المستمر الذي قاطعه حدث آخر. past continuous مع past simple هو التركيب الصحيح للخلفية والقاطع. الفخ: تختار had watched، والـ perfect يفيد الانتهاء قبل الحدث لا الاستمرار عنده."
+         },
+         {
+          "no": 5,
+          "group": "Tenses",
+          "q": "She said she ______ the film before, so she didn't want to watch it again.",
+          "options": [
+           "had seen",
+           "has seen",
+           "saw",
+           "was seeing"
+          ],
+          "ci": 0,
+          "a": "had seen",
+          "why": "المطلوب هنا الترتيب الزمني في الكلام غير المباشر. الحدث الأسبق في الماضي يحتاج Past Perfect. الفخ: تختار has seen، وهي لا تصلح داخل reported speech ماضٍ."
+         },
+         {
+          "no": 6,
+          "group": "Tenses",
+          "q": "As soon as he ______ his work, he will call you.",
+          "options": [
+           "finishes",
+           "will finish",
+           "finished",
+           "has been finishing"
+          ],
+          "ci": 0,
+          "a": "finishes",
+          "why": "المطلوب هنا زمن الفعل بعد as soon as في سياق مستقبلي. روابط الزمن (as soon as, when, until) تأخذ مضارعاً بسيطاً لا will. الفخ: تختار will finish لأن الحدث مستقبلي، وwill ممنوعة بعد روابط الزمن."
+         },
+         {
+          "no": 7,
+          "group": "Tenses",
+          "q": "This time next week, I ______ on a beach in Hurghada.",
+          "options": [
+           "will be lying",
+           "will lie",
+           "am lying",
+           "will have lain"
+          ],
+          "ci": 0,
+          "a": "will be lying",
+          "why": "المطلوب هنا حدث سيكون جارياً في لحظة مستقبلية محددة. This time next week يطلب Future Continuous. الفخ: تختار will lie، وهي تفيد حدثاً مستقبلياً بسيطاً لا استمراراً في لحظة معينة."
+         },
+         {
+          "no": 8,
+          "group": "Tenses",
+          "q": "He ______ three cups of coffee before he started working.",
+          "options": [
+           "had drunk",
+           "has drunk",
+           "drank",
+           "was drinking"
+          ],
+          "ci": 0,
+          "a": "had drunk",
+          "why": "المطلوب هنا عدد مكتمل قبل حدث ماضٍ. الترتيب (شرب ثم بدأ) يحتاج Past Perfect للحدث الأول. الفخ: تختار drank، وهي لا تُظهر أن الشرب سبق البدء في العمل."
+         },
+         {
+          "no": 9,
+          "group": "Tenses",
+          "q": "I ______ him since we ______ school.",
+          "options": [
+           "haven't seen / left",
+           "didn't see / have left",
+           "don't see / leave",
+           "hadn't seen / left"
+          ],
+          "ci": 0,
+          "a": "haven't seen / left",
+          "why": "المطلوب هنا الجمع بين perfect للامتداد وماضٍ بسيط لنقطة البداية. since + past simple يحدد البداية، والحالة مستمرة إلى الآن بالـ perfect. الفخ: تخلط الأزمنة في الشقين فتخرج بتركيب غير متسق."
+         },
+         {
+          "no": 10,
+          "group": "Tenses",
+          "q": "Rewrite using the correct tense: 'When I arrived, he (already / leave) the office.' Explain the order of events.",
+          "a": "الصيغة الصحيحة: When I arrived, he had already left the office. السبب أن المغادرة حدثت قبل الوصول، فالفعل الأسبق يأخذ Past Perfect، والحدث اللاحق Past Simple، و already تدعم معنى الأسبقية.",
+          "why": "المطلوب هنا إظهار ترتيب حدثين لا اختيار زمن فقط. الفخ: تكتب left فتجعل الحدثين متزامنين وتفقد الأسبقية."
+         }
+        ]
+       }
       ]
      }
     }
    ]
   }
  ],
- "updated": "2026-12-14T21:52:01Z"
+ "updated": "2026-12-14T21:52:02Z"
 }
