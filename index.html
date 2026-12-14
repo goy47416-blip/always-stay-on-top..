@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1309";
+window.__BUILD_STAMP="2026-12-14T1312";
 (function(){
 try{
 var seen="";
@@ -2862,7 +2862,17 @@ body.pdf-immersive #pdf > .back,
 body.pdf-immersive #pdf > .page-title,
 body.pdf-immersive #pdf > .form-box,
 body.pdf-immersive #pdfStatus,
-body.pdf-immersive #pdfTools{
+body.pdf-immersive #pdfTools,
+body.pdf-immersive #shelfGrid,
+body.pdf-immersive #libChips,
+body.pdf-immersive #libShelves,
+body.pdf-immersive #filesNote,
+body.pdf-immersive #filesList,
+body.pdf-immersive #filesInput{
+display:none !important;
+}
+
+body.pdf-immersive #pdfDrawBar{
 display:none !important;
 }
 
@@ -30506,12 +30516,13 @@ try{pdfMarksInit();}catch(error){}
 var tools=document.getElementById("pdfTools");
 if(tools)tools.style.display="flex";
 var draw=document.getElementById("pdfDrawBar");
-if(draw)draw.style.display="flex";
+if(draw)draw.style.display="none";
 var viewer=document.getElementById("pdfViewer");
 if(viewer)viewer.style.display="block";
 try{pdfSwipeBind();}catch(error){}
 if(status)status.textContent=title+" — "+doc.numPages+" صفحة";
 try{pdfEnterReader();}catch(error){}
+try{window.scrollTo(0,0);}catch(error){}
 pdfRender();
 }).catch(function(error){
 if(status)status.textContent="مش قادر أفتح الملف: "+error.message;
