@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2206";
+window.__BUILD_STAMP="2026-12-14T2220";
 (function(){
 try{
 var seen="";
@@ -1844,8 +1844,9 @@ line-height:1.7;
 
 #startScreen.gate-mode{background:#0a0d14;}
 #startScreen.gate-mode .start-title{font-size:26px;color:#c3cfc4;opacity:.7;margin-bottom:34px;}
-.gate-adhkar{gap:16px;margin:0 0 34px;}
-.gate-adhkar p{font-size:27px;line-height:1.6;color:#d4ddef;font-weight:600;letter-spacing:.4px;}
+.gate-adhkar{gap:14px;margin:0 0 28px;}
+.gate-adhkar .gate-dhikr{font-size:15px;line-height:1.95;color:#dbe4f3;font-weight:600;letter-spacing:.2px;text-align:center;}
+.gate-adhkar .gate-ref{display:block;margin-top:4px;font-size:10.5px;line-height:1.7;color:#8ea2c0;font-weight:500;}
 #startScreen.gate-mode .gate-btn{min-height:54px;font-size:19px;padding:16px 62px;background:#5c85d8;color:#0a1120;box-shadow:0 8px 22px rgba(0,0,0,.35);}
 @media(max-width:380px){.gate-adhkar p{font-size:24px;}}
 
@@ -2795,6 +2796,31 @@ width:32px;
 height:32px;
 font-size:16px;
 }
+
+.home-ask{
+margin:12px 0 4px;
+}
+#homeAskThread{
+display:flex;
+flex-direction:column;
+gap:8px;
+max-height:46vh;
+overflow-y:auto;
+padding:2px 0 4px;
+}
+#homeAskInput{
+flex:1 1 auto;
+min-width:0;
+border:1px solid var(--ink-line-soft);
+background:rgba(255,255,255,.06);
+color:var(--ink-text);
+border-radius:12px;
+padding:11px 12px;
+font-family:inherit;
+font-size:14px;
+text-align:right;
+}
+#homeAskInput::placeholder{color:var(--ink-muted);}
 
 #asstThread{
 overflow-y:auto;
@@ -8506,6 +8532,22 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 </div>
 
 
+<div class="home-block home-ask" id="homeAsk">
+
+<h3 class="block-title">
+💬 اسألني
+</h3>
+
+<div id="homeAskThread"></div>
+
+<div class="asst-input-row" style="margin-top:10px">
+<input id="homeAskInput" placeholder="اكتب سؤالك... والجواب بينزل هنا" onkeydown="if(event.key==='Enter')homeAskSend()">
+<button type="button" class="add-btn" onclick="homeAskSend()">ابعت</button>
+</div>
+
+</div>
+
+
 <div class="dash" id="homeDash">
 
 <div class="dash-card dash-today">
@@ -8587,22 +8629,6 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 </h3>
 <p>
 الأسئلة اللي بعتها والمحفوظة عندك
-</p>
-</div>
-
-</button>
-
-
-<button class="feature-card" onclick="askMe()">
-
-<div class="feature-art">🤔</div>
-
-<div class="feature-text">
-<h3>
-اسألني
-</h3>
-<p>
-اكتب أي سؤال وأنا أبعتهولك
 </p>
 </div>
 
@@ -8780,11 +8806,6 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <span class="asst-card-body">
 <b>مساعدك الذكي</b>
 <small>اسأل في أي مادة، والرد بيوصلك هنا في نفس الصفحة.</small>
-<span class="asst-chips">
-<span class="asst-chip" onclick="event.stopPropagation();asstOpen();asstChip('اشرحلي ')">شرح مذاكرة</span>
-<span class="asst-chip" onclick="event.stopPropagation();asstOpen();asstChip('عايز أسئلة سريعة في ')">اختبار سريع</span>
-<span class="asst-chip" onclick="event.stopPropagation();asstOpen();asstChip('اعملي خطة مذاكرة لـ ')">خطة مذاكرة</span>
-</span>
 </span>
 </button>
 
@@ -11653,38 +11674,6 @@ Always Stay on Top
 
 </div>
 
-<div id="askWrap" class="ask-wrap">
-
-<div class="ask-card">
-
-<button class="ask-x" onclick="askCardClose()" aria-label="إغلاق">×</button>
-
-<div class="ask-head">
-
-<div class="ask-ico">💬</div>
-
-<div class="ask-head-text">
-
-<div class="ask-title">اسألني</div>
-
-<div class="ask-sub">اكتب سؤالك، والجواب بينزل هنا</div>
-
-</div>
-
-</div>
-
-<div id="askThread"></div>
-
-<textarea id="askInput" rows="3" placeholder="اكتب سؤالك... أي حاجة في المنهج"></textarea>
-
-<input id="askLessonInput" placeholder="الدرس (اختياري)">
-
-<button class="add-btn" onclick="askCardSend()">ابعت</button>
-
-</div>
-
-</div>
-
 <div id="topToasts"></div>
 
 
@@ -11845,6 +11834,8 @@ home.insertBefore(card,home.firstElementChild);
 }
 
 function startPlatform(){
+try{poolEnsure();}catch(error){}
+
 
 document.getElementById("startScreen").style.display="none";
 
@@ -12303,8 +12294,6 @@ showLiveAlerts();
 if(page==="sumtool"){
 sumMode("self");
 }
-
-askStripShow(page==="qbank");
 
 if(page==="qbank"){
 try{
@@ -18772,19 +18761,7 @@ goBox.style.display="none";
 
 box.innerHTML=`
 
-<div class="start-adhkar gate-adhkar">
-
-<p>
-أستغفر الله
-</p>
-
-<p>
-أستغفر الله
-</p>
-
-<p>
-أستغفر الله
-</p>
+<div class="start-adhkar gate-adhkar" id="gateLines">
 
 </div>
 
@@ -18793,6 +18770,9 @@ box.innerHTML=`
 </button>
 
 `;
+
+poolEnsure();
+gateLinesPaint();
 
 }
 
@@ -21991,23 +21971,25 @@ pwIndex=0;
 const line=
 document.getElementById("pwLine");
 
+const firstLine=poolNextLine("study");
+
 if(line)
-line.textContent=PRAYER_LINES[0];
+line.textContent=firstLine?firstLine.text:PRAYER_LINES[0];
 
 if(pwTimer)
 clearInterval(pwTimer);
 
 pwTimer=setInterval(function(){
 
-pwIndex=(pwIndex+1)%PRAYER_LINES.length;
+const next=poolNextLine("study");
 
 const target=
 document.getElementById("pwLine");
 
 if(target)
-target.textContent=PRAYER_LINES[pwIndex];
+target.textContent=next?next.text:PRAYER_LINES[pwIndex++%PRAYER_LINES.length];
 
-},2200);
+},2400);
 
 }
 
@@ -23700,6 +23682,117 @@ return "astot";
 }
 };
 
+var POOL_DATA={adhkar:null,motivational:null};
+var POOL_READY=null;
+var POOL_STATE_KEY="astot-pool-v1";
+
+function poolStateAll(){
+try{return JSON.parse(localStorage.getItem(POOL_STATE_KEY)||"{}")||{};}catch(error){return {};}
+}
+
+function poolStateSave(obj){
+try{localStorage.setItem(POOL_STATE_KEY,JSON.stringify(obj));}catch(error){}
+}
+
+function poolEnsure(){
+if(POOL_READY)
+return POOL_READY;
+POOL_READY=Promise.all([
+fetch("data/adhkar.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+fetch("data/motivational.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+]).then(function(res){
+POOL_DATA.adhkar=(res[0]&&Array.isArray(res[0].items))?res[0].items:[];
+POOL_DATA.motivational=(res[1]&&Array.isArray(res[1].items))?res[1].items:[];
+try{gateLinesPaint();}catch(error){}
+return POOL_DATA;
+});
+return POOL_READY;
+}
+
+function poolPick(kind,occasion){
+const data=POOL_DATA[kind]||[];
+if(!data.length)
+return null;
+const general=data.filter(function(row){return row.occasion_key==="general";});
+let list=[];
+if(occasion)
+list=data.filter(function(row){return row.occasion_key===occasion;});
+if(!list.length)
+list=data.some(function(row){return !!row.occasion_key;})?general.slice():data.slice();
+if(!list.length)
+list=data.slice();
+if(list.length<4&&general.length)
+general.forEach(function(row){if(list.indexOf(row)<0)list.push(row);});
+const bucket=kind+"|"+(occasion||"general");
+const all=poolStateAll();
+let st=all[bucket];
+if(!st||!Array.isArray(st.order)||!st.order.length||st.i>=st.order.length){
+const ids=list.map(function(row){return row.id;});
+for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=ids[i];ids[i]=ids[j];ids[j]=t;}
+if(st&&st.passEnd&&ids.length>1&&ids[0]===st.passEnd){const t=ids[0];ids[0]=ids[1];ids[1]=t;}
+st={order:ids,i:0,last:(st&&st.last)||"",passEnd:(st&&st.passEnd)||""};
+}
+let id=st.order[st.i];
+if(id===st.last&&st.order.length>1){
+const at=(st.i+1<st.order.length)?st.i+1:0;
+if(st.order[at]!==st.last){
+const t=st.order[st.i];st.order[st.i]=st.order[at];st.order[at]=t;id=st.order[st.i];
+}
+}
+st.i++;
+st.last=id;
+if(st.i>=st.order.length)
+st.passEnd=id;
+all[bucket]=st;
+poolStateSave(all);
+return list.filter(function(row){return row.id===id;})[0]||null;
+}
+
+function poolAdhkar(occasion){
+const row=poolPick("adhkar",occasion||"general");
+if(!row)
+return null;
+return {text:String(row.text||""),ref:String(row.reference||""),url:String(row.source_url||"")};
+}
+
+function poolMotiv(){
+const row=poolPick("motivational","");
+if(!row)
+return null;
+return {text:String(row.text||""),ref:"",url:""};
+}
+
+var POOL_TURN=0;
+
+function poolNextLine(occasion){
+POOL_TURN=(POOL_TURN+1)%2;
+let item=null;
+if(POOL_TURN===0)
+item=poolAdhkar(occasion);
+if(!item)
+item=poolMotiv();
+if(!item)
+item=poolAdhkar(occasion);
+return item;
+}
+
+function gateLinesPaint(){
+const box=document.getElementById("gateLines");
+if(!box)
+return;
+const items=[];
+for(let i=0;i<3;i++){
+const item=poolAdhkar("general");
+if(item)
+items.push(item);
+}
+if(!items.length)
+return;
+box.innerHTML=items.map(function(item){
+return '<p class="gate-dhikr">'+escText(item.text)+(item.ref?'<span class="gate-ref">'+escText(item.ref)+'</span>':'')+'</p>';
+}).join("");
+}
+
 const ISTIGHFAR=[
 "أستغفر الله العظيم وأتوب إليه",
 "أستغفر الله وأتوب إليه",
@@ -23765,19 +23858,21 @@ quizWaitIndex=0;
 
 const line=document.getElementById("quizWaitLine");
 
-if(line)line.textContent=ISTIGHFAR[0];
+const firstQuizLine=poolNextLine("study");
+
+if(line)line.textContent=firstQuizLine?firstQuizLine.text:ISTIGHFAR[0];
 
 if(quizWaitTimer)
 clearInterval(quizWaitTimer);
 
 quizWaitTimer=setInterval(function(){
 
-quizWaitIndex=(quizWaitIndex+1)%ISTIGHFAR.length;
+const nextQuizLine=poolNextLine("study");
 
 const target=document.getElementById("quizWaitLine");
 
 if(target)
-target.textContent=ISTIGHFAR[quizWaitIndex];
+target.textContent=nextQuizLine?nextQuizLine.text:ISTIGHFAR[quizWaitIndex++%ISTIGHFAR.length];
 
 },2600);
 
@@ -24225,6 +24320,17 @@ localStorage.setItem(ASST_THREAD_KEY,JSON.stringify((list||[]).slice(-60)));
 }catch(error){}
 }
 
+function askGoHome(){
+try{openPage("home");}catch(error){}
+setTimeout(function(){
+const box=document.getElementById("homeAskInput");
+if(box){
+box.scrollIntoView({block:"center",behavior:"smooth"});
+box.focus();
+}
+},260);
+}
+
 function asstOpen(){
 const sheet=document.getElementById("asstSheet");
 if(sheet) sheet.classList.add("open");
@@ -24247,8 +24353,8 @@ box.value=text;
 box.focus();
 }
 
-function asstAsk(){
-const box=document.getElementById("asstInput");
+function asstSendText(inputId){
+const box=document.getElementById(inputId);
 const text=box?String(box.value||"").trim():"";
 if(!text) return;
 if(!QUIZ_FEED.url){
@@ -24259,9 +24365,17 @@ const id="asst-"+Date.now();
 const list=asstThreadGet();
 list.push({id:id,role:"me",text:text,at:Date.now()});
 asstThreadSave(list);
-if(box) box.value="";
+box.value="";
 quizPostRequest({kind:"assistant-ask",id:id,at:Date.now(),subject:"general",question:text});
 asstRender();
+}
+
+function asstAsk(){
+asstSendText("asstInput");
+}
+
+function homeAskSend(){
+asstSendText("homeAskInput");
 }
 
 function asstReceive(payload){
@@ -24277,17 +24391,14 @@ asstThreadSave(list);
 asstRender();
 }
 
-function asstRender(){
-const box=document.getElementById("asstThread");
-if(!box) return;
+function asstThreadHtml(limit){
 const list=asstThreadGet();
-if(!list.length){
-box.innerHTML='<p class="asst-empty">اسأل أي حاجة في المنهج، والرد بيوصلك هنا.</p>';
-return;
-}
+if(!list.length)
+return '<p class="asst-empty">اسأل أي حاجة في المنهج، والرد بيوصلك هنا.</p>';
+const rows=(limit&&list.length>limit)?list.slice(-limit):list;
 const now=Date.now();
 let html="";
-list.forEach(function(row){
+rows.forEach(function(row){
 if(row.role==="me"){
 html+='<div class="asst-msg me"><span>'+escText(row.text)+'</span></div>';
 const answered=list.some(function(other){return other.role==="desk"&&other.req===row.id;});
@@ -24299,14 +24410,32 @@ html+='<div class="asst-msg wait"><span>'+(late?"الطلب وصل، الرد ج
 html+='<div class="asst-msg desk"><span>'+escText(row.text)+'</span></div>';
 }
 });
-box.innerHTML=html;
+return html;
+}
+
+function asstRender(){
+const box=document.getElementById("asstThread");
+if(box){
+box.innerHTML=asstThreadHtml(0);
 box.scrollTop=box.scrollHeight;
 }
+const home=document.getElementById("homeAskThread");
+if(home){
+home.innerHTML=asstThreadHtml(6);
+home.scrollTop=home.scrollHeight;
+}
+}
+
+setTimeout(function(){
+try{asstRender();}catch(error){}
+},1200);
 
 setInterval(function(){
 try{
 const sheet=document.getElementById("asstSheet");
 if(sheet&&sheet.classList.contains("open")) asstRender();
+const home=document.getElementById("homeAsk");
+if(home&&home.offsetParent) asstRender();
 }catch(error){}
 },20000);
 
@@ -24887,8 +25016,6 @@ note.options=Array.isArray(item.options)?item.options.map(function(option){retur
 note.status="answered";
 note.at=Date.now();
 notesSave(notes);
-if(askCardRef===ref)
-askCardRender();
 }
 
 dedupeAnswers();
@@ -26093,56 +26220,25 @@ function adhkarRotate(targetId,startNow){
 
 const target=document.getElementById(targetId);
 
+const first=poolNextLine("general");
+
 if(target)
-target.textContent=ISTIGHFAR[0];
+target.textContent=first?first.text:ISTIGHFAR[0];
 
 if(startNow===false)
 return null;
 
-let index=0;
-
 return setInterval(function(){
 
-index=(index+1)%ISTIGHFAR.length;
+const next=poolNextLine("general");
 
 const box=document.getElementById(targetId);
 
 if(box)
-box.textContent=ISTIGHFAR[index];
+box.textContent=next?next.text:ISTIGHFAR[0];
 
 },2600);
 
-}
-
-function askStripShow(show){
-const strip=document.getElementById("askStrip");
-if(strip)
-strip.classList.toggle("show",!!show);
-}
-
-function askStripToggle(){
-askCardOpen();
-}
-
-function askStripClose(){
-const panel=document.getElementById("askPanel");
-if(panel)
-panel.style.display="none";
-}
-
-function askStripSend(){
-const textBox=document.getElementById("askText");
-const lessonBox=document.getElementById("askLesson");
-const text=textBox?textBox.value.trim():"";
-if(!text){
-instinctFlash("اكتب سؤالك الأول");
-return;
-}
-if(!noteSend(lessonBox?lessonBox.value:"",text))
-return;
-if(textBox)textBox.value="";
-askStripClose();
-instinctFlash("السؤال محفوظ، والجواب هيظهر في ملاحظاتي");
 }
 
 function answerOptions(noteId,options){
@@ -26555,74 +26651,6 @@ answerOptions(note.id,note.options)+
 '<div class="note-actions"><button class="secondary-btn" onclick="noteRemove(\''+note.id+'\')">حذف</button></div></div>';
 
 }).join("")+'</div>';
-
-}
-
-let askCardRef=null;
-
-function askCardOpen(){
-const wrap=document.getElementById("askWrap");
-if(!wrap)
-return;
-wrap.classList.add("show");
-try{
-askCardRef=localStorage.getItem("askLast-v1")||null;
-}catch(error){
-askCardRef=null;
-}
-askCardRender();
-const box=document.getElementById("askInput");
-if(box&&box.focus)
-box.focus();
-}
-
-function askCardClose(){
-const wrap=document.getElementById("askWrap");
-if(wrap)
-wrap.classList.remove("show");
-}
-
-function askCardRender(){
-const thread=document.getElementById("askThread");
-if(!thread)
-return;
-if(!askCardRef){
-thread.innerHTML="";
-return;
-}
-const note=notesGet().filter(function(row){return row.id===askCardRef;})[0];
-if(!note){
-thread.innerHTML="";
-return;
-}
-thread.innerHTML='<div class="ask-bubble mine">'+escText(note.question)+'</div>'+
-(note.answer?'<div class="ask-bubble">'+escText(note.answer)+'</div>'+
-answerOptions(note.id,note.options):
-'<div class="ask-bubble pending">بجهز الجواب...</div>');
-}
-
-function askCardSend(){
-const textBox=document.getElementById("askInput");
-const lessonBox=document.getElementById("askLessonInput");
-const text=textBox?textBox.value.trim():"";
-if(!text){
-instinctFlash("اكتب سؤالك الأول");
-return;
-}
-const note=noteSend(lessonBox?lessonBox.value:"",text);
-if(!note)
-return;
-askCardRef=note.id;
-try{
-localStorage.setItem("askLast-v1",note.id);
-}catch(error){}
-if(textBox)textBox.value="";
-askCardRender();
-}
-
-function askMe(){
-
-askCardOpen();
 
 }
 
@@ -31860,7 +31888,7 @@ if(!html)
 html='<div class="qlog-empty"><div class="qlog-empty-art">🗣️</div>'+
 '<div class="qlog-empty-t">لسه مفيش أسئلة</div>'+
 '<p class="hint-text">أول ما تسأل سؤال — من «اسألني» أو من جوه أي كويز — هيتسجل هنا بجوابه.</p>'+
-'<button class="add-btn" onclick="askMe()">اسأل سؤال</button></div>';
+'<button class="add-btn" onclick="askGoHome()">اسأل سؤال</button></div>';
 box.innerHTML=html;
 }
 
