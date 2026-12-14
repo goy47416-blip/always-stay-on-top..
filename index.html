@@ -7425,6 +7425,8 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 </div>
 
+<div id="exQuizList"></div>
+
 </section>
 
 
@@ -8342,12 +8344,12 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </h2>
 
 <p>
-كل كويز طلبته، واللي خلصته في الأرشيف
+انت سألت إيه، وجاوبت إيه — من غير أي أزرار
 </p>
 
 </div>
 
-<div id="quizList"></div>
+<div id="quizLogBody"></div>
 
 </section>
 
@@ -9278,7 +9280,7 @@ toastSettingsFill();
 }
 
 if(page==="quizlog"){
-showQuizzes();
+quizLogRender();
 }
 
 if(page==="myquestions"){
@@ -18668,8 +18670,7 @@ card.parentNode.removeChild(card);
 function openQuizFromNotice(id){
 closeQuizNotice();
 openPage("exhub");
-openPage("qbank");
-startQuiz(id);
+try{showQuizzes();}catch(error){}
 }
 
 function quizReadyNotify(id,lesson){
@@ -18683,7 +18684,7 @@ box.insertAdjacentHTML("beforeend",'<div class="live-card" id="quizReadyCard">'+
 '<div class="live-head"><span>🧪</span><span>الكويز جاهز</span></div>'+
 '<div class="live-name">'+escText(lesson||"كويز")+'</div>'+
 '<div class="live-actions">'+
-'<button class="live-open" onclick="openQuizFromNotice(\''+String(id).replace(/[^0-9A-Za-z_-]/g,"")+'\')">افتح الكويز</button>'+
+'<button class="live-open" onclick="openQuizFromNotice(\''+String(id).replace(/[^0-9A-Za-z_-]/g,"")+'\')">روح للاختبارات</button>'+
 '<button class="live-close" onclick="closeQuizNotice()">بعدين</button>'+
 '</div></div>');
 setTimeout(function(){
@@ -19054,7 +19055,7 @@ instinctFlash("نزل "+added+" جديد على المنصة ✓");
 
 function showQuizzes(){
 
-const box=document.getElementById("quizList");
+const box=document.getElementById("exQuizList")||document.getElementById("quizList");
 
 if(!box)
 return;
@@ -24397,6 +24398,8 @@ if(page==="help")
 showHelp();
 if(page==="qbank")
 qbFlowRender();
+if(page==="exhub")
+showQuizzes();
 }catch(error){}
 }
 
@@ -24857,12 +24860,8 @@ const lesson=String(item.lesson||"");
 if(lesson&&qbFlow.pendingLesson&&lesson.trim()!==qbFlow.pendingLesson.trim())
 return;
 qbFlow.pending=false;
-const quiz=quizzesGet().filter(function(row){
-return row.id===String(item.id);
-})[0];
-if(!quiz)
-return;
-startQuiz(quiz.id);
+try{showQuizzes();}catch(error){}
+instinctFlash("الأسئلة جاهزة في الاختبارات ✓");
 }
 
 let helpState={view:"subjects",subject:"",scope:"lesson",waiting:""};
@@ -24938,6 +24937,8 @@ if(helpState.view==="practicePick")
 return helpRenderPracticePick(box);
 if(helpState.view==="practice")
 return helpRenderPracticeWait(box);
+if(helpState.view==="ready")
+return helpRenderReady(box);
 const track=trackGet();
 let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">مسارك: '+escText(track.sub)+'</div>'+
 '<div class="mini-sub">اختار المادة، وبعدها ملخص الدرس أو تدريب عليه.</div></div>'+
@@ -25126,6 +25127,62 @@ box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mi
 '<button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
 }
 
+function helpRenderReady(box){
+box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">✍️ '+escText(helpState.waiting)+'</div>'+
+'<div class="mini-sub">الأسئلة جاهزة ونزلت في الاختبارات.</div></div></div>'+
+'<div class="plan-row" style="margin-top:12px">'+
+'<button class="plan-btn" onclick="openPage(\'exhub\');setTimeout(function(){try{showQuizzes();}catch(error){}},120)">روح للاختبارات</button>'+
+'<button class="plan-btn ghost" onclick="helpPracticeStart(\''+escText(helpState.subject)+'\')">درس تاني</button>'+
+'<button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
+}
+
+function quizLogRender(){
+const box=document.getElementById("quizLogBody");
+if(!box)
+return;
+let html="";
+let notes=[];
+try{notes=notesGet();}catch(error){}
+const answered=notes.filter(function(row){
+return row&&row.question;
+});
+if(answered.length){
+html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🗣️ أسئلة سألتها</div>'+
+'<div class="mini-sub">'+answered.length+' سؤال</div></div></div>'+
+answered.slice().reverse().slice(0,40).map(function(row){
+const day=new Date(row.at||Date.now()).toLocaleDateString("ar-EG");
+return '<div class="lib-item"><div class="lib-lesson">'+escText(row.question)+'</div>'+
+'<div class="lib-meta">'+escText(row.lesson||"من غير درس")+' · '+day+'</div>'+
+'<div class="lib-point">'+(row.answer?('الإجابة: '+escText(row.answer)):"مستني الإجابة")+'</div></div>';
+}).join("")+'</div>';
+}
+let done=[];
+try{done=quizzesGet().filter(function(row){return !!row.done;});}catch(error){}
+if(done.length){
+html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🧪 كويزات جاوبتها</div>'+
+'<div class="mini-sub">'+done.length+' كويز</div></div></div>'+
+done.slice().reverse().map(function(quiz){
+const day=new Date(quiz.at||Date.now()).toLocaleDateString("ar-EG");
+return '<div class="lib-item"><div class="lib-lesson">'+escText(quiz.lesson||"كويز")+'</div>'+
+'<div class="lib-meta">'+escText(quiz.subject||"")+' · '+(quiz.questions?quiz.questions.length:0)+' سؤال · '+day+'</div></div>';
+}).join("")+'</div>';
+}
+let mocks=[];
+try{mocks=readList("mock-v1");}catch(error){}
+if(mocks.length){
+html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⏱️ امتحانات محاكاة</div>'+
+'<div class="mini-sub">'+mocks.length+' امتحان</div></div></div>'+
+mocks.slice().reverse().map(function(row){
+const day=new Date(row.at||Date.now()).toLocaleDateString("ar-EG");
+return '<div class="lib-item"><div class="lib-lesson">'+escText(row.subject||"")+'</div>'+
+'<div class="lib-meta">'+row.minutes+' دقيقة · الاختيارات '+row.mcqRight+' من '+row.mcqTotal+' · '+day+'</div></div>';
+}).join("")+'</div>';
+}
+if(!html)
+html='<div class="mini-card"><p class="hint-text">لسه مفيش حاجة في السجل. أول ما تسأل أو تحل، هتلاقيها هنا.</p></div>';
+box.innerHTML=html;
+}
+
 function helpQuizArrived(item){
 if(helpState.view!=="practice")
 return;
@@ -25137,11 +25194,7 @@ return row.id===String(item.id);
 })[0];
 if(!quiz)
 return;
-helpState={view:"subjects",subject:"",scope:"lesson",waiting:""};
-startQuiz(quiz.id);
-if(quizState)
-quizState.practice=true;
-renderQuizAll();
+helpState={view:"ready",subject:helpState.subject,scope:"lesson",waiting:lesson};
 showHelp();
 }
 
