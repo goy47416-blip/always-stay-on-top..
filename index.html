@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1242";
+window.__BUILD_STAMP="2026-12-14T1244";
 (function(){
 try{
 var seen="";
@@ -8039,6 +8039,7 @@ box-shadow:0 6px 18px rgba(37,99,235,.3);
 
 
 <div id="todayCard" class="today-card"></div>
+<div id="studyStrip" class="study-strip" aria-label="مستواك"></div>
 
 
 
@@ -18747,6 +18748,56 @@ function dashTaskOpen(){
 if(typeof openPage==="function")openPage(dashTaskPage||"schedule");
 }
 
+
+function xpTotalPoints(){
+try{
+return xpLedger().reduce(function(sum,row){return sum+(Number(row&&row.amount)||0);},0);
+}catch(error){}
+return 0;
+}
+
+function xpLevelInfo(){
+const total=xpTotalPoints();
+const step=500;
+const level=Math.floor(total/step)+1;
+const inside=total%step;
+return {total:total,level:level,step:step,inside:inside,left:step-inside,pct:Math.max(0,Math.min(100,Math.round(inside/step*100)))};
+}
+
+function studyStripRender(){
+const box=document.getElementById("studyStrip");
+if(!box)return;
+try{
+const home=document.getElementById("home");
+if(home&&box.parentNode===home&&home.children[1]!==box){
+const first=home.firstElementChild;
+if(first)home.insertBefore(box,first.nextElementSibling);
+}
+}catch(error){}
+const info=xpLevelInfo();
+let streak=0;
+try{streak=xpStreakDays()||0;}catch(error){}
+const marks=[3,7,14,30,60,100,180,365];
+const next=marks.filter(function(m){return m>streak;})[0]||0;
+const gap=next-streak;
+const gapWord=gap===1?"يوم واحد":(gap===2?"يومين":(gap+" أيام"));
+const streakLine=next?("فاضل "+gapWord+" وتوصل لسلسلة "+next+" يوم"):"وصلت لأطول سلسلة ممكنة";
+const mins=dashMinutesDay(todayString());
+box.innerHTML=
+'<div class="ss-card">'+
+'<div class="ss-row">'+
+'<div class="ss-level"><span class="ss-lv-badge">'+info.level+'</span><div><b>المستوى '+info.level+'</b><small>'+info.inside+' من '+info.step+' XP</small></div></div>'+
+'<div class="ss-xp"><b>'+info.total+'</b><small>إجمالي XP</small></div>'+
+'</div>'+
+'<div class="ss-bar"><i style="width:'+Math.max(3,info.pct)+'%"></i></div>'+
+'<p class="ss-note">فاضل '+info.left+' XP للمستوى '+(info.level+1)+'</p>'+
+'<div class="ss-split">'+
+'<div class="ss-cell"><b>'+streak+'</b><small>يوم متواصل</small><em>'+escText(streakLine)+'</em></div>'+
+'<div class="ss-cell"><b>'+mins+'</b><small>دقيقة النهاردة</small><em>'+(mins?"كمّل وانت في الطريق":"لسه مبدأتش مذاكرة النهاردة")+'</em></div>'+
+'</div>'+
+'</div>';
+}
+
 function dashRender(){
 const pctBox=document.getElementById("dashPct");
 if(!pctBox)return;
@@ -18811,6 +18862,7 @@ const minutesToday=dashMinutesDay(today);
 const minutesBox=document.getElementById("dashMinutes");
 if(minutesBox)minutesBox.textContent=String(minutesToday);
 
+try{studyStripRender();}catch(error){}
 const chart=document.getElementById("dashChart");
 if(chart){
 const days=[];
@@ -30963,6 +31015,26 @@ box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
 }
 #quizRunnerBody{padding-bottom:86px !important;}
 #quizRunner .qr-actions button{white-space:nowrap;}
+</style>
+<style>
+#studyStrip{margin:12px 0 0;}
+.ss-card{background:#1e293b;border:1px solid rgba(148,163,184,.22);border-radius:16px;padding:13px 14px;}
+.ss-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.ss-level{display:flex;align-items:center;gap:9px;min-width:0;}
+.ss-lv-badge{width:38px;height:38px;border-radius:12px;background:rgba(37,99,235,.22);border:1px solid rgba(96,165,250,.55);color:#dbeafe;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:0 0 auto;}
+.ss-level b{display:block;font-size:13.5px;color:#f1f5f9;}
+.ss-level small{display:block;font-size:11px;color:#94a3b8;margin-top:2px;}
+.ss-xp{text-align:center;}
+.ss-xp b{display:block;font-size:15px;color:#93c5fd;font-weight:800;}
+.ss-xp small{display:block;font-size:10px;color:#94a3b8;}
+.ss-bar{height:8px;border-radius:999px;background:rgba(148,163,184,.22);overflow:hidden;margin:11px 0 6px;}
+.ss-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#60a5fa);}
+.ss-note{margin:0;font-size:11px;color:#94a3b8;}
+.ss-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;}
+.ss-cell{background:#0f172a;border:1px solid rgba(148,163,184,.16);border-radius:12px;padding:9px 10px;text-align:center;}
+.ss-cell b{display:block;font-size:17px;color:#f1f5f9;font-weight:800;}
+.ss-cell small{display:block;font-size:10.5px;color:#94a3b8;margin-top:2px;}
+.ss-cell em{display:block;font-size:10px;color:#60a5fa;font-style:normal;margin-top:5px;line-height:1.5;}
 </style>
 </body>
 
