@@ -4975,14 +4975,89 @@ Always Stay on Top
 
 <button class="card" style="--tone:#b91c1c;--tone-soft:#e6efe6" onclick="openPage('exhub')">
 
-<span>🧠</span>
+<span>🧪</span>
 
 <h3>
-بنك الأسئلة
+الاختبارات
 </h3>
 
 <p>
-اسأل
+الملخص وكويزات
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#d97706;--tone-soft:#e6efe6" onclick="openPage('challenge')">
+
+<span>⚡</span>
+
+<h3>
+تحدي اليوم
+</h3>
+
+<p>
+٥ أسئلة على السريع
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#0d9488;--tone-soft:#e6efe6" onclick="openPage('review')">
+
+<span>🔁</span>
+
+<h3>
+مراجعة النهاردة
+</h3>
+
+<p>
+الأسئلة اللي محتاجة مراجعة
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#15803d;--tone-soft:#e6efe6" onclick="openPage('sumsubject')">
+
+<span>📚</span>
+
+<h3>
+ملخص المادة كله
+</h3>
+
+<p>
+كل دروس المادة في صفحة
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#9a3412;--tone-soft:#e6efe6" onclick="openPage('askquiz')">
+
+<span>📝</span>
+
+<h3>
+اطلب كويز
+</h3>
+
+<p>
+اختار المادة والعدد والنوع
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#2563eb;--tone-soft:#e6efe6" onclick="askCardOpen()">
+
+<span>💬</span>
+
+<h3>
+اسألني
+</h3>
+
+<p>
+اكتب سؤالك وأنا أجاوبك
 </p>
 
 </button>
@@ -6585,6 +6660,175 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </section>
 
 
+<section id="challenge" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+⚡ تحدي اليوم
+</h2>
+
+<p>
+٥ أسئلة على السريع من اللي ذاكرته
+</p>
+
+</div>
+
+<div id="challengeBody"></div>
+
+</section>
+
+
+<section id="review" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+🔁 مراجعة النهاردة
+</h2>
+
+<p>
+الأسئلة اللي غلطت فيها ومستنية تتأكد إنها ثبتت
+</p>
+
+</div>
+
+<div id="reviewBody"></div>
+
+</section>
+
+
+<section id="sumsubject" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📚 ملخص المادة كله
+</h2>
+
+<p>
+صفحة واحدة فيها ملخصات كل دروس المادة
+</p>
+
+</div>
+
+<div id="sumSubjectBody"></div>
+
+</section>
+
+
+<section id="askquiz" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📝 اطلب كويز
+</h2>
+
+<p>
+اختار المادة والدرس، والعدد، والنوع
+</p>
+
+</div>
+
+<div id="askQuizBody">
+
+<div class="home-block quiz-block">
+
+<h3 class="block-title">
+🧪 الكويز
+</h3>
+
+<select id="quizSubject" onchange="fillQuizBranches()">
+</select>
+
+<select id="quizBranch" onchange="quizBranchPicked()">
+</select>
+
+<input id="quizLesson" placeholder="الدرس أو الجزء اللي عايز كويز عليه">
+
+<select id="quizScope">
+<option value="lessons" selected>
+دروس (على درس معين)
+</option>
+<option value="shamela">
+شوامل (على المادة كلها)
+</option>
+</select>
+
+<select id="quizCount">
+<option value="10" selected>
+١٠ أسئلة
+</option>
+<option value="20">
+٢٠ سؤال
+</option>
+</select>
+
+<select id="quizType">
+<option value="mcq" selected>
+اختيارات
+</option>
+<option value="written">
+مقالي
+</option>
+<option value="mixed">
+مشكل (٢٠ سؤال: ٨٠٪ اختيارات + ٢٠٪ مقالي)
+</option>
+</select>
+
+<button class="add-btn" onclick="quizRequest()">
+اطلب كويز
+</button>
+
+<p class="hint-text">
+الأسئلة من المتوسط للصعب، مش من الأسهل.
+</p>
+
+<div id="quizWait" class="quiz-wait" style="display:none">
+
+<div class="quiz-wait-title">
+🧪 جاري تحميل الكويز
+</div>
+
+<p class="quiz-wait-line" id="quizWaitLine">
+أستغفر الله العظيم وأتوب إليه
+</p>
+
+<div class="quiz-wait-bar">
+<div class="quiz-wait-fill"></div>
+</div>
+
+</div>
+
+<p class="hint-text">
+تقدر تروح أي مكان في المنصة وهو بيجهز، وهنبهك أول ما الكويز ينزل.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
 <section id="sumtool" class="page">
 
 <button class="back" onclick="openPage('exhub')">
@@ -6981,79 +7225,9 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 
 
-<div class="home-block quiz-block">
-
-<h3 class="block-title">
-🧪 الكويز
-</h3>
-
-<select id="quizSubject" onchange="fillQuizBranches()">
-</select>
-
-<select id="quizBranch" onchange="quizBranchPicked()">
-</select>
-
-<input id="quizLesson" placeholder="الدرس أو الجزء اللي عايز كويز عليه">
-
-<select id="quizScope">
-<option value="lessons" selected>
-دروس (على درس معين)
-</option>
-<option value="shamela">
-شوامل (على المادة كلها)
-</option>
-</select>
-
-<select id="quizCount">
-<option value="10" selected>
-١٠ أسئلة
-</option>
-<option value="20">
-٢٠ سؤال
-</option>
-</select>
-
-<select id="quizType">
-<option value="mcq" selected>
-اختيارات
-</option>
-<option value="written">
-مقالي
-</option>
-<option value="mixed">
-مشكل (٢٠ سؤال: ٨٠٪ اختيارات + ٢٠٪ مقالي)
-</option>
-</select>
-
-<button class="add-btn" onclick="quizRequest()">
-اطلب كويز
+<button class="add-btn" onclick="openPage('askquiz')">
+📝 اطلب كويز جديد
 </button>
-
-<p class="hint-text">
-الأسئلة من المتوسط للصعب، مش من الأسهل.
-</p>
-
-<div id="quizWait" class="quiz-wait" style="display:none">
-
-<div class="quiz-wait-title">
-🧪 جاري تحميل الكويز
-</div>
-
-<p class="quiz-wait-line" id="quizWaitLine">
-أستغفر الله العظيم وأتوب إليه
-</p>
-
-<div class="quiz-wait-bar">
-<div class="quiz-wait-fill"></div>
-</div>
-
-</div>
-
-<p class="hint-text">
-تقدر تروح أي مكان في المنصة وهو بيجهز، وهنبهك أول ما الكويز ينزل.
-</p>
-
-</div>
 
 
 <div id="quizList"></div>
@@ -7974,13 +8148,6 @@ fillQuizSubjects();
 showQb();
 showQuizzes();
 
-let waiting=null;
-
-try{waiting=localStorage.getItem("quizWait-v1");}catch(error){}
-
-if(waiting)
-quizWaitShow();
-
 pollInbox();
 
 }
@@ -7995,6 +8162,27 @@ showMistakes();
 
 if(page==="summaries"){
 showSummaries();
+}
+
+if(page==="challenge"){
+challengeStart();
+}
+
+if(page==="review"){
+srOpen=false;
+srRender();
+}
+
+if(page==="sumsubject"){
+subjectSummaryRender();
+}
+
+if(page==="askquiz"){
+fillQuizSubjects();
+let quizWaiting=null;
+try{quizWaiting=localStorage.getItem("quizWait-v1");}catch(error){}
+if(quizWaiting)
+quizWaitShow();
 }
 
 if(page==="cards"){
@@ -21491,12 +21679,14 @@ homeExtras();
 let srOpen=false;
 
 function srRender(){
-const box=document.getElementById("srBox");
+const box=document.getElementById("reviewBody");
 if(!box)
 return;
 const due=srDue();
 if(!due.length){
-box.innerHTML='';
+box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🔁 مراجعة النهاردة</div>'+
+'<div class="mini-sub">مفيش أسئلة مستنية مراجعة دلوقتي. أول ما تغلط في سؤال، بيتحفظ هنا ويتعاد عليك بعد يوم.</div></div></div>'+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="openPage(\'mistakes\')">شوف أخطائي</button></div></div>';
 return;
 }
 let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🔁 مراجعة النهاردة</div>'+
@@ -21515,20 +21705,6 @@ html+='<div class="plan-row" style="margin-top:10px"><button class="plan-btn" on
 }
 html+='</div>';
 box.innerHTML=html;
-}
-
-function srToggleAtPage(){
-const host=document.getElementById("mistakesList");
-if(!host)
-return;
-let box=document.getElementById("srBox");
-if(!box){
-box=document.createElement("div");
-box.id="srBox";
-host.parentElement.insertBefore(box,host);
-}
-srOpen=false;
-srRender();
 }
 
 /* ---------- خطة اليوم ---------- */
@@ -21605,18 +21781,6 @@ html+='<div class="plan-card"><div class="plan-kicker">📌 خطة النهار�
 '<div class="plan-row"><button class="plan-btn" onclick="openPage(\'lessons\');">افتح دروسي</button>'+
 '<button class="plan-btn ghost" onclick="planDone('+plan.subjectId+','+plan.id+')">خلصته ✓</button></div></div>';
 }
-const due=srDue();
-const challenge=challengeState();
-if(due.length){
-html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🔁 مراجعة النهاردة</div>'+
-'<div class="mini-sub">'+arCount(due.length,"سؤال واحد","سؤالين","أسئلة","سؤال")+' من أخطائك مستنية.</div></div>'+
-'<span class="mini-tag">'+due.length+'</span></div>'+
-'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="openPage(\'mistakes\');">ابدأ المراجعة</button></div></div>';
-}
-html+='<div class="mini-card" id="challengeCard"><div class="mini-head"><div><div class="mini-title">⚡ تحدي اليوم</div>'+
-'<div class="mini-sub">'+(challenge.done?("خلصت النهاردة: "+challenge.score+" من "+challenge.total):"٥ أسئلة سريعة من اللي ذاكرته.")+'</div></div>'+
-'<span class="mini-tag">'+(challenge.done?"تم ✓":"جديد")+'</span></div>'+
-'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="challengeStart()">'+(challenge.done?"شوف تاني":"يلا بينا")+'</button></div></div>';
 box.innerHTML=html;
 }
 
@@ -21673,34 +21837,31 @@ return picked;
 }
 
 function challengeStart(){
+const host=document.getElementById("challengeBody");
+if(!host)
+return;
 const questions=challengeQuestions();
 if(!questions.length){
-instinctFlash("لسه مفيش أسئلة في بنكك");
+host.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⚡ تحدي اليوم</div>'+
+'<div class="mini-sub">لسه مفيش أسئلة في بنكك. اطلب كويز الأول، وبعدها التحدي بيشتغل.</div></div></div>'+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="openPage(\'askquiz\')">اطلب كويز</button></div></div>';
 return;
 }
-let box=document.getElementById("challengePanel");
-if(!box){
-box=document.createElement("div");
-box.id="challengePanel";
-document.body.appendChild(box);
-}
 const state=challengeState();
-state.total=questions.length;
-state.done=false;
+state.total=Math.max(state.total,questions.length);
+const answered=Object.keys(state.answers||{}).length;
+if(answered>=questions.length)
+state.done=true;
 challengeSave(state);
-openPage("qbank");
-box.style.display="block";
-box.className="page";
-box.innerHTML='<button class="back" onclick="document.getElementById(\'challengePanel\').style.display=\'none\'">← رجوع</button>'+
-'<div class="page-title"><h2>⚡ تحدي اليوم</h2><p>٥ أسئلة على السريع، من غير ضغط.</p></div>'+
+host.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⚡ تحدي اليوم</div>'+
+'<div class="mini-sub">٥ أسئلة على السريع، من غير ضغط.</div></div><span class="mini-tag">'+(state.done?"تم ✓":"جديد")+'</span></div>'+
 '<div class="home-block" id="challengeList">'+questions.map(function(question,index){
 return '<div class="ch-item" id="chq'+index+'"><div class="ch-q">'+(index+1)+'. '+escText(question.q)+'</div>'+
 '<div class="ch-a">'+escText(question.a||"مفيش إجابة محفوظة")+'</div>'+
 '<div class="sr-row"><button onclick="this.parentElement.parentElement.classList.add(\'open\')">شوف الإجابة</button>'+
 '<button class="ok" onclick="challengeMark('+index+',true)">عرفت ✓</button>'+
 '<button class="no" onclick="challengeMark('+index+',false)">محصلتش</button></div></div>';
-}).join("")+'<div id="challengeScore" class="mock-result-line"></div></div>';
-box.style.display="block";
+}).join("")+'<div id="challengeScore" class="mock-result-line">'+(answered?("نتيجتك: "+state.score+" من "+state.total+(state.done?" — خلصت التحدي ✓":"")):"")+'</div></div></div>';
 }
 
 function challengeMark(index,known){
@@ -21892,16 +22053,10 @@ cheer();
 /* ---------- ملخص المادة كله ---------- */
 
 function subjectSummaryHost(){
-const host=document.getElementById("summariesList");
+const host=document.getElementById("sumSubjectBody");
 if(!host)
 return null;
-let box=document.getElementById("subjectSummaryBox");
-if(!box){
-box=document.createElement("div");
-box.id="subjectSummaryBox";
-host.parentElement.insertBefore(box,host);
-}
-return box;
+return host;
 }
 
 function subjectSummaryRender(){
@@ -21956,10 +22111,6 @@ function homeExtrasIfNeeded(page){
 try{
 if(page==="home")
 homeExtras();
-if(page==="mistakes")
-srToggleAtPage();
-if(page==="summaries")
-subjectSummaryRender();
 if(page==="mockpage")
 mockRenderHome();
 if(page==="help")
@@ -22187,7 +22338,7 @@ summaryPreview();
 }
 
 function helpPractice(subject){
-openPage("qbank");
+openPage("askquiz");
 setTimeout(function(){
 const box=document.getElementById("quizSubject");
 if(box){
