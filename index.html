@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0505";
+window.__BUILD_STAMP="2026-12-15T0540";
 (function(){
 try{
 var seen="";
@@ -8353,6 +8353,14 @@ body.asst-open{overflow:hidden;}
 .qz-line.show{display:flex;}
 .qz-line span{flex:1 1 auto;}
 .qz-line button{flex:0 0 auto;font-size:12px;padding:7px 12px;}
+.plan-block{background:rgba(255,255,255,.05);border:1px solid var(--ink-line);border-radius:18px;padding:14px;margin:0 0 16px;}
+.plan-day{margin-top:12px;}
+.plan-day h4{font-size:12.5px;margin:0 0 7px;color:var(--ink-muted);font-weight:700;}
+.plan-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:6px;}
+.plan-row span{font-size:12.5px;line-height:1.7;flex:1 1 auto;}
+.plan-row span b{display:block;font-size:10.5px;color:var(--gold);font-weight:800;}
+.plan-tick{flex:0 0 auto;font-size:11.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--ink-line);background:transparent;color:var(--ink-text);font-family:inherit;}
+.plan-tick:active{transform:scale(.97);}
 .home-top-mission small{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
 .home-top-asst{align-items:center;justify-content:center;padding:10px 12px;font-size:20px;background:linear-gradient(160deg,#2f7fd6,#1f5fa8);border-color:rgba(150,210,255,.45);}
 @media(max-width:380px){.home-top{grid-template-columns:auto 1.5fr 1fr auto;gap:6px;}.home-top-tile{padding:8px 9px;border-radius:14px;}.home-top-tile strong{font-size:11.5px;}.home-top-tile small{font-size:9.5px;}}
@@ -9263,6 +9271,18 @@ placeholder="الوزن - اختياري">
 المادة + مواعيدها + التذكير
 </p>
 
+</div>
+
+<div class="plan-block" id="planBlock">
+<h3 class="block-title">🗓️ بلان المذاكرة</h3>
+<p class="hint-text" id="planLine">بيتولد من دروسك، وانت بس بتعلّم على اللي خلصته.</p>
+<div class="sum-chip-row" id="planModes">
+<button type="button" class="add-btn" id="planModeDaily" onclick="planSet('daily')">يومي</button>
+<button type="button" class="secondary-btn" id="planModeWeek" onclick="planSet('week')">أسبوعي</button>
+<button type="button" class="secondary-btn" id="planModeMonth" onclick="planSet('month')">شهري</button>
+<button type="button" class="secondary-btn" id="planModeSos" onclick="planSet('sos')">طوارئ</button>
+</div>
+<div id="planBody"></div>
 </div>
 
 <div id="studySelfList"></div>
@@ -12333,6 +12353,7 @@ return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+it
 function openPage(page,options){
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
 if(page==="settings"){try{displayNamePaint();}catch(error){}}
+if(page==="lessons"){try{planRender();}catch(error){}}
 if(page==="missions"){try{missionHubRender();}catch(error){}}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
@@ -13745,6 +13766,82 @@ showSubjects();
 
 }
 
+
+var PLAN_MODE_KEY="astot-plan-mode-v1";
+var planMode="daily";
+try{planMode=localStorage.getItem(PLAN_MODE_KEY)||"daily";}catch(error){}
+function planSet(mode){
+planMode=(["daily","week","month","sos"].indexOf(mode)>=0)?mode:"daily";
+try{localStorage.setItem(PLAN_MODE_KEY,planMode);}catch(error){}
+planRender();
+}
+function planDayNames(){return ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];}
+function planSpanDays(){
+if(planMode==="daily")return 1;
+if(planMode==="week")return 7;
+if(planMode==="month")return 30;
+return 3;
+}
+function planPaintModes(){
+[["planModeDaily","daily"],["planModeWeek","week"],["planModeMonth","month"],["planModeSos","sos"]].forEach(function(pair){
+var el=document.getElementById(pair[0]);
+if(el)el.className=(planMode===pair[1])?"add-btn":"secondary-btn";
+});
+}
+function planTick(subjectId,lessonId){
+var subject=(subjects||[]).filter(function(x){return Number(x.id)===Number(subjectId);})[0];
+if(!subject)return;
+var lesson=(subject.lessons||[]).filter(function(x){return Number(x.id)===Number(lessonId);})[0];
+if(!lesson)return;
+lesson.done=true;
+saveSubjects();
+try{showSubjects();}catch(error){}
+planRender();
+instinctFlash("تمام، اتشال من البلان");
+}
+function planRender(){
+planPaintModes();
+var body=document.getElementById("planBody");
+var line=document.getElementById("planLine");
+if(!body)return;
+var list=[];
+(subjects||[]).forEach(function(subject){
+(subject.lessons||[]).forEach(function(lesson){
+if(lesson&&lesson.done!==true)list.push({subject:String(subject.name||""),subjectId:subject.id,lessonId:lesson.id,name:String(lesson.name||"")});
+});
+});
+if(!list.length){
+body.innerHTML='<p class="hint-text">'+((subjects&&subjects.length)?"كل الدروس خلصت. ضيف درس جديد من تحت والبلان هيتولد لوحده.":"ضيف مادة ودرس الأول من تحت، والبلان هيتولد لوحده.")+'</p>';
+if(line)line.textContent="مفيش دروس مستنية.";
+return;
+}
+var days=planSpanDays();
+var perDay=Math.max(1,Math.ceil(list.length/days));
+var out="";
+var cursor=0;
+var today=new Date();
+for(var d=0;d<days;d++){
+if(cursor>=list.length)break;
+var dayDate=new Date(today.getTime()+d*86400000);
+var rows=list.slice(cursor,cursor+perDay);
+cursor+=perDay;
+var label=(d===0)?"النهاردة":((d===1)?"بكرة":planDayNames()[dayDate.getDay()]+" "+dayDate.getDate());
+var fixed=[];
+(subjects||[]).forEach(function(subject){
+(subject.schedules||[]).forEach(function(sc){
+if(Number(sc.day)===dayDate.getDay()&&sc.time)fixed.push(String(subject.name||"")+" — حصة "+String(sc.time));
+});
+});
+out+='<div class="plan-day"><h4>'+escText(label)+'</h4>';
+fixed.forEach(function(f){out+='<div class="plan-row"><span>'+escText(f)+'</span></div>';});
+rows.forEach(function(row){
+out+='<div class="plan-row"><span><b>'+escText(row.subject)+'</b>'+escText(row.name)+'</span><button type="button" class="plan-tick" onclick="planTick('+Number(row.subjectId)+','+Number(row.lessonId)+')">خلصت</button></div>';
+});
+out+='</div>';
+}
+body.innerHTML=out;
+if(line)line.textContent="متبقي "+list.length+" درس على "+days+" يوم — علّم على اللي خلصته والبلان بيرتب نفسه.";
+}
 
 function showSubjects(){
 
