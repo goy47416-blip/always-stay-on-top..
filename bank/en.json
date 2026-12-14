@@ -2595,7 +2595,7 @@
      "why": "يقيس الكتابة المنظمة عن شخصية مهنية.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-01-u1-l1",
+     "ls": null,
      "ch": "en-01-u1"
     },
     {
@@ -5122,7 +5122,7 @@
      "why": "يقيس الربط بين التقنية والمجتمع.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-02-u2-l1",
+     "ls": null,
      "ch": "en-02-u2"
     },
     {
@@ -7660,7 +7660,7 @@
      "why": "يقيس تقديم حلول عملية.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-03-u3-l1",
+     "ls": null,
      "ch": "en-03-u3"
     },
     {
@@ -7695,6 +7695,57 @@
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-03-u3-l1",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "mcq",
+     "q": "Choose the correct form: If we ______ less energy, we would pollute less.",
+     "options": [
+      "used",
+      "use",
+      "will use",
+      "using"
+     ],
+     "ci": 0,
+     "a": "used",
+     "why": "الشرط الثاني: If + past simple, would + inf.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l6",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "mcq",
+     "q": "Which connector shows a result?",
+     "options": [
+      "therefore",
+      "although",
+      "however",
+      "whereas"
+     ],
+     "ci": 0,
+     "a": "therefore",
+     "why": "therefore تفيد النتيجة.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l6",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "mcq",
+     "q": "The passive form of \"They built the wall\" is:",
+     "options": [
+      "The wall was built",
+      "The wall is building",
+      "The wall built",
+      "The wall has built"
+     ],
+     "ci": 0,
+     "a": "The wall was built",
+     "why": "ماضٍ مبني للمجهول: was + p.p.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l6",
      "ch": "en-03-u3"
     }
    ]
@@ -10317,7 +10368,7 @@
      "why": "يقيس الحجة المنظمة.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-04-u4-l1",
+     "ls": null,
      "ch": "en-04-u4"
     },
     {
@@ -12527,7 +12578,7 @@
      "why": "يقيس الحديث عن المستقبل.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-05-u5-l2",
+     "ls": null,
      "ch": "en-05-u5"
     },
     {
@@ -14844,7 +14895,7 @@
      "why": "يقيس التعبير عن رأي مدعوم.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-06-u6-l2",
+     "ls": null,
      "ch": "en-06-u6"
     },
     {
@@ -14974,6 +15025,50 @@
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-06-u6-l4",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "mcq",
+     "q": "Reported question: She asked me ______ I liked the film.",
+     "options": [
+      "if",
+      "that",
+      "what",
+      "which"
+     ],
+     "ci": 0,
+     "a": "if",
+     "why": "السؤال المغلق يُنقل باستخدام if.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l6",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "mcq",
+     "q": "Choose the correct form: I would rather ______ at home tonight.",
+     "options": [
+      "stay",
+      "staying",
+      "to stay",
+      "stayed"
+     ],
+     "ci": 0,
+     "a": "stay",
+     "why": "would rather + مصدر بدون to.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l6",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "written",
+     "q": "Rewrite in reported speech: He said, I will call you tomorrow.",
+     "a": "He said that he would call me the next day.",
+     "why": "تراجع الأزمنة وظروف الزمن في الكلام المنقول.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l6",
      "ch": "en-06-u6"
     }
    ]
