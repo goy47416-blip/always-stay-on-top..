@@ -1893,6 +1893,104 @@ cursor:pointer;
 box-shadow:0 8px 22px rgba(0,0,0,.45);
 }
 
+.ask-wrap{
+position:fixed;
+inset:0;
+z-index:9000;
+display:none;
+align-items:center;
+justify-content:center;
+padding:16px;
+background:rgba(6,12,10,.72);
+}
+
+.ask-wrap.show{display:flex;}
+
+.ask-card{
+position:relative;
+width:100%;
+max-width:360px;
+max-height:82vh;
+overflow:auto;
+background:#122019;
+border:1px solid rgba(233,185,73,.45);
+border-radius:22px;
+padding:18px 16px 16px;
+box-shadow:0 22px 50px rgba(0,0,0,.6);
+}
+
+.ask-x{
+position:absolute;
+top:10px;
+left:10px;
+width:32px;
+height:32px;
+border-radius:50%;
+border:0;
+background:rgba(255,255,255,.08);
+color:#dfe7e3;
+font-size:17px;
+cursor:pointer;
+}
+
+.ask-head{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:12px;
+}
+
+.ask-ico{
+width:44px;
+height:44px;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+background:linear-gradient(145deg,#17876d,#0f5f4d);
+box-shadow:0 6px 16px rgba(23,135,109,.35);
+}
+
+.ask-title{
+font-size:17px;
+font-weight:800;
+color:#fff;
+}
+
+.ask-sub{
+font-size:12px;
+color:#9fb3aa;
+margin-top:2px;
+}
+
+.ask-bubble{
+background:#0f1a16;
+border:1px solid rgba(255,255,255,.1);
+border-radius:14px;
+padding:11px 13px;
+font-size:14px;
+line-height:1.7;
+color:#eaf3ee;
+margin-bottom:10px;
+}
+
+.ask-bubble.mine{
+border-color:rgba(23,135,109,.55);
+background:#0e2019;
+}
+
+.ask-bubble.pending{
+border-style:dashed;
+border-color:rgba(233,185,73,.45);
+color:#d9cba0;
+}
+
+.ask-card textarea,.ask-card input{
+width:100%;
+box-sizing:border-box;
+}
+
 .ask-panel{
 pointer-events:auto;
 width:100%;
@@ -5655,36 +5753,11 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <div id="askStrip" class="ask-strip">
 
-<div class="ask-panel" id="askPanel" style="display:none">
-
-<textarea id="askText" rows="3" placeholder="اكتب سؤالك، أي حاجة عامة عادي"></textarea>
-
-<input id="askLesson" placeholder="الدرس (اختياري)">
-
-<div class="ask-actions">
-
-<button class="add-btn" onclick="askStripSend()">
-ابعت
-</button>
-
-<button class="secondary-btn" onclick="askStripClose()">
-إلغاء
-</button>
-
-</div>
-
-<p class="hint-text">
-سؤال عام؟ سيبه من غير درس. الجواب بينزل في ملاحظاتي.
-</p>
-
-</div>
-
-<button class="ask-pill" id="askPill" onclick="askStripToggle()">
+<button class="ask-pill" id="askPill" onclick="askCardOpen()">
 💬 اسأل أي حاجة
 </button>
 
 </div>
-
 
 <div id="qbList"></div>
 
@@ -6173,6 +6246,38 @@ placeholder="اسم الفيديو - اختياري">
 
 </div>
 
+
+<div id="askWrap" class="ask-wrap">
+
+<div class="ask-card">
+
+<button class="ask-x" onclick="askCardClose()" aria-label="إغلاق">×</button>
+
+<div class="ask-head">
+
+<div class="ask-ico">💬</div>
+
+<div class="ask-head-text">
+
+<div class="ask-title">اسألني</div>
+
+<div class="ask-sub">اكتب سؤالك، والجواب بينزل هنا</div>
+
+</div>
+
+</div>
+
+<div id="askThread"></div>
+
+<textarea id="askInput" rows="3" placeholder="اكتب سؤالك... أي حاجة في المنهج"></textarea>
+
+<input id="askLessonInput" placeholder="الدرس (اختياري)">
+
+<button class="add-btn" onclick="askCardSend()">ابعت</button>
+
+</div>
+
+</div>
 
 <div id="topToasts"></div>
 
@@ -15616,6 +15721,8 @@ note.options=Array.isArray(item.options)?item.options.map(function(option){retur
 note.status="answered";
 note.at=Date.now();
 notesSave(notes);
+if(askCardRef===ref)
+askCardRender();
 }
 
 const bank=qbGet();
@@ -16213,15 +16320,7 @@ strip.classList.toggle("show",!!show);
 }
 
 function askStripToggle(){
-const panel=document.getElementById("askPanel");
-if(!panel)
-return;
-const open=panel.style.display==="none";
-panel.style.display=open?"block":"none";
-if(open){
-const box=document.getElementById("askText");
-if(box&&box.focus)box.focus();
-}
+askCardOpen();
 }
 
 function askStripClose(){
@@ -16508,24 +16607,71 @@ answerOptions(note.id,note.options)+
 
 }
 
-function askMe(){
+let askCardRef=null;
 
-let question=prompt("اكتب سؤالك:");
-
-if(question===null)
+function askCardOpen(){
+const wrap=document.getElementById("askWrap");
+if(!wrap)
 return;
-
-question=question.trim();
-
-if(!question){
-instinctFlash("اكتب السؤال الأول");
-return;
+wrap.classList.add("show");
+try{
+askCardRef=localStorage.getItem("askLast-v1")||null;
+}catch(error){
+askCardRef=null;
+}
+askCardRender();
+const box=document.getElementById("askInput");
+if(box&&box.focus)
+box.focus();
 }
 
-if(!noteSend("بدون درس",question))
-return;
+function askCardClose(){
+const wrap=document.getElementById("askWrap");
+if(wrap)
+wrap.classList.remove("show");
+}
 
-openPage("mynotes");
+function askCardRender(){
+const thread=document.getElementById("askThread");
+if(!thread)
+return;
+if(!askCardRef){
+thread.innerHTML="";
+return;
+}
+const note=notesGet().filter(function(row){return row.id===askCardRef;})[0];
+if(!note){
+thread.innerHTML="";
+return;
+}
+thread.innerHTML='<div class="ask-bubble mine">'+escText(note.question)+'</div>'+
+(note.answer?'<div class="ask-bubble">'+escText(note.answer)+'</div>'+
+answerOptions(note.id,note.options):
+'<div class="ask-bubble pending">بجهز الجواب...</div>');
+}
+
+function askCardSend(){
+const textBox=document.getElementById("askInput");
+const lessonBox=document.getElementById("askLessonInput");
+const text=textBox?textBox.value.trim():"";
+if(!text){
+instinctFlash("اكتب سؤالك الأول");
+return;
+}
+const note=noteSend(lessonBox?lessonBox.value:"",text);
+if(!note)
+return;
+askCardRef=note.id;
+try{
+localStorage.setItem("askLast-v1",note.id);
+}catch(error){}
+if(textBox)textBox.value="";
+askCardRender();
+}
+
+function askMe(){
+
+askCardOpen();
 
 }
 
