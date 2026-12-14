@@ -47,14 +47,13 @@
   }
  ],
  "counts": {
-  "total": 91,
   "ملخصات": 75,
-  "كتب خارجية": 4,
+  "كتب خارجية": 7,
   "روايات": 5,
   "قصص وعبر": 3,
   "قصص الأنبياء": 2,
-  "كتب حكم": 0,
-  "رعب": 2
+  "رعب": 2,
+  "total": 94
  },
  "items": [
   {
@@ -71,7 +70,8 @@
    "description": "دعامة النبات والحيوان وأنواع العضلات",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 69008
+   "bytes": 69008,
+   "lang": "ar"
   },
   {
    "id": "bio-02",
@@ -87,7 +87,8 @@
    "description": "الغدد الصماء والهرمونات والتغذية الراجعة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70531
+   "bytes": 70531,
+   "lang": "ar"
   },
   {
    "id": "bio-03",
@@ -103,7 +104,8 @@
    "description": "التكاثر اللاجنسي والجنسي في النبات والحيوان",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 67879
+   "bytes": 67879,
+   "lang": "ar"
   },
   {
    "id": "bio-04",
@@ -119,7 +121,8 @@
    "description": "خطوط الدفاع والمناعة النوعية والتطعيم",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73311
+   "bytes": 73311,
+   "lang": "ar"
   },
   {
    "id": "bio-05",
@@ -135,7 +138,8 @@
    "description": "النيوكليوتيد والتركيب الحلزوني والتضاعف",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71427
+   "bytes": 71427,
+   "lang": "ar"
   },
   {
    "id": "bio-06",
@@ -151,7 +155,8 @@
    "description": "النسخ والترجمة والشيفرة الوراثية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71939
+   "bytes": 71939,
+   "lang": "ar"
   },
   {
    "id": "bio-07",
@@ -167,7 +172,8 @@
    "description": "الحفريات والتأريخ وعمر الحياة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 69299
+   "bytes": 69299,
+   "lang": "ar"
   },
   {
    "id": "en-01",
@@ -183,7 +189,8 @@
    "description": "مفردات الرعاية الصحية وقاعدة since مع المضارع التام",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 78046
+   "bytes": 78046,
+   "lang": "ar"
   },
   {
    "id": "en-02",
@@ -199,7 +206,8 @@
    "description": "مفردات الآلات والمبني للمجهول",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74830
+   "bytes": 74830,
+   "lang": "ar"
   },
   {
    "id": "en-03",
@@ -215,7 +223,8 @@
    "description": "مفردات البيئة وmust والمبني للمجهول",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74816
+   "bytes": 74816,
+   "lang": "ar"
   },
   {
    "id": "en-04",
@@ -231,7 +240,8 @@
    "description": "مفردات الحياة البحرية والصيد الجائر والانقراض",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 76196
+   "bytes": 76196,
+   "lang": "ar"
   },
   {
    "id": "en-05",
@@ -247,7 +257,8 @@
    "description": "مفردات اللياقة والعقلية والالتزام",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74964
+   "bytes": 74964,
+   "lang": "ar"
   },
   {
    "id": "en-06",
@@ -263,7 +274,8 @@
    "description": "مفردات التواصل والخصوصية والتنمر الإلكتروني",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 72544
+   "bytes": 72544,
+   "lang": "ar"
   },
   {
    "id": "math-01",
@@ -279,7 +291,8 @@
    "description": "العزم والازدواج واتزان الجسم",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 81004
+   "bytes": 81004,
+   "lang": "ar"
   },
   {
    "id": "math-02",
@@ -295,7 +308,8 @@
    "description": "محصلة قوتين وتحليل القوى واتزان الجسم",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 85370
+   "bytes": 85370,
+   "lang": "ar"
   },
   {
    "id": "math-03",
@@ -311,7 +325,8 @@
    "description": "عزم الازدواج وتطبيقاته",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 77329
+   "bytes": 77329,
+   "lang": "ar"
   },
   {
    "id": "math-04",
@@ -327,7 +342,8 @@
    "description": "الإزاحة والسرعة والعجلة ومعادلات الحركة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 79864
+   "bytes": 79864,
+   "lang": "ar"
   },
   {
    "id": "math-05",
@@ -343,7 +359,8 @@
    "description": "قوانين نيوتن والدفع وكمية الحركة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 86565
+   "bytes": 86565,
+   "lang": "ar"
   },
   {
    "id": "math-06",
@@ -359,7 +376,8 @@
    "description": "الشغل والطاقة الحركية وطاقة الوضع والقدرة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 81406
+   "bytes": 81406,
+   "lang": "ar"
   },
   {
    "id": "math-07",
@@ -375,7 +393,8 @@
    "description": "المفكوك والحد العام والحد الأوسط",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 83317
+   "bytes": 83317,
+   "lang": "ar"
   },
   {
    "id": "math-08",
@@ -391,7 +410,8 @@
    "description": "الوحدة التخيلية والمرافق والمقياس",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 86236
+   "bytes": 86236,
+   "lang": "ar"
   },
   {
    "id": "math-09",
@@ -407,7 +427,8 @@
    "description": "قواعد الاشتقاق والمماسات",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 77340
+   "bytes": 77340,
+   "lang": "ar"
   },
   {
    "id": "math-10",
@@ -423,7 +444,8 @@
    "description": "التكامل غير المحدود والمحدود والمساحات",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 79980
+   "bytes": 79980,
+   "lang": "ar"
   },
   {
    "id": "math-11",
@@ -439,7 +461,8 @@
    "description": "المتجهات في الفراغ والضرب القياسي والاتجاهي",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 84798
+   "bytes": 84798,
+   "lang": "ar"
   },
   {
    "id": "math-12",
@@ -455,7 +478,8 @@
    "description": "القيم العظمى والصغرى ومعدلات التغير",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 76858
+   "bytes": 76858,
+   "lang": "ar"
   },
   {
    "id": "physics-01",
@@ -471,7 +495,8 @@
    "description": "التيار والمقاومة وقانون أوم وتوصيل المقاومات",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 82730
+   "bytes": 82730,
+   "lang": "ar"
   },
   {
    "id": "physics-02",
@@ -487,7 +512,8 @@
    "description": "المجال المغناطيسي وقانون أمبير والقوة على السلك",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 78343
+   "bytes": 78343,
+   "lang": "ar"
   },
   {
    "id": "physics-03",
@@ -503,7 +529,8 @@
    "description": "قانون فاراداي وقاعدة لنز والمحول",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 78320
+   "bytes": 78320,
+   "lang": "ar"
   },
   {
    "id": "physics-04",
@@ -519,7 +546,8 @@
    "description": "المفاعلة والمعاوقة والرنين ومعامل القدرة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 82950
+   "bytes": 82950,
+   "lang": "ar"
   },
   {
    "id": "physics-05",
@@ -535,7 +563,8 @@
    "description": "الظاهرة الكهروضوئية وفوتونات أينشتاين وموجات دي برولي",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 77156
+   "bytes": 77156,
+   "lang": "ar"
   },
   {
    "id": "physics-06",
@@ -551,7 +580,8 @@
    "description": "طيف الانبعاث والامتصاص ومستويات الطاقة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71400
+   "bytes": 71400,
+   "lang": "ar"
   },
   {
    "id": "physics-07",
@@ -567,7 +597,8 @@
    "description": "الانبعاث المستحث وخصائص شعاع الليزر",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 72716
+   "bytes": 72716,
+   "lang": "ar"
   },
   {
    "id": "physics-08",
@@ -583,7 +614,8 @@
    "description": "أشباه الموصلات والوصلة الثنائية والترانزستور",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 80714
+   "bytes": 80714,
+   "lang": "ar"
   },
   {
    "id": "chem-01",
@@ -599,7 +631,8 @@
    "description": "العناصر الانتقالية وخاماتها وسبائكها",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 97053
+   "bytes": 97053,
+   "lang": "ar"
   },
   {
    "id": "chem-02",
@@ -615,7 +648,8 @@
    "description": "التحليل الكيفي والكمي: الكشف عن الشقوق والمعايرة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 89904
+   "bytes": 89904,
+   "lang": "ar"
   },
   {
    "id": "chem-03",
@@ -631,7 +665,8 @@
    "description": "الاتزان الكيميائي ومبدأ لوشاتلييه وpH",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 96853
+   "bytes": 96853,
+   "lang": "ar"
   },
   {
    "id": "chem-04",
@@ -647,7 +682,8 @@
    "description": "الخلايا الجلفانية والتحليل الكهربي والتآكل",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 89682
+   "bytes": 89682,
+   "lang": "ar"
   },
   {
    "id": "chem-05",
@@ -663,7 +699,8 @@
    "description": "مركبات الكربون: الألكانات والألكينات ومجموعاتها الوظيفية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 94768
+   "bytes": 94768,
+   "lang": "ar"
   },
   {
    "id": "ar-01",
@@ -679,7 +716,8 @@
    "description": "كان وأخواتها وإن وأخواتها ولا النافية للجنس",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 84848
+   "bytes": 84848,
+   "lang": "ar"
   },
   {
    "id": "ar-02",
@@ -695,7 +733,8 @@
    "description": "همزتا الوصل والقطع واللام والتاء والهمزة المتوسطة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 76295
+   "bytes": 76295,
+   "lang": "ar"
   },
   {
    "id": "ar-03",
@@ -711,7 +750,8 @@
    "description": "المشتقات: اسم الفاعل والمفعول والمبالغة والتفضيل والآلة والمصادر",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 78562
+   "bytes": 78562,
+   "lang": "ar"
   },
   {
    "id": "ar-04",
@@ -727,7 +767,8 @@
    "description": "الأسماء الخمسة والمثنى والجمع والمفعولات والنعت والحال",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 77075
+   "bytes": 77075,
+   "lang": "ar"
   },
   {
    "id": "ar-05",
@@ -743,7 +784,8 @@
    "description": "بناء الفعل الماضي والأمر وإعراب المضارع ونصبه وجزمه",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73602
+   "bytes": 73602,
+   "lang": "ar"
   },
   {
    "id": "ar-06",
@@ -759,7 +801,8 @@
    "description": "كم الاستفهامية والخبرية والحروف الزائدة وأسلوب النداء",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74030
+   "bytes": 74030,
+   "lang": "ar"
   },
   {
    "id": "ar-07",
@@ -775,7 +818,8 @@
    "description": "الممنوع من الصرف: العلل وعلامة الجر",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 84112
+   "bytes": 84112,
+   "lang": "ar"
   },
   {
    "id": "ar-08",
@@ -791,7 +835,8 @@
    "description": "البارودي وجيل الإحياء وجيل التطوير",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73993
+   "bytes": 73993,
+   "lang": "ar"
   },
   {
    "id": "ar-09",
@@ -807,7 +852,8 @@
    "description": "مطران ودستور الرومانتيكية في الشعر العربي",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71126
+   "bytes": 71126,
+   "lang": "ar"
   },
   {
    "id": "ar-10",
@@ -823,7 +869,8 @@
    "description": "العقاد والمازني وشكري: الشعر فكر ووحدة فنية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71139
+   "bytes": 71139,
+   "lang": "ar"
   },
   {
    "id": "ar-11",
@@ -839,7 +886,8 @@
    "description": "أبو شادي وجماعة أبولو: تجديد في اللغة والصورة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74486
+   "bytes": 74486,
+   "lang": "ar"
   },
   {
    "id": "ar-12",
@@ -855,7 +903,8 @@
    "description": "الرابطة القلمية والعصبة الأندلسية: الغربة والتأمل والرمز",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73773
+   "bytes": 73773,
+   "lang": "ar"
   },
   {
    "id": "ar-13",
@@ -871,7 +920,8 @@
    "description": "شعر التفعيلة والالتزام بقضايا الواقع",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 66456
+   "bytes": 66456,
+   "lang": "ar"
   },
   {
    "id": "ar-14",
@@ -887,7 +937,8 @@
    "description": "فن المقال: بناؤه وأنواعه وخصائص أسلوبه",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 69109
+   "bytes": 69109,
+   "lang": "ar"
   },
   {
    "id": "ar-15",
@@ -903,7 +954,8 @@
    "description": "الرواية: عناصرها وأنواعها وروادها",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71316
+   "bytes": 71316,
+   "lang": "ar"
   },
   {
    "id": "ar-16",
@@ -919,7 +971,8 @@
    "description": "القصة القصيرة: التكثيف والوحدة ولحظة التنوير",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70856
+   "bytes": 70856,
+   "lang": "ar"
   },
   {
    "id": "ar-17",
@@ -935,7 +988,8 @@
    "description": "المسرحية: الحوار والصراع وبناء العرض والتعقيد والحل",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70527
+   "bytes": 70527,
+   "lang": "ar"
   },
   {
    "id": "ar-18",
@@ -951,7 +1005,8 @@
    "description": "التجربة الشعرية: الوجدان والفكر والصورة التعبيرية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70872
+   "bytes": 70872,
+   "lang": "ar"
   },
   {
    "id": "ar-19",
@@ -967,7 +1022,8 @@
    "description": "وحدة الموضوع والشعور والموسيقى الظاهرة والخفية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70153
+   "bytes": 70153,
+   "lang": "ar"
   },
   {
    "id": "ar-20",
@@ -983,7 +1039,8 @@
    "description": "شوقي في منفاه: الأندلسيات ومعارضة سينية البحتري",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73638
+   "bytes": 73638,
+   "lang": "ar"
   },
   {
    "id": "ar-21",
@@ -999,7 +1056,8 @@
    "description": "مطران ورومانتيكية الطبيعة المشاركة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71079
+   "bytes": 71079,
+   "lang": "ar"
   },
   {
    "id": "ar-22",
@@ -1015,7 +1073,8 @@
    "description": "العقاد يرثي مي زيادة: التحسر وتحدي الموت",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73074
+   "bytes": 73074,
+   "lang": "ar"
   },
   {
    "id": "ar-23",
@@ -1031,7 +1090,8 @@
    "description": "محمود حسن إسماعيل: حب الوطن والفداء",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70199
+   "bytes": 70199,
+   "lang": "ar"
   },
   {
    "id": "ar-24",
@@ -1047,7 +1107,8 @@
    "description": "ميخائيل نعيمة: التأمل في النفس والكون",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71435
+   "bytes": 71435,
+   "lang": "ar"
   },
   {
    "id": "ar-25",
@@ -1063,7 +1124,8 @@
    "description": "أبو سنة: التقابل بين منهج الطموح ومنهج الخمول",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70841
+   "bytes": 70841,
+   "lang": "ar"
   },
   {
    "id": "ar-26",
@@ -1079,7 +1141,8 @@
    "description": "الزيات: علاج الفقر في الإسلام بأسلوب أدبي",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71814
+   "bytes": 71814,
+   "lang": "ar"
   },
   {
    "id": "ar-27",
@@ -1095,7 +1158,8 @@
    "description": "إبراهيم أصلان: ليالي رمضان والوحدة الوطنية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70329
+   "bytes": 70329,
+   "lang": "ar"
   },
   {
    "id": "ar-28",
@@ -1111,7 +1175,8 @@
    "description": "زكي نجيب محمود: الإرادة فعل لا رغبة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 69555
+   "bytes": 69555,
+   "lang": "ar"
   },
   {
    "id": "ar-29",
@@ -1127,7 +1192,8 @@
    "description": "عبد الحليم منتصر: عالم موسوعي من خوارزم",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70738
+   "bytes": 70738,
+   "lang": "ar"
   },
   {
    "id": "ar-30",
@@ -1143,7 +1209,8 @@
    "description": "حسنين محمد ربيع: أسماء القدس وعربيتها والعهدة العمرية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 75684
+   "bytes": 75684,
+   "lang": "ar"
   },
   {
    "id": "ar-31",
@@ -1159,7 +1226,8 @@
    "description": "التفتازاني: شمول العلم وحدود الفرض الكفائي",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 72830
+   "bytes": 72830,
+   "lang": "ar"
   },
   {
    "id": "ar-32",
@@ -1175,7 +1243,8 @@
    "description": "شوقي ضيف: تكريم الإسلام للإنسان",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74522
+   "bytes": 74522,
+   "lang": "ar"
   },
   {
    "id": "ar-33",
@@ -1191,7 +1260,8 @@
    "description": "الرسالة والتقرير والبرقية والتلخيص",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 72885
+   "bytes": 72885,
+   "lang": "ar"
   },
   {
    "id": "ar-34",
@@ -1207,7 +1277,8 @@
    "description": "الخيال والصورة والبناء في الكتابة الأدبية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 72511
+   "bytes": 72511,
+   "lang": "ar"
   },
   {
    "id": "ar-35",
@@ -1223,7 +1294,8 @@
    "description": "الأيام: السيرة الذاتية وبداية الصبي",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 72186
+   "bytes": 72186,
+   "lang": "ar"
   },
   {
    "id": "ar-36",
@@ -1239,7 +1311,8 @@
    "description": "الأيام: حفظ القرآن ومرارة الفشل",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 69984
+   "bytes": 69984,
+   "lang": "ar"
   },
   {
    "id": "ar-37",
@@ -1255,7 +1328,8 @@
    "description": "الأيام: شيوخ المدينة ومصائب الأسرة والأزهر",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73867
+   "bytes": 73867,
+   "lang": "ar"
   },
   {
    "id": "elements-of-style",
@@ -1271,7 +1345,8 @@
    "description": "A short, blunt guide to English writing: rules of punctuation and usage, and the principles of clear prose. Useful for the writing and translation parts of the exam.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 298908
+   "bytes": 298908,
+   "lang": "en"
   },
   {
    "id": "al-jabr-wa-al-muqabala",
@@ -1287,7 +1362,8 @@
    "description": "أول كتاب في الجبر: حل المعادلات من الدرجة الثانية، ومنه جاء اسم الجبر. يصلح لمن يريد أن يرى من أين جاءت القاعدة التي يحفظها.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 856589
+   "bytes": 856589,
+   "lang": "ar"
   },
   {
    "id": "al-manazir",
@@ -1303,7 +1379,8 @@
    "description": "أصول علم الضوء: كيف نرى، وانعكاس الضوء وانكساره والصورة في المرايا. أول كتاب منهجي في البصريات، ويصلح لطالب الفيزياء الذي يريد الأصل.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1545689
+   "bytes": 1545689,
+   "lang": "ar"
   },
   {
    "id": "dalail-al-ijaz",
@@ -1319,7 +1396,8 @@
    "description": "أصول البلاغة العربية: لماذا كان النظم القرآني معجزًا، ولماذا تُدرس البلاغة. يصلح لمن يريد أن يفهم البلاغة لا أن يحفظها.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 555708
+   "bytes": 555708,
+   "lang": "ar"
   },
   {
    "id": "alf-layla-1",
@@ -1335,7 +1413,8 @@
    "description": "حكايات شهرزاد: ملوك ووزراء وتجار وجنّ وعفاريت، في حكايات يدخل بعضها في بعض. الجزء الأول من أربعة.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 778081
+   "bytes": 778081,
+   "lang": "ar"
   },
   {
    "id": "hayy-ibn-yaqzan",
@@ -1351,7 +1430,8 @@
    "description": "قصة فلسفية عن إنسان نشأ وحده في جزيرة، فاهتدى بعقله من الحس إلى معرفة خالقه.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 526673
+   "bytes": 526673,
+   "lang": "ar"
   },
   {
    "id": "maqamat-al-hariri",
@@ -1367,7 +1447,8 @@
    "description": "مقامات تُروى على لسان الحارث بن همام عن أبي زيد السروجي: حكايات وحيل وبلاغة.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 2734380
+   "bytes": 2734380,
+   "lang": "ar"
   },
   {
    "id": "risalat-al-ghufran",
@@ -1383,7 +1464,8 @@
    "description": "رحلة خيالية في الجنة والنار، يلقى فيها المعري الشعراء والرواة، في حوار ساخر عميق. الجزء الأول من جزأين.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1199806
+   "bytes": 1199806,
+   "lang": "ar"
   },
   {
    "id": "tawq-al-hamama",
@@ -1399,7 +1481,8 @@
    "description": "رسالة في الحب وأحواله، بأخبار وأشعار من الأندلس، تُقرأ كقصص وتُدرس كأدب.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1578177
+   "bytes": 1578177,
+   "lang": "ar"
   },
   {
    "id": "akhbar-al-humqa",
@@ -1415,7 +1498,8 @@
    "description": "طرائف وأخبار في الحمق والتغفيل، تُقرأ للعبرة والضحك معًا، وفيها من الحكمة ما يُستخرج من المواقف.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1430727
+   "bytes": 1430727,
+   "lang": "ar"
   },
   {
    "id": "al-bukhala",
@@ -1431,7 +1515,8 @@
    "description": "حكايات وأخبار عن البخلاء في البصرة وبغداد، ساخرة دقيقة، تُقرأ قصةً قصة.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1979570
+   "bytes": 1979570,
+   "lang": "ar"
   },
   {
    "id": "khalila-wa-dimna",
@@ -1447,7 +1532,8 @@
    "description": "حكايات على ألسنة الحيوان، يرويها فيلسوف هندي لملك، وفي كل باب قصة تحمل عبرة في السياسة والصداقة والحيلة والوفاء.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1251186
+   "bytes": 1251186,
+   "lang": "ar"
   },
   {
    "id": "qisas-al-anbiya",
@@ -1463,7 +1549,8 @@
    "description": "قصص الأنبياء كما جمعها ابن كثير من القرآن والحديث وأخبار السلف، وفيها من العبر ما يُنتفع به.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 2122670
+   "bytes": 2122670,
+   "lang": "ar"
   },
   {
    "id": "qisas-al-anbiya-2",
@@ -1479,7 +1566,8 @@
    "description": "تكملة قصص الأنبياء لابن كثير: من أخبار الأنبياء والرسل وما فيها من عبر، كما جمعها من القرآن والحديث وأخبار السلف.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 2742063
+   "bytes": 2742063,
+   "lang": "ar"
   },
   {
    "id": "ajaib-al-makhluqat",
@@ -1495,7 +1583,8 @@
    "description": "كتاب العجائب والغرائب: مخلوقات غريبة وحكايات عن الجنّ والغيلان وأهوال الطبيعة، كما رواها القزويني في القرن السابع الهجري.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1808413
+   "bytes": 1808413,
+   "lang": "ar"
   },
   {
    "id": "layla-supernatural",
@@ -1511,7 +1600,56 @@
    "description": "اختيار من حكايات الجزء الأول: التاجر مع العفريت، والصياد مع العفريت، والحمال مع البنات. عفاريت وجنّ ومسخ وسحر، كما رواها كتاب ألف ليلة وليلة.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 530500
+   "bytes": 530500,
+   "lang": "ar"
+  },
+  {
+   "id": "mendeleev-1",
+   "title": "مبادئ الكيمياء — المجلد الأول",
+   "author": "مندليف (ترجمة كامينسكي، ١٨٩١)",
+   "category": "كتب خارجية",
+   "subject": "كيمياء",
+   "file": "books/books/principlesofchem01menduoft.pdf",
+   "pages": 332,
+   "source_url": "https://archive.org/details/principlesofchem01menduoft",
+   "kind": "book",
+   "description": "ترجمة كامينسكي لمبادئ الكيمياء لمندليف، المجلد الأول",
+   "license": "public domain",
+   "license_url": "https://archive.org/details/principlesofchem01menduoft",
+   "lang": "en",
+   "bytes": 30879640
+  },
+  {
+   "id": "mendeleev-2",
+   "title": "مبادئ الكيمياء — المجلد الثاني",
+   "author": "مندليف (ترجمة كامينسكي، ١٨٩١)",
+   "category": "كتب خارجية",
+   "subject": "كيمياء",
+   "file": "books/books/principlesofchem02menduoft.pdf",
+   "pages": 336,
+   "source_url": "https://archive.org/details/principlesofchem02menduoft",
+   "kind": "book",
+   "description": "ترجمة كامينسكي لمبادئ الكيمياء لمندليف، المجلد الثاني",
+   "license": "public domain",
+   "license_url": "https://archive.org/details/principlesofchem02menduoft",
+   "lang": "en",
+   "bytes": 24580523
+  },
+  {
+   "id": "young-elementary",
+   "title": "المبادئ الأولية في الكيمياء",
+   "author": "Young, 1901",
+   "category": "كتب خارجية",
+   "subject": "كيمياء",
+   "file": "books/books/elementaryprinc03youngoog.pdf",
+   "pages": 407,
+   "source_url": "https://archive.org/details/elementaryprinc03youngoog",
+   "kind": "book",
+   "description": "مبادئ الكيمياء الأولية، طبعة ١٩٠١",
+   "license": "public domain",
+   "license_url": "https://archive.org/details/elementaryprinc03youngoog",
+   "lang": "en",
+   "bytes": 6514718
   }
  ]
 }
