@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1520";
+window.__BUILD_STAMP="2026-12-14T1530";
 (function(){
 try{
 var seen="";
@@ -9461,6 +9461,14 @@ onchange="filesPick(this)">
 إضاءة ٥٥٪
 </p>
 
+</div>
+
+<div class="home-block set-6">
+<h3 class="block-title"> 🔑 كود القناة </h3>
+<p class="hint-text">الكود بيتحفظ على جهازك بس. من غيره مفيش إجابة بتتقبل.</p>
+<input id="settingsFeedKey" placeholder="الصق الكود هنا" autocomplete="off" dir="ltr">
+<button class="add-btn" onclick="saveFeedKey()"> حفظ الكود </button>
+<p class="hint-text" id="settingsFeedKeyRow"></p>
 </div>
 
 <div class="home-block set-6">
@@ -23155,7 +23163,7 @@ try{importFromLink();}catch(error){}
    استقبال الكويزات والأجوبة أوتوماتيك
 ===================================================== */
 
-const INBOX_FILE="inbox.json";
+const INBOX_FILE="";
 
 const QUIZ_FEED={url:"https://ntfy.sh/astot-w2zu9m047rig69pbag",token:"astot"};
 
@@ -23582,24 +23590,154 @@ if(typeof info.currentTime==="number")
 cpTick(info.currentTime);
 });
 
-function pollInbox(){
+function saveFeedKey(){
+const box=document.getElementById("settingsFeedKey");
+const row=document.getElementById("settingsFeedKeyRow");
+const value=box?String(box.value||"").trim():"";
+if(!value){
+if(row) row.textContent="اكتب الكود الأول";
+return;
+}
+feedKeySet(value);
+if(box) box.value="";
+if(row) row.textContent="الكود اتحفظ على الجهاز ✓";
+}
 
-let url=INBOX_FILE+"?t="+Date.now();
-
+function feedKeyLoadUI(){
 try{
-fetch(url,{cache:"no-store"}).then(function(response){
-
-if(!response.ok)
-throw new Error("no inbox");
-
-return response.json();
-
-}).then(function(data){
-importInbox(data);
-}).catch(function(){});
-
+const box=document.getElementById("settingsFeedKey");
+const row=document.getElementById("settingsFeedKeyRow");
+if(box&&feedKeyGet()) box.placeholder="الكود محفوظ على الجهاز";
+if(row) row.textContent=feedKeyGet()?"الكود محفوظ":"مفيش كود محفوظ";
 }catch(error){}
+}
 
+function feedKeyGet(){
+try{
+return String(localStorage.getItem("astot-key-v1")||"").trim();
+}catch(error){
+return "";
+}
+}
+
+function feedKeySet(value){
+try{
+localStorage.setItem("astot-key-v1",String(value||"").trim());
+return true;
+}catch(error){
+return false;
+}
+}
+
+function feedPendingGet(){
+try{
+const raw=localStorage.getItem("astot-pending-v1");
+const list=raw?JSON.parse(raw):[];
+return Array.isArray(list)?list:[];
+}catch(error){
+return [];
+}
+}
+
+function feedPendingSave(list){
+try{
+localStorage.setItem("astot-pending-v1",JSON.stringify((list||[]).slice(-200)));
+}catch(error){}
+}
+
+function feedPendingAdd(id){
+const key=String(id||"");
+if(!key)
+return;
+const now=Date.now();
+const list=feedPendingGet().filter(function(row){
+return row&&row.id&&row.id!==key&&(now-Number(row.at||0))<86400000;
+});
+list.push({id:key,at:now});
+feedPendingSave(list);
+}
+
+function feedPendingHas(id){
+const key=String(id||"");
+if(!key)
+return false;
+return feedPendingGet().some(function(row){
+return row&&row.id===key;
+});
+}
+
+function feedPendingDrop(id){
+const key=String(id||"");
+feedPendingSave(feedPendingGet().filter(function(row){
+return row&&row.id!==key;
+}));
+}
+
+function feedAccept(item){
+if(!item||!item.id)
+return false;
+const kind=String(item.kind||"");
+if(kind==="assistant-answer"||kind==="answer"){
+const want=String(item.req||item.id||"");
+if(!feedPendingHas(want))
+return false;
+const key=feedKeyGet();
+if(!key)
+return false;
+if(String(item.key||"")!==key)
+return false;
+return true;
+}
+return true;
+}
+
+function feedPoll(){
+let since=0;
+try{
+since=Number(localStorage.getItem("astot-feed-since")||0)||0;
+}catch(error){}
+const url=QUIZ_FEED.url+"/json?poll=1&since="+(since||Math.floor(Date.now()/1000));
+fetch(url,{cache:"no-store"}).then(function(response){
+if(!response.ok)
+throw new Error("feed");
+return response.text();
+}).then(function(text){
+String(text||"").split("\n").forEach(function(line){
+line=line.trim();
+if(!line)
+return;
+let msg=null;
+try{
+msg=JSON.parse(line);
+}catch(error){
+return;
+}
+if(!msg||(msg.event&&msg.event!=="message"))
+return;
+if(msg.time){
+try{
+localStorage.setItem("astot-feed-since",String(msg.time));
+}catch(error){}
+}
+let payload=null;
+try{
+payload=JSON.parse(msg.message||"");
+}catch(error){
+return;
+}
+if(!feedAccept(payload))
+return;
+if(payload.kind==="assistant-answer"||payload.kind==="answer")
+feedPendingDrop(String(payload.req||payload.id||""));
+try{
+importInbox({items:[payload]});
+}catch(error){}
+});
+}).catch(function(){});
+}
+
+function pollInbox(){
+feedPoll();
 }
 
 function importInbox(data){
@@ -25061,9 +25199,11 @@ writtenCount:(typeof payload.writtenCount==="number")?payload.writtenCount:0,
 mcqLevel:payload.mcqLevel||"",
 writtenLevel:payload.writtenLevel||"",
 note:payload.note||"",
+key:feedKeyGet(),
 src:QUIZ_FEED.token
 });
 
+feedPendingAdd(payload.id);
 const posted=fetch(QUIZ_FEED.url,{method:"POST",body:body,headers:{"Content-Type":"text/plain"}})
 .then(function(response){return !!response&&response.ok;})
 .catch(function(){return false;});
