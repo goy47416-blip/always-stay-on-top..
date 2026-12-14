@@ -1,4 +1,4 @@
-var SW_V='2026-12-15T0820';
+var SW_V='2026-12-15T0840';
 self.addEventListener('install',function(e){self.skipWaiting();});
 self.addEventListener('activate',function(e){
   e.waitUntil((async function(){

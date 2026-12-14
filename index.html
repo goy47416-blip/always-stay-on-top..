@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0820";
+window.__BUILD_STAMP="2026-12-15T0840";
 (function(){
 try{
 var seen="";
@@ -8364,6 +8364,12 @@ body.asst-open{overflow:hidden;}
 .plan-day-sel{flex:0 0 auto;max-width:96px;background:rgba(255,255,255,.08);border:1px solid var(--ink-line);color:var(--ink-text);border-radius:10px;padding:6px 4px;font-family:inherit;font-size:11px;}
 .plan-time{display:inline-block;font-style:normal;font-size:10.5px;color:var(--ink-muted);margin-inline-start:6px;}
 .plan-fixed span{color:var(--gold);font-weight:700;}
+.plan-grid{display:grid;grid-template-columns:72px repeat(7,1fr);gap:4px;margin:6px 0 4px;}
+.plan-grid .pg-head{font-size:10px;font-weight:800;color:var(--ink-muted);text-align:center;padding:2px 0;}
+.plan-grid .pg-name{font-size:11px;font-weight:800;padding:6px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center;}
+.plan-grid .pg-cell{font-family:inherit;font-size:12px;font-weight:800;padding:8px 0;border-radius:9px;border:1px solid var(--ink-line);background:rgba(255,255,255,.04);color:var(--ink-muted);}
+.plan-grid .pg-cell.on{background:#ffd166;border-color:#ffd166;color:#0b1220;}
+.plan-grid-hint{margin:0 0 10px;}
 .home-top-mission small{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
 .home-top-asst{align-items:center;justify-content:center;padding:10px 12px;font-size:20px;background:linear-gradient(160deg,#2f7fd6,#1f5fa8);border-color:rgba(150,210,255,.45);}
 @media(max-width:380px){.home-top{grid-template-columns:auto 1.5fr 1fr auto;gap:6px;}.home-top-tile{padding:8px 9px;border-radius:14px;}.home-top-tile strong{font-size:11.5px;}.home-top-tile small{font-size:9.5px;}}
@@ -9279,6 +9285,9 @@ placeholder="الوزن - اختياري">
 <div class="plan-block" id="planBlock">
 <h3 class="block-title">🗓️ بلان المذاكرة</h3>
 <p class="hint-text" id="planLine">بيتولد من دروسك، وانت بس بتعلّم على اللي خلصته.</p>
+<div id="planGrid" class="plan-grid"></div>
+<p class="hint-text plan-grid-hint">علّم على الأيام اللي بتحضر فيها كل مادة.</p>
+
 <div class="sum-chip-row" id="planModes">
 <button type="button" class="add-btn" id="planModeDaily" onclick="planSet('daily')">يومي</button>
 <button type="button" class="secondary-btn" id="planModeWeek" onclick="planSet('week')">أسبوعي</button>
@@ -13921,6 +13930,44 @@ function dailyNotifyStart(){
 setTimeout(function(){try{dailyNotifyCheck(false);}catch(error){}},4000);
 setInterval(function(){try{dailyNotifyCheck(false);}catch(error){}},30*60*1000);
 }
+var PLAN_DAY_LETTERS=["ح","ن","ث","ر","خ","ج","س"];
+function planSubjectDays(subject){
+if(!subject)return [];
+if(!Array.isArray(subject.days))subject.days=[];
+return subject.days.map(Number).filter(function(n){return n>=0&&n<=6;});
+}
+function planGridToggle(subjectId,day){
+var subject=(subjects||[]).filter(function(x){return Number(x.id)===Number(subjectId);})[0];
+if(!subject)return;
+var days=planSubjectDays(subject).slice();
+var at=days.indexOf(Number(day));
+if(at>=0)days.splice(at,1);
+else days.push(Number(day));
+subject.days=days.sort(function(a,b){return a-b;});
+saveSubjects();
+planGridRender();
+planRender();
+}
+function planGridRender(){
+var box=document.getElementById("planGrid");
+if(!box)return;
+var list=(subjects||[]);
+if(!list.length){
+box.innerHTML='<p class="hint-text">ضيف مادة من تحت الأول، وبعدها علّم على أيامها هنا.</p>';
+return;
+}
+var html='<div class="pg-head"></div>';
+for(var d=0;d<7;d++)html+='<div class="pg-head">'+PLAN_DAY_LETTERS[d]+'</div>';
+list.forEach(function(subject){
+var days=planSubjectDays(subject);
+html+='<div class="pg-name">'+escText(String(subject.name||""))+'</div>';
+for(var d=0;d<7;d++){
+var on=days.indexOf(d)>=0;
+html+='<button type="button" class="pg-cell'+(on?" on":"")+'" aria-label="'+escText(String(subject.name||""))+' '+planDayNames()[d]+'" onclick="planGridToggle('+Number(subject.id)+','+d+')">'+(on?"✓":"·")+'</button>';
+}
+});
+box.innerHTML=html;
+}
 function planRowHtml(row,withDay){
 var dayOptions='<option value="">يوم؟</option>';
 for(var i=0;i<7;i++){
@@ -13934,6 +13981,7 @@ return '<div class="plan-row">'+
 }
 function planRender(){
 planPaintModes();
+try{planGridRender();}catch(error){}
 var body=document.getElementById("planBody");
 var line=document.getElementById("planLine");
 if(!body)return;
