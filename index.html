@@ -1949,6 +1949,19 @@ max-width:100%;
 box-sizing:border-box;
 }
 
+
+.wb-btn.tool-btn.active,
+.wb-btn.size-btn.active{
+background:var(--theme-primary);
+color:#fff;
+box-shadow:0 0 0 2px rgba(255,255,255,.9),0 6px 14px rgba(15,23,42,.22);
+}
+
+.pdf-draw-bar .wb-btn.tool-btn.active,
+.pdf-draw-bar .wb-btn.size-btn.active{
+background:var(--theme-primary);
+color:#fff;
+}
 </style>
 
 </head>
@@ -3508,6 +3521,12 @@ wbFabInit();
 document.getElementById("platform")
 .classList.remove("hidden");
 
+try{
+if(!history.state)history.pushState({page:"home"},"");
+}catch(error){}
+
+navStack=["home"];
+
 document.getElementById("bottomBar")
 .classList.add("show");
 
@@ -3611,6 +3630,27 @@ return String(text??"")
    التنقل
 ===================================================== */
 
+var navStack=["home"];
+
+var navSkip=false;
+
+function navPush(page){
+if(navSkip)
+return;
+navStack.push(page);
+try{history.pushState({page:page},"");}catch(error){}
+}
+
+window.addEventListener("popstate",function(){
+if(navStack.length>1)
+navStack.pop();
+const previous=
+navStack.length?navStack[navStack.length-1]:"home";
+navSkip=true;
+openPage(previous);
+navSkip=false;
+});
+
 function openPage(page){
 
 document
@@ -3651,6 +3691,8 @@ showGymWeeks();
 if(page==="lessons"){
 showSubjects();
 }
+
+navPush(page);
 
 if(page==="homework"){
 prepareHomework();
@@ -7641,8 +7683,8 @@ authInit();
 ===================================================== */
 
 var drawState={
-board:{tool:"pen",color:"#0f766e",size:4},
-pdf:{tool:"pen",color:"#b91c1c",size:4}
+board:{tool:null,color:"#0f766e",size:4},
+pdf:{tool:null,color:"#b91c1c",size:4}
 };
 
 var drawActive="board";
@@ -8111,6 +8153,9 @@ drawActive=surface;
 
 const state=
 drawState[surface];
+
+if(!state.tool)
+return;
 
 const point=
 drawPointerPoint(canvas,event);
