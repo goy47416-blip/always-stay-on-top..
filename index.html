@@ -2200,6 +2200,44 @@ max-width:none;
 body.pdf-immersive #pdf{
 padding-bottom:70px;
 }
+
+.card{
+position:relative;
+overflow:hidden;
+background:linear-gradient(180deg,var(--tone-soft,#f8fafc),#fff 74%);
+border:1px solid rgba(15,23,42,.06);
+}
+
+.card:before{
+content:"";
+position:absolute;
+top:0;
+right:0;
+left:0;
+height:4px;
+background:var(--tone,#94a3b8);
+}
+
+.card h3{
+color:var(--tone,#0f172a);
+}
+
+.card span{
+filter:drop-shadow(0 3px 6px rgba(15,23,42,.12));
+}
+
+.home-block{
+background:linear-gradient(180deg,#fdfefe,#fff 40%);
+border:1px solid #e7ecf4;
+}
+
+.dash-group-title:before{
+background:var(--theme-accent);
+}
+
+.section-tone{
+--tone:#1d4ed8;
+}
 </style>
 
 </head>
@@ -2300,7 +2338,7 @@ Always Stay on Top.
 الدراسة
 </div>
 
-<button class="card" onclick="openPage('schedule')">
+<button class="card" style="--tone:#1d4ed8;--tone-soft:#e7edfb" onclick="openPage('schedule')">
 
 <span>📅</span>
 
@@ -2315,7 +2353,7 @@ Always Stay on Top.
 </button>
 
 
-<button class="card" onclick="openPage('lessons')">
+<button class="card" style="--tone:#4338ca;--tone-soft:#eceafb" onclick="openPage('lessons')">
 
 <span>📚</span>
 
@@ -2330,7 +2368,7 @@ Always Stay on Top.
 </button>
 
 
-<button class="card" onclick="openPage('homework')">
+<button class="card" style="--tone:#7c3aed;--tone-soft:#f2ecfd" onclick="openPage('homework')">
 
 <span>📝</span>
 
@@ -2345,7 +2383,7 @@ Always Stay on Top.
 </button>
 
 
-<button class="card" onclick="openPage('pdf')">
+<button class="card" style="--tone:#0f766e;--tone-soft:#e6f4f2" onclick="openPage('pdf')">
 
 <span>📄</span>
 
@@ -2364,7 +2402,7 @@ Always Stay on Top.
 الروتين اليومي
 </div>
 
-<button class="card" onclick="openPage('prayer')">
+<button class="card" style="--tone:#047857;--tone-soft:#e5f4ee" onclick="openPage('prayer')">
 
 <span>🕌</span>
 
@@ -2379,7 +2417,7 @@ Always Stay on Top.
 </button>
 
 
-<button class="card" onclick="openPage('gym')">
+<button class="card" style="--tone:#b45309;--tone-soft:#fbf0e2" onclick="openPage('gym')">
 
 <span>🏋️</span>
 
@@ -2394,7 +2432,7 @@ Always Stay on Top.
 </button>
 
 
-<button class="card" onclick="openPage('diary')">
+<button class="card" style="--tone:#be123c;--tone-soft:#fce8ee" onclick="openPage('diary')">
 
 <span>📔</span>
 
@@ -2413,7 +2451,7 @@ Always Stay on Top.
 التقدّم
 </div>
 
-<button class="card" onclick="openPage('goals')">
+<button class="card" style="--tone:#0e7490;--tone-soft:#e4f3f7" onclick="openPage('goals')">
 
 <span>🎯</span>
 
@@ -2428,7 +2466,7 @@ Always Stay on Top.
 </button>
 
 
-<button class="card" onclick="openPage('achievement')">
+<button class="card" style="--tone:#334155;--tone-soft:#eceff5" onclick="openPage('achievement')">
 
 <span>📊</span>
 
@@ -8889,7 +8927,7 @@ const busy=
 (bar&&bar.style.display&&bar.style.display!=="none");
 
 const allowed=
-currentPage==="home"||currentPage==="pdf";
+currentPage==="pdf";
 
 fab.style.display=
 (allowed&&!busy)?"block":"none";
