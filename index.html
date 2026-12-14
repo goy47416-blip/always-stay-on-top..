@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1216";
+window.__BUILD_STAMP="2026-12-15T1220";
 (function(){
 try{
 var seen="";
@@ -34050,7 +34050,7 @@ if(!SPEED.key)return;
 SPEED.mode="mini";SPEED.stage="miniStage";
 var hint=document.getElementById("miniHint");if(hint)hint.textContent="بجيب الأسئلة...";
 bankFetch(SPEED.key).then(function(data){
-var pool=bankPool(data,SPEED.lesson?"lesson":"all","",SPEED.lesson||"");
+var pool=bankPool(data,SPEED.lesson?"lesson":"all","",SPEED.lesson||"").filter(function(q){return (q.options||[]).length>=2;});
 if(!pool.length)throw new Error("empty");
 for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
 SPEED.pool=pool.slice(0,10);SPEED.i=0;SPEED.score=0;SPEED.locked=false;
@@ -34101,7 +34101,7 @@ if(btn)btn.disabled=true;
 var hint=document.getElementById("speedHint");
 if(hint)hint.textContent="بجيب الأسئلة...";
 bankFetch(SPEED.key).then(function(data){
-var pool=bankPool(data,"all","","");
+var pool=bankPool(data,"all","","").filter(function(q){return (q.options||[]).length>=2;});
 if(!pool.length)throw new Error("empty");
 for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
 SPEED.pool=pool.slice(0,10);
