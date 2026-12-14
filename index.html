@@ -2315,7 +2315,7 @@ margin-bottom:10px;
 
 #topToasts{
 position:fixed;
-bottom:calc(78px + env(safe-area-inset-bottom));
+bottom:calc(104px + env(safe-area-inset-bottom));
 left:0;
 right:0;
 z-index:70;
@@ -18335,7 +18335,13 @@ joined=todayString();
 localStorage.setItem(XP_JOIN_KEY,joined);
 }
 }catch(error){}
-setText("profJoined",joined?("معانا من "+String(joined).replace(/-/g,"/")):"");
+if(joined){
+let joinedText=String(joined).replace(/-/g,"/");
+try{joinedText=formatDate(joined);}catch(error){}
+setText("profJoined","معانا من "+joinedText);
+}else{
+setText("profJoined","");
+}
 const days=xpActDays();
 const streak=xpStreakDays();
 setText("profStreakTxt",streak+" يوم");
@@ -18370,7 +18376,7 @@ return '<div class="prof-badge'+(badge.done?" on":"")+'">'+
 '<small>'+escText(badge.need)+'</small></div>';
 }).join("");
 }
-setText("profBadgeCount",badges.filter(function(badge){return badge.done;}).length+" / "+badges.length);
+setText("profBadgeCount",badges.filter(function(badge){return badge.done;}).length+" من "+badges.length+" شارات");
 const ledger=xpLedger().slice(-5).reverse();
 const ledgerBox=document.getElementById("profLedger");
 if(ledgerBox){
@@ -18378,7 +18384,7 @@ ledgerBox.innerHTML=ledger.length?ledger.map(function(row){
 return '<div class="prof-ledger-row"><span>'+escText(row.kind)+(row.note?" — "+escText(row.note):"")+'</span><b>+'+Number(row.amount||0)+' XP</b></div>';
 }).join(""):'<div class="prof-empty">لسه مفيش نقاط. أول جلسة مذاكرة أو كويز هيبدأ يحسب.</div>';
 }
-setText("profLedgerCount",ledger.length?("آخر "+ledger.length):"");
+setText("profLedgerCount",ledger.length?(ledger.length+" منح"):"");
 const avatar=document.getElementById("profAvatar");
 if(avatar){
 let name="";
@@ -18387,7 +18393,7 @@ const auth=authData();
 name=auth&&auth.user?auth.user:"";
 }catch(error){}
 const first=String(greetName(name||"")||"").trim().charAt(0);
-avatar.textContent=first||"\U0001F9D1";
+avatar.textContent=first||String.fromCodePoint(0x1F9D1);
 }
 }
 
@@ -18475,7 +18481,7 @@ goal.textContent=xpTodayNow>=XP_DAY_GOAL?
 const streakBox=document.getElementById("dashStreak");
 if(streakBox){
 let streak=0;
-try{streak=currentStreak()||0;}catch(error){}
+try{streak=xpStreakDays()||0;}catch(error){}
 streakBox.textContent=String(Math.max(0,Math.floor(streak)));
 }
 
