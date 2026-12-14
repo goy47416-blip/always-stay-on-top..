@@ -23006,7 +23006,7 @@ return;
 const list=quizzesGet().slice().reverse();
 
 if(!list.length){
-box.innerHTML="";
+box.innerHTML=examEntryHtml();
 return;
 }
 
@@ -23022,7 +23022,7 @@ return '<div class="lib-item quiz-card"><div class="lib-lesson">'+escText(quiz.l
 '<button class="secondary-btn" onclick="removeQuiz(\''+quiz.id+'\')">حذف</button></div></div>';
 };
 
-let html="";
+let html=examEntryHtml();
 
 if(fresh.length){
 html+='<div class="home-block"><h3 class="block-title">🧪 كويزاتك الجديدة ('+fresh.length+')</h3>'+
@@ -23084,6 +23084,11 @@ quizState.scroll=Math.max(0,Number(saved.scroll)||0);
 quizState.anchor=saved.anchor||null;
 }
 }catch(error){}
+
+quizState.exam=!!quiz.exam;
+quizState.minutes=Number(quiz.minutes)||0;
+quizState.deadline=(quizState.exam&&quizState.minutes)?(Date.now()+quizState.minutes*60000):0;
+quizState.forceSubmit=false;
 
 const overlay=document.getElementById("quizRunner");
 
@@ -23551,7 +23556,7 @@ html+='<div class="qr-review-line">إجابتك: <b>'+escText(hisText)+'</b></di
 (rightOne?'<div class="qr-review-line">الصح: <b>'+escText(rightOne)+'</b></div>':"")+
 (question.why?'<div class="qr-review-line">السبب: '+escText(question.why)+'</div>':"");
 
-}else{
+}else if(!quizState.exam){
 
 html+='<button type="button" id="qrHelp'+qi+'" class="secondary-btn" style="margin-top:8px" aria-expanded="false" aria-controls="qrHint'+qi+'" onclick="quizAsk('+qi+')">استفسار عن السؤال</button>'+
 '<div id="qrHint'+qi+'"></div>';
@@ -23576,9 +23581,11 @@ html+=submitted?
 if(submitted){
 examClockStop();
 body.innerHTML=examPerfHtml()+html;
-}else{
+}else if(quizState.exam){
 body.innerHTML=examBarHtml()+html;
 examClockStart();
+}else{
+body.innerHTML=html;
 }
 
 }
@@ -23691,6 +23698,8 @@ return;
 quizState.answers={};
 quizState.submitted=false;
 quizState.right=0;
+quizState.forceSubmit=false;
+if(quizState.exam&&quizState.minutes)quizState.deadline=Date.now()+quizState.minutes*60000;
 const overlay=document.getElementById("quizRunner");
 if(overlay)overlay.scrollTop=0;
 quizAnsSave();
@@ -23710,7 +23719,7 @@ if(!quizState||quizState.submitted)
 return;
 
 const missing=quizUnanswered();
-if(missing.length){
+if(missing.length&&!quizState.forceSubmit){
 instinctFlash("لسه فيه "+missing.length+" سؤال مش متجاوب: "+(missing.slice(0,6).join("، "))+(missing.length>6?"…":""));
 return;
 }
@@ -29948,7 +29957,7 @@ text-align:start;font-family:inherit;color:inherit;
 .exam-time{display:flex;align-items:baseline;gap:8px;justify-content:space-between;}
 .exam-time span{font-size:20px;font-weight:800;color:#ff5a5a;font-variant-numeric:tabular-nums;letter-spacing:1px;direction:ltr;}
 .exam-time small{font-size:10.5px;color:#9db1a5;}
-.exam-cells{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+.exam-cells{display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto;padding-bottom:4px;scrollbar-width:none;}
 .exam-cells::-webkit-scrollbar{display:none;}
 .exam-cell{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid rgba(201,162,39,.22);background:#101d17;color:#cfd9cf;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;}
 .exam-cell.on{background:rgba(201,162,39,.18);border-color:rgba(201,162,39,.6);color:#f0dfa6;}
@@ -30206,42 +30215,35 @@ if(overlay)overlay.classList.remove("on");
 try{document.body.style.overflow="";}catch(error){}
 }
 
-function examStartKey(){
-return "examStart-v1";
-}
-
-function examStartAll(){
-try{return JSON.parse(localStorage.getItem(examStartKey())||"{}");}catch(error){return {};}
-}
-
-function examStartedAt(){
-try{
-if(!quizState||!quizState.quiz)return Date.now();
-const all=examStartAll();
-const key=String(quizState.quiz.id);
-if(!all[key]){
-all[key]=Date.now();
-localStorage.setItem(examStartKey(),JSON.stringify(all));
-}
-return Number(all[key])||Date.now();
-}catch(error){return Date.now();}
-}
-
-function examElapsedText(){
-const secs=Math.max(0,Math.floor((Date.now()-examStartedAt())/1000));
-const h=Math.floor(secs/3600);
-const m=Math.floor((secs%3600)/60);
-const s=secs%60;
+function examClockText(secs){
+const total=Math.max(0,Math.floor(secs||0));
+const h=Math.floor(total/3600);
+const m=Math.floor((total%3600)/60);
+const r=total%60;
 function pad(n){return (n<10?"0":"")+n;}
-return h?(h+":"+pad(m)+":"+pad(s)):(pad(m)+":"+pad(s));
+return h?(h+":"+pad(m)+":"+pad(r)):(pad(m)+":"+pad(r));
+}
+
+function examRemaining(){
+if(!quizState||!quizState.deadline)return 0;
+return Math.max(0,Math.ceil((quizState.deadline-Date.now())/1000));
 }
 
 function examClockStart(){
 examClockStop();
+if(!quizState||!quizState.exam||!quizState.minutes)return;
 const tick=function(){
 const el=document.getElementById("examClock");
 if(!el){examClockStop();return;}
-el.textContent=examElapsedText();
+const left=examRemaining();
+el.textContent=examClockText(left);
+if(left<=0){
+examClockStop();
+if(quizState&&!quizState.submitted){
+quizState.forceSubmit=true;
+try{quizSubmit();}catch(error){}
+}
+}
 };
 tick();
 window.examClockTimer=setInterval(tick,1000);
@@ -30259,8 +30261,8 @@ const mine=quizState.answers[index]||{};
 const answered=(question.options&&question.options.length)?(typeof mine.picked==="number"):(!!String(mine.text||"").trim());
 cells+='<button type="button" class="exam-cell'+(answered?" on":"")+'" onclick="examJump('+index+')" aria-label="سؤال '+(index+1)+'">'+(index+1)+'</button>';
 });
-return '<div class="exam-bar"><div class="exam-time"><span id="examClock">'+examElapsedText()+'</span><small>الوقت اللي فات</small></div>'+
-'<div class="exam-cells">'+cells+'</div></div>';
+const timeHtml=(quizState.exam&&quizState.minutes)?('<div class="exam-time"><span id="examClock">'+examClockText(examRemaining())+'</span><small>فاضل</small></div>'):"";
+return '<div class="exam-bar">'+timeHtml+'<div class="exam-cells">'+cells+'</div></div>';
 }
 
 function examJump(index){
@@ -30338,6 +30340,319 @@ html+='<div class="exam-sub"><p class="exam-empty">لسه مفيش امتحان�
 }
 html+='</div>';
 return html;
+}
+
+</script>
+<style>
+#examSetup{position:fixed;inset:0;z-index:9998;display:none;background:rgba(6,12,9,.97);padding:12px;overflow:auto;}
+#examSetup.on{display:block;}
+.es-card{max-width:560px;margin:0 auto;background:#0e1d17;border:1px solid rgba(201,162,39,.22);border-radius:16px;padding:13px;}
+.es-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;}
+.es-head h3{flex:1;margin:0;font-size:13px;color:#e3c46a;font-weight:700;}
+.es-x{background:none;border:0;color:#9db1a5;font-size:19px;cursor:pointer;font-family:inherit;padding:2px 6px;}
+.es-step{margin:0 0 14px;}
+.es-step h4{margin:0 0 8px;font-size:11.5px;color:#cfd9cf;font-weight:600;}
+.es-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.es-chip{min-height:42px;border-radius:12px;border:1px solid rgba(201,162,39,.2);background:#101d17;color:#cfd9cf;font-family:inherit;font-size:11.5px;cursor:pointer;padding:6px 4px;}
+.es-chip.on{background:rgba(201,162,39,.2);border-color:rgba(201,162,39,.65);color:#f0dfa6;}
+.es-chip small{display:block;font-size:9.5px;color:#9db1a5;margin-top:3px;}
+.es-chip.on small{color:#d8c58a;}
+.es-select{width:100%;min-height:42px;border-radius:12px;background:#101d17;color:#e7eee7;border:1px solid rgba(201,162,39,.2);font-family:inherit;font-size:12px;padding:8px 10px;}
+.es-row{display:flex;gap:8px;align-items:center;}
+.es-num{flex:1;min-height:42px;border-radius:12px;background:#101d17;color:#e7eee7;border:1px solid rgba(201,162,39,.2);font-family:inherit;font-size:13px;padding:8px 10px;text-align:center;}
+.es-note{font-size:10.5px;color:#9db1a5;margin:7px 0 0;line-height:1.6;}
+.es-note b{color:#e3c46a;}
+.es-start{width:100%;min-height:48px;margin-top:6px;border-radius:13px;border:0;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:#0b1611;background:linear-gradient(168deg,#e3c46a,#c9a227);}
+.es-start:disabled{opacity:.5;}
+
+</style>
+<div id="examSetup" role="dialog" aria-modal="true" aria-label="إعداد الامتحان">
+<div class="es-card"><div id="examSetupBody"></div></div>
+</div>
+<script>
+const BANK_SUBJECTS=[["ar","لغة عربية"],["chem","كيمياء"],["physics","فيزياء"],["math","رياضة"],["bio","أحياء"],["en","إنجليزي"]];
+let bankMemory={};
+let examSetup={key:"",mode:"exam",scope:"all",bab:"",lesson:"",count:0,minutes:0,loaded:null,busy:false,note:""};
+
+function bankName(key){
+const hit=BANK_SUBJECTS.filter(function(row){return row[0]===key;})[0];
+return hit?hit[1]:"";
+}
+
+function bankFetch(key){
+if(bankMemory[key])return Promise.resolve(bankMemory[key]);
+const storeKey="bank-v1-"+key;
+return fetch("bank/"+key+".json",{cache:"no-store"})
+.then(function(res){if(!res.ok)throw new Error("http");return res.json();})
+.then(function(data){
+bankMemory[key]=data;
+try{
+Object.keys(localStorage).forEach(function(k){if(k.indexOf("bank-v1-")===0&&k!==storeKey)localStorage.removeItem(k);});
+localStorage.setItem(storeKey,JSON.stringify({at:Date.now(),data:data}));
+}catch(error){}
+return data;
+})
+.catch(function(){
+try{
+const cached=JSON.parse(localStorage.getItem(storeKey)||"null");
+if(cached&&cached.data){bankMemory[key]=cached.data;return cached.data;}
+}catch(error){}
+throw new Error("offline");
+});
+}
+
+function bankLessons(data){
+return data&&data.lessons?data.lessons:{};
+}
+
+function bankBabs(data){
+const out=[];
+const seen={};
+const lessons=bankLessons(data);
+Object.keys(lessons).forEach(function(name){
+const bab=String(lessons[name].bab||"غير معروف");
+if(!seen[bab]){seen[bab]=1;out.push(bab);}
+});
+return out;
+}
+
+function bankPool(data,scope,bab,lesson){
+const lessons=bankLessons(data);
+const out=[];
+Object.keys(lessons).forEach(function(name){
+const row=lessons[name]||{};
+if(scope==="lesson"&&lesson&&name!==lesson)return;
+if(scope==="bab"&&bab&&String(row.bab||"غير معروف")!==bab)return;
+(row.questions||[]).forEach(function(q){
+if(q&&q.q&&((q.options&&q.options.length)||q.a))out.push(q);
+});
+});
+return out;
+}
+
+function examSetupOpen(mode){
+examSetup.mode=mode==="quiz"?"quiz":"exam";
+examSetup.key="";
+examSetup.scope="all";
+examSetup.bab="";
+examSetup.lesson="";
+examSetup.count=0;
+examSetup.minutes=0;
+examSetup.loaded=null;
+examSetup.note="";
+const overlay=document.getElementById("examSetup");
+if(!overlay)return;
+overlay.classList.add("on");
+try{document.body.style.overflow="hidden";}catch(error){}
+examSetupRender();
+}
+
+function examSetupClose(){
+const overlay=document.getElementById("examSetup");
+if(overlay)overlay.classList.remove("on");
+try{document.body.style.overflow="";}catch(error){}
+}
+
+function examSetupPickSubject(key){
+examSetup.key=key;
+examSetup.loaded=null;
+examSetup.scope="all";
+examSetup.bab="";
+examSetup.lesson="";
+examSetup.count=0;
+examSetup.minutes=0;
+examSetup.note="بجيب أسئلة المادة...";
+examSetupRender();
+bankFetch(key).then(function(data){
+examSetup.loaded=data;
+examSetup.note="";
+const total=bankPool(data,"all","","").length;
+examSetup.count=Math.min(20,total);
+examSetup.minutes=examSetup.count;
+examSetupRender();
+}).catch(function(){
+examSetup.note="مش متاح دلوقتي. جرّب تاني بعد شوية.";
+examSetupRender();
+});
+}
+
+function examSetupAvailable(){
+if(!examSetup.loaded)return 0;
+return bankPool(examSetup.loaded,examSetup.scope,examSetup.bab,examSetup.lesson).length;
+}
+
+function examSetupRender(){
+const box=document.getElementById("examSetupBody");
+if(!box)return;
+const mode=examSetup.mode;
+let html='<div class="es-head"><h3>'+(mode==="exam"?"امتحان جديد":"كويز سريع")+'</h3><button class="es-x" type="button" onclick="examSetupClose()" aria-label="قفل">✕</button></div>';
+html+='<div class="es-step"><h4>١) المادة</h4><div class="es-grid">';
+BANK_SUBJECTS.forEach(function(row){
+html+='<button type="button" class="es-chip'+(examSetup.key===row[0]?" on":"")+'" onclick="examSetupPickSubject(\''+row[0]+'\')">'+escText(row[1])+'</button>';
+});
+html+='</div></div>';
+
+if(examSetup.key){
+const data=examSetup.loaded;
+html+='<div class="es-step"><h4>٢) النطاق</h4><div class="es-grid">';
+const scopes=[["all","شامل"],["bab","باب"],["lesson","درس"]];
+scopes.forEach(function(row){
+const label=row[1];
+let count="";
+if(data){
+if(row[0]==="bab"&&!examSetup.bab)count="اختار الباب";
+else if(row[0]==="lesson"&&!examSetup.lesson)count="اختار الدرس";
+else count=bankPool(data,row[0],examSetup.bab,examSetup.lesson).length+" سؤال";
+}
+html+='<button type="button" class="es-chip'+(examSetup.scope===row[0]?" on":"")+'" onclick="examSetupPickScope(\''+row[0]+'\')">'+escText(label)+(count?'<small>'+count+'</small>':"")+'</button>';
+});
+html+='</div>';
+if(data&&examSetup.scope==="bab"){
+html+='<div class="es-row" style="margin-top:8px"><select class="es-select" onchange="examSetupPickBab(this.value)">';
+html+='<option value="">اختار الباب</option>';
+bankBabs(data).forEach(function(bab){
+html+='<option value="'+escText(bab)+'"'+(examSetup.bab===bab?" selected":"")+'>'+escText(bab)+'</option>';
+});
+html+='</select></div>';
+}
+if(data&&examSetup.scope==="lesson"){
+html+='<div class="es-row" style="margin-top:8px"><select class="es-select" onchange="examSetupPickLesson(this.value)">';
+html+='<option value="">اختار الدرس</option>';
+Object.keys(bankLessons(data)).forEach(function(name){
+html+='<option value="'+escText(name)+'"'+(examSetup.lesson===name?" selected":"")+'>'+escText(name)+'</option>';
+});
+html+='</select></div>';
+}
+html+='</div>';
+}
+
+if(examSetup.loaded){
+const avail=examSetupAvailable();
+html+='<div class="es-step"><h4>٣) عدد الأسئلة</h4><div class="es-grid">';
+[10,20,40].forEach(function(n){
+html+='<button type="button" class="es-chip'+(Number(examSetup.count)===n?" on":"")+'" onclick="examSetupPickCount('+n+')">'+n+' سؤال</button>';
+});
+html+='<button type="button" class="es-chip'+(Number(examSetup.count)===avail&&avail?" on":"")+'" onclick="examSetupPickCount('+avail+')">كل المتاح<small>'+avail+' سؤال</small></button>';
+html+='</div><div class="es-row" style="margin-top:8px"><input class="es-num" id="esCount" type="number" min="1" max="'+avail+'" value="'+(Number(examSetup.count)||"")+'" oninput="examSetupTypeCount(this.value)" inputmode="numeric"><span class="es-note" style="margin:0">المتاح: <b>'+avail+'</b> سؤال في النطاق ده</span></div></div>';
+
+if(mode==="exam"){
+html+='<div class="es-step"><h4>٤) وقت الامتحان</h4><div class="es-grid">';
+const mins=Number(examSetup.minutes)||0;
+html+='<button type="button" class="es-chip'+(mins>0?" on":"")+'" onclick="examSetupPickMinutes(-1)">دقيقة لكل سؤال<small>'+Math.max(1,Number(examSetup.count)||0)+' دقيقة</small></button>';
+html+='<button type="button" class="es-chip'+(mins===0?" on":"")+'" onclick="examSetupPickMinutes(0)">بدون وقت</button>';
+html+='<button type="button" class="es-chip" onclick="examSetupPickMinutes(-2)">أكتب الوقت</button>';
+html+='</div>';
+if(mins>0){
+html+='<div class="es-row" style="margin-top:8px"><input class="es-num" id="esMinutes" type="number" min="1" value="'+mins+'" oninput="examSetupTypeMinutes(this.value)" inputmode="numeric"><span class="es-note" style="margin:0">دقيقة</span></div>';
+}
+html+='</div>';
+}
+}
+
+html+='<p class="es-note">'+escText(examSetup.note||"")+'</p>';
+const scopeReady=(examSetup.scope!=="bab"||!!examSetup.bab)&&(examSetup.scope!=="lesson"||!!examSetup.lesson);
+const canStart=!!(examSetup.loaded&&scopeReady&&examSetupAvailable()>0&&Number(examSetup.count)>0);
+html+='<button type="button" class="es-start" '+(canStart?"":"disabled")+' onclick="examSetupStart()">'+(mode==="exam"?"ابدأ الامتحان":"ابدأ الكويز")+'</button>';
+box.innerHTML=html;
+}
+
+function examSetupPickScope(scope){
+examSetup.scope=scope;
+if(scope!=="bab")examSetup.bab="";
+if(scope!=="lesson")examSetup.lesson="";
+const avail=examSetupAvailable();
+examSetup.count=Math.min(Number(examSetup.count)||20,avail)||Math.min(20,avail);
+examSetupRender();
+}
+
+function examSetupPickBab(bab){
+examSetup.bab=bab;
+const avail=examSetupAvailable();
+examSetup.count=Math.min(Number(examSetup.count)||20,avail)||Math.min(20,avail);
+examSetupRender();
+}
+
+function examSetupPickLesson(name){
+examSetup.lesson=name;
+const avail=examSetupAvailable();
+examSetup.count=Math.min(Number(examSetup.count)||20,avail)||Math.min(20,avail);
+examSetupRender();
+}
+
+function examSetupPickCount(n){
+const avail=examSetupAvailable();
+examSetup.count=Math.max(1,Math.min(Number(n)||1,avail||1));
+examSetupRender();
+}
+
+function examSetupTypeCount(value){
+const avail=examSetupAvailable();
+const wanted=Number(value)||0;
+examSetup.count=wanted>avail?avail:wanted;
+examSetup.note=wanted>avail?("المتاح في النطاق ده "+avail+" سؤال بس، فهيبدأ بـ "+avail+"."):"";
+const btn=document.querySelector(".es-start");
+if(btn)btn.disabled=!(examSetup.loaded&&examSetupAvailable()>0&&Number(examSetup.count)>0);
+}
+
+function examSetupPickMinutes(kind){
+if(kind===-1){
+examSetup.minutes=Math.max(1,Number(examSetup.count)||1);
+}else if(kind===0){
+examSetup.minutes=0;
+}else{
+examSetup.minutes=Math.max(1,Number(examSetup.minutes)||Number(examSetup.count)||1);
+}
+examSetupRender();
+}
+
+function examSetupTypeMinutes(value){
+examSetup.minutes=Math.max(0,Number(value)||0);
+}
+
+function examSetupShuffle(list){
+const copy=list.slice();
+for(let i=copy.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+const tmp=copy[i];copy[i]=copy[j];copy[j]=tmp;
+}
+return copy;
+}
+
+function examSetupStart(){
+const data=examSetup.loaded;
+if(!data)return;
+const pool=examSetupAvailable()>0?bankPool(data,examSetup.scope,examSetup.bab,examSetup.lesson):[];
+if(!pool.length)return;
+let want=Number(examSetup.count)||pool.length;
+let capped=false;
+if(want>pool.length){want=pool.length;capped=true;}
+const picked=examSetupShuffle(pool).slice(0,want).map(function(q){
+return {q:q.q,options:(q.options&&q.options.length)?q.options.slice():[],ci:(typeof q.ci==="number")?q.ci:-1,a:q.a||"",why:q.why||""};
+});
+const subject=bankName(examSetup.key)||String(data.subject||"");
+let label="";
+if(examSetup.mode==="exam")label="امتحان "+subject;
+else label="كويز "+subject;
+if(examSetup.scope==="bab")label+=" — "+examSetup.bab;
+if(examSetup.scope==="lesson")label+=" — "+examSetup.lesson;
+if(examSetup.scope==="all")label+=" — شامل";
+const quiz={id:"ex-"+Date.now(),lesson:label,subject:subject,questions:picked,done:false,exam:examSetup.mode==="exam",minutes:examSetup.mode==="exam"?Number(examSetup.minutes)||0:0};
+const list=quizzesGet();
+list.push(quiz);
+quizzesSave(list);
+examSetupClose();
+if(capped)instinctFlash("المتاح "+pool.length+" سؤال في النطاق ده، فهبدأ بيهم كلهم.");
+startQuiz(quiz.id);
+try{showQuizzes();}catch(error){}
+}
+
+function examEntryHtml(){
+return '<div class="home-block"><h3 class="block-title">📝 امتحان أو كويز جديد</h3>'+
+'<p class="hint-text">اختار المادة والنطاق وعدد الأسئلة، ولو امتحان كمان تحدّد الوقت.</p>'+
+'<div class="lib-actions" style="display:flex;gap:8px;flex-wrap:wrap">'+
+'<button class="add-btn" onclick="examSetupOpen(\'exam\')">اعمل امتحان</button>'+
+'<button class="secondary-btn" onclick="examSetupOpen(\'quiz\')">كويز سريع</button>'+
+'</div></div>';
 }
 
 </script>
