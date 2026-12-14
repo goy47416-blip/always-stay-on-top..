@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2120";
+window.__BUILD_STAMP="2026-12-14T2130";
 (function(){
 try{
 var seen="";
@@ -24387,8 +24387,13 @@ const list=quizzesGet();
 
 list.push({
 id:String(item.id),
-lesson:item.lesson||"كويز",
+lesson:(item.exam&&item.label)?String(item.label):(item.lesson||"كويز"),
 subject:item.subject||"",
+exam:!!item.exam,
+minutes:Number(item.minutes)||0,
+label:String(item.label||item.title||""),
+marks:(typeof item.marks==="number")?item.marks:(Number(item.totalMarks)||0),
+markScheme:Array.isArray(item.markScheme)?item.markScheme.map(function(line){return String(line);}):[],
 summary:Array.isArray(item.summary)?item.summary:[],
 recap:Array.isArray(item.recap)?item.recap.map(function(line){return String(line);}):[],
 questions:item.questions.map(function(q,index){
