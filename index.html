@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0255";
+window.__BUILD_STAMP="2026-12-15T0310";
 (function(){
 try{
 var seen="";
@@ -1441,7 +1441,8 @@ font-weight:bold;
 
 .bar-tab.active{color:var(--theme-accent);}
 
-.today-card{
+.today-card{display:none !important;
+
 background:#fff;
 border:1px solid #dee3ec;
 border-radius:16px;
@@ -2845,7 +2846,8 @@ font-size:16px;
 .home-ask{
 margin:12px 0 4px;
 }
-#asstFab{
+#asstFab{display:none !important;
+
 position:fixed;
 top:calc(10px + env(safe-area-inset-top));
 right:12px;
@@ -8314,6 +8316,20 @@ box-shadow:var(--ink-inner) !important;
 
 </style>
 
+
+<style>
+.home-top{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:stretch;margin:0 0 12px;}
+.home-top-tile{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:10px 12px;border-radius:16px;background:linear-gradient(160deg,#132c40,#0e2233);border:1px solid rgba(120,190,255,.22);color:#dceaf8;font:inherit;text-align:right;box-shadow:0 8px 18px rgba(0,0,0,.28);overflow:hidden;}
+.home-top-tile strong{font-size:12.5px;line-height:1.4;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.home-top-tile small{font-size:10px;line-height:1.45;color:#93aec6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.home-top-tile .ht-lbl{font-size:10.5px;color:#93aec6;}
+.home-top-tile b{font-size:17px;line-height:1.1;color:#eaf4ff;}
+.home-top-weather{padding:10px;align-items:center;justify-content:center;}
+.home-top-weather .weather-chip{margin:0;padding:0;background:none;border:0;font-size:11px;line-height:1.35;text-align:center;color:#dceaf8;}
+.home-top-mission .dash-task-kind{font-size:9.5px;color:#ffcf6b;}
+.home-top-asst{align-items:center;justify-content:center;padding:10px 12px;font-size:20px;background:linear-gradient(160deg,#2f7fd6,#1f5fa8);border-color:rgba(150,210,255,.45);}
+@media(max-width:380px){.home-top{grid-template-columns:auto 1fr 1fr auto;gap:6px;}.home-top-tile{padding:8px 9px;border-radius:14px;}.home-top-tile strong{font-size:11.5px;}.home-top-tile small{font-size:9.5px;}}
+</style>
 </head>
 
 <body>
@@ -8606,6 +8622,22 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <section id="home">
 
 
+<div class="home-top" id="homeTopRow">
+<div class="home-top-tile home-top-weather" id="homeTopWeather">🌤️ بنجيب الجو…</div>
+<button type="button" class="home-top-tile home-top-mission" id="dashTaskCard" onclick="dashTaskOpen()">
+<span class="dash-task-kind" id="dashTaskKind">★ مهمة اليوم</span>
+<strong id="dashTaskTitle">مفيش مهمة محددة النهاردة</strong>
+<small id="dashTaskMeta">ضيف مهمة صغيرة وابدأ بيها</small>
+</button>
+<button type="button" class="home-top-tile home-top-lessons" onclick="openPage('lessons')">
+<span class="ht-lbl">دروس النهاردة</span>
+<b id="homeTopLessonCount">0</b>
+<small id="homeTopLessonNext">مفيش دروس النهاردة</small>
+</button>
+<button type="button" class="home-top-tile home-top-asst" onclick="asstOpen()" aria-label="مساعدك الذكي">
+<span aria-hidden="true">🤖</span>
+</button>
+</div>
 <div id="installNudge" style="display:none;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:16px;background:linear-gradient(160deg,#102a3d,#0d2130);border:1px solid rgba(120,190,255,.28);box-shadow:0 8px 20px rgba(0,0,0,.35)">
 <img src="assets/app/icon-192.png" alt="" width="38" height="38" style="border-radius:10px;flex:0 0 auto">
 <div style="flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.55;color:#dbeeff">خلي المنصة على شاشتك زي أي تطبيق، من غير شريط المتصفح.</div>
@@ -8655,12 +8687,6 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 </div>
 </div>
 
-<button class="dash-card dash-task" id="dashTaskCard" onclick="dashTaskOpen()">
-<span class="dash-task-kind" id="dashTaskKind">★ مهمة اليوم</span>
-<strong id="dashTaskTitle">مفيش مهمة محددة النهاردة</strong>
-<small id="dashTaskMeta">ضيف مهمة صغيرة وابدأ بيها</small>
-<span class="dash-task-go">← ابدأ المذاكرة</span>
-</button>
 
 <div class="dash-chips">
 <div class="dash-chip"><i>🔥</i><b id="dashStreak">0</b><small>سلسلة الالتزام</small></div>
@@ -20759,6 +20785,14 @@ function todayPageStep(delta){
 todayPageSet(todayPage+delta);
 }
 
+function homeTopLessonsPaint(lessons){
+var count=document.getElementById("homeTopLessonCount");
+var next=document.getElementById("homeTopLessonNext");
+if(!count||!next)return;
+count.textContent=String((lessons||[]).length);
+next.textContent=(lessons&&lessons.length)?(lessons[0].subject+" · "+lessons[0].time):"مفيش دروس النهاردة";
+}
+
 function showToday(){
 
 const box=document.getElementById("todayCard");
@@ -20838,6 +20872,12 @@ html+='<div class="scr-side">'+
 
 box.innerHTML=html;
 box.classList.add("daybar");
+try{
+var weatherEl=document.getElementById("weatherChip");
+var weatherSlot=document.getElementById("homeTopWeather");
+if(weatherEl&&weatherSlot){ weatherSlot.innerHTML=""; weatherSlot.appendChild(weatherEl); }
+}catch(error){}
+try{ homeTopLessonsPaint(lessons); }catch(error){}
 todayPage=0;
 try{if(!document.body.hasAttribute("data-pg"))todayTopMount();}catch(error){}
 weatherLoad();
