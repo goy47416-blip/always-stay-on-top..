@@ -1,0 +1,23 @@
+{
+ "updated": "2026-12-14T08:02:48Z",
+ "count": 1,
+ "teachers": [
+  {
+   "id": "UCdur25RCItdfoXA89ORWSkw",
+   "name": "أ. محمد صلاح — بسطتهالك",
+   "subject": "لغة عربية",
+   "channelId": "UCdur25RCItdfoXA89ORWSkw",
+   "handle": "@mohamedsalah.bassthalk",
+   "channel": "https://www.youtube.com/channel/UCdur25RCItdfoXA89ORWSkw",
+   "avatar": "https://yt3.googleusercontent.com/VwiiU3UV7L-bGy-XmUeR8kXUleLhosdN_intRpn-qYWd9ptxLlONabZx_6bhvZgDhDzXBbQEzA=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCdur25RCItdfoXA89ORWSkw.json",
+   "videos": 471,
+   "grades": {
+    "ثالثة ثانوي": 77,
+    "غير معروف": 298,
+    "أولى ثانوي": 35,
+    "ثانية ثانوي": 61
+   }
+  }
+ ]
+}
