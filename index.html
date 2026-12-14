@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1540";
+window.__BUILD_STAMP="2026-12-14T1545";
 (function(){
 try{
 var seen="";
@@ -23742,17 +23742,16 @@ return row&&row.id!==key;
 function feedAccept(item){
 if(!item||!item.id)
 return false;
-const kind=String(item.kind||"");
-if(kind==="assistant-answer"||kind==="answer"){
-const want=String(item.req||item.id||"");
-if(!feedPendingHas(want))
-return false;
 const key=feedKeyGet();
 if(!key)
 return false;
 if(String(item.key||"")!==key)
 return false;
-return true;
+const kind=String(item.kind||"");
+if(kind==="assistant-answer"||kind==="answer"){
+const want=String(item.req||item.id||"");
+if(!feedPendingHas(want))
+return false;
 }
 return true;
 }
