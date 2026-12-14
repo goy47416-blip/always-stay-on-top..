@@ -2447,6 +2447,96 @@
      "src": "مستوى متوسط",
      "ch": "en-01-u1",
      "ls": "en-01-u1-l1"
+    },
+    {
+     "ls": "en-01-u1-l2",
+     "q": "The ambulance ... on its way to the hospital now.",
+     "options": [
+      "is",
+      "was",
+      "has",
+      "be"
+     ],
+     "ci": 0,
+     "a": "is",
+     "why": "الحاضر المستمر للحدث الجاري الآن.",
+     "src": "مستوى سهل",
+     "ch": "en-01-u1"
+    },
+    {
+     "ls": "en-01-u1-l2",
+     "q": "I ... a first-aid course every year.",
+     "options": [
+      "take",
+      "am taking",
+      "have taken",
+      "took"
+     ],
+     "ci": 0,
+     "a": "take",
+     "why": "الحاضر البسيط للعادة المتكررة.",
+     "src": "مستوى سهل",
+     "ch": "en-01-u1"
+    },
+    {
+     "ls": "en-01-u1-l2",
+     "q": "Stay calm and ... the patient's breathing.",
+     "options": [
+      "check",
+      "checks",
+      "checking",
+      "checked"
+     ],
+     "ci": 0,
+     "a": "check",
+     "why": "صيغة الأمر بعد and تأخذ المصدر.",
+     "src": "مستوى سهل",
+     "ch": "en-01-u1"
+    },
+    {
+     "ls": "en-01-u1-l3",
+     "q": "She ... in this ward for twelve hours.",
+     "options": [
+      "has been working",
+      "works",
+      "worked",
+      "is working"
+     ],
+     "ci": 0,
+     "a": "has been working",
+     "why": "المضارع التام المستمر لمدة مستمرة حتى الآن.",
+     "src": "مستوى متوسط",
+     "ch": "en-01-u1"
+    },
+    {
+     "ls": "en-01-u1-l3",
+     "q": "The patient ... already finished his dinner.",
+     "options": [
+      "has",
+      "have",
+      "had",
+      "is"
+     ],
+     "ci": 0,
+     "a": "has",
+     "why": "المضارع التام مع already.",
+     "src": "مستوى سهل",
+     "ch": "en-01-u1"
+    },
+    {
+     "ls": "en-01-u1-l3",
+     "q": "The room ... cleaned before the shift ended.",
+     "options": [
+      "had been",
+      "has been",
+      "was being",
+      "is"
+     ],
+     "ci": 0,
+     "a": "had been",
+     "why": "المبني للمجهول في الماضي التام.",
+     "src": "مستوى متقدم",
+     "ch": "en-01-u1"
     }
    ]
   },
@@ -4775,6 +4865,111 @@
      "src": "مستوى متوسط",
      "ch": "en-02-u2",
      "ls": "en-02-u2-l3"
+    },
+    {
+     "ls": "en-02-u2-l2",
+     "q": "The technician asked me ... the printer off and on.",
+     "options": [
+      "to turn",
+      "turn",
+      "turning",
+      "turned"
+     ],
+     "ci": 0,
+     "a": "to turn",
+     "why": "طلب منقول بصيغة ask somebody to do.",
+     "src": "مستوى متوسط",
+     "ch": "en-02-u2"
+    },
+    {
+     "ls": "en-02-u2-l3",
+     "q": "The doctor said that machines ... his work easier.",
+     "options": [
+      "made",
+      "make",
+      "have made",
+      "are making"
+     ],
+     "ci": 0,
+     "a": "made",
+     "why": "الكلام المنقول يرجع الزمن خطوة.",
+     "src": "مستوى متوسط",
+     "ch": "en-02-u2"
+    },
+    {
+     "ls": "en-02-u2-l3",
+     "q": "She asked me ... the machine was safe.",
+     "options": [
+      "if",
+      "that",
+      "what",
+      "which"
+     ],
+     "ci": 0,
+     "a": "if",
+     "why": "السؤال المنقول بنعم أو لا يأخذ if.",
+     "src": "مستوى متوسط",
+     "ch": "en-02-u2"
+    },
+    {
+     "ls": "en-02-u2-l3",
+     "q": "The manager told us ... the new system.",
+     "options": [
+      "to use",
+      "use",
+      "using",
+      "used"
+     ],
+     "ci": 0,
+     "a": "to use",
+     "why": "الأمر المنقول: tell somebody to do.",
+     "src": "مستوى سهل",
+     "ch": "en-02-u2"
+    },
+    {
+     "ls": "en-02-u2-l5",
+     "q": "An argumentative essay answers the other side in the ... part.",
+     "options": [
+      "third",
+      "first",
+      "second",
+      "fifth"
+     ],
+     "ci": 0,
+     "a": "third",
+     "why": "البنية: الادعاء ثم الدفاع ثم الرد على الطرف الآخر ثم الإعادة.",
+     "src": "مستوى متقدم",
+     "ch": "en-02-u2"
+    },
+    {
+     "ls": "en-02-u2-l5",
+     "q": "Which linking word introduces a contrast?",
+     "options": [
+      "However",
+      "Therefore",
+      "Moreover",
+      "Finally"
+     ],
+     "ci": 0,
+     "a": "However",
+     "why": "However تفيد الاستدراك.",
+     "src": "مستوى سهل",
+     "ch": "en-02-u2"
+    },
+    {
+     "ls": "en-02-u2-l5",
+     "q": "Which linking word introduces a result?",
+     "options": [
+      "Therefore",
+      "Although",
+      "Besides",
+      "Meanwhile"
+     ],
+     "ci": 0,
+     "a": "Therefore",
+     "why": "Therefore تفيد النتيجة.",
+     "src": "مستوى سهل",
+     "ch": "en-02-u2"
     }
    ]
   },
@@ -7164,6 +7359,51 @@
      "src": "مستوى متوسط",
      "ch": "en-03-u3",
      "ls": "en-03-u3-l2"
+    },
+    {
+     "ls": "en-03-u3-l3",
+     "q": "The sea ... rise a metre by 2100, but scientists are not certain.",
+     "options": [
+      "might",
+      "must",
+      "should",
+      "need"
+     ],
+     "ci": 0,
+     "a": "might",
+     "why": "might تفيد الاحتمال غير المؤكد.",
+     "src": "مستوى متوسط",
+     "ch": "en-03-u3"
+    },
+    {
+     "ls": "en-03-u3-l3",
+     "q": "We ... have acted earlier; the damage is done now.",
+     "options": [
+      "should",
+      "must",
+      "can",
+      "will"
+     ],
+     "ci": 0,
+     "a": "should",
+     "why": "should have تفيد الندم على ما لم يحدث.",
+     "src": "مستوى متوسط",
+     "ch": "en-03-u3"
+    },
+    {
+     "ls": "en-03-u3-l3",
+     "q": "That the sea will rise is certain: it ... rise.",
+     "options": [
+      "must",
+      "might",
+      "could",
+      "may"
+     ],
+     "ci": 0,
+     "a": "must",
+     "why": "must تفيد اليقين.",
+     "src": "مستوى متوسط",
+     "ch": "en-03-u3"
     }
    ]
   },
@@ -9682,6 +9922,51 @@
      "src": "مستوى متوسط",
      "ch": "en-04-u4",
      "ls": "en-04-u4-l4"
+    },
+    {
+     "ls": "en-04-u4-l3",
+     "q": "Which compound adjective is written correctly?",
+     "options": [
+      "well-known",
+      "well known writer",
+      "wellknown",
+      "well_known"
+     ],
+     "ci": 0,
+     "a": "well-known",
+     "why": "الوصف قبل الاسم يأخذ شرطة.",
+     "src": "مستوى سهل",
+     "ch": "en-04-u4"
+    },
+    {
+     "ls": "en-04-u4-l3",
+     "q": "A creature that lives in deep water is a ... creature.",
+     "options": [
+      "deep-water",
+      "deep water",
+      "deepwater creature",
+      "water-deep"
+     ],
+     "ci": 0,
+     "a": "deep-water",
+     "why": "التركيب الوصفي قبل الاسم بشرطة.",
+     "src": "مستوى متوسط",
+     "ch": "en-04-u4"
+    },
+    {
+     "ls": "en-04-u4-l3",
+     "q": "Choose the correct form before a noun.",
+     "options": [
+      "a ten-metre whale",
+      "a ten metre whale",
+      "a tenmetre whale",
+      "a ten-metres whale"
+     ],
+     "ci": 0,
+     "a": "a ten-metre whale",
+     "why": "العدد والوحدة يأخذان شرطة في الوصف.",
+     "src": "مستوى متوسط",
+     "ch": "en-04-u4"
     }
    ]
   },
@@ -11753,6 +12038,51 @@
      "src": "مستوى متوسط",
      "ch": "en-05-u5",
      "ls": "en-05-u5-l1"
+    },
+    {
+     "ls": "en-05-u5-l3",
+     "q": "She ... her laptop repaired yesterday.",
+     "options": [
+      "had",
+      "has",
+      "did",
+      "made"
+     ],
+     "ci": 0,
+     "a": "had",
+     "why": "السببية have something done.",
+     "src": "مستوى متوسط",
+     "ch": "en-05-u5"
+    },
+    {
+     "ls": "en-05-u5-l3",
+     "q": "I ... my assistant book the flight.",
+     "options": [
+      "got",
+      "made",
+      "let",
+      "allowed"
+     ],
+     "ci": 0,
+     "a": "got",
+     "why": "السببية get في الاستخدام الشائع.",
+     "src": "مستوى متقدم",
+     "ch": "en-05-u5"
+    },
+    {
+     "ls": "en-05-u5-l3",
+     "q": "The manager ... the team work late.",
+     "options": [
+      "made",
+      "allowed",
+      "got",
+      "let to"
+     ],
+     "ci": 0,
+     "a": "made",
+     "why": "make somebody do بدون to.",
+     "src": "مستوى متوسط",
+     "ch": "en-05-u5"
     }
    ]
   },
@@ -13861,6 +14191,111 @@
      "src": "مستوى متوسط",
      "ch": "en-06-u6",
      "ls": "en-06-u6-l5"
+    },
+    {
+     "ls": "en-06-u6-l3",
+     "q": "He asked me where I ... going.",
+     "options": [
+      "was",
+      "am",
+      "have been",
+      "will be"
+     ],
+     "ci": 0,
+     "a": "was",
+     "why": "السؤال المنقول يرجع الزمن خطوة.",
+     "src": "مستوى متوسط",
+     "ch": "en-06-u6"
+    },
+    {
+     "ls": "en-06-u6-l3",
+     "q": "She asked ... I had enjoyed the day.",
+     "options": [
+      "if",
+      "that",
+      "what",
+      "whether or"
+     ],
+     "ci": 0,
+     "a": "if",
+     "why": "سؤال نعم أو لا المنقول يأخذ if.",
+     "src": "مستوى سهل",
+     "ch": "en-06-u6"
+    },
+    {
+     "ls": "en-06-u6-l3",
+     "q": "Reported questions do not use:",
+     "options": [
+      "a question mark",
+      "a subject",
+      "a verb",
+      "a pronoun"
+     ],
+     "ci": 0,
+     "a": "a question mark",
+     "why": "السؤال المنقول يصبح جملة خبرية.",
+     "src": "مستوى سهل",
+     "ch": "en-06-u6"
+    },
+    {
+     "ls": "en-06-u6-l5",
+     "q": "A review is built of ... paragraphs.",
+     "options": [
+      "four",
+      "two",
+      "six",
+      "three"
+     ],
+     "ci": 0,
+     "a": "four",
+     "why": "المراجعة أربع فقرات في هذا الدرس.",
+     "src": "مستوى سهل",
+     "ch": "en-06-u6"
+    },
+    {
+     "ls": "en-06-u6-l5",
+     "q": "The first paragraph of a review usually:",
+     "options": [
+      "introduces what is being reviewed",
+      "gives the final recommendation",
+      "lists prices",
+      "compares two places"
+     ],
+     "ci": 0,
+     "a": "introduces what is being reviewed",
+     "why": "المقدمة تعرف الموضوع.",
+     "src": "مستوى متوسط",
+     "ch": "en-06-u6"
+    },
+    {
+     "ls": "en-06-u6-l1",
+     "q": "Which phrase is a polite invitation?",
+     "options": [
+      "Would you like to join us?",
+      "You must come with us.",
+      "Come now.",
+      "You are coming."
+     ],
+     "ci": 0,
+     "a": "Would you like to join us?",
+     "why": "العرض المهذب يبدأ بـ Would you like.",
+     "src": "مستوى سهل",
+     "ch": "en-06-u6"
+    },
+    {
+     "ls": "en-06-u6-l6",
+     "q": "Choose the correct reported question.",
+     "options": [
+      "She asked where I lived.",
+      "She asked where did I live.",
+      "She asked where I live?",
+      "She asked where do I live."
+     ],
+     "ci": 0,
+     "a": "She asked where I lived.",
+     "why": "السؤال المنقول بلا فعل مساعد ولا علامة استفهام.",
+     "src": "مستوى متوسط",
+     "ch": "en-06-u6"
     }
    ]
   }
