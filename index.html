@@ -4266,7 +4266,21 @@ body[data-pg="notes"]{--pg-bg:#eef3e8;--pg-card:#fbf7ec;--pg-soft:#dce1d7;--pg-l
 body[data-pg="txexam"]{--pg-bg:#f9eee7;--pg-card:#f6f7ed;--pg-soft:#e6dcd6;--pg-line:#e6cec1;--pg-accent:#a8503f;--pg-text:#2f231e;--pg-muted:#77655c;--pg-on:#fffaf6;}
 body[data-pg="summaries"]{--pg-bg:#eef3e8;--pg-card:#fbf7ec;--pg-soft:#dce1d7;--pg-line:#cfdcc4;--pg-accent:#17876d;--pg-text:#1d2b22;--pg-muted:#5d6f60;--pg-on:#ffffff;}
 body[data-pg="asksum"]{--pg-bg:#eaf3ee;--pg-card:#faf5ea;--pg-soft:#d8e1dc;--pg-line:#c7ddd0;--pg-accent:#14705c;--pg-text:#1c2b25;--pg-muted:#566b60;--pg-on:#ffffff;}
-body[data-pg="videos"]{--pg-bg:#f8efec;--pg-card:#f7f6eb;--pg-soft:#e5ddda;--pg-line:#e4cfc7;--pg-accent:#9c5a48;--pg-text:#2c2320;--pg-muted:#74635d;--pg-on:#fffbf9;}
+body[data-pg="videos"]{--pg-bg:#0f1f1a;--pg-card:#eef4ef;--pg-soft:#dae7df;--pg-line:#b6c9bf;--pg-accent:#7fd3b4;--pg-text:#17251f;--pg-muted:#5c6f65;--pg-on:#0f1f1a;}
+body[data-pg="videos"] .page-title p{color:#9fb8ad !important;}
+body[data-pg="videos"] .page .back{background:#1c3029 !important;color:#dfeee7 !important;border:1px solid #2b463d !important;}
+body[data-pg="videos"] .page .chan-row,
+body[data-pg="videos"] .page .video-item{background:#eef4ef !important;border:1px solid #b6c9bf !important;color:#17251f !important;}
+body[data-pg="videos"] .page .chan-name{color:#17251f !important;}
+body[data-pg="videos"] .page .chan-sub{color:#5c6f65 !important;}
+body[data-pg="videos"] .page input,
+body[data-pg="videos"] .page select{background:#f7fbf8 !important;border:1px solid #b6c9bf !important;color:#17251f !important;}
+body[data-pg="videos"] .grade-row label{color:#9fb8ad !important;}
+.grade-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.grade-row label{font-weight:bold;font-size:14px;color:#17876d !important;white-space:nowrap;padding:0 2px;}
+.grade-row select{flex:1;padding:11px 12px;border-radius:12px;font-size:15px;font-weight:bold;}
+.grade-hint{font-size:12px;color:#6b6759;margin:-4px 0 12px;}
+body[data-pg="videos"] .grade-hint{color:#9fb8ad !important;}
 body[data-pg="timer"]{--pg-bg:#f2f0ea;--pg-card:#fbf7ec;--pg-soft:#e0ded8;--pg-line:#d7d3c7;--pg-accent:#4f5a4c;--pg-text:#26251f;--pg-muted:#6b675c;--pg-on:#fdfcf8;}
 body[data-pg]:not([data-pg="home"]){
 background:var(--pg-bg) !important;
@@ -9767,6 +9781,18 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 🔎 دوّر على فيديو
 </h3>
 
+<div class="grade-row">
+<label for="gradeSel">الصف</label>
+<select id="gradeSel" onchange="gradeSet(this.value)">
+<option value="أولى ثانوي">أولى ثانوي</option>
+<option value="ثانية ثانوي">ثانية ثانوي</option>
+<option value="ثالثة ثانوي">ثالثة ثانوي</option>
+<option value="جامعة">جامعة</option>
+</select>
+</div>
+
+<p class="grade-hint">البحث بيجيب فيديوهات الصف المختار.</p>
+
 <input id="lessonQuery" placeholder="اسم الدرس أو أي حاجة عايز تشوفها" onkeydown="if(event.key==='Enter')videoSearch()">
 
 <button class="add-btn" onclick="videoSearch()">
@@ -9806,6 +9832,16 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <p id="channelSub">
 </p>
 
+</div>
+
+<div class="grade-row">
+<label for="gradeSel2">الصف</label>
+<select id="gradeSel2" onchange="gradeSet(this.value)">
+<option value="أولى ثانوي">أولى ثانوي</option>
+<option value="ثانية ثانوي">ثانية ثانوي</option>
+<option value="ثالثة ثانوي">ثالثة ثانوي</option>
+<option value="جامعة">جامعة</option>
+</select>
 </div>
 
 <div id="channelList"></div>
@@ -10568,6 +10604,7 @@ hubRender();
 }
 
 if(page==="videos"){
+gradeSync();
 vidRecentRender();
 const waiting=vidSearchPendingGet();
 if(waiting&&waiting.query)
@@ -18432,6 +18469,30 @@ return '<button class="chan-row" onclick="watchOpen(\''+escText(item.videoId)+'\
 }).join("");
 }
 
+const VID_LAST="vidLastQuery-v1";
+
+function vidLastGet(){try{return localStorage.getItem(VID_LAST)||"";}catch(error){return "";}}
+
+function vidLastSet(value){try{if(value)localStorage.setItem(VID_LAST,value);else localStorage.removeItem(VID_LAST);}catch(error){}}
+
+const GRADES=["أولى ثانوي","ثانية ثانوي","ثالثة ثانوي","جامعة"];
+
+function gradeGet(){try{const value=localStorage.getItem("grade-v1");if(value&&GRADES.indexOf(value)>=0)return value;}catch(error){}return "ثالثة ثانوي";}
+
+function gradeSync(){const value=gradeGet();["gradeSel","gradeSel2"].forEach(function(id){const box=document.getElementById(id);if(box)box.value=value;});}
+
+function gradeSet(value){const grade=GRADES.indexOf(value)>=0?value:"ثالثة ثانوي";try{localStorage.setItem("grade-v1",grade);}catch(error){}
+gradeSync();
+const last=vidLastGet();
+if(last){const input=document.getElementById("lessonQuery");if(input)input.value=last;videoSearch();}
+if(chanState&&chanState.name){
+const all=chanAll();
+if(all[chanState.name]){delete all[chanState.name];chanSaveAll(all);}
+chanAsked[chanState.name]=0;
+chanAutoFetch();
+if(String(document.body.getAttribute("data-pg")||"")==="channel")renderChannel();
+}}
+
 const VID_SEARCH_HOSTS=["https://invidious.f5.si","https://invidious.materialio.us"];
 
 function vidDurationText(seconds){
@@ -18462,6 +18523,7 @@ clearTimeout(vidSearchTimer);
 vidSearchTimer=null;
 }
 vidSearchPending=null;
+vidLastSet(query);
 box.innerHTML='<p class="hint-text">بيدوّر على «'+escText(query)+'»...</p>';
 vidSearchFetch(query,seq);
 }
@@ -18559,7 +18621,7 @@ const id="vs-"+Date.now();
 const pending={seq:seq,id:id,query:query,at:Date.now()};
 vidSearchPending=pending;
 vidSearchPendingSet(pending);
-quizPostRequest({id:id,kind:"video-search",query:query,at:new Date().toISOString()});
+quizPostRequest({id:id,kind:"video-search",query:query,grade:gradeGet(),at:new Date().toISOString()});
 vidSearchWaiting(query);
 }
 
@@ -20530,6 +20592,7 @@ chanState={name:name,teacher:teacher};
 const sub=document.getElementById("channelSub");
 if(sub)
 sub.textContent=name;
+gradeSync();
 openPage("channel");
 renderChannel();
 }
@@ -20615,6 +20678,7 @@ name:chanState.name,
 subject:teacher.subject||"",
 url:findChannelUrl(teacher)||"",
 scope:"all",
+grade:gradeGet(),
 paging:true,
 avatar:true,
 at:new Date().toISOString()
