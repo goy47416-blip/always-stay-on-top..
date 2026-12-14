@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T06:23:25.000000Z",
+ "updated": "2026-12-14T06:44:06.000000Z",
  "items": [
   {
    "id": "summary-derivrules-1797227005935",
@@ -313,6 +313,116 @@
     "الجملة الاسمية بتتنسخ: كان وأخواتها بترفع المبتدأ ويبقى اسمها وتنصب الخبر ويبقى خبرها «كان الطالبُ مجتهداً»، وإنّ وأخواتها بتنصب المبتدأ وترفع الخبر «إنّ الطالبَ مجتهدٌ».",
     "في الامتحان اسأل نفسك سؤالين: مين اللي بنحكم عليه؟ ده المبتدأ، والحكم إيه؟ ده الخبر. ولو الخبر جملة أو شبه جملة اكتب «في محل رفع خبر» واذكر الرابط أو المتعلق المحذوف."
    ]
+  },
+  {
+   "id": "teachers-arabic-1797230476897",
+   "kind": "teachers",
+   "req": "sub-1797230476897",
+   "subject": "لغة عربية",
+   "list": [
+    {
+     "name": "أ. محمد صلاح — بسطتهالك",
+     "subject": "لغة عربية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCdur25RCItdfoXA89ORWSkw",
+     "channelId": "UCdur25RCItdfoXA89ORWSkw"
+    },
+    {
+     "name": "أ. رضا الفاروق",
+     "subject": "لغة عربية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UC7fHSfm6zxGJYC-P7RMzX7w",
+     "channelId": "UC7fHSfm6zxGJYC-P7RMzX7w"
+    },
+    {
+     "name": "أ. وليد محسن",
+     "subject": "لغة عربية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UC-o4Nbu_f9wtSXaeXdhIVLg",
+     "channelId": "UC-o4Nbu_f9wtSXaeXdhIVLg"
+    }
+   ],
+   "teachers": [
+    {
+     "name": "أ. محمد صلاح — بسطتهالك",
+     "subject": "لغة عربية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCdur25RCItdfoXA89ORWSkw",
+     "channelId": "UCdur25RCItdfoXA89ORWSkw"
+    },
+    {
+     "name": "أ. رضا الفاروق",
+     "subject": "لغة عربية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UC7fHSfm6zxGJYC-P7RMzX7w",
+     "channelId": "UC7fHSfm6zxGJYC-P7RMzX7w"
+    },
+    {
+     "name": "أ. وليد محسن",
+     "subject": "لغة عربية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UC-o4Nbu_f9wtSXaeXdhIVLg",
+     "channelId": "UC-o4Nbu_f9wtSXaeXdhIVLg"
+    }
+   ],
+   "note": "كل القنوات دي اتأكدت من فيد القناة نفسه إنها للمدرس وبتنزل شرح لتالتة ثانوي/البكالوريا."
+  },
+  {
+   "id": "teachers-english-1797230485485",
+   "kind": "teachers",
+   "req": "sub-1797230485485",
+   "reqs": [
+    "sub-1797230488313",
+    "sub-1797230489147"
+   ],
+   "subject": "إنجليزي",
+   "list": [
+    {
+     "name": "مستر شريف المصري — Sherif El Massry",
+     "subject": "إنجليزي",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCYs14j2k8VTTc_OcGAqBs9A",
+     "channelId": "UCYs14j2k8VTTc_OcGAqBs9A"
+    },
+    {
+     "name": "مستر محمود رضوان — إنجلشاوي",
+     "subject": "إنجليزي",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCndPJfSCMRiJTI2QuCqjn_Q",
+     "channelId": "UCndPJfSCMRiJTI2QuCqjn_Q"
+    },
+    {
+     "name": "مستر أحمد طارق — عبقري لغة",
+     "subject": "إنجليزي",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCr8ww_CG194ATkyyyYFcIjQ",
+     "channelId": "UCr8ww_CG194ATkyyyYFcIjQ"
+    }
+   ],
+   "teachers": [
+    {
+     "name": "مستر شريف المصري — Sherif El Massry",
+     "subject": "إنجليزي",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCYs14j2k8VTTc_OcGAqBs9A",
+     "channelId": "UCYs14j2k8VTTc_OcGAqBs9A"
+    },
+    {
+     "name": "مستر محمود رضوان — إنجلشاوي",
+     "subject": "إنجليزي",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCndPJfSCMRiJTI2QuCqjn_Q",
+     "channelId": "UCndPJfSCMRiJTI2QuCqjn_Q"
+    },
+    {
+     "name": "مستر أحمد طارق — عبقري لغة",
+     "subject": "إنجليزي",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCr8ww_CG194ATkyyyYFcIjQ",
+     "channelId": "UCr8ww_CG194ATkyyyYFcIjQ"
+    }
+   ],
+   "note": "قناة More English (مي مجدي) فيها محتوى إنجليزي لتالتة ثانوي بس أغلبها شورتس ونصايح مذاكرة مش شرح دروس، فما حطيتهاش."
   }
  ]
 }
