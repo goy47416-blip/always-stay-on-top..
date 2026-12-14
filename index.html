@@ -15621,14 +15621,16 @@ try{
 
 const body=JSON.stringify({
 v:1,
-kind:"quiz-request",
+kind:payload.kind||"quiz-request",
 id:payload.id,
 at:payload.at,
-lesson:payload.lesson,
-subject:payload.subject,
+lesson:payload.lesson||"",
+subject:payload.subject||"",
 count:payload.count,
 type:payload.type||"",
 question:payload.question||"",
+name:payload.name||"",
+teachers:Array.isArray(payload.teachers)?payload.teachers:[],
 src:QUIZ_FEED.token
 });
 
