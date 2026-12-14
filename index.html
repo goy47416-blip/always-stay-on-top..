@@ -113,7 +113,22 @@ header{
 background:#172554;
 color:#fff;
 text-align:center;
-padding:28px 15px;
+padding:46px 15px 26px;
+position:relative;
+}
+
+.lock-btn{
+position:absolute;
+top:12px;
+left:12px;
+border:0;
+background:rgba(255,255,255,.15);
+color:#fff;
+padding:8px 12px;
+border-radius:10px;
+font-size:13px;
+font-weight:bold;
+font-family:inherit;
 }
 
 header h1{
@@ -1197,6 +1212,10 @@ Always Stay on Top.
 <p>
 دراستي • صلاتي • الجيم • حياتي
 </p>
+
+<button id="lockBtn" class="lock-btn" onclick="authLock()">
+🔒 قفل
+</button>
 
 </header>
 
@@ -6454,6 +6473,8 @@ document.getElementById(
 "platform"
 ).classList.add("hidden");
 
+authInit();
+
 
 });
 
@@ -6984,6 +7005,65 @@ return null;
 
 }
 
+const AUTH_SESSION_DAYS=30;
+
+function authSessionValid(data){
+
+if(!data||!data.lastVisit)
+return false;
+
+const days=
+(Date.now()-Number(data.lastVisit))/86400000;
+
+return days<AUTH_SESSION_DAYS;
+
+}
+
+function authTouch(){
+
+const data=
+authData();
+
+if(!data)
+return;
+
+data.lastVisit=Date.now();
+
+try{
+
+localStorage.setItem(
+"platformAuth-v1",
+JSON.stringify(data)
+);
+
+}catch(error){}
+
+}
+
+function authLock(){
+
+const data=
+authData();
+
+if(data){
+
+data.lastVisit=0;
+
+try{
+
+localStorage.setItem(
+"platformAuth-v1",
+JSON.stringify(data)
+);
+
+}catch(error){}
+
+}
+
+location.reload();
+
+}
+
 function authInit(){
 
 const box=
@@ -6994,6 +7074,16 @@ return;
 
 const data=
 authData();
+
+if(data&&authSessionValid(data)){
+
+authTouch();
+
+startPlatform();
+
+return;
+
+}
 
 if(!data){
 
@@ -7099,7 +7189,8 @@ localStorage.setItem(
 "platformAuth-v1",
 JSON.stringify({
 user:user,
-hash:hash
+hash:hash,
+lastVisit:Date.now()
 })
 );
 
@@ -7127,6 +7218,8 @@ hashText(user+":"+pass)
 .then(function(hash){
 
 if(hash===data.hash){
+
+authTouch();
 
 startPlatform();
 
@@ -7813,9 +7906,6 @@ link.remove();
 },"image/png");
 
 }
-
-
-authInit();
 
 
 window.addEventListener(
