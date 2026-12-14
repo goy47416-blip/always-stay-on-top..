@@ -351,6 +351,23 @@ font-size:13px;
 font-weight:bold;
 }
 
+.past-badge{
+background:#e2e8f0;
+color:#475569;
+padding:5px 9px;
+border-radius:8px;
+font-size:13px;
+font-weight:bold;
+}
+
+.month-title{
+margin-bottom:12px;
+}
+
+.prayer-day.is-today{
+outline:2px solid #bbf7d0;
+}
+
 /* =========================
    الصلاة
 ========================= */
@@ -2089,12 +2106,9 @@ input.value=todayString();
 
 }
 
-const end=
-addDays(todayString(),364);
-
 document.getElementById("studyRange")
 .textContent=
-`من ${formatDate(todayString())} حتى ${formatDate(end)}`;
+"كل المهام بتفضل محفوظة — الأيام اللي فاتت موجودة تحت.";
 
 }
 
@@ -2173,21 +2187,10 @@ function showStudy(){
 const box=
 document.getElementById("studyDays");
 
-box.innerHTML="";
-
 const today=todayString();
 
-const end=addDays(today,364);
-
-let list=studies.filter(
-x=>x.date>=today&&x.date<=end
-);
-
-list.sort(
-(a,b)=>
-a.date.localeCompare(b.date)||
-a.time.localeCompare(b.time)
-);
+const list=
+studies.slice();
 
 if(!list.length){
 
@@ -2219,11 +2222,36 @@ grouped[x.date].push(x);
 });
 
 
-Object.keys(grouped).forEach(date=>{
+const futureDates=
+Object.keys(grouped)
+.filter(date=>date>=today)
+.sort();
+
+const pastDates=
+Object.keys(grouped)
+.filter(date=>date<today)
+.sort()
+.reverse();
+
+let html="";
+
+futureDates
+.concat(pastDates)
+.forEach(date=>{
 
 const isToday=date===today;
 
-let html=`
+const isPast=date<today;
+
+const tasks=
+grouped[date].slice()
+.sort(
+(a,b)=>
+(Number(a.done)-Number(b.done))||
+a.time.localeCompare(b.time)
+);
+
+html+=`
 
 <div class="day-box">
 
@@ -2235,12 +2263,14 @@ let html=`
 
 ${isToday?
 `<span class="today-badge">اليوم</span>`:
+isPast?
+`<span class="past-badge">فاتت</span>`:
 ""}
 
 </div>
 `;
 
-grouped[date].forEach(x=>{
+tasks.forEach(x=>{
 
 html+=`
 
@@ -2305,9 +2335,9 @@ onclick="deleteStudy(${x.id})">
 
 html+=`</div>`;
 
-box.innerHTML+=html;
-
 });
+
+box.innerHTML=html;
 
 }
 
@@ -2428,46 +2458,124 @@ JSON.stringify(data)
 }
 
 
+let prayerMonth=null;
+
+function prayerMonthKey(){
+
+return prayerMonth||todayString().slice(0,7);
+
+}
+
+function prayerMonthDays(key){
+
+const parts=
+key.split("-").map(Number);
+
+return new Date(parts[0],parts[1],0).getDate();
+
+}
+
+function prayerMonthStep(step){
+
+if(!step){
+
+prayerMonth=null;
+
+}else{
+
+const parts=
+prayerMonthKey().split("-").map(Number);
+
+const d=
+new Date(parts[0],parts[1]-1+step,1);
+
+prayerMonth=
+d.getFullYear()+"-"+
+String(d.getMonth()+1).padStart(2,"0");
+
+}
+
+showPrayer();
+
+}
+
 function showPrayer(){
 
 const box=
 document.getElementById("prayerDays");
 
-box.innerHTML="";
+const data=
+getPrayerData();
 
-const data=getPrayerData();
+const today=
+todayString();
 
-const today=todayString();
+const key=
+prayerMonthKey();
 
-const end=addDays(today,364);
+const days=
+prayerMonthDays(key);
+
+const first=
+key+"-01";
+
+const last=
+key+"-"+String(days).padStart(2,"0");
+
+const label=
+dateFromString(first)
+.toLocaleDateString(
+"ar-EG",
+{
+month:"long",
+year:"numeric"
+}
+);
 
 document.getElementById("prayerRange")
 .textContent=
-`من ${formatDate(today)} حتى ${formatDate(end)}`;
+`من ${formatDate(first)} حتى ${formatDate(last)}`;
 
-
-for(
-let i=0;
-i<365;
-i++
-){
-
-const date=
-addDays(today,i);
 
 let html=`
 
-<div class="prayer-day">
+<div class="date-navigation">
+
+<button onclick="prayerMonthStep(-1)">
+‹ الشهر السابق
+</button>
+
+<button onclick="prayerMonthStep(0)">
+الشهر الحالي
+</button>
+
+<button onclick="prayerMonthStep(1)">
+الشهر التالي ›
+</button>
+
+</div>
+
+<div class="month-title">
 
 <h3>
-📅 ${safe(formatDate(date))}
-${date===today?
-`<span class="today-badge">اليوم</span>`:
-""}
+📅 ${safe(label)}
 </h3>
 
-<div class="prayers">
+</div>
+
 `;
+
+
+for(
+let day=1;
+day<=days;
+day++
+){
+
+const date=
+key+"-"+String(day).padStart(2,"0");
+
+let buttons="";
 
 prayerNames.forEach(name=>{
 
@@ -2476,7 +2584,7 @@ const id=date+"-"+name;
 const checked=
 data[id]===true;
 
-html+=`
+buttons+=`
 
 <button
 class="prayer-button ${checked?"checked":""}"
@@ -2496,14 +2604,28 @@ ${name}
 
 html+=`
 
+<div class="prayer-day${date===today?" is-today":""}">
+
+<h3>
+📅 ${safe(formatDate(date))}
+${date===today?
+`<span class="today-badge">اليوم</span>`:
+""}
+</h3>
+
+<div class="prayers">
+
+${buttons}
+
 </div>
 
 </div>
+
 `;
 
-box.innerHTML+=html;
-
 }
+
+box.innerHTML=html;
 
 prayerProgress();
 
@@ -2527,27 +2649,51 @@ showPrayer();
 
 function prayerProgress(){
 
-const data=getPrayerData();
+const data=
+getPrayerData();
 
-let done=0;
+let doneAll=0;
 
 Object.values(data)
 .forEach(x=>{
 if(x===true)
-done++;
+doneAll++;
 });
 
-const total=365*5;
+const key=
+prayerMonthKey();
+
+const days=
+prayerMonthDays(key);
+
+let doneMonth=0;
+
+for(let day=1;day<=days;day++){
+
+const date=
+key+"-"+String(day).padStart(2,"0");
+
+prayerNames.forEach(name=>{
+
+if(data[date+"-"+name]===true)
+doneMonth++;
+
+});
+
+}
+
+const total=
+days*5;
 
 const percent=
-Math.round(done/total*100);
+Math.round(doneMonth/total*100);
 
 document.getElementById("prayerProgress")
 .textContent=percent+"%";
 
 document.getElementById("prayerStats")
 .textContent=
-`${done} من ${total} صلاة مسجلة`;
+`${doneMonth} من ${total} في هذا الشهر · الإجمالي ${doneAll} صلاة مسجلة`;
 
 }
 
@@ -5077,8 +5223,22 @@ prayerDone++;
 });
 
 
+const prayerDates=
+Object.keys(prayerData)
+.filter(id=>prayerData[id]===true)
+.map(id=>id.slice(0,10))
+.sort();
+
+const prayerStart=
+prayerDates.length?
+prayerDates[0]:
+today;
+
+const prayerDays=
+Math.max(1,daysBetween(prayerStart,today)+1);
+
 const prayerTotal=
-365*5;
+prayerDays*5;
 
 const prayerPercent=
 Math.round(
