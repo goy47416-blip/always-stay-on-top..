@@ -4679,6 +4679,9 @@ color:#fff;
 font-size:18px;
 }
 
+.video-thumb{position:relative;overflow:hidden;flex:0 0 84px;display:grid;place-items:center;color:#e5f3e9;background:#365a4a;}
+.video-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;}
+.video-thumb img.is-ready{opacity:1;}
 .chan-meta{flex:1;min-width:0;}
 
 .chan-name{
@@ -17976,8 +17979,16 @@ return "يوتيوب";
 return "يوتيوب";
 }
 
+function blockedSavedChannel(item){
+const raw=String(item?.url||item?.channel||"").trim().toLowerCase();
+try{
+const u=new URL(raw.startsWith("http")?raw:"https://"+raw);
+return /^(?:www\.|m\.)?youtube\.com$/.test(u.hostname)&&/^\/@ahmed(?:\/|$)/.test(u.pathname);
+}catch(error){return false;}
+}
+
 function findChannelUrl(item){
-return item.url||item.channel||"";
+return blockedSavedChannel(item)?"":(item.url||item.channel||"");
 }
 
 function showFindResults(query){
@@ -18236,7 +18247,7 @@ return match?match[1]:"";
 function syncFollows(list){
 const source=Array.isArray(list)?list:getTeachers();
 const teachers=source.filter(function(item){
-return item&&item.followed;
+return item&&item.followed&&!blockedSavedChannel(item);
 }).map(function(item){
 return {
 name:String(item.name||""),
@@ -18588,10 +18599,15 @@ box.innerHTML='<div class="home-block vid-list"><h3 class="block-title">'+escTex
 rows.map(function(row,i){
 const videoId=String(row.videoId||row.id||"");
 return '<button type="button" class="chan-row" data-video-row="'+i+'">'+
-'<img class="chan-thumb" style="object-fit:cover" loading="lazy" src="https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/mqdefault.jpg" alt="">'+
+'<span class="chan-thumb video-thumb"><span aria-hidden="true">▶</span><img loading="'+(i<8?"eager":"lazy")+'" data-thumb-id="'+encodeURIComponent(videoId)+'" alt=""></span>'+
 '<span class="chan-meta"><span class="chan-name">'+escText(row.title||"فيديو")+'</span>'+
 '<span class="chan-sub">'+escText(subtitle(row))+'</span></span></button>';
 }).join("")+'</div>';
+box.querySelectorAll("[data-thumb-id]").forEach(function(img){
+img.addEventListener("load",function(){if(img.naturalWidth)img.classList.add("is-ready");},{once:true});
+img.addEventListener("error",function(){img.remove();},{once:true});
+img.src="https://i.ytimg.com/vi/"+img.dataset.thumbId+"/mqdefault.jpg";
+});
 box.querySelectorAll("[data-video-row]").forEach(function(button){
 const row=rows[Number(button.dataset.videoRow)];
 button.addEventListener("click",function(){watchOpen(String(row.videoId||row.id),String(row.title||"فيديو"));});
@@ -20666,6 +20682,7 @@ if(!teacher){
 const found=foundGet().filter(function(item){return item.name===name;});
 teacher=found[0]||{name:name};
 }
+if(blockedSavedChannel(teacher))return;
 chanState={name:name,teacher:teacher};
 const sub=document.getElementById("channelSub");
 if(sub)
