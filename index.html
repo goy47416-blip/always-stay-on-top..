@@ -8770,6 +8770,8 @@ mixCheckCleanup();
 
 roleResetOnce();
 
+devBindFooter();
+
 loadTimerData();
 
 startLessonWatcher();
@@ -16878,7 +16880,7 @@ card.style.display=teacher?"flex":"none";
 const row=document.getElementById("settingsRoleRow");
 if(row)
 row.textContent=teacher?"🧑‍🏫 مدرس":"🎓 طالب";
-const locked=roleLockGet();
+const locked=devModeGet()?"":roleLockGet();
 const lockRow=document.getElementById("roleLockRow");
 if(lockRow){
 lockRow.style.display=locked?"block":"none";
@@ -16890,6 +16892,51 @@ roleButtons.style.display=locked?"none":"flex";
 }
 
 const ROLE_RESET_TOKEN="reset-2026-12-14-1";
+
+function devModeGet(){
+try{
+return sessionStorage.getItem("devMode-v1")==="1";
+}catch(error){
+return false;
+}
+}
+
+function devModeOn(){
+try{
+sessionStorage.setItem("devMode-v1","1");
+}catch(error){}
+roleApply();
+instinctFlash("وضع المطور اتفعّل للجلسة دي. تقدر تغيّر بين طالب ومدرس براحتك لحد ما تقفل الصفحة.");
+}
+
+function devPressStart(){
+devPressTimer=setTimeout(function(){
+devPressTimer=null;
+devModeOn();
+},900);
+}
+
+function devPressEnd(){
+if(devPressTimer){
+clearTimeout(devPressTimer);
+devPressTimer=null;
+}
+}
+
+let devPressTimer=null;
+
+function devBindFooter(){
+const footer=document.querySelector(".site-footer");
+if(!footer||footer.dataset.devBound==="1")
+return;
+footer.dataset.devBound="1";
+footer.addEventListener("touchstart",devPressStart,{passive:true});
+footer.addEventListener("touchend",devPressEnd);
+footer.addEventListener("touchmove",devPressEnd,{passive:true});
+footer.addEventListener("mousedown",devPressStart);
+footer.addEventListener("mouseup",devPressEnd);
+footer.addEventListener("mouseleave",devPressEnd);
+}
 
 function roleResetOnce(){
 try{
@@ -16916,6 +16963,15 @@ return "";
 
 function roleSet(role){
 const wanted=(role==="teacher")?"teacher":"student";
+if(devModeGet()){
+try{
+localStorage.setItem("role-v1",wanted);
+localStorage.setItem("roleLock-v1",wanted);
+}catch(error){}
+roleApply();
+instinctFlash(wanted==="teacher"?"بقيت في وضع المدرس":"بقيت في وضع الطالب");
+return;
+}
 const locked=roleLockGet();
 if(locked){
 if(locked!==wanted)
