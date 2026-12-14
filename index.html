@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0750";
+window.__BUILD_STAMP="2026-12-15T0800";
 (function(){
 try{
 var seen="";
@@ -22459,6 +22459,7 @@ lockRow.textContent=locked?("🔒 متقفل على: "+(locked==="teacher"?"مد
 const roleButtons=document.getElementById("roleButtonsRow");
 if(roleButtons)
 roleButtons.style.display=locked?"none":"flex";
+try{devBarPaint();}catch(error){}
 }
 
 const ROLE_RESET_TOKEN="reset-2026-12-14-1";
