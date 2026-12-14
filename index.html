@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1237";
+window.__BUILD_STAMP="2026-12-14T1239";
 (function(){
 try{
 var seen="";
@@ -19221,7 +19221,7 @@ return '<i class="screen-dot'+(index===0?" on":"")+'" onclick="todayPageSet('+in
 
 html+='<div class="scr-side">'+
 '<div class="weather-chip" id="weatherChip">🌤️ بنجيب الجو…</div>'+
-'<div class="daily-line" id="dailyLine">'+safe(dailyLine())+'</div>'+
+
 '</div>';
 
 box.innerHTML=html;
@@ -30950,6 +30950,20 @@ box.innerHTML='<p class="hint-text">مش قادر أجيب الفهرس دلوق
 });
 }
 </script>
+<style>
+#quizRunner .qr-actions{
+position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+margin:0;display:flex;gap:10px;align-items:stretch;
+background:#0b1220;border-top:1px solid rgba(148,163,184,.22);
+box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
+}
+#quizRunner .qr-actions button{flex:1 1 0;margin:0!important;min-height:50px;font-size:14.5px;font-weight:800;border-radius:14px;}
+#quizRunner .qr-actions .add-btn{background:#1f9d6b!important;color:#04170f!important;border:0!important;}
+#quizRunner .qr-actions .secondary-btn{background:#1b2a44!important;color:#e8eef7!important;border:1px solid rgba(148,163,184,.45)!important;}
+}
+#quizRunnerBody{padding-bottom:86px !important;}
+#quizRunner .qr-actions button{white-space:nowrap;}
+</style>
 </body>
 
 </html>  
