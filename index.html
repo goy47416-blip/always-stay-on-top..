@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2220";
+window.__BUILD_STAMP="2026-12-14T2226";
 (function(){
 try{
 var seen="";
@@ -23714,21 +23714,30 @@ const data=POOL_DATA[kind]||[];
 if(!data.length)
 return null;
 const general=data.filter(function(row){return row.occasion_key==="general";});
-let list=[];
-if(occasion)
-list=data.filter(function(row){return row.occasion_key===occasion;});
-if(!list.length)
-list=data.some(function(row){return !!row.occasion_key;})?general.slice():data.slice();
-if(!list.length)
-list=data.slice();
-if(list.length<4&&general.length)
-general.forEach(function(row){if(list.indexOf(row)<0)list.push(row);});
-const bucket=kind+"|"+(occasion||"general");
+const hasOcc=data.some(function(row){return !!row.occasion_key;});
+let occ=[];
+let gen=[];
+if(occasion){
+occ=data.filter(function(row){return row.occasion_key===occasion;});
+gen=general.filter(function(row){return occ.indexOf(row)<0;});
+}else if(hasOcc){
+occ=data.filter(function(row){return row.occasion_key!=="general";});
+gen=general.slice();
+}else{
+occ=data.slice();
+}
+if(!occ.length&&!gen.length)
+occ=data.slice();
+const shuffle=function(list){
+const ids=list.map(function(row){return row.id;});
+for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=ids[i];ids[i]=ids[j];ids[j]=t;}
+return ids;
+};
+const bucket=kind+"|"+(occasion||"all");
 const all=poolStateAll();
 let st=all[bucket];
 if(!st||!Array.isArray(st.order)||!st.order.length||st.i>=st.order.length){
-const ids=list.map(function(row){return row.id;});
-for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=ids[i];ids[i]=ids[j];ids[j]=t;}
+const ids=shuffle(occ).concat(shuffle(gen));
 if(st&&st.passEnd&&ids.length>1&&ids[0]===st.passEnd){const t=ids[0];ids[0]=ids[1];ids[1]=t;}
 st={order:ids,i:0,last:(st&&st.last)||"",passEnd:(st&&st.passEnd)||""};
 }
@@ -23745,7 +23754,7 @@ if(st.i>=st.order.length)
 st.passEnd=id;
 all[bucket]=st;
 poolStateSave(all);
-return list.filter(function(row){return row.id===id;})[0]||null;
+return data.filter(function(row){return row.id===id;})[0]||null;
 }
 
 function poolAdhkar(occasion){
@@ -23782,7 +23791,7 @@ if(!box)
 return;
 const items=[];
 for(let i=0;i<3;i++){
-const item=poolAdhkar("general");
+const item=poolAdhkar("");
 if(item)
 items.push(item);
 }
