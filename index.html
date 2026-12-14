@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0130";
+window.__BUILD_STAMP="2026-12-15T0145";
 (function(){
 try{
 var seen="";
@@ -22749,13 +22749,14 @@ instinctFlash("الدرس ده لسه مش متجهز في بنك الأسئلة
 });
 }
 
-/* ---- quiz pool (served from the repo, no network wait) ---- */
+/* ---- quiz pool: assembled to the exact count he asks for ---- */
 var QP_FILES={
 "عربي":"ar","لغة عربية":"ar","عربى":"ar","ar":"ar",
 "انجليزي":"en","إنجليزي":"en","لغة إنجليزية":"en","english":"en",
 "رياضيات":"math","رياضة":"math","بحتة":"math","تطبيقية":"math",
 "فيزياء":"physics","كيمياء":"chem","أحياء":"bio","احياء":"bio","جيولوجيا":"geo","علوم":"sci"
 };
+var QP_LEVELS=["سهل","متوسط","صعب"];
 var QP_CACHE={};
 var QP_LAST={};
 function qpSlugFor(subject){
@@ -22776,8 +22777,13 @@ if(d)QP_CACHE[key]=d;
 return d;
 }).catch(function(){return null;});
 }
-function qpPick(data,lesson,level){
-if(!data||!Array.isArray(data.babs))return null;
+function qpQKey(q){
+return String((q&&q.q)||"").replace(/\s+/g,"").slice(0,160);
+}
+function qpAssemble(data,lesson,level,count){
+count=parseInt(count,10);
+if(!count||isNaN(count))count=10;
+count=Math.max(1,Math.min(100,count));
 var L=String(lesson||"").trim();
 var lvl=level||"متوسط";
 var lessons=[];
@@ -22787,56 +22793,96 @@ var n=String(x.lesson.name||"");
 if(!L)return true;
 return n===L||n.indexOf(L)>=0||L.indexOf(n)>=0;
 });
-var out=[];
-var push=function(how,babName,ls,q){out.push({how:how,bab:babName,lesson:ls,quiz:q});};
+var tiers=[[],[],[],[]];
+var add=function(tier,babName,lsName,lv,q){tiers[tier].push({bab:babName,lesson:lsName,level:lv,quiz:q});};
+hit.forEach(function(x){((x.lesson.quizzes||{})[lvl]||[]).forEach(function(q){add(0,x.bab,x.lesson.name,lvl,q);});});
+hit.forEach(function(x){
+Object.keys(x.lesson.quizzes||{}).forEach(function(k){
+if(k===lvl)return;
+(x.lesson.quizzes[k]||[]).forEach(function(q){add(1,x.bab,x.lesson.name,k,q);});
+});
+});
 if(hit.length){
-hit.forEach(function(x){((x.lesson.quizzes||{})[lvl]||[]).forEach(function(q){push("exact",x.bab,x.lesson,q);});});
-if(!out.length)hit.forEach(function(x){Object.keys(x.lesson.quizzes||{}).forEach(function(k){(x.lesson.quizzes[k]||[]).forEach(function(q){push("lesson-any-level",x.bab,x.lesson,q);});});});
-if(!out.length){
 var babName=hit[0].bab;
 data.babs.forEach(function(b){
 if(b.name!==babName)return;
-(b.lessons||[]).forEach(function(ls){Object.keys(ls.quizzes||{}).forEach(function(k){(ls.quizzes[k]||[]).forEach(function(q){push("same-bab",b.name,ls,q);});});});
+(b.lessons||[]).forEach(function(ls){
+Object.keys(ls.quizzes||{}).forEach(function(k){
+(ls.quizzes[k]||[]).forEach(function(q){add(2,b.name,ls.name,k,q);});
+});
+});
 });
 }
-}
-if(!out.length)lessons.forEach(function(x){Object.keys(x.lesson.quizzes||{}).forEach(function(k){(x.lesson.quizzes[k]||[]).forEach(function(q){push("same-subject",x.bab,x.lesson,q);});});});
+lessons.forEach(function(x){
+Object.keys(x.lesson.quizzes||{}).forEach(function(k){
+(x.lesson.quizzes[k]||[]).forEach(function(q){add(3,x.bab,x.lesson.name,k,q);});
+});
+});
+var seen={};
+var out=[];
+tiers.forEach(function(list){
+list.sort(function(a,b){
+if(a.lesson!==b.lesson)return a.lesson<b.lesson?-1:1;
+return QP_LEVELS.indexOf(a.level)-QP_LEVELS.indexOf(b.level);
+});
+list.forEach(function(entry){
+(entry.quiz.questions||[]).forEach(function(q){
+var k=qpQKey(q);
+if(!k||seen[k])return;
+seen[k]=1;
+out.push({q:q,group:q.group||entry.lesson,lesson:entry.lesson,level:q.level||entry.level,bab:entry.bab});
+});
+});
+});
 if(!out.length)return null;
-var key=L+"|"+lvl;
-if(out.length>1&&out[0].quiz.id===QP_LAST[key])out.push(out.shift());
-var pick=out[0];
-QP_LAST[key]=pick.quiz.id;
-return pick;
+var key=L+"|"+lvl+"|"+count;
+var sig=function(list){return list.map(function(x){return qpQKey(x.q);}).join("|");};
+if(out.length>count&&QP_LAST[key]&&QP_LAST[key]===sig(out.slice(0,count))){
+out=out.slice(1).concat(out.slice(0,1));
 }
-function qpToRecord(pick,data){
-var q=pick.quiz;
+var picked=out.slice(0,count);
+QP_LAST[key]=sig(picked);
+return {picked:picked,available:out.length,requested:count,subject:data.subject||""};
+}
+function qpRecordFrom(asm){
+var first=asm.picked[0]||{};
 return {
-id:q.id,
-lesson:pick.lesson.name,
-subject:data.subject||"",
-bab:pick.bab||"",
-level:q.level||"",
-minutes:q.minutes||null,
+id:"pool-"+Date.now(),
+lesson:first.lesson||"",
+subject:asm.subject||"",
+bab:first.bab||"",
+level:"",
+minutes:null,
 summary:[],
 recap:[],
-questions:(q.questions||[]).map(function(x,i){
-return {q:x.q,a:x.a,why:x.why||"",options:x.options||null,ci:(typeof x.ci==="number")?x.ci:null,id:i,group:x.group||"",no:x.no||(i+1)};
+questions:asm.picked.map(function(x,i){
+return {
+q:x.q.q,
+a:x.q.a,
+why:x.q.why||"",
+options:x.q.options||null,
+ci:(typeof x.q.ci==="number")?x.q.ci:null,
+id:i,
+group:x.group||"",
+no:i+1,
+level:x.level||""
+};
 }),
 at:Date.now(),
 done:false
 };
 }
-function qpServe(subject,lesson,level){
+function qpServe(subject,lesson,level,count){
 return qpLoad(subject).then(function(data){
 if(!data)return null;
-var pick=qpPick(data,lesson,level);
-if(!pick)return null;
-var quiz=qpToRecord(pick,data);
+var asm=qpAssemble(data,lesson,level,count);
+if(!asm)return null;
+var quiz=qpRecordFrom(asm);
 var list=quizzesGet().filter(function(row){return row.id!==quiz.id;});
 list.push(quiz);
 quizzesSave(list);
 try{showQuizzes();}catch(error){}
-return {quiz:quiz,how:pick.how};
+return {quiz:quiz,available:asm.available,requested:asm.requested};
 }).catch(function(){return null;});
 }
 
@@ -22935,10 +22981,13 @@ requests.push(payload);
 
 writeList("quizReq-v1",requests.slice(-50));
 
-qpServe(subjectName,lesson,"متوسط").then(function(hit){
+qpServe(subjectName,lesson,"متوسط",count).then(function(hit){
 if(hit){
 quizWaitHide();
 startQuiz(hit.quiz.id);
+if(hit.available<hit.requested){
+instinctFlash("الكويز فيه "+hit.quiz.questions.length+" سؤال من أصل "+hit.requested+" — الباقي لسه بيتجهز");
+}
 return;
 }
 quizWaitShow();
