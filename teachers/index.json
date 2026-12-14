@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T08:02:48Z",
- "count": 1,
+ "updated": "2026-12-14T08:03:59Z",
+ "count": 3,
  "teachers": [
   {
    "id": "UCdur25RCItdfoXA89ORWSkw",
@@ -17,6 +17,41 @@
     "غير معروف": 298,
     "أولى ثانوي": 35,
     "ثانية ثانوي": 61
+   }
+  },
+  {
+   "id": "UC7fHSfm6zxGJYC-P7RMzX7w",
+   "name": "أ. رضا الفاروق",
+   "subject": "لغة عربية",
+   "channelId": "UC7fHSfm6zxGJYC-P7RMzX7w",
+   "handle": "@RedaElFaroukOfficial",
+   "channel": "https://www.youtube.com/channel/UC7fHSfm6zxGJYC-P7RMzX7w",
+   "avatar": "https://yt3.googleusercontent.com/75hrm3Dqk5xOF9RTv9cR1eSlR58vHpurntP9QnwRfog1HqvGUvcPAuM2oIjbeqkoeT-MQ64O=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UC7fHSfm6zxGJYC-P7RMzX7w.json",
+   "videos": 633,
+   "grades": {
+    "ثالثة ثانوي": 330,
+    "غير معروف": 173,
+    "أولى ثانوي": 32,
+    "ثانية ثانوي": 98
+   }
+  },
+  {
+   "id": "UC-o4Nbu_f9wtSXaeXdhIVLg",
+   "name": "أ. وليد محسن",
+   "subject": "لغة عربية",
+   "channelId": "UC-o4Nbu_f9wtSXaeXdhIVLg",
+   "handle": "@waleedmohsen",
+   "channel": "https://www.youtube.com/channel/UC-o4Nbu_f9wtSXaeXdhIVLg",
+   "avatar": "https://yt3.googleusercontent.com/IgTKe-0CW8yULNMNxGDPb3dOXGo2FwG89zOTL0baKdVVUrRvhDbEwVdSEGeWHooEAScEZIiF9n8=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UC-o4Nbu_f9wtSXaeXdhIVLg.json",
+   "videos": 679,
+   "grades": {
+    "ثالثة ثانوي": 97,
+    "غير معروف": 527,
+    "ثانية ثانوي": 42,
+    "أولى ثانوي": 12,
+    "جامعة": 1
    }
   }
  ]
