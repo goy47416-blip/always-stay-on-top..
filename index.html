@@ -4883,6 +4883,72 @@ color:var(--pg-on) !important;
 border:0 !important;
 }
 
+
+#quizRunner .secondary-btn{
+background:#f4eee1 !important;
+color:#2b2a20 !important;
+border:1px solid #ded1b6 !important;
+font-weight:800;
+}
+
+#quizRunner .qr-review-item{
+animation:qrIn .55s cubic-bezier(.22,.9,.3,1) both;
+}
+
+#quizRunner .qr-review-item:nth-child(2){animation-delay:.05s;}
+#quizRunner .qr-review-item:nth-child(3){animation-delay:.1s;}
+#quizRunner .qr-review-item:nth-child(4){animation-delay:.15s;}
+
+@keyframes qrIn{
+from{opacity:0;transform:translateY(16px) scale(.985);}
+to{opacity:1;transform:none;}
+}
+
+#quizRunner .qr-option{
+transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+box-shadow:0 2px 0 rgba(0,0,0,.05),0 6px 14px rgba(40,50,40,.07);
+}
+
+#quizRunner .qr-option:nth-child(4n+1){background:#f4f8ee !important;border-color:#d9e4cc !important;}
+#quizRunner .qr-option:nth-child(4n+2){background:#fdf5e9 !important;border-color:#ecdcc2 !important;}
+#quizRunner .qr-option:nth-child(4n+3){background:#f9efe8 !important;border-color:#e7d3c6 !important;}
+#quizRunner .qr-option:nth-child(4n+4){background:#f2f4e4 !important;border-color:#dde1c4 !important;}
+
+#quizRunner .qr-option .qr-letter{
+background:#17876d !important;
+color:#ffffff !important;
+font-weight:900;
+box-shadow:0 2px 0 rgba(0,0,0,.12);
+}
+
+#quizRunner .qr-option.picked{
+background:#e8f2ea !important;
+border-color:#17876d !important;
+box-shadow:0 0 0 2px rgba(23,135,109,.22),0 6px 16px rgba(23,135,109,.18) !important;
+transform:translateY(-1px);
+}
+
+#quizRunner .qr-option.right{
+background:#e4f2e2 !important;
+border-color:#17876d !important;
+}
+
+#quizRunner .qr-option.wrong{
+background:#f8e4e0 !important;
+border-color:#a8503f !important;
+}
+
+#quizRunner .qr-option.right .qr-letter,
+#quizRunner .qr-option.wrong .qr-letter{
+background:#2b2a20 !important;
+color:#fff !important;
+}
+
+#quizRunner .qr-qnum{
+background:#17876d !important;
+color:#fff !important;
+}
+
 body[data-pg="settings"] .page .set-1{
 background:#ffffff !important;
 border:1px solid #eaf2ec !important;
@@ -20683,6 +20749,12 @@ const buttons=card.querySelectorAll(".qr-option");
 
 for(let i=0;i<buttons.length;i++)
 buttons[i].classList.toggle("picked",i===oi);
+
+setTimeout(function(){
+const next=document.getElementById("qrQ"+(qi+1));
+if(next&&next.scrollIntoView)
+next.scrollIntoView({behavior:"smooth",block:"center"});
+},420);
 
 }
 
