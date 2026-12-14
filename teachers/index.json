@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-14T08:03:59Z",
- "count": 13,
+ "count": 21,
  "teachers": [
   {
    "id": "UCdur25RCItdfoXA89ORWSkw",
@@ -220,6 +220,144 @@
     "غير معروف": 144,
     "ثانية ثانوي": 81,
     "أولى ثانوي": 89
+   }
+  },
+  {
+   "id": "UCuBEhySbnVUQhkWhQMCKsxA",
+   "name": "مستر لطفي زهران",
+   "subject": "رياضة بحتة وتطبيقية",
+   "channelId": "UCuBEhySbnVUQhkWhQMCKsxA",
+   "handle": "@-mrlotfyzahran4469",
+   "channel": "https://www.youtube.com/channel/UCuBEhySbnVUQhkWhQMCKsxA",
+   "avatar": "https://yt3.googleusercontent.com/OS4H1TbdVhp7e3BKbU_JDhIqYr60FHhhikuZkl3PqKZomkCjMbHIPZ8mPIizhw1gL2V_e7NIAhg=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCuBEhySbnVUQhkWhQMCKsxA.json",
+   "videos": 1364,
+   "grades": {
+    "ثالثة ثانوي": 184,
+    "غير معروف": 201,
+    "ثانية ثانوي": 560,
+    "أولى ثانوي": 419
+   }
+  },
+  {
+   "id": "UCi5YHl00IU-v6IO_n7DGS0g",
+   "name": "السير الشامي",
+   "subject": "رياضة بحتة وتطبيقية",
+   "channelId": "UCi5YHl00IU-v6IO_n7DGS0g",
+   "handle": "@sir.elshamy",
+   "channel": "https://www.youtube.com/channel/UCi5YHl00IU-v6IO_n7DGS0g",
+   "avatar": "https://yt3.googleusercontent.com/SkHIEGkrai8lc-s8050BgyheSjC2b7PoscrG0mc2Byu_Y_4mGRYz2Cxh5MpHo_FKopgjcYR6rg=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCi5YHl00IU-v6IO_n7DGS0g.json",
+   "videos": 233,
+   "grades": {
+    "ثالثة ثانوي": 59,
+    "غير معروف": 146,
+    "أولى ثانوي": 9,
+    "ثانية ثانوي": 19
+   }
+  },
+  {
+   "id": "UCgs0CySkj_a0-eoGAs-lAfg",
+   "name": "الساحر سامي مسعد",
+   "subject": "رياضة بحتة وتطبيقية",
+   "channelId": "UCgs0CySkj_a0-eoGAs-lAfg",
+   "handle": "@samymosad2024-t8t",
+   "channel": "https://www.youtube.com/channel/UCgs0CySkj_a0-eoGAs-lAfg",
+   "avatar": "https://yt3.googleusercontent.com/D7xQ6WqVMwMMOnWxVsHPy1C8f1-IuR0pLxBvVXhb2pGXQNqVQhkPZK0XF1jWe4xdVtmoSKR9=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCgs0CySkj_a0-eoGAs-lAfg.json",
+   "videos": 208,
+   "grades": {
+    "ثالثة ثانوي": 68,
+    "غير معروف": 53,
+    "أولى ثانوي": 42,
+    "ثانية ثانوي": 45
+   }
+  },
+  {
+   "id": "UCQ0ad9CR0HKUVu7E0xVGEdw",
+   "name": "أ. أحمد جعفر",
+   "subject": "رياضة بحتة وتطبيقية",
+   "channelId": "UCQ0ad9CR0HKUVu7E0xVGEdw",
+   "handle": "@AhmedGafar-d5b",
+   "channel": "https://www.youtube.com/channel/UCQ0ad9CR0HKUVu7E0xVGEdw",
+   "avatar": "https://yt3.googleusercontent.com/2UTCdbZnLBDE6r87DSeuDZZcAro7vlBbz7jvldZTPm27yxmxjW2lYzKkKxNBG9tY8MId8HkmFKE=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCQ0ad9CR0HKUVu7E0xVGEdw.json",
+   "videos": 44,
+   "grades": {
+    "ثالثة ثانوي": 9,
+    "ثانية ثانوي": 15,
+    "أولى ثانوي": 11,
+    "غير معروف": 9
+   }
+  },
+  {
+   "id": "UC4zaGCqT-YYnbwpOO1x0-rg",
+   "name": "أ. أسامة سعدالله",
+   "subject": "رياضة بحتة وتطبيقية",
+   "channelId": "UC4zaGCqT-YYnbwpOO1x0-rg",
+   "handle": "@Osamasaadallah",
+   "channel": "https://www.youtube.com/channel/UC4zaGCqT-YYnbwpOO1x0-rg",
+   "avatar": "https://yt3.googleusercontent.com/8Wd8Fq7oWwuuRkbDYKAMcy3wykjGAc1ZQ0WpLj4GYcuSbTrQqQYLw_nroZ5MTD-LIRAOjahm=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UC4zaGCqT-YYnbwpOO1x0-rg.json",
+   "videos": 888,
+   "grades": {
+    "ثالثة ثانوي": 388,
+    "غير معروف": 235,
+    "ثانية ثانوي": 162,
+    "أولى ثانوي": 103
+   }
+  },
+  {
+   "id": "UCb9tJGXwsP74jvoapTFoVUw",
+   "name": "مستر هندسة",
+   "subject": "رياضة بحتة وتطبيقية",
+   "channelId": "UCb9tJGXwsP74jvoapTFoVUw",
+   "handle": "@mrhandsa",
+   "channel": "https://www.youtube.com/channel/UCb9tJGXwsP74jvoapTFoVUw",
+   "avatar": "https://yt3.googleusercontent.com/wUp4U7ITJ_C8umNXnz_6z4XHN-7VsBVFgeFwpBpm46CyZsoylaSQdVgTzmJUirFPrhPvW_i6=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCb9tJGXwsP74jvoapTFoVUw.json",
+   "videos": 293,
+   "grades": {
+    "ثالثة ثانوي": 13,
+    "غير معروف": 251,
+    "ثانية ثانوي": 8,
+    "أولى ثانوي": 2,
+    "جامعة": 19
+   }
+  },
+  {
+   "id": "UCwosrv5OsO8ex3wHlpuh76Q",
+   "name": "ذاكرلي رياضيات — مستر أحمد الفواخري",
+   "subject": "رياضة بحتة وتطبيقية",
+   "channelId": "UCwosrv5OsO8ex3wHlpuh76Q",
+   "handle": "@Mr.Ahmedalfawakhry",
+   "channel": "https://www.youtube.com/channel/UCwosrv5OsO8ex3wHlpuh76Q",
+   "avatar": "https://yt3.googleusercontent.com/79Kq1ov8PQY6Ign7UIh8kKObxGn3vL4SIIrcndY61ichveDzMHdrGLRFhK1CaOPgUv-nnfnlfg8=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCwosrv5OsO8ex3wHlpuh76Q.json",
+   "videos": 637,
+   "grades": {
+    "ثالثة ثانوي": 123,
+    "ثانية ثانوي": 228,
+    "غير معروف": 152,
+    "أولى ثانوي": 133,
+    "جامعة": 1
+   }
+  },
+  {
+   "id": "UC5e18zC5G2yUJ6XsZq0g34g",
+   "name": "التميز في الرياضيات — أ. محمود رجب",
+   "subject": "رياضة بحتة وتطبيقية",
+   "channelId": "UC5e18zC5G2yUJ6XsZq0g34g",
+   "handle": "@Eltamyoz",
+   "channel": "https://www.youtube.com/channel/UC5e18zC5G2yUJ6XsZq0g34g",
+   "avatar": "https://yt3.googleusercontent.com/PTPZQA-mnishDvN1czVEQrr9rjA46SNX6bfpZk83Ao6Tjxp8Ds4dEki2_Fw9q0aW5BRFHSC1=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UC5e18zC5G2yUJ6XsZq0g34g.json",
+   "videos": 708,
+   "grades": {
+    "ثالثة ثانوي": 91,
+    "ثانية ثانوي": 356,
+    "أولى ثانوي": 124,
+    "غير معروف": 137
    }
   }
  ]
