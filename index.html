@@ -4268,8 +4268,12 @@ body[data-pg="summaries"]{--pg-bg:#eef3e8;--pg-card:#fbf7ec;--pg-soft:#dce1d7;--
 body[data-pg="asksum"]{--pg-bg:#eaf3ee;--pg-card:#faf5ea;--pg-soft:#d8e1dc;--pg-line:#c7ddd0;--pg-accent:#14705c;--pg-text:#1c2b25;--pg-muted:#566b60;--pg-on:#ffffff;}
 body[data-pg="videos"]{--pg-bg:#f8efec;--pg-card:#f7f6eb;--pg-soft:#e5ddda;--pg-line:#e4cfc7;--pg-accent:#9c5a48;--pg-text:#2c2320;--pg-muted:#74635d;--pg-on:#fffbf9;}
 body[data-pg="timer"]{--pg-bg:#f2f0ea;--pg-card:#fbf7ec;--pg-soft:#e0ded8;--pg-line:#d7d3c7;--pg-accent:#4f5a4c;--pg-text:#26251f;--pg-muted:#6b675c;--pg-on:#fdfcf8;}
+body[data-pg]:not([data-pg="home"]){
+background:var(--pg-bg) !important;
+}
+
 body[data-pg]:not([data-pg="home"]) .page{
-min-height:100vh;
+min-height:0;
 }
 
 body[data-pg]:not([data-pg="home"]) .page .hub-card,
@@ -6742,6 +6746,120 @@ cursor:pointer;
 padding:6px 0 0;
 }
 
+
+.dev-credit{
+position:absolute;
+top:14px;
+right:14px;
+font-size:11.5px;
+letter-spacing:.2px;
+color:rgba(255,255,255,.72);
+font-weight:700;
+pointer-events:none;
+white-space:nowrap;
+}
+
+
+.qlog-head{
+margin:16px 2px 10px;
+}
+
+.qlog-head-t{
+font-size:15px;
+font-weight:800;
+color:#1d2b22;
+}
+
+.qlog-head-s{
+font-size:11.5px;
+color:#5d6f60;
+margin-top:3px;
+}
+
+.qlog-item{
+display:block;
+width:100%;
+text-align:right;
+font-family:inherit;
+background:#fffdf8;
+border:1px solid #e4dcc8;
+border-radius:14px;
+padding:12px 13px;
+margin-bottom:9px;
+cursor:pointer;
+box-shadow:0 2px 0 rgba(0,0,0,.04),0 6px 14px rgba(40,50,40,.06);
+}
+
+.qlog-item.plain{
+cursor:default;
+box-shadow:none;
+background:#fbf7ec;
+}
+
+.qlog-q{
+display:block;
+font-size:13.5px;
+font-weight:800;
+color:#1d2b22;
+line-height:1.7;
+}
+
+.qlog-meta{
+display:block;
+font-size:11px;
+color:#5d6f60;
+margin-top:5px;
+line-height:1.7;
+}
+
+.qlog-state{
+display:inline-block;
+margin-right:6px;
+padding:1px 7px;
+border-radius:8px;
+background:#efe7d4;
+color:#7a6a45;
+font-size:10px;
+font-weight:700;
+}
+
+.qlog-state.ok{
+background:#dff0e4;
+color:#1d6b52;
+}
+
+.qlog-answer{
+display:none;
+background:#f4f8f0;
+border:1px solid #d9e4cc;
+border-radius:14px;
+padding:12px 13px;
+margin:-4px 0 12px;
+font-size:12.5px;
+line-height:1.9;
+color:#243a2f;
+white-space:pre-wrap;
+}
+
+.qlog-answer.open{display:block;}
+
+.qlog-pending{color:#8a8271;}
+
+.qlog-empty{
+background:#fbf7ec;
+border:1px solid #e4dcc8;
+border-radius:18px;
+padding:22px 16px;
+text-align:center;
+box-shadow:0 8px 20px rgba(40,50,40,.07);
+}
+
+.qlog-empty-art{font-size:34px;line-height:1;margin-bottom:8px;}
+
+.qlog-empty-t{font-size:15px;font-weight:800;color:#1d2b22;margin-bottom:6px;}
+
+.qlog-empty .add-btn{margin-top:12px;}
+
 </style>
 
 </head>
@@ -6803,6 +6921,8 @@ Always Stay on Top
 <button id="settingsBtn" class="lock-btn" onclick="openPage('settings')">
 ⚙️ الإعدادات
 </button>
+
+<div class="dev-credit" id="devCredit">المطور 𝒆𝒏𝒈/𝒆𝒍𝒈𝒐𝒐</div>
 
 </header>
 
@@ -18123,6 +18243,19 @@ return '<button class="chan-row" onclick="watchOpen(\''+escText(item.videoId)+'\
 }).join("");
 }
 
+const VID_SEARCH_HOSTS=["https://invidious.f5.si","https://invidious.materialio.us"];
+
+function vidDurationText(seconds){
+const total=Number(seconds||0);
+if(!total||total<0)
+return "";
+const h=Math.floor(total/3600);
+const m=Math.floor((total%3600)/60);
+const sec=Math.floor(total%60);
+const two=function(n){return (n<10?"0":"")+n;};
+return h? (h+":"+two(m)+":"+two(sec)) : (m+":"+two(sec));
+}
+
 function videoSearch(){
 const box=document.getElementById("lessonResults");
 if(!box)
@@ -18135,39 +18268,101 @@ return;
 }
 vidSearchSeq++;
 const seq=vidSearchSeq;
-vidSearchPending={seq:seq,id:"vs-"+Date.now(),query:query};
+if(vidSearchTimer){
+clearTimeout(vidSearchTimer);
+vidSearchTimer=null;
+}
+vidSearchPending=null;
 box.innerHTML='<p class="hint-text">بيدوّر على «'+escText(query)+'»...</p>';
-quizPostRequest({id:vidSearchPending.id,kind:"video-search",query:query,at:new Date().toISOString()});
+vidSearchFetch(query,seq);
+}
+
+function vidSearchFetch(query,seq){
+const hosts=VID_SEARCH_HOSTS.slice();
+let settled=false;
+function giveUp(){
+if(settled)
+return;
+settled=true;
+vidSearchDesk(query,seq);
+}
+function nextHost(){
+if(settled)
+return;
+if(!hosts.length){
+giveUp();
+return;
+}
+const host=hosts.shift();
+let controller=null;
+try{
+if(typeof AbortController!=="undefined")
+controller=new AbortController();
+}catch(error){}
+const timer=setTimeout(function(){
+try{
+if(controller)
+controller.abort();
+}catch(error){}
+},7000);
+const options={cache:"no-store"};
+if(controller)
+options.signal=controller.signal;
+fetch(host+"/api/v1/search?q="+encodeURIComponent(query)+"&type=video&sort_by=relevance",options)
+.then(function(response){
+clearTimeout(timer);
+if(!response.ok)
+throw new Error("bad");
+return response.json();
+})
+.then(function(data){
+if(settled)
+return;
+const videos=(Array.isArray(data)?data:[]).filter(function(row){
+return row&&row.type==="video"&&row.videoId;
+}).map(function(row){
+return {
+videoId:String(row.videoId),
+title:String(row.title||"فيديو"),
+channel:String(row.author||""),
+duration:vidDurationText(row.lengthSeconds)
+};
+});
+if(!videos.length)
+throw new Error("empty");
+settled=true;
+vidSearchRender(videos,query);
+})
+.catch(function(){
+clearTimeout(timer);
+nextHost();
+});
+}
+nextHost();
+}
+
+function vidSearchDesk(query,seq){
+if(seq!==vidSearchSeq)
+return;
+const id="vs-"+Date.now();
+vidSearchPending={seq:seq,id:id,query:query};
+quizPostRequest({id:id,kind:"video-search",query:query,at:new Date().toISOString()});
 if(vidSearchTimer)
 clearTimeout(vidSearchTimer);
 vidSearchTimer=setTimeout(function(){
 if(!vidSearchPending||vidSearchPending.seq!==seq)
 return;
 vidSearchPending=null;
-vidSearchFallback(query);
-},16000);
+vidSearchNothing(query);
+},14000);
 }
 
-function vidSearchFallback(query){
+function vidSearchNothing(query){
 const box=document.getElementById("lessonResults");
 if(!box)
 return;
-const followed=getTeachers().filter(function(item){return item.followed;});
-let html='<p class="hint-text">مفيش نتايج جاهزة على «'+escText(query)+'» دلوقتي. جرّب تاني بعد شوية، أو افتح قناة مدرس من تحت.</p>';
-if(followed.length){
-html+='<div class="home-block"><h3 class="block-title">🎬 مدرسينك</h3>'+
-followed.map(function(item){
-const safeName=escText(item.name).replace(/'/g,"");
-const initial=String(item.name).replace(/^أ\.\s*/,"").trim().charAt(0)||"م";
-const photo=chanAvatarGet(item.name);
-const av=photo?'<img class="chan-thumb" style="object-fit:cover" src="'+escText(photo)+'" alt="">'
-:'<span class="chan-thumb">'+escText(initial)+'</span>';
-return '<button class="chan-row" onclick="openChannelByName(\''+safeName+'\')">'+av+
-'<span class="chan-meta"><span class="chan-name">'+escText(item.name)+'</span>'+
-'<span class="chan-sub">'+escText(item.subject||"")+' · فيديوهاته جوه المنصة</span></span></button>';
-}).join("")+'</div>';
-}
-box.innerHTML=html;
+box.innerHTML='<p class="hint-text">مفيش نتايج على «'+escText(query)+'» دلوقتي. جرّب تكتب اسم الدرس بشكل تاني.</p>'+
+'<button class="secondary-btn" onclick="videoSearch()">جرّب تاني</button>';
 }
 
 function vidSearchRender(videos,query){
@@ -20590,6 +20785,8 @@ if(text){
 
 hintSave(ref,text);
 
+qlogAnswer(ref,text);
+
 renderQuizHint(ref);
 
 }
@@ -21056,6 +21253,16 @@ const box=document.getElementById("qrHint"+((typeof qi==="number")?qi:0));
 
 if(box)
 box.innerHTML='<div class="qr-hint">بجهز الرد...</div>';
+
+qlogAdd({
+id:helpId,
+lesson:quizState.quiz.lesson||"",
+question:text,
+quizQuestion:question.q||"",
+answer:"",
+status:"pending",
+at:Date.now()
+});
 
 quizPostRequest({
 id:helpId,
@@ -27272,50 +27479,110 @@ box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mi
 '<button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
 }
 
+function qlogGet(){
+try{return JSON.parse(localStorage.getItem("qlog-v1")||"[]");}catch(error){return [];}
+}
+
+function qlogSave(list){
+try{localStorage.setItem("qlog-v1",JSON.stringify(list.slice(-400)));}catch(error){}
+}
+
+function qlogAdd(entry){
+if(!entry||!entry.id||!entry.question)
+return;
+const list=qlogGet().filter(function(row){return row.id!==entry.id;});
+list.push(entry);
+qlogSave(list);
+}
+
+function qlogAnswer(ref,text){
+const list=qlogGet();
+let hit=false;
+list.forEach(function(row){
+if(row.id===ref){
+row.answer=String(text||"");
+row.status="answered";
+hit=true;
+}
+});
+if(hit)
+qlogSave(list);
+}
+
+function qlogAll(){
+const rows=[];
+try{
+notesGet().forEach(function(note){
+if(!note||!note.question)
+return;
+rows.push({id:note.id,lesson:note.lesson||"",question:note.question,answer:note.answer||"",source:"سألتني",at:note.at||0});
+});
+}catch(error){}
+qlogGet().forEach(function(row){
+if(!row||!row.question)
+return;
+rows.push({id:row.id,lesson:row.lesson||"",question:row.question,answer:row.answer||"",source:"جوه الكويز",at:row.at||0});
+});
+rows.sort(function(a,b){return (b.at||0)-(a.at||0);});
+return rows;
+}
+
+function qlogToggle(id){
+const box=document.getElementById("qlogA-"+id);
+if(!box)
+return;
+box.classList.toggle("open");
+}
+
 function quizLogRender(){
 const box=document.getElementById("quizLogBody");
 if(!box)
 return;
+const rows=qlogAll();
 let html="";
-let notes=[];
-try{notes=notesGet();}catch(error){}
-const answered=notes.filter(function(row){
-return row&&row.question;
-});
-if(answered.length){
-html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🗣️ أسئلة سألتها</div>'+
-'<div class="mini-sub">'+answered.length+' سؤال</div></div></div>'+
-answered.slice().reverse().slice(0,40).map(function(row){
+if(rows.length){
+html+='<div class="qlog-head"><div class="qlog-head-t">🗣️ أسئلتي</div>'+
+'<div class="qlog-head-s">'+rows.length+' سؤال · دوس على أي سؤال تشوف جوابه</div></div>';
+html+=rows.map(function(row){
 const day=new Date(row.at||Date.now()).toLocaleDateString("ar-EG");
-return '<div class="lib-item"><div class="lib-lesson">'+escText(row.question)+'</div>'+
-'<div class="lib-meta">'+escText(row.lesson||"من غير درس")+' · '+day+'</div>'+
-'<div class="lib-point">'+(row.answer?('الإجابة: '+escText(row.answer)):"مستني الإجابة")+'</div></div>';
-}).join("")+'</div>';
+const answered=!!String(row.answer||"").trim();
+return '<button class="qlog-item" onclick="qlogToggle(\''+row.id+'\')">'+
+'<span class="qlog-q">'+escText(row.question)+'</span>'+
+'<span class="qlog-meta">'+escText(row.lesson||"من غير درس")+' · '+escText(row.source)+' · '+day+
+'<span class="qlog-state'+(answered?" ok":"")+'">'+(answered?"فيه جواب":"مستني الجواب")+'</span></span>'+
+'</button>'+
+'<div class="qlog-answer" id="qlogA-'+row.id+'">'+
+(answered?escText(row.answer):'<span class="qlog-pending">لسه بيجهز، هينزل هنا لوحده.</span>')+
+'</div>';
+}).join("");
 }
 let done=[];
 try{done=quizzesGet().filter(function(row){return !!row.done;});}catch(error){}
 if(done.length){
-html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">🧪 كويزات جاوبتها</div>'+
-'<div class="mini-sub">'+done.length+' كويز</div></div></div>'+
+html+='<div class="qlog-head"><div class="qlog-head-t">🧪 كويزات جاوبتها</div>'+
+'<div class="qlog-head-s">'+done.length+' كويز</div></div>'+
 done.slice().reverse().map(function(quiz){
 const day=new Date(quiz.at||Date.now()).toLocaleDateString("ar-EG");
-return '<div class="lib-item"><div class="lib-lesson">'+escText(quiz.lesson||"كويز")+'</div>'+
-'<div class="lib-meta">'+escText(quiz.subject||"")+' · '+(quiz.questions?quiz.questions.length:0)+' سؤال · '+day+'</div></div>';
-}).join("")+'</div>';
+return '<div class="qlog-item plain"><span class="qlog-q">'+escText(quiz.lesson||"كويز")+'</span>'+
+'<span class="qlog-meta">'+escText(quiz.subject||"")+' · '+(quiz.questions?quiz.questions.length:0)+' سؤال · '+day+'</span></div>';
+}).join("");
 }
 let mocks=[];
 try{mocks=readList("mock-v1");}catch(error){}
 if(mocks.length){
-html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⏱️ امتحانات محاكاة</div>'+
-'<div class="mini-sub">'+mocks.length+' امتحان</div></div></div>'+
+html+='<div class="qlog-head"><div class="qlog-head-t">⏱️ امتحانات محاكاة</div>'+
+'<div class="qlog-head-s">'+mocks.length+' امتحان</div></div>'+
 mocks.slice().reverse().map(function(row){
 const day=new Date(row.at||Date.now()).toLocaleDateString("ar-EG");
-return '<div class="lib-item"><div class="lib-lesson">'+escText(row.subject||"")+'</div>'+
-'<div class="lib-meta">'+row.minutes+' دقيقة · الاختيارات '+row.mcqRight+' من '+row.mcqTotal+' · '+day+'</div></div>';
-}).join("")+'</div>';
+return '<div class="qlog-item plain"><span class="qlog-q">'+escText(row.subject||"")+'</span>'+
+'<span class="qlog-meta">'+row.minutes+' دقيقة · الاختيارات '+row.mcqRight+' من '+row.mcqTotal+' · '+day+'</span></div>';
+}).join("");
 }
 if(!html)
-html='<div class="mini-card"><p class="hint-text">لسه مفيش حاجة في السجل. أول ما تسأل أو تحل، هتلاقيها هنا.</p></div>';
+html='<div class="qlog-empty"><div class="qlog-empty-art">🗣️</div>'+
+'<div class="qlog-empty-t">لسه مفيش أسئلة</div>'+
+'<p class="hint-text">أول ما تسأل سؤال — من «اسألني» أو من جوه أي كويز — هيتسجل هنا بجوابه.</p>'+
+'<button class="add-btn" onclick="askMe()">اسأل سؤال</button></div>';
 box.innerHTML=html;
 }
 
