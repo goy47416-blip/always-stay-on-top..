@@ -4949,6 +4949,24 @@ background:#17876d !important;
 color:#fff !important;
 }
 
+
+.wr-block{
+margin-top:9px;
+padding:10px 12px;
+border-radius:12px;
+font-size:13px;
+line-height:1.85;
+color:#2b2a20;
+}
+
+.wr-block b{font-weight:900;}
+
+.wr-his{background:#f4eee1;border:1px solid #e2d8c2;}
+
+.wr-why-bad{background:#f8e4e0;border:1px solid #e2bcb2;}
+
+.wr-why-good{background:#e4f2e2;border:1px solid #bfd9bb;}
+
 body[data-pg="settings"] .page .set-1{
 background:#ffffff !important;
 border:1px solid #eaf2ec !important;
@@ -20860,12 +20878,76 @@ html+='</div>';
 });
 
 html+=submitted?
-'<button class="add-btn" onclick="closeQuizRunner()">تمام</button>'+
-'<button class="secondary-btn" style="margin-top:8px" onclick="closeQuizRunner();openPage(\'mistakes\')">راجع غلطاتي</button>'
+'<button class="add-btn" onclick="quizShowWrong()">شوف غلطاتي</button>'+
+'<button class="secondary-btn" style="margin-top:8px" onclick="closeQuizRunner()">تمام</button>'
 :'<button class="add-btn" onclick="quizSubmit()">تسليم</button>';
 
 body.innerHTML=html;
 
+}
+
+
+function quizWrongRows(){
+const quiz=quizState?quizState.quiz:null;
+if(!quiz)
+return [];
+const rows=[];
+quiz.questions.forEach(function(question,index){
+const mine=quizState.answers[index]||{};
+let right=false;
+if(question.options&&question.options.length){
+if(typeof question.ci==="number")
+right=(mine.picked===question.ci);
+else if(question.a)
+right=(question.options[mine.picked]===question.a);
+}else{
+right=answerMatches(mine.text||"",question.a||"");
+}
+if(right)
+return;
+const his=(question.options&&question.options.length)?
+((typeof mine.picked==="number")?question.options[mine.picked]:"مختارش إجابة"):
+(String(mine.text||"").trim()||"مكتبش إجابة");
+const correct=(question.options&&question.options.length)?
+((typeof question.ci==="number")?question.options[question.ci]:(question.a||"")):
+(question.a||"");
+rows.push({index:index,question:question,his:his,correct:correct});
+});
+return rows;
+}
+
+function quizShowWrong(){
+const body=document.getElementById("quizRunnerBody");
+if(!body||!quizState)
+return;
+const rows=quizWrongRows();
+let html='<div class="qr-head"><div class="qr-title">غلطاتي في الكويز</div>'+
+'<div class="qr-count">'+rows.length+' غلط</div></div>';
+
+if(!rows.length){
+html+='<div class="qr-review-item"><div class="qr-review-q">مفيش غلطات. كل الأسئلة صح ✓</div></div>'+
+'<button class="add-btn" style="margin-top:12px" onclick="closeQuizRunner()">تمام</button>';
+body.innerHTML=html;
+return;
+}
+
+html+=rows.map(function(row,position){
+const q=row.question;
+return '<div class="qr-review-item wrong-item">'+
+'<div class="qr-qhead"><span class="qr-qnum">'+(position+1)+'</span>'+
+'<div class="qr-review-q">'+escText(q.q||"")+'</div></div>'+
+'<div class="wr-block wr-his"><b>إجابتك:</b> '+escText(row.his)+'</div>'+
+'<div class="wr-block wr-why-bad"><b>ليه إجابتك غلط:</b> '+
+escText(q.why?("الصح هو «"+row.correct+"»، وده اللي بيحدده الشرح: "+q.why):("الصح هو «"+row.correct+"»، وإجابتك مش مطابقة له."))+
+'</div>'+
+'<div class="wr-block wr-why-good"><b>ليه الصح صح:</b> '+escText(q.why||("الإجابة الصح هي «"+row.correct+"»."))+'</div>'+
+'</div>';
+}).join("");
+
+html+='<button class="add-btn" style="margin-top:12px" onclick="closeQuizRunner()">تمام</button>'+
+'<button class="secondary-btn" style="margin-top:8px" onclick="closeQuizRunner();openPage(&#39;mistakes&#39;)">افتح صفحة أخطائي</button>';
+
+body.innerHTML=html;
 }
 
 function quizSubmit(){
