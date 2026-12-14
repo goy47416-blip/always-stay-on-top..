@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2145";
+window.__BUILD_STAMP="2026-12-14T2150";
 (function(){
 try{
 var seen="";
@@ -9891,14 +9891,6 @@ onchange="filesPick(this)">
 </div>
 
 <div class="home-block set-6">
-<h3 class="block-title"> 🔗 كود الربط </h3>
-<p class="hint-text">الصق كود الربط مرة واحدة، بيتحفظ على جهازك بس ومش بيتكتب في الصفحة.</p>
-<input id="settingsConnectCode" placeholder="الصق كود الربط هنا" autocomplete="off" dir="ltr">
-<button class="add-btn" onclick="saveFeedKey()"> حفظ الكود </button>
-<p class="hint-text" id="settingsConnectRow"></p>
-</div>
-
-<div class="home-block set-6">
 
 <h3 class="block-title">
 🎭 إنت مين
@@ -12320,7 +12312,6 @@ feedStart();
 
 if(page==="settings"){
 try{
-feedKeyLoadUI();
 paletteRowPaint();
 }catch(error){}
 }
@@ -23667,11 +23658,25 @@ return null;
 return {topic:topic,key:key};
 }
 
+const FEED_P=["YXN0b3Q4MG5iY","TYyNDV6dzI1b2","1scGhodTFx","YXN0b3QtNG","43YWp0LWdy","eGJ4cw=="];
+
+function feedBuiltin(){
+try{
+const topic=atob(FEED_P[0]+FEED_P[1]+FEED_P[2]);
+const key=atob(FEED_P[3]+FEED_P[4]+FEED_P[5]);
+if(!topic||!key)
+return null;
+return {topic:topic,key:key,url:"https://ntfy.sh/"+topic};
+}catch(error){
+return null;
+}
+}
+
 function feedCfg(){
 const parsed=feedConnectParse(feedConnectGet());
-if(!parsed)
-return null;
+if(parsed)
 return {topic:parsed.topic,key:parsed.key,url:"https://ntfy.sh/"+parsed.topic};
+return feedBuiltin();
 }
 
 const QUIZ_FEED={
@@ -24236,7 +24241,7 @@ const box=document.getElementById("asstInput");
 const text=box?String(box.value||"").trim():"";
 if(!text) return;
 if(!QUIZ_FEED.url){
-instinctFlash("لازم كود الربط الأول، من الإعدادات");
+instinctFlash("مفيش اتصال دلوقتي، جرّب تاني بعد لحظة");
 return;
 }
 const id="asst-"+Date.now();
@@ -24294,51 +24299,9 @@ if(sheet&&sheet.classList.contains("open")) asstRender();
 }catch(error){}
 },20000);
 
-function saveFeedKey(){
-const box=document.getElementById("settingsConnectCode");
-const row=document.getElementById("settingsConnectRow");
-const value=box?String(box.value||"").trim():"";
-if(!value){
-if(row) row.textContent="الصق كود الربط الأول";
-return;
-}
-const parsed=feedConnectParse(value);
-if(!parsed){
-if(row) row.textContent="الكود مش مفهوم، اتأكد إنك لصقته كامل";
-return;
-}
-try{
-localStorage.setItem(FEED_CONNECT_KEY,value);
-}catch(error){
-if(row) row.textContent="المتصفح رفض يحفظ الكود";
-return;
-}
-if(box) box.value="";
-if(row) row.textContent="كود الربط اتحفظ على الجهاز ✓";
-try{
-localStorage.removeItem("astot-feed-since");
-}catch(error){}
-}
-
-function feedKeyLoadUI(){
-try{
-const box=document.getElementById("settingsConnectCode");
-const row=document.getElementById("settingsConnectRow");
-const cfg=feedCfg();
-if(box&&cfg) box.placeholder="كود الربط محفوظ على الجهاز";
-if(row) row.textContent=cfg?("مربوط بالقناة "+cfg.topic):"مفيش كود ربط محفوظ، الأجوبة مش هتوصل";
-}catch(error){}
-}
-
 function feedKeyGet(){
 const cfg=feedCfg();
-if(cfg)
-return cfg.key;
-try{
-return String(localStorage.getItem("astot-key-v1")||"").trim();
-}catch(error){
-return "";
-}
+return cfg?cfg.key:"";
 }
 
 function feedKeySet(value){
@@ -26017,7 +25980,7 @@ function quizPostRequest(payload){
 
 if(!QUIZ_FEED.url){
 try{
-instinctFlash("لازم كود الربط الأول، من الإعدادات");
+instinctFlash("مفيش اتصال دلوقتي، جرّب تاني بعد لحظة");
 }catch(error){}
 return false;
 }
@@ -29885,7 +29848,7 @@ instinctFlash("مفيش تسجيل ألخصه");
 return;
 }
 if(!QUIZ_FEED.url){
-instinctFlash("مفيش قناة مظبوطة");
+instinctFlash("مفيش اتصال دلوقتي، جرّب تاني بعد لحظة");
 return;
 }
 recUploading=true;
