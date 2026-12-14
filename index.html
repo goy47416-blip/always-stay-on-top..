@@ -906,6 +906,24 @@ color:#fff;
    السبورة و PDF
 ========================= */
 
+#myqFab{
+position:fixed;
+right:12px;
+bottom:calc(96px + env(safe-area-inset-bottom));
+width:46px;
+height:46px;
+opacity:.94;
+z-index:60;
+display:none;
+border:0;
+border-radius:50%;
+background:#17876d;
+color:#fff;
+font-size:19px;
+line-height:1;
+box-shadow:0 8px 18px rgba(0,0,0,.35);
+}
+
 #quizFab{
 position:fixed;
 left:12px;
@@ -4309,6 +4327,14 @@ body[data-pg="settings"] .page .set-6 h3{
 color:#9d174d !important;
 }
 
+body[data-pg="myquestions"]{--pg-bg:#141b16;--pg-card:#1c2820;--pg-soft:#24332a;--pg-line:rgba(167,243,208,.18);--pg-accent:#a7f3d0;--pg-text:#eefaf3;--pg-muted:#9dbaa9;--pg-on:#08211a;}
+
+body[data-pg="myquestions"] .page .qb-item{
+background:#1c2820 !important;
+border:1px solid rgba(167,243,208,.18) !important;
+color:#eefaf3 !important;
+}
+
 body[data-pg="quizlog"]{--pg-bg:#0b1a2b;--pg-card:#12263c;--pg-soft:#193350;--pg-line:rgba(96,165,250,.22);--pg-accent:#60a5fa;--pg-text:#eaf2ff;--pg-muted:#9db6d3;--pg-on:#061626;}
 
 body[data-pg="quizlog"] .page .lib-item{
@@ -4477,11 +4503,17 @@ background:var(--pg-accent) !important;
 color:var(--pg-on) !important;
 }
 
+#bgLayer{
+position:fixed;
+inset:0;
+z-index:-1;
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
 body.has-bg{
-background-size:cover !important;
-background-position:center !important;
-background-repeat:no-repeat !important;
-background-attachment:fixed !important;
+background:transparent !important;
 }
 
 body.has-bg #platform,
@@ -5615,6 +5647,21 @@ Always Stay on Top
 </button>
 
 
+<button class="card" style="--tone:#0369a1;--tone-soft:#e6efe6" onclick="openPage('qbank')">
+
+<span>📚</span>
+
+<h3>
+بنك الأسئلة
+</h3>
+
+<p>
+أسئلة المنهج الحقيقية
+</p>
+
+</button>
+
+
 <button class="card" style="--tone:#d97706;--tone-soft:#e6efe6" onclick="openPage('challenge')">
 
 <span>⚡</span>
@@ -5675,34 +5722,10 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#9a3412;--tone-soft:#e6efe6" onclick="openPage('askquiz')">
-
-<span>📝</span>
-
-<h3>
-اطلب كويز
-</h3>
-
-<p>
-اختار المادة والعدد والنوع
-</p>
-
-</button>
 
 
-<button class="card" style="--tone:#2563eb;--tone-soft:#e6efe6" onclick="askCardOpen()">
 
-<span>💬</span>
 
-<h3>
-اسألني
-</h3>
-
-<p>
-اكتب سؤالك وأنا أجاوبك
-</p>
-
-</button>
 
 
 <button class="card" style="--tone:#2f6f5e;--tone-soft:#e6efe6" onclick="openPage('teachers')">
@@ -7246,10 +7269,10 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="hub-sub">اشرح لنفسك، أو اطلب ملخص درس</div>
 </button>
 
-<button class="hub-card" onclick="openPage('qbank')">
+<button class="hub-card" onclick="openPage('askquiz')">
 <div class="hub-ico">🧠</div>
 <div class="hub-name">كويزات</div>
-<div class="hub-sub">أسئلة على أي درس، دروس أو شوامل</div>
+<div class="hub-sub">اطلب كويز، واختار العدد والنوع</div>
 </button>
 
 </div>
@@ -7878,41 +7901,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 </div>
 
-<div class="tab-row" id="qbTabs">
-
-<button class="tab-btn active" id="qbTabMine" onclick="qbTab('mine')">
-💬 أسئلتي
-</button>
-
-<button class="tab-btn" id="qbTabBook" onclick="qbTab('book')">
-📚 بنك المنهج
-</button>
-
-</div>
-
-<div id="qbMinePane">
-
-<div class="home-block">
-
-<button class="add-btn" onclick="openPage('askquiz')">
-📝 اطلب كويز جديد
-</button>
-
-<button class="secondary-btn" style="margin-top:8px" onclick="qbClearAll()">
-🗑️ امسح سجل أسئلتي
-</button>
-
-<p class="hint-text">
-سجل الكويزات في الأيقونة اللي تحت على الشمال.
-</p>
-
-</div>
-
-<div id="qbList"></div>
-
-</div>
-
-<div id="qbBookPane" style="display:none">
+<div id="qbBookPane">
 
 <div class="home-block">
 
@@ -7954,14 +7943,6 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 <div id="qbBookList"></div>
-
-</div>
-
-<div id="askStrip" class="ask-strip">
-
-<button class="ask-pill" id="askPill" onclick="askCardOpen()">
-💬 اسأل أي حاجة
-</button>
 
 </div>
 
@@ -8135,6 +8116,37 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 <div id="summariesList"></div>
+
+</section>
+
+
+<section id="myquestions" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+💬 أسئلتي
+</h2>
+
+<p>
+كل سؤال سألته، وجوابه جنبه
+</p>
+
+</div>
+
+<div class="home-block">
+
+<button class="secondary-btn" onclick="qbClearAll()">
+🗑️ امسح سجل أسئلتي
+</button>
+
+</div>
+
+<div id="qbList"></div>
 
 </section>
 
@@ -8732,6 +8744,11 @@ Always Stay on Top
 <div id="lessonAlert"></div>
 
 
+<button id="myqFab" aria-label="أسئلتي" onclick="openPage('myquestions')">
+💬
+</button>
+
+
 <button id="quizFab" aria-label="سجل الأسئلة" onclick="openPage('quizlog')">
 📋
 </button>
@@ -8963,7 +8980,10 @@ if(bar)
 bar.classList.add("show");
 const quizFab=document.getElementById("quizFab");
 if(quizFab)
-quizFab.style.display=(page==="qbank")?"block":"none";
+quizFab.style.display=(page==="askquiz"||page==="exhub")?"block":"none";
+const myqFab=document.getElementById("myqFab");
+if(myqFab)
+myqFab.style.display=(page==="home")?"block":"none";
 }catch(error){}
 
 if(page==="pdf"){
@@ -9029,8 +9049,7 @@ const quizFab=document.getElementById("quizFab");
 if(quizFab)
 quizFab.style.display="block";
 }catch(error){}
-qbTab(qbTabCurrent);
-fillQuizSubjects();
+qbBookRender();
 showQb();
 showQuizzes();
 
@@ -9074,6 +9093,10 @@ toastSettingsFill();
 
 if(page==="quizlog"){
 showQuizzes();
+}
+
+if(page==="myquestions"){
+showQb();
 }
 
 if(page==="askquiz"){
@@ -22662,11 +22685,19 @@ else{
 const set=BG_SETS.filter(function(row){return row.id===id;})[0]||BG_SETS[0];
 image=(set&&set.css)?set.css:"";
 }
+let layer=document.getElementById("bgLayer");
+if(!layer){
+layer=document.createElement("div");
+layer.id="bgLayer";
+document.body.insertBefore(layer,document.body.firstChild);
+}
 if(!image){
+layer.style.backgroundImage="";
 body.style.backgroundImage="";
 body.classList.remove("has-bg");
 }else{
-body.style.backgroundImage=image;
+layer.style.backgroundImage=image;
+body.style.backgroundImage="";
 body.classList.add("has-bg");
 }
 bgDimApply();
