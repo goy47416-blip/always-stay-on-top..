@@ -2595,7 +2595,7 @@
      "why": "يقيس الكتابة المنظمة عن شخصية مهنية.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-01-u1-l1",
+     "ls": null,
      "ch": "en-01-u1"
     },
     {
@@ -5105,7 +5105,7 @@
      "why": "يقيس الربط بين التقنية والمجتمع.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-02-u2-l1",
+     "ls": null,
      "ch": "en-02-u2"
     },
     {
@@ -7626,7 +7626,7 @@
      "why": "يقيس تقديم حلول عملية.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-03-u3-l1",
+     "ls": null,
      "ch": "en-03-u3"
     },
     {
@@ -10266,7 +10266,7 @@
      "why": "يقيس الحجة المنظمة.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-04-u4-l1",
+     "ls": null,
      "ch": "en-04-u4"
     },
     {
@@ -12459,7 +12459,7 @@
      "why": "يقيس الحديث عن المستقبل.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-05-u5-l2",
+     "ls": null,
      "ch": "en-05-u5"
     },
     {
@@ -14759,7 +14759,7 @@
      "why": "يقيس التعبير عن رأي مدعوم.",
      "graded": "self",
      "src": "مستوى متقدم",
-     "ls": "en-06-u6-l2",
+     "ls": null,
      "ch": "en-06-u6"
     },
     {
@@ -14777,6 +14777,101 @@
      "graded": "auto",
      "src": "مستوى متوسط",
      "ls": "en-06-u6-l3",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "mcq",
+     "q": "\"Embarrassed\" means:",
+     "options": [
+      "feeling shy or uncomfortable about something you did",
+      "very happy",
+      "extremely tired",
+      "angry with someone"
+     ],
+     "ci": 0,
+     "a": "feeling shy or uncomfortable about something you did",
+     "why": "embarrassed = محرج/خجل من موقف حدث له.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l1",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "mcq",
+     "q": "The noun from the adjective \"embarrassed\" is:",
+     "options": [
+      "embarrassment",
+      "embarrassing",
+      "embarrass",
+      "embarrassingly"
+     ],
+     "ci": 0,
+     "a": "embarrassment",
+     "why": "embarrassment = الإحراج (اسم).",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l1",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "mcq",
+     "q": "Choose the correct sentence about a past event:",
+     "options": [
+      "I felt embarrassed when I forgot her name.",
+      "I feel embarrassed when I forgot her name yesterday.",
+      "I am embarrassed when I forgot her name.",
+      "I will feel embarrassed when I forgot her name."
+     ],
+     "ci": 0,
+     "a": "I felt embarrassed when I forgot her name.",
+     "why": "الحدث الماضي التام/البسيط مع ظرف ماضٍ يستخدم الماضي.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l1",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "mcq",
+     "q": "\"To blush\" means:",
+     "options": [
+      "to become red in the face from shyness",
+      "to speak loudly",
+      "to laugh quietly",
+      "to leave quickly"
+     ],
+     "ci": 0,
+     "a": "to become red in the face from shyness",
+     "why": "blush = يحمر وجهه خجلاً.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l1",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "mcq",
+     "q": "\"A slip of the tongue\" means:",
+     "options": [
+      "saying something by mistake",
+      "speaking a foreign language",
+      "keeping a secret",
+      "refusing to speak"
+     ],
+     "ci": 0,
+     "a": "saying something by mistake",
+     "why": "زلة لسان.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l1",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "written",
+     "q": "Complete: I said sorry because I had made a ______ . (mistake / mistook / mistaken)",
+     "a": "mistake",
+     "why": "التعبير الثابت make a mistake.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l1",
      "ch": "en-06-u6"
     }
    ]
