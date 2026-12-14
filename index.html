@@ -1494,6 +1494,39 @@ text-align:center;
 .record-card b{display:block;font-size:18px;color:var(--theme-primary);margin-bottom:6px;}
 
 
+.tool-btn.active,
+.size-btn.active{
+background:var(--theme-primary);
+color:#fff;
+}
+
+.picker{
+display:flex;
+flex-direction:column;
+gap:6px;
+align-items:center;
+}
+
+.hue-canvas,
+.sv-canvas{
+display:block;
+width:170px;
+border-radius:8px;
+touch-action:none;
+}
+
+.color-preview{
+display:block;
+width:26px;
+height:26px;
+border-radius:50%;
+border:2px solid #fff;
+box-shadow:0 0 0 1px #cbd5e1;
+}
+
+
+
+
 #welcomeOverlay{
 position:fixed;
 inset:0;
@@ -2698,41 +2731,7 @@ onchange="pdfPick(this)">
 </div>
 
 
-<div id="pdfDrawBar" class="pdf-draw-bar">
-
-<span>
-ارسم على الصفحة:
-</span>
-
-<button class="wb-color wb-c1" onclick="pdfSetColor('#0f766e')" aria-label="أخضر"></button>
-
-<button class="wb-color wb-c2" onclick="pdfSetColor('#a16207')" aria-label="أصفر"></button>
-
-<button class="wb-color wb-c3" onclick="pdfSetColor('#1d4ed8')" aria-label="أزرق"></button>
-
-<button class="wb-color wb-c4" onclick="pdfSetColor('#b91c1c')" aria-label="أحمر"></button>
-
-<button class="wb-btn" onclick="pdfSetSize(3)">
-رفيع
-</button>
-
-<button class="wb-btn" onclick="pdfSetSize(8)">
-تخين
-</button>
-
-<button class="wb-btn" onclick="pdfEraser()">
-ممحاة
-</button>
-
-<button class="wb-btn" onclick="pdfClearMarks()">
-مسح الشخبطة
-</button>
-
-<button class="wb-btn" onclick="pdfSaveImage()">
-💾 حفظ الصفحة صورة
-</button>
-
-</div>
+<div id="pdfDrawBar" class="pdf-draw-bar"></div>
 
 
 <div id="pdfViewer" style="display:none">
@@ -3089,37 +3088,9 @@ placeholder="اسم الفيديو - اختياري">
 
 <div id="whiteboardPanel">
 
-<div class="wb-toolbar">
+<div class="wb-toolbar" id="wbToolbar"></div>
 
-<button class="wb-btn wb-close" onclick="wbToggle()">
-إغلاق ✕
-</button>
 
-<button class="wb-color wb-c1" onclick="wbSetColor('#0f766e')" aria-label="أخضر"></button>
-
-<button class="wb-color wb-c2" onclick="wbSetColor('#a16207')" aria-label="أصفر"></button>
-
-<button class="wb-color wb-c3" onclick="wbSetColor('#1d4ed8')" aria-label="أزرق"></button>
-
-<button class="wb-color wb-c4" onclick="wbSetColor('#b91c1c')" aria-label="أحمر"></button>
-
-<button class="wb-btn" onclick="wbSetSize(3)">
-رفيع
-</button>
-
-<button class="wb-btn" onclick="wbSetSize(8)">
-تخين
-</button>
-
-<button class="wb-btn" onclick="wbEraser()">
-ممحاة
-</button>
-
-<button class="wb-btn" onclick="wbClear()">
-مسح الكل
-</button>
-
-</div>
 
 <canvas id="wbCanvas"></canvas>
 
@@ -7294,20 +7265,728 @@ authInit();
 ===================================================== */
 
 /* =====================================================
+   أدوات الرسم
+===================================================== */
+
+var drawState={
+board:{tool:"pen",color:"#0f766e",size:4},
+pdf:{tool:"pen",color:"#b91c1c",size:4}
+};
+
+var drawActive="board";
+
+var drawPointer={active:false,last:null,start:null,copy:null};
+
+var pickerHue={};
+
+var pickerSV={};
+
+function drawSurfaceCanvas(surface){
+
+return document.getElementById(
+surface==="board"?"wbCanvas":"pdfMarks"
+);
+
+}
+
+function drawSurfaceContext(surface){
+
+const canvas=
+drawSurfaceCanvas(surface);
+
+return canvas?canvas.getContext("2d"):null;
+
+}
+
+function hsvToHex(h,s,v){
+
+const c=
+v*s;
+
+const x=
+c*(1-Math.abs((h/60)%2-1));
+
+const m=
+v-c;
+
+let r=0;
+let g=0;
+let b=0;
+
+if(h<60){r=c;g=x;}
+else if(h<120){r=x;g=c;}
+else if(h<180){g=c;b=x;}
+else if(h<240){g=x;b=c;}
+else if(h<300){r=x;b=c;}
+else{r=c;b=x;}
+
+const part=function(value){
+
+return Math.round((value+m)*255)
+.toString(16)
+.padStart(2,"0");
+
+};
+
+return "#"+part(r)+part(g)+part(b);
+
+}
+
+function hexToHsv(hex){
+
+const clean=
+String(hex||"#000000").replace("#","");
+
+const r=
+parseInt(clean.slice(0,2),16)/255;
+
+const g=
+parseInt(clean.slice(2,4),16)/255;
+
+const b=
+parseInt(clean.slice(4,6),16)/255;
+
+const max=
+Math.max(r,g,b);
+
+const min=
+Math.min(r,g,b);
+
+const delta=
+max-min;
+
+let h=0;
+
+if(delta>0){
+
+if(max===r)
+h=60*(((g-b)/delta)%6);
+else if(max===g)
+h=60*((b-r)/delta+2);
+else
+h=60*((r-g)/delta+4);
+
+}
+
+if(h<0)
+h+=360;
+
+return {
+h:h,
+s:max?delta/max:0,
+v:max
+};
+
+}
+
+function drawToolbarHtml(surface){
+
+return `
+
+<button class="wb-btn tool-btn" data-surface="${surface}" data-tool="pen" onclick="drawSetTool('${surface}','pen')">✏️ قلم</button>
+
+<button class="wb-btn tool-btn" data-surface="${surface}" data-tool="marker" onclick="drawSetTool('${surface}','marker')">🖍️ هايلايتر</button>
+
+<button class="wb-btn tool-btn" data-surface="${surface}" data-tool="eraser" onclick="drawSetTool('${surface}','eraser')">🧽 ممحاة</button>
+
+<button class="wb-btn tool-btn" data-surface="${surface}" data-tool="line" onclick="drawSetTool('${surface}','line')">➖ خط</button>
+
+<button class="wb-btn tool-btn" data-surface="${surface}" data-tool="rect" onclick="drawSetTool('${surface}','rect')">▭ مستطيل</button>
+
+<button class="wb-btn tool-btn" data-surface="${surface}" data-tool="triangle" onclick="drawSetTool('${surface}','triangle')">△ مثلث</button>
+
+<button class="wb-btn tool-btn" data-surface="${surface}" data-tool="text" onclick="drawSetTool('${surface}','text')">🅰️ كلام</button>
+
+<button class="wb-btn size-btn" data-surface="${surface}" data-size="2" onclick="drawSetSize('${surface}',2)">رفيع</button>
+
+<button class="wb-btn size-btn" data-surface="${surface}" data-size="5" onclick="drawSetSize('${surface}',5)">وسط</button>
+
+<button class="wb-btn size-btn" data-surface="${surface}" data-size="10" onclick="drawSetSize('${surface}',10)">تخين</button>
+
+<div class="picker">
+
+<canvas id="hue_${surface}" class="hue-canvas" width="170" height="16"></canvas>
+
+<canvas id="sv_${surface}" class="sv-canvas" width="170" height="84"></canvas>
+
+<span id="preview_${surface}" class="color-preview"></span>
+
+</div>
+
+`;
+
+}
+
+function drawSetTool(surface,tool){
+
+drawState[surface].tool=tool;
+
+drawActive=surface;
+
+drawSyncUI();
+
+}
+
+function drawSetSize(surface,size){
+
+drawState[surface].size=size;
+
+drawActive=surface;
+
+drawSyncUI();
+
+}
+
+function drawSyncUI(){
+
+["board","pdf"].forEach(function(surface){
+
+const state=
+drawState[surface];
+
+document.querySelectorAll('.tool-btn[data-surface="'+surface+'"]')
+.forEach(function(button){
+
+button.classList.toggle(
+"active",
+button.getAttribute("data-tool")===state.tool
+);
+
+});
+
+document.querySelectorAll('.size-btn[data-surface="'+surface+'"]')
+.forEach(function(button){
+
+button.classList.toggle(
+"active",
+Number(button.getAttribute("data-size"))===Number(state.size)
+);
+
+});
+
+const preview=
+document.getElementById("preview_"+surface);
+
+if(preview){
+
+preview.style.background=state.color;
+
+}
+
+});
+
+}
+
+function drawPickerRender(surface){
+
+const hue=
+document.getElementById("hue_"+surface);
+
+const sv=
+document.getElementById("sv_"+surface);
+
+if(!hue||!sv)
+return;
+
+const hueContext=
+hue.getContext("2d");
+
+const gradient=
+hueContext.createLinearGradient(0,0,hue.width,0);
+
+["#ff0000","#ffff00","#00ff00","#00ffff","#0000ff","#ff00ff","#ff0000"]
+.forEach(function(color,index,list){
+
+gradient.addColorStop(index/(list.length-1),color);
+
+});
+
+hueContext.fillStyle=gradient;
+
+hueContext.fillRect(0,0,hue.width,hue.height);
+
+const h=
+pickerHue[surface]||0;
+
+const svContext=
+sv.getContext("2d");
+
+svContext.fillStyle="hsl("+h+",100%,50%)";
+
+svContext.fillRect(0,0,sv.width,sv.height);
+
+const white=
+svContext.createLinearGradient(0,0,sv.width,0);
+
+white.addColorStop(0,"#ffffff");
+
+white.addColorStop(1,"rgba(255,255,255,0)");
+
+svContext.fillStyle=white;
+
+svContext.fillRect(0,0,sv.width,sv.height);
+
+const black=
+svContext.createLinearGradient(0,0,0,sv.height);
+
+black.addColorStop(0,"rgba(0,0,0,0)");
+
+black.addColorStop(1,"#000000");
+
+svContext.fillStyle=black;
+
+svContext.fillRect(0,0,sv.width,sv.height);
+
+const current=
+pickerSV[surface]||{s:1,v:1};
+
+const markerX=
+current.s*sv.width;
+
+const markerY=
+(1-current.v)*sv.height;
+
+svContext.beginPath();
+
+svContext.arc(markerX,markerY,6,0,Math.PI*2);
+
+svContext.strokeStyle="#ffffff";
+
+svContext.lineWidth=2;
+
+svContext.stroke();
+
+svContext.beginPath();
+
+svContext.arc(markerX,markerY,7,0,Math.PI*2);
+
+svContext.strokeStyle="rgba(0,0,0,.35)";
+
+svContext.lineWidth=1;
+
+svContext.stroke();
+
+const hueX=
+(h/360)*hue.width;
+
+hueContext.beginPath();
+
+hueContext.arc(hueX,hue.height/2,5,0,Math.PI*2);
+
+hueContext.strokeStyle="#ffffff";
+
+hueContext.lineWidth=2;
+
+hueContext.stroke();
+
+}
+
+function drawPickerInit(surface){
+
+const hue=
+document.getElementById("hue_"+surface);
+
+const sv=
+document.getElementById("sv_"+surface);
+
+if(!hue||!sv)
+return;
+
+const initial=
+hexToHsv(drawState[surface].color);
+
+pickerHue[surface]=initial.h;
+
+pickerSV[surface]={s:initial.s,v:initial.v};
+
+[hue,sv].forEach(function(canvas){
+
+canvas.addEventListener("pointerdown",drawPickerDown);
+
+canvas.addEventListener("pointermove",drawPickerMove);
+
+});
+
+drawPickerRender(surface);
+
+}
+
+function drawPickerDown(event){
+
+try{
+event.currentTarget.setPointerCapture(event.pointerId);
+}catch(error){}
+
+drawPickerMove(event);
+
+}
+
+function drawPickerMove(event){
+
+if(event.type==="pointermove"&&event.buttons===0)
+return;
+
+const target=
+event.currentTarget;
+
+const surface=
+target.id.split("_")[1];
+
+const rect=
+target.getBoundingClientRect();
+
+const x=
+Math.min(Math.max(0,event.clientX-rect.left),rect.width);
+
+const y=
+Math.min(Math.max(0,event.clientY-rect.top),rect.height);
+
+if(target.id.indexOf("hue_")===0){
+
+pickerHue[surface]=(x/rect.width)*360;
+
+}else{
+
+pickerSV[surface]={s:x/rect.width,v:1-(y/rect.height)};
+
+}
+
+const h=
+pickerHue[surface]||0;
+
+const sv=
+pickerSV[surface]||{s:1,v:1};
+
+drawState[surface].color=hsvToHex(h,sv.s,sv.v);
+
+drawActive=surface;
+
+drawPickerRender(surface);
+
+drawSyncUI();
+
+}
+
+function drawAttach(surface){
+
+const canvas=
+drawSurfaceCanvas(surface);
+
+if(!canvas||canvas.dataset.drawReady)
+return;
+
+canvas.dataset.drawReady="1";
+
+canvas.addEventListener("pointerdown",function(event){
+drawPointerDown(surface,event);
+});
+
+canvas.addEventListener("pointermove",function(event){
+drawPointerMove(surface,event);
+});
+
+canvas.addEventListener("pointerup",function(event){
+drawPointerUp(surface,event);
+});
+
+canvas.addEventListener("pointercancel",function(event){
+drawPointerUp(surface,event);
+});
+
+}
+
+function drawPointerPoint(canvas,event){
+
+const rect=
+canvas.getBoundingClientRect();
+
+return {
+x:event.clientX-rect.left,
+y:event.clientY-rect.top
+};
+
+}
+
+function drawCopyOf(canvas){
+
+const copy=
+document.createElement("canvas");
+
+copy.width=canvas.width;
+
+copy.height=canvas.height;
+
+copy.getContext("2d").drawImage(canvas,0,0);
+
+return copy;
+
+}
+
+function drawPointerDown(surface,event){
+
+const canvas=
+drawSurfaceCanvas(surface);
+
+const context=
+drawSurfaceContext(surface);
+
+if(!canvas||!context)
+return;
+
+event.preventDefault();
+
+drawActive=surface;
+
+const state=
+drawState[surface];
+
+const point=
+drawPointerPoint(canvas,event);
+
+drawPointer.active=true;
+
+drawPointer.last=point;
+
+drawPointer.start=point;
+
+context.lineCap="round";
+
+context.lineJoin="round";
+
+if(state.tool==="eraser"){
+
+context.globalCompositeOperation="destination-out";
+
+context.globalAlpha=1;
+
+context.lineWidth=state.size*3;
+
+context.beginPath();
+
+context.arc(point.x,point.y,state.size*1.5,0,Math.PI*2);
+
+context.fill();
+
+return;
+
+}
+
+if(state.tool==="pen"||state.tool==="marker"){
+
+context.globalCompositeOperation="source-over";
+
+context.globalAlpha=state.tool==="marker"?0.35:1;
+
+context.strokeStyle=state.color;
+
+context.lineWidth=state.tool==="marker"?Math.max(state.size*3,12):state.size;
+
+context.beginPath();
+
+context.moveTo(point.x,point.y);
+
+context.lineTo(point.x+0.1,point.y+0.1);
+
+context.stroke();
+
+context.globalAlpha=1;
+
+return;
+
+}
+
+drawPointer.copy=drawCopyOf(canvas);
+
+}
+
+function drawShapePath(context,state,from,to){
+
+context.globalCompositeOperation="source-over";
+
+context.globalAlpha=state.tool==="marker"?0.4:1;
+
+context.strokeStyle=state.color;
+
+context.lineWidth=state.size;
+
+context.beginPath();
+
+if(state.tool==="rect"){
+
+context.rect(from.x,from.y,to.x-from.x,to.y-from.y);
+
+}else if(state.tool==="line"){
+
+context.moveTo(from.x,from.y);
+
+context.lineTo(to.x,to.y);
+
+}else{
+
+context.moveTo(from.x,to.y);
+
+context.lineTo(to.x,to.y);
+
+context.lineTo((from.x+to.x)/2,from.y);
+
+context.closePath();
+
+}
+
+context.stroke();
+
+context.globalAlpha=1;
+
+}
+
+function drawPointerMove(surface,event){
+
+if(!drawPointer.active)
+return;
+
+const canvas=
+drawSurfaceCanvas(surface);
+
+const context=
+drawSurfaceContext(surface);
+
+const state=
+drawState[surface];
+
+if(!canvas||!context)
+return;
+
+event.preventDefault();
+
+const point=
+drawPointerPoint(canvas,event);
+
+if(state.tool==="pen"||state.tool==="marker"||state.tool==="eraser"){
+
+if(state.tool==="eraser"){
+
+context.globalCompositeOperation="destination-out";
+
+context.globalAlpha=1;
+
+context.lineWidth=state.size*3;
+
+}else{
+
+context.globalCompositeOperation="source-over";
+
+context.globalAlpha=state.tool==="marker"?0.35:1;
+
+context.strokeStyle=state.color;
+
+context.lineWidth=state.tool==="marker"?Math.max(state.size*3,12):state.size;
+
+}
+
+context.beginPath();
+
+context.moveTo(drawPointer.last.x,drawPointer.last.y);
+
+context.lineTo(point.x,point.y);
+
+context.stroke();
+
+context.globalAlpha=1;
+
+drawPointer.last=point;
+
+return;
+
+}
+
+if(drawPointer.copy){
+
+const dpr=
+window.devicePixelRatio||1;
+
+context.save();
+
+context.setTransform(1,0,0,1,0,0);
+
+context.clearRect(0,0,canvas.width,canvas.height);
+
+context.drawImage(drawPointer.copy,0,0);
+
+context.restore();
+
+context.setTransform(dpr,0,0,dpr,0,0);
+
+drawShapePath(context,state,drawPointer.start,point);
+
+}
+
+}
+
+function drawPointerUp(surface,event){
+
+if(!drawPointer.active)
+return;
+
+const state=
+drawState[surface];
+
+const canvas=
+drawSurfaceCanvas(surface);
+
+const context=
+drawSurfaceContext(surface);
+
+if(state.tool==="text"&&context&&drawPointer.start){
+
+const text=
+prompt("اكتب الكلام اللي عايز يظهر:");
+
+if(text){
+
+context.globalCompositeOperation="source-over";
+
+context.globalAlpha=1;
+
+context.fillStyle=state.color;
+
+context.font=Math.max(16,state.size*4)+"px Arial";
+
+context.textAlign="right";
+
+context.fillText(text,drawPointer.start.x,drawPointer.start.y);
+
+}
+
+}
+
+drawPointer.active=false;
+
+drawPointer.copy=null;
+
+drawPointer.last=null;
+
+drawPointer.start=null;
+
+if(surface==="pdf"&&canvas){
+
+try{
+
+pdfMarks[pdfPage]=canvas.toDataURL("image/png");
+
+}catch(error){}
+
+}
+
+}
+
+
+/* =====================================================
    السبورة
 ===================================================== */
 
 var wbCanvas=null;
 
 var wbCtx=null;
-
-var wbDrawing=false;
-
-var wbLast=null;
-
-var wbColor="#0f766e";
-
-var wbSize=4;
 
 var wbReady=false;
 
@@ -7343,13 +8022,25 @@ document.getElementById("wbCanvas");
 wbCtx=
 wbCanvas.getContext("2d");
 
-wbCanvas.addEventListener("pointerdown",wbDown);
+wbReady=true;
 
-wbCanvas.addEventListener("pointermove",wbMove);
+const toolbar=
+document.getElementById("wbToolbar");
 
-wbCanvas.addEventListener("pointerup",wbUp);
+if(toolbar){
 
-wbCanvas.addEventListener("pointercancel",wbUp);
+toolbar.innerHTML=
+`<button class="wb-btn wb-close" onclick="wbToggle()">إغلاق ✕</button>`+
+drawToolbarHtml("board")+
+`<button class="wb-btn" onclick="wbClear()">مسح الكل</button>`;
+
+}
+
+drawPickerInit("board");
+
+drawAttach("board");
+
+drawSyncUI();
 
 window.addEventListener("resize",function(){
 
@@ -7359,8 +8050,6 @@ wbResize();
 }
 
 });
-
-wbReady=true;
 
 }
 
@@ -7403,10 +8092,6 @@ wbCtx.lineCap="round";
 
 wbCtx.lineJoin="round";
 
-wbCtx.lineWidth=wbSize;
-
-wbCtx.strokeStyle=wbColor;
-
 if(old.width&&old.height){
 
 wbCtx.save();
@@ -7421,105 +8106,24 @@ wbCtx.restore();
 
 }
 
-function wbPoint(event){
-
-const rect=
-wbCanvas.getBoundingClientRect();
-
-return {
-x:event.clientX-rect.left,
-y:event.clientY-rect.top
-};
-
-}
-
-function wbDown(event){
-
-if(!wbCtx)
-return;
-
-event.preventDefault();
-
-wbDrawing=true;
-
-wbLast=wbPoint(event);
-
-wbCtx.fillStyle=wbColor;
-
-wbCtx.beginPath();
-
-wbCtx.arc(wbLast.x,wbLast.y,wbSize/2,0,Math.PI*2);
-
-wbCtx.fill();
-
-}
-
-function wbMove(event){
-
-if(!wbDrawing||!wbCtx)
-return;
-
-event.preventDefault();
-
-const point=
-wbPoint(event);
-
-wbCtx.strokeStyle=wbColor;
-
-wbCtx.lineWidth=wbSize;
-
-wbCtx.beginPath();
-
-wbCtx.moveTo(wbLast.x,wbLast.y);
-
-wbCtx.lineTo(point.x,point.y);
-
-wbCtx.stroke();
-
-wbLast=point;
-
-}
-
-function wbUp(){
-
-wbDrawing=false;
-
-wbLast=null;
-
-}
-
-function wbSetColor(color){
-
-wbColor=color;
-
-}
-
-function wbSetSize(size){
-
-wbSize=size;
-
-}
-
-function wbEraser(){
-
-wbColor="#ffffff";
-
-wbSize=22;
-
-}
-
 function wbClear(){
 
-if(!wbCtx)
+const context=
+drawSurfaceContext("board");
+
+const canvas=
+drawSurfaceCanvas("board");
+
+if(!context||!canvas)
 return;
 
-wbCtx.save();
+context.save();
 
-wbCtx.setTransform(1,0,0,1,0,0);
+context.setTransform(1,0,0,1,0,0);
 
-wbCtx.clearRect(0,0,wbCanvas.width,wbCanvas.height);
+context.clearRect(0,0,canvas.width,canvas.height);
 
-wbCtx.restore();
+context.restore();
 
 }
 
@@ -8461,134 +9065,31 @@ function pdfMarksInit(){
 const marks=
 document.getElementById("pdfMarks");
 
-if(!marks||marks.dataset.ready)
+if(!marks||marks.dataset.toolbarReady)
 return;
 
-marks.dataset.ready="1";
+marks.dataset.toolbarReady="1";
 
-marks.addEventListener("pointerdown",pdfPointerDown);
+const bar=
+document.getElementById("pdfDrawBar");
 
-marks.addEventListener("pointermove",pdfPointerMove);
+if(bar){
 
-marks.addEventListener("pointerup",pdfPointerUp);
-
-marks.addEventListener("pointercancel",pdfPointerUp);
-
-}
-
-function pdfMarksContext(){
-
-return document.getElementById("pdfMarks").getContext("2d");
+bar.innerHTML=
+drawToolbarHtml("pdf")+
+`<button class="wb-btn" onclick="pdfClearMarks()">مسح الشخبطة</button>`+
+`<button class="wb-btn" onclick="pdfSaveImage()">💾 حفظ الصفحة صورة</button>`;
 
 }
 
-function pdfPointerPoint(event){
+drawPickerInit("pdf");
 
-const rect=
-document.getElementById("pdfMarks")
-.getBoundingClientRect();
+drawAttach("pdf");
 
-return {
-x:event.clientX-rect.left,
-y:event.clientY-rect.top
-};
+drawSyncUI();
 
 }
 
-function pdfPointerDown(event){
-
-if(!document.getElementById("pdfMarks"))
-return;
-
-event.preventDefault();
-
-pdfDrawing=true;
-
-pdfLastPoint=pdfPointerPoint(event);
-
-const context=
-pdfMarksContext();
-
-context.globalCompositeOperation=
-pdfErase?"destination-out":"source-over";
-
-context.fillStyle=pdfDrawColor;
-
-context.beginPath();
-
-context.arc(
-pdfLastPoint.x,
-pdfLastPoint.y,
-pdfDrawSize/2,
-0,
-Math.PI*2
-);
-
-context.fill();
-
-}
-
-function pdfPointerMove(event){
-
-if(!pdfDrawing||!pdfLastPoint)
-return;
-
-event.preventDefault();
-
-const point=
-pdfPointerPoint(event);
-
-const context=
-pdfMarksContext();
-
-context.globalCompositeOperation=
-pdfErase?"destination-out":"source-over";
-
-context.strokeStyle=pdfDrawColor;
-
-context.lineWidth=pdfDrawSize;
-
-context.beginPath();
-
-context.moveTo(pdfLastPoint.x,pdfLastPoint.y);
-
-context.lineTo(point.x,point.y);
-
-context.stroke();
-
-pdfLastPoint=point;
-
-}
-
-function pdfPointerUp(){
-
-pdfDrawing=false;
-
-pdfLastPoint=null;
-
-}
-
-function pdfSetColor(color){
-
-pdfDrawColor=color;
-
-pdfErase=false;
-
-}
-
-function pdfSetSize(size){
-
-pdfDrawSize=size;
-
-}
-
-function pdfEraser(){
-
-pdfErase=true;
-
-pdfDrawSize=20;
-
-}
 
 function pdfSyncMarks(viewport){
 
