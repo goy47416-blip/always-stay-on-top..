@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0620";
+window.__BUILD_STAMP="2026-12-15T0650";
 (function(){
 try{
 var seen="";
@@ -8361,6 +8361,9 @@ body.asst-open{overflow:hidden;}
 .plan-row span b{display:block;font-size:10.5px;color:var(--gold);font-weight:800;}
 .plan-tick{flex:0 0 auto;font-size:11.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--ink-line);background:transparent;color:var(--ink-text);font-family:inherit;}
 .plan-tick:active{transform:scale(.97);}
+.plan-day-sel{flex:0 0 auto;max-width:96px;background:rgba(255,255,255,.08);border:1px solid var(--ink-line);color:var(--ink-text);border-radius:10px;padding:6px 4px;font-family:inherit;font-size:11px;}
+.plan-time{display:inline-block;font-style:normal;font-size:10.5px;color:var(--ink-muted);margin-inline-start:6px;}
+.plan-fixed span{color:var(--gold);font-weight:700;}
 .home-top-mission small{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
 .home-top-asst{align-items:center;justify-content:center;padding:10px 12px;font-size:20px;background:linear-gradient(160deg,#2f7fd6,#1f5fa8);border-color:rgba(150,210,255,.45);}
 @media(max-width:380px){.home-top{grid-template-columns:auto 1.5fr 1fr auto;gap:6px;}.home-top-tile{padding:8px 9px;border-radius:14px;}.home-top-tile strong{font-size:11.5px;}.home-top-tile small{font-size:9.5px;}}
@@ -13799,50 +13802,122 @@ try{showSubjects();}catch(error){}
 planRender();
 instinctFlash("تمام، اتشال من البلان");
 }
+function planDayNum(value){
+if(value===""||value===null||value===undefined)return null;
+var n=Number(value);
+if(!isFinite(n)||n<0||n>6)return null;
+return Math.floor(n);
+}
+function planSetDay(subjectId,lessonId,value){
+var subject=(subjects||[]).filter(function(x){return Number(x.id)===Number(subjectId);})[0];
+if(!subject)return;
+var lesson=(subject.lessons||[]).filter(function(x){return Number(x.id)===Number(lessonId);})[0];
+if(!lesson)return;
+var day=planDayNum(value);
+if(day===null)delete lesson.day;
+else lesson.day=day;
+saveSubjects();
+planRender();
+instinctFlash(day===null?"شيلت اليوم من الدرس":"اتحفظ في "+planDayNames()[day]);
+}
+function planCollect(){
+var fixed={};
+var loose=[];
+(subjects||[]).forEach(function(subject){
+(subject.lessons||[]).forEach(function(lesson){
+if(!lesson||lesson.done===true)return;
+var row={
+subject:String(subject.name||""),
+subjectId:subject.id,
+lessonId:lesson.id,
+name:String(lesson.name||""),
+day:planDayNum(lesson.day),
+time:String(lesson.time||"")
+};
+if(row.day===null)loose.push(row);
+else{
+if(!fixed[row.day])fixed[row.day]=[];
+fixed[row.day].push(row);
+}
+});
+});
+return {fixed:fixed,loose:loose};
+}
+function planSpread(loose,days){
+var out={};
+var todayNum=new Date().getDay();
+var perDay=Math.max(1,Math.ceil(loose.length/days));
+var cursor=0;
+for(var d=0;d<days;d++){
+var dayNum=(todayNum+d)%7;
+var take=loose.slice(cursor,cursor+perDay);
+cursor+=take.length;
+if(!take.length)continue;
+if(!out[dayNum])out[dayNum]=[];
+out[dayNum]=out[dayNum].concat(take);
+if(cursor>=loose.length)break;
+}
+return out;
+}
+function planRowHtml(row,withDay){
+var dayOptions='<option value="">يوم؟</option>';
+for(var i=0;i<7;i++){
+dayOptions+='<option value="'+i+'"'+(row.day===i?" selected":"")+'>'+planDayNames()[i]+'</option>';
+}
+return '<div class="plan-row">'+
+'<span><b>'+escText(row.subject)+'</b>'+escText(row.name)+(row.time?'<i class="plan-time">'+escText(row.time)+'</i>':'')+'</span>'+
+'<select class="plan-day-sel" aria-label="يوم الدرس" onchange="planSetDay('+Number(row.subjectId)+','+Number(row.lessonId)+',this.value)">'+dayOptions+'</select>'+
+'<button type="button" class="plan-tick" onclick="planTick('+Number(row.subjectId)+','+Number(row.lessonId)+')">خلصت</button>'+
+'</div>';
+}
 function planRender(){
 planPaintModes();
 var body=document.getElementById("planBody");
 var line=document.getElementById("planLine");
 if(!body)return;
-var list=[];
-(subjects||[]).forEach(function(subject){
-(subject.lessons||[]).forEach(function(lesson){
-if(lesson&&lesson.done!==true)list.push({subject:String(subject.name||""),subjectId:subject.id,lessonId:lesson.id,name:String(lesson.name||"")});
-});
-});
-if(!list.length){
+var data=planCollect();
+var total=data.loose.length;
+Object.keys(data.fixed).forEach(function(k){total+=data.fixed[k].length;});
+if(!total){
 body.innerHTML='<p class="hint-text">'+((subjects&&subjects.length)?"كل الدروس خلصت. ضيف درس جديد من تحت والبلان هيتولد لوحده.":"ضيف مادة ودرس الأول من تحت، والبلان هيتولد لوحده.")+'</p>';
 if(line)line.textContent="مفيش دروس مستنية.";
 return;
 }
 var days=planSpanDays();
-var perDay=Math.max(1,Math.ceil(list.length/days));
+var spread=planSpread(data.loose.slice(),days);
+var todayNum=new Date().getDay();
 var out="";
-var cursor=0;
-var today=new Date();
+var shown=0;
 for(var d=0;d<days;d++){
-if(cursor>=list.length)break;
-var dayDate=new Date(today.getTime()+d*86400000);
-var rows=list.slice(cursor,cursor+perDay);
-cursor+=perDay;
-var label=(d===0)?"النهاردة":((d===1)?"بكرة":planDayNames()[dayDate.getDay()]+" "+dayDate.getDate());
-var fixed=[];
+var dayDate=new Date(Date.now()+d*86400000);
+var dayNum=dayDate.getDay();
+var rows=(data.fixed[dayNum]||[]).concat(spread[dayNum]||[]);
+var fixedSlots=[];
 (subjects||[]).forEach(function(subject){
 (subject.schedules||[]).forEach(function(sc){
-if(Number(sc.day)===dayDate.getDay()&&sc.time)fixed.push(String(subject.name||"")+" — حصة "+String(sc.time));
+if(Number(sc.day)===dayNum&&sc.time)fixedSlots.push(String(subject.name||"")+" — حصة "+String(sc.time));
 });
 });
+if(!rows.length&&!fixedSlots.length)continue;
+shown++;
+var label=(d===0)?"النهاردة":((d===1)?"بكرة":planDayNames()[dayNum]+" "+dayDate.getDate());
 out+='<div class="plan-day"><h4>'+escText(label)+'</h4>';
-fixed.forEach(function(f){out+='<div class="plan-row"><span>'+escText(f)+'</span></div>';});
-rows.forEach(function(row){
-out+='<div class="plan-row"><span><b>'+escText(row.subject)+'</b>'+escText(row.name)+'</span><button type="button" class="plan-tick" onclick="planTick('+Number(row.subjectId)+','+Number(row.lessonId)+')">خلصت</button></div>';
-});
+fixedSlots.forEach(function(f){out+='<div class="plan-row plan-fixed"><span>'+escText(f)+'</span></div>';});
+rows.forEach(function(row){out+=planRowHtml(row,true);});
 out+='</div>';
 }
+if(!shown)out='<p class="hint-text">مفيش حاجة متوزعة في الفترة دي.</p>';
 body.innerHTML=out;
-if(line)line.textContent="متبقي "+list.length+" درس على "+days+" يوم — علّم على اللي خلصته والبلان بيرتب نفسه.";
+var todayRows=(data.fixed[todayNum]||[]).concat(spread[todayNum]||[]);
+if(line){
+if(todayRows.length){
+var names=todayRows.map(function(row){return row.name;}).join("، ");
+line.textContent="وراك النهاردة "+todayRows.length+" حاجة: "+names+" — علّم على اللي خلصته والبلان بيرتب نفسه.";
+}else{
+line.textContent="مفيش حاجة عليك النهاردة — فاضل "+total+" درس في الفترة الجاية.";
 }
-
+}
+}
 function showSubjects(){
 
 const box=
