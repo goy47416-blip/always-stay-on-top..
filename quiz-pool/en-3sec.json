@@ -857,9 +857,150 @@
        }
       ]
      }
+    },
+    {
+     "name": "Conditionals (الجمل الشرطية)",
+     "quizzes": {
+      "سهل": [
+       {
+        "id": "en-3sec-cond-easy-01",
+        "level": "سهل",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If you heat ice, it ______.",
+          "options": [
+           "melts",
+           "will melt",
+           "melted",
+           "would melt"
+          ],
+          "ci": 0,
+          "a": "melts",
+          "why": "المطلوب هنا الشرط الصفري للحقائق العامة. Zero Conditional يأخذ مضارعاً بسيطاً في الشقين: If + present, present. الفخ: تختار will melt لأن if تبدو مستقبلية، والحقيقة العامة لا تحتاج will."
+         },
+         {
+          "no": 2,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If it rains tomorrow, we ______ at home.",
+          "options": [
+           "will stay",
+           "stayed",
+           "would stay",
+           "stay"
+          ],
+          "ci": 0,
+          "a": "will stay",
+          "why": "المطلوب هنا الشرط الأول للاحتمال المستقبلي. First Conditional يأخذ مضارعاً بعد if و will في الجواب. الفخ: تختار would stay وهي للنوع الثاني غير الواقعي."
+         },
+         {
+          "no": 3,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If I ______ rich, I would travel the world.",
+          "options": [
+           "were",
+           "am",
+           "will be",
+           "had been"
+          ],
+          "ci": 0,
+          "a": "were",
+          "why": "المطلوب هنا الشرط الثاني لوضع غير واقعي في الحاضر. Second Conditional يأخذ ماضياً بسيطاً بعد if و would في الجواب، و were تُستخدم مع I في هذا التركيب. الفخ: تختار am لأن الحال حاضر، والشرط هنا افتراضي غير واقعي."
+         },
+         {
+          "no": 4,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If she ______ harder, she would have passed.",
+          "options": [
+           "had studied",
+           "studied",
+           "studies",
+           "would study"
+          ],
+          "ci": 0,
+          "a": "had studied",
+          "why": "المطلوب هنا الشرط الثالث لندم على ماضٍ. Third Conditional يأخذ ماضياً تاماً بعد if و would have + التصريف الثالث. الفخ: تختار studied وهي للنوع الثاني الذي يتكلم عن الحاضر لا عن ماضٍ فائت."
+         },
+         {
+          "no": 5,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Unless you hurry, you ______ the bus.",
+          "options": [
+           "will miss",
+           "missed",
+           "would miss",
+           "miss"
+          ],
+          "ci": 0,
+          "a": "will miss",
+          "why": "المطلوب هنا معنى unless. unless = if not، والجملة شرط أول فتأخذ will في الجواب. الفخ: تظن unless نافية فتعكس المعنى، وهي تعني «إلا إذا»."
+         },
+         {
+          "no": 6,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If he ______, tell him to wait.",
+          "options": [
+           "comes",
+           "will come",
+           "came",
+           "would come"
+          ],
+          "ci": 0,
+          "a": "comes",
+          "why": "المطلوب هنا منع will بعد if الشرطية. الشق الشرطي يأخذ مضارعاً بسيطاً للدلالة على المستقبل. الفخ: تضع will come لأن المعنى مستقبلي، والقاعدة تمنع will بعد if."
+         },
+         {
+          "no": 7,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "I would help you if I ______ time.",
+          "options": [
+           "had",
+           "have",
+           "will have",
+           "would have"
+          ],
+          "ci": 0,
+          "a": "had",
+          "why": "المطلوب هنا النوع الثاني مع جواب مقدم. الجواب would help يحتاج ماضياً بسيطاً في الشق الشرطي. الفخ: تختار have لأن الوقت حاضر، والشرط افتراضي."
+         },
+         {
+          "no": 8,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "If you don't water the plant, it ______.",
+          "options": [
+           "dies",
+           "will die",
+           "died",
+           "would die"
+          ],
+          "ci": 0,
+          "a": "dies",
+          "why": "المطلوب هنا شرط صفري لنتيجة حتمية. النتيجة مؤكدة كقانون طبيعي فتأخذ مضارعاً بسيطاً. الفخ: تختار will die، وهي مقبولة في الكلام اليومي لكن الشرط الصفري هنا هو الأدق للحتمية."
+         },
+         {
+          "no": 9,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Complete: If I ______ (know) the answer, I ______ (tell) you now.",
+          "a": "الصيغة: If I knew the answer, I would tell you. والنوع هنا الثاني لأن الموقف غير واقعي في الحاضر، فالفعل بعد if ماضٍ بسيط والجواب would + مصدر.",
+          "why": "المطلوب هنا تحديد النوع من الكلمة now. الفخ: تستخدم النوع الثالث فتعطي معنى الندم على الماضي، والكلمة now تحدد الحاضر."
+         },
+         {
+          "no": 10,
+          "group": "Conditionals (الجمل الشرطية)",
+          "q": "Explain the difference in meaning between 'If he comes, I will go' and 'If he came, I would go'.",
+          "a": "الأولى شرط أول: احتمال حقيقي في المستقبل، وقد يأتي فعلاً وقد لا يأتي. والثانية شرط ثانٍ: افتراض غير واقعي في الحاضر أو المستقبل، ومعناها أنه لا يأتي في الغالب ولذلك لا أذهب. فالفرق في مدى الواقعية لا في الزمن فقط.",
+          "why": "المطلوب هنا الفرق في المعنى لا في القاعدة. الفخ: تقول إن الفرق في الزمن وحده، والفرق الحقيقي في الواقعية والاحتمال."
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   }
  ],
- "updated": "2026-12-14T21:57:01Z"
+ "updated": "2026-12-14T22:02:02Z"
 }
