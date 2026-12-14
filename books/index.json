@@ -29,11 +29,11 @@
   }
  ],
  "counts": {
-  "total": 80,
+  "total": 85,
   "ملخصات": 75,
-  "روايات": 4,
-  "كتب دينية": 1,
-  "رعب": 0
+  "روايات": 6,
+  "كتب دينية": 2,
+  "رعب": 2
  },
  "items": [
   {
@@ -98,7 +98,7 @@
    "description": "خطوط الدفاع والمناعة النوعية والتطعيم",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73071
+   "bytes": 73311
   },
   {
    "id": "bio-05",
@@ -114,7 +114,7 @@
    "description": "النيوكليوتيد والتركيب الحلزوني والتضاعف",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71204
+   "bytes": 71427
   },
   {
    "id": "bio-06",
@@ -130,7 +130,7 @@
    "description": "النسخ والترجمة والشيفرة الوراثية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 71224
+   "bytes": 71939
   },
   {
    "id": "bio-07",
@@ -162,7 +162,7 @@
    "description": "مفردات الرعاية الصحية وقاعدة since مع المضارع التام",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 80352
+   "bytes": 78046
   },
   {
    "id": "en-02",
@@ -178,7 +178,7 @@
    "description": "مفردات الآلات والمبني للمجهول",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 77991
+   "bytes": 74830
   },
   {
    "id": "en-03",
@@ -194,7 +194,7 @@
    "description": "مفردات البيئة وmust والمبني للمجهول",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 80654
+   "bytes": 74816
   },
   {
    "id": "en-04",
@@ -210,7 +210,7 @@
    "description": "مفردات الحياة البحرية والصيد الجائر والانقراض",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 79688
+   "bytes": 76196
   },
   {
    "id": "en-05",
@@ -226,7 +226,7 @@
    "description": "مفردات اللياقة والعقلية والالتزام",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 79199
+   "bytes": 74964
   },
   {
    "id": "en-06",
@@ -242,7 +242,7 @@
    "description": "مفردات التواصل والخصوصية والتنمر الإلكتروني",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74398
+   "bytes": 72544
   },
   {
    "id": "math-01",
@@ -258,7 +258,7 @@
    "description": "العزم والازدواج واتزان الجسم",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 77076
+   "bytes": 81004
   },
   {
    "id": "math-02",
@@ -274,7 +274,7 @@
    "description": "محصلة قوتين وتحليل القوى واتزان الجسم",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 85257
+   "bytes": 85370
   },
   {
    "id": "math-03",
@@ -290,7 +290,7 @@
    "description": "عزم الازدواج وتطبيقاته",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74166
+   "bytes": 77329
   },
   {
    "id": "math-04",
@@ -306,7 +306,7 @@
    "description": "الإزاحة والسرعة والعجلة ومعادلات الحركة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 81101
+   "bytes": 79864
   },
   {
    "id": "math-05",
@@ -322,7 +322,7 @@
    "description": "قوانين نيوتن والدفع وكمية الحركة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 81701
+   "bytes": 86565
   },
   {
    "id": "math-06",
@@ -338,7 +338,7 @@
    "description": "الشغل والطاقة الحركية وطاقة الوضع والقدرة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 79769
+   "bytes": 81406
   },
   {
    "id": "math-07",
@@ -347,14 +347,14 @@
    "category": "ملخصات",
    "subject": "رياضة",
    "file": "books/summaries/math/math-07.pdf",
-   "pages": 2,
+   "pages": 3,
    "source_url": "https://github.com/goy47416-blip/always-stay-on-top../blob/main/bank/math.json",
    "lesson": "الوحدة الأولى: نظرية ذات الحدين (بحتة)",
    "kind": "summary",
    "description": "المفكوك والحد العام والحد الأوسط",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 77642
+   "bytes": 83317
   },
   {
    "id": "math-08",
@@ -370,7 +370,7 @@
    "description": "الوحدة التخيلية والمرافق والمقياس",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 82116
+   "bytes": 86236
   },
   {
    "id": "math-09",
@@ -379,14 +379,14 @@
    "category": "ملخصات",
    "subject": "رياضة",
    "file": "books/summaries/math/math-09.pdf",
-   "pages": 2,
+   "pages": 3,
    "source_url": "https://github.com/goy47416-blip/always-stay-on-top../blob/main/bank/math.json",
    "lesson": "الوحدة الثالثة: التفاضل (بحتة)",
    "kind": "summary",
    "description": "قواعد الاشتقاق والمماسات",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 70327
+   "bytes": 77340
   },
   {
    "id": "math-10",
@@ -402,7 +402,7 @@
    "description": "التكامل غير المحدود والمحدود والمساحات",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 74076
+   "bytes": 79980
   },
   {
    "id": "math-11",
@@ -418,7 +418,7 @@
    "description": "المتجهات في الفراغ والضرب القياسي والاتجاهي",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 79794
+   "bytes": 84798
   },
   {
    "id": "math-12",
@@ -434,7 +434,7 @@
    "description": "القيم العظمى والصغرى ومعدلات التغير",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 73549
+   "bytes": 76858
   },
   {
    "id": "physics-01",
@@ -450,7 +450,7 @@
    "description": "التيار والمقاومة وقانون أوم وتوصيل المقاومات",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 92472
+   "bytes": 82730
   },
   {
    "id": "physics-02",
@@ -466,7 +466,7 @@
    "description": "المجال المغناطيسي وقانون أمبير والقوة على السلك",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 81419
+   "bytes": 78343
   },
   {
    "id": "physics-03",
@@ -482,7 +482,7 @@
    "description": "قانون فاراداي وقاعدة لنز والمحول",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 80918
+   "bytes": 78320
   },
   {
    "id": "physics-04",
@@ -498,7 +498,7 @@
    "description": "المفاعلة والمعاوقة والرنين ومعامل القدرة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 93405
+   "bytes": 82950
   },
   {
    "id": "physics-05",
@@ -514,7 +514,7 @@
    "description": "الظاهرة الكهروضوئية وفوتونات أينشتاين وموجات دي برولي",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 81583
+   "bytes": 77156
   },
   {
    "id": "physics-06",
@@ -530,7 +530,7 @@
    "description": "طيف الانبعاث والامتصاص ومستويات الطاقة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 72348
+   "bytes": 71400
   },
   {
    "id": "physics-07",
@@ -578,7 +578,7 @@
    "description": "العناصر الانتقالية وخاماتها وسبائكها",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 98606
+   "bytes": 97053
   },
   {
    "id": "chem-02",
@@ -594,7 +594,7 @@
    "description": "التحليل الكيفي والكمي: الكشف عن الشقوق والمعايرة",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 90252
+   "bytes": 89904
   },
   {
    "id": "chem-03",
@@ -610,7 +610,7 @@
    "description": "الاتزان الكيميائي ومبدأ لوشاتلييه وpH",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 103874
+   "bytes": 96853
   },
   {
    "id": "chem-04",
@@ -626,7 +626,7 @@
    "description": "الخلايا الجلفانية والتحليل الكهربي والتآكل",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 90403
+   "bytes": 89682
   },
   {
    "id": "chem-05",
@@ -642,7 +642,7 @@
    "description": "مركبات الكربون: الألكانات والألكينات ومجموعاتها الوظيفية",
    "license": "إعداد المنصة",
    "license_url": "",
-   "bytes": 93596
+   "bytes": 94768
   },
   {
    "id": "ar-01",
@@ -1237,20 +1237,36 @@
    "bytes": 73867
   },
   {
+   "id": "al-bukhala",
+   "title": "البخلاء",
+   "author": "الجاحظ",
+   "category": "روايات",
+   "subject": null,
+   "file": "books/books/al-bukhala.pdf",
+   "pages": 255,
+   "source_url": "https://ar.wikisource.org/wiki/البخلاء",
+   "lesson": null,
+   "kind": "book",
+   "description": "حكايات وأخبار عن البخلاء في البصرة وبغداد، ساخرة دقيقة، تُقرأ قصةً قصة.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 1979570
+  },
+  {
    "id": "alf-layla-1",
    "title": "ألف ليلة وليلة — الجزء الأول",
    "author": "مجهول (تراث شعبي)",
    "category": "روايات",
    "subject": null,
    "file": "books/books/alf-layla-1.pdf",
-   "pages": 94,
+   "pages": 93,
    "source_url": "https://ar.wikisource.org/wiki/ألف_ليلة_وليلة/الجزء_الأول",
    "lesson": null,
    "kind": "book",
    "description": "حكايات شهرزاد: ملوك ووزراء وتجار وجنّ وعفاريت، في حكايات يدخل بعضها في بعض. الجزء الأول من أربعة.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 781695
+   "bytes": 778081
   },
   {
    "id": "hayy-ibn-yaqzan",
@@ -1266,7 +1282,7 @@
    "description": "قصة فلسفية عن إنسان نشأ وحده في جزيرة، فاهتدى بعقله من الحس إلى معرفة خالقه.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 527478
+   "bytes": 526673
   },
   {
    "id": "khalila-wa-dimna",
@@ -1275,14 +1291,30 @@
    "category": "روايات",
    "subject": null,
    "file": "books/books/khalila-wa-dimna.pdf",
-   "pages": 149,
+   "pages": 146,
    "source_url": "https://ar.wikisource.org/wiki/كليلة_ودمنة",
    "lesson": null,
    "kind": "book",
    "description": "حكايات على ألسنة الحيوان، يرويها فيلسوف هندي لملك، وفي كل باب قصة تحمل عبرة في السياسة والصداقة والحيلة والوفاء.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1269406
+   "bytes": 1251186
+  },
+  {
+   "id": "maqamat-al-hariri",
+   "title": "مقامات الحريري",
+   "author": "القاسم الحريري",
+   "category": "روايات",
+   "subject": null,
+   "file": "books/books/maqamat-al-hariri.pdf",
+   "pages": 244,
+   "source_url": "https://ar.wikisource.org/wiki/مقامات_الحريري",
+   "lesson": null,
+   "kind": "book",
+   "description": "مقامات تُروى على لسان الحارث بن همام عن أبي زيد السروجي: حكايات وحيل وبلاغة.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 2734380
   },
   {
    "id": "risalat-al-ghufran",
@@ -1291,14 +1323,46 @@
    "category": "روايات",
    "subject": null,
    "file": "books/books/risalat-al-ghufran.pdf",
-   "pages": 144,
+   "pages": 143,
    "source_url": "https://ar.wikisource.org/wiki/رسالة_الغفران/الجزء_الأول",
    "lesson": null,
    "kind": "book",
    "description": "رحلة خيالية في الجنة والنار، يلقى فيها المعري الشعراء والرواة، في حوار ساخر عميق. الجزء الأول من جزأين.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1203634
+   "bytes": 1199806
+  },
+  {
+   "id": "ajaib-al-makhluqat",
+   "title": "عجائب المخلوقات وغرائب الموجودات",
+   "author": "زكريا القزويني",
+   "category": "رعب",
+   "subject": null,
+   "file": "books/books/ajaib-al-makhluqat.pdf",
+   "pages": 219,
+   "source_url": "https://ar.wikisource.org/wiki/عجائب_المخلوقات_وغرائب_الموجودات",
+   "lesson": null,
+   "kind": "book",
+   "description": "كتاب العجائب والغرائب: مخلوقات غريبة وحكايات عن الجنّ والغيلان وأهوال الطبيعة، كما رواها القزويني في القرن السابع الهجري.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 1808413
+  },
+  {
+   "id": "layla-supernatural",
+   "title": "حكايات الجن والعفاريت من ألف ليلة وليلة",
+   "author": "من ألف ليلة وليلة — تراث شعبي",
+   "category": "رعب",
+   "subject": null,
+   "file": "books/books/layla-supernatural.pdf",
+   "pages": 63,
+   "source_url": "https://ar.wikisource.org/wiki/ألف_ليلة_وليلة/الجزء_الأول",
+   "lesson": null,
+   "kind": "book",
+   "description": "اختيار من حكايات الجزء الأول: التاجر مع العفريت، والصياد مع العفريت، والحمال مع البنات. عفاريت وجنّ ومسخ وسحر، كما رواها كتاب ألف ليلة وليلة.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 530500
   },
   {
    "id": "qisas-al-anbiya",
@@ -1307,14 +1371,30 @@
    "category": "كتب دينية",
    "subject": null,
    "file": "books/books/qisas-al-anbiya.pdf",
-   "pages": 261,
+   "pages": 260,
    "source_url": "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير/الجزء_الأول",
    "lesson": null,
    "kind": "book",
    "description": "قصص الأنبياء كما جمعها ابن كثير من القرآن والحديث وأخبار السلف، وفيها من العبر ما يُنتفع به.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 2125707
+   "bytes": 2122670
+  },
+  {
+   "id": "qisas-al-anbiya-2",
+   "title": "قصص الأنبياء — الجزء الثاني",
+   "author": "ابن كثير",
+   "category": "كتب دينية",
+   "subject": null,
+   "file": "books/books/qisas-al-anbiya-2.pdf",
+   "pages": 345,
+   "source_url": "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير/الجزء_الثاني",
+   "lesson": null,
+   "kind": "book",
+   "description": "تكملة قصص الأنبياء لابن كثير: من أخبار الأنبياء والرسل وما فيها من عبر، كما جمعها من القرآن والحديث وأخبار السلف.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 2742063
   }
  ]
 }
