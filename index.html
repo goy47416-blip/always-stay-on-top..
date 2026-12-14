@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1252";
+window.__BUILD_STAMP="2026-12-14T1253";
 (function(){
 try{
 var seen="";
@@ -30026,7 +30026,7 @@ sec.groups.forEach(function(group,gi){
 if(!group.items.length)return;
 html+='<div class="shelf-group"><h4>'+escText(group.name)+'</h4>';
 group.items.forEach(function(row,ri){
-html+='<a class="shelf-row" style="background:'+shelfTint(gi+ri)+'" href="'+escText(row.file||"")+'" target="_blank" rel="noopener">'+
+html+='<a class="shelf-row'+(String(row.kind||"")==="summary"?" is-sum":"")+'" style="background:'+shelfTint(gi+ri)+'" href="'+escText(row.file||"")+'" target="_blank" rel="noopener">'+
 '<b>'+escText(row.title||"")+'</b>'+
 '<small>'+escText(row.author||"")+(row.pages?(' • '+row.pages+' صفحة'):"")+'</small></a>';
 });
@@ -31395,6 +31395,10 @@ box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
 .mh-chip.locked{background:rgba(148,163,184,.14);border-color:rgba(148,163,184,.4);color:#cbd5e1;}
 .mh-meta em{font-style:normal;font-size:9.5px;color:#93c5fd;}
 .mh-note{margin:10px 0 0;font-size:11px;color:#cbd5e1;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:9px 11px;}
+</style>
+<style>
+.shelf-row.is-sum b{color:#1d4ed8!important;}
+.shelf-row.is-sum{border-inline-start:3px solid #60a5fa;}
 </style>
 </body>
 
