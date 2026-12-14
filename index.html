@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0730";
+window.__BUILD_STAMP="2026-12-15T0750";
 (function(){
 try{
 var seen="";
@@ -22443,7 +22443,7 @@ return "student";
 }
 
 function roleApply(){
-const teacher=roleGet()==="teacher";
+const teacher=roleGet()==="teacher"||devModeGet();
 const card=document.getElementById("teacherCard");
 if(card)
 card.style.display=teacher?"flex":"none";
@@ -22463,26 +22463,80 @@ roleButtons.style.display=locked?"none":"flex";
 
 const ROLE_RESET_TOKEN="reset-2026-12-14-1";
 
+var DEV_KEY="astot-dev-v1";
 function devModeGet(){
 try{
+if(localStorage.getItem(DEV_KEY)==="1")return true;
 return sessionStorage.getItem("devMode-v1")==="1";
 }catch(error){
 return false;
 }
 }
+function devBarPaint(){
+var bar=document.getElementById("devBar");
+if(!bar)return;
+var on=devModeGet();
+bar.classList.toggle("show",on);
+bar.setAttribute("aria-hidden",on?"false":"true");
+document.body.classList.toggle("dev-on",on);
+var st=document.getElementById("devBarStudent");
+var te=document.getElementById("devBarTeacher");
+var role=roleGet();
+if(st)st.className=(role==="student")?"on":"";
+if(te)te.className=(role==="teacher")?"on":"";
+}
+function devModeOff(){
+try{
+localStorage.removeItem(DEV_KEY);
+sessionStorage.removeItem("devMode-v1");
+}catch(error){}
+roleApply();
+devBarPaint();
+instinctFlash("خرجت من وضع المطور");
+}
+var devTapCount=0;
+var devTapTimer=null;
+function devTitleTap(){
+devTapCount++;
+if(devTapTimer)clearTimeout(devTapTimer);
+devTapTimer=setTimeout(function(){devTapCount=0;devTapTimer=null;},2500);
+if(devTapCount>=7){
+devTapCount=0;
+if(devTapTimer){clearTimeout(devTapTimer);devTapTimer=null;}
+devPinAsk();
+}
+}
+function devPinAsk(){
+if(devModeGet()){devBarPaint();return;}
+var stored=teacherPinGet();
+if(!stored){
+instinctFlash("مفيش أرقام مدرس متسجلة على الجهاز ده");
+return;
+}
+askForm({
+title:"دخول المطور",
+fields:[{key:"pin",label:"٦ أرقام سرية"}]
+},function(values){
+var pin=String(values.pin||"").replace(/\D/g,"");
+if(pin.length!==6){instinctFlash("٦ أرقام بالظبط");return;}
+if(pin!==stored){instinctFlash("الأرقام مش مظبوطة");return;}
+devModeOn();
+});
+}
 
 function devModeOn(){
 try{
-sessionStorage.setItem("devMode-v1","1");
+localStorage.setItem(DEV_KEY,"1");
 }catch(error){}
 roleApply();
-instinctFlash("وضع المطور اتفعّل للجلسة دي. تقدر تغيّر بين طالب ومدرس براحتك لحد ما تقفل الصفحة.");
+devBarPaint();
+instinctFlash("وضع المطور اتفعّل. تقدر تبدّل بين طالب ومدرس، وأدوات المدرس شغالة في الوضعين.");
 }
 
 function devPressStart(){
 devPressTimer=setTimeout(function(){
 devPressTimer=null;
-devModeOn();
+devPinAsk();
 },900);
 }
 
@@ -22495,6 +22549,17 @@ devPressTimer=null;
 
 let devPressTimer=null;
 
+function devBindTitle(){
+var title=document.querySelector("#home header h1")||document.querySelector("header h1");
+if(!title||title.dataset.devTap==="1")return;
+title.dataset.devTap="1";
+title.style.cursor="pointer";
+title.addEventListener("click",devTitleTap);
+}
+function devBoot(){
+try{devBindTitle();}catch(error){}
+try{devBarPaint();}catch(error){}
+}
 function devBindFooter(){
 const footer=document.querySelector(".site-footer");
 if(!footer||footer.dataset.devBound==="1")
@@ -25450,6 +25515,10 @@ try{qzResume();}catch(error){}
 setTimeout(function(){
 try{dailyNotifyStart();}catch(error){}
 },2200);
+
+setTimeout(function(){
+try{devBoot();}catch(error){}
+},2400);
 
 setInterval(function(){
 try{
@@ -34907,6 +34976,20 @@ body[data-pg]:not([data-pg="home"]) .page .shelf-row small{color:#5b6b82!importa
 body[data-pg]:not([data-pg="home"]) .page .quiz-card .lib-lesson,body[data-pg]:not([data-pg="home"]) .page .qb-lesson{color:#ffc9c9 !important;}
 .live-open{color:#ffffff !important;}
 .plan-row span b{color:#ffd166 !important;}
+</style>
+<div id="devBar" aria-hidden="true">
+<span class="dev-tag">وضع المطور</span>
+<button type="button" id="devBarStudent" onclick="roleSet('student')">🎓 طالب</button>
+<button type="button" id="devBarTeacher" onclick="roleSet('teacher')">🧑‍🏫 مدرس</button>
+<button type="button" id="devBarExit" onclick="devModeOff()">خروج</button>
+</div>
+<style id="devBarCss">
+#devBar{display:none;position:fixed;top:0;left:0;right:0;z-index:1200;align-items:center;gap:6px;padding:7px 10px calc(7px);background:rgba(10,18,37,.97);border-bottom:1px solid rgba(255,209,102,.45);}
+#devBar.show{display:flex;}
+#devBar .dev-tag{flex:1 1 auto;font-size:11px;font-weight:800;color:#ffd166;}
+#devBar button{font-family:inherit;font-size:11px;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#eef2ff;}
+#devBar button.on{background:#ffd166;color:#0b1220;border-color:#ffd166;font-weight:800;}
+body.dev-on{padding-top:34px;}
 </style>
 </body>
 
