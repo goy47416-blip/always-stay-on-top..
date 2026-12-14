@@ -5014,6 +5014,20 @@ body.has-bg #bottomBar{
 box-shadow:0 -10px 26px rgba(0,0,0,.6);
 }
 
+.help-two{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:10px;
+}
+
+.q-src{
+font-size:11.5px;
+font-weight:700;
+color:#9fb8ae;
+margin:6px 2px 2px;
+}
+
 
 /* =========================
    تسجيل المحاضرة
@@ -18654,6 +18668,7 @@ recap:Array.isArray(item.recap)?item.recap.map(function(line){return String(line
 questions:item.questions.map(function(q,index){
 return {
 q:String(q.q||q.question||"").trim(),
+src:String(q.src||q.source||q.book||q.from||"").trim(),
 a:String(q.a||q.answer||"").trim(),
 why:String(q.why||q.explain||"").trim(),
 options:Array.isArray(q.options)?q.options.map(function(option){
@@ -18670,6 +18685,8 @@ done:false
 quizzesSave(list);
 
 quizReadyNotify(String(item.id),item.lesson||"كويز");
+
+try{helpQuizArrived(item);}catch(error){}
 
 added++;
 
@@ -18810,6 +18827,8 @@ renderSummary(lesson,points,item.subject||"");
 }
 
 summaryWaitHide();
+
+try{helpSummaryArrived(lesson,points,item.subject||"");}catch(error){}
 
 added++;
 
@@ -19354,7 +19373,7 @@ written.push(index);
 const order=choice.concat(written);
 
 let html='<div class="qr-head"><div class="qr-title">'+escText(quiz.lesson)+'</div>'+
-'<div class="qr-count">'+quiz.questions.length+' سؤال</div></div>';
+(quizState.practice?'<div class="qr-count">تدريب</div>':'<div class="qr-count">'+quiz.questions.length+' سؤال</div>')+'</div>';
 
 if(submitted){
 html+='<div class="qr-score">'+quizState.right+' صح من '+quiz.questions.length+'</div>'+
@@ -19369,7 +19388,8 @@ const mine=quizState.answers[qi]||{};
 
 html+='<div class="qr-review-item" id="qrQ'+qi+'">'+
 '<div class="qr-qhead"><span class="qr-qnum">'+(position+1)+'</span>'+
-'<div class="qr-review-q">'+escText(question.q)+'</div></div>';
+'<div class="qr-review-q">'+escText(question.q)+'</div></div>'+
+'<div class="q-src">'+escText(quizSourceLine(question))+'</div>';
 
 if(question.options&&question.options.length){
 
@@ -23719,7 +23739,7 @@ const subjectOptions=treeSubjectNames().map(function(name){
 return '<option value="'+escText(name)+'"'+(name===subject?" selected":"")+'>'+escText(name)+'</option>';
 }).join("");
 let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⚡ تحدي اليوم</div>'+
-'<div class="mini-sub">١٠ أسئلة: خمسة عامة وخمسة من المنهج، أو زي ما تختار.</div></div></div>'+
+'<div class="mini-sub">'+(mix==="general"?"١٠ أسئلة عامة من كل حاجة، مش من المنهج.":(mix==="book"?"١٠ أسئلة من مادة "+escText(subject)+" بس.":"٥ أسئلة عامة + ٥ أسئلة من مادة "+escText(subject)+"."))+'</div></div></div>'+
 '<label class="quiz-label" for="challengeMix">نوع التحدي</label>'+
 '<select id="challengeMix" onchange="challengeMixSet(this.value)">'+
 '<option value="mixed"'+(mix==="mixed"?" selected":"")+'>مشكل — ٥ عامة + ٥ من المنهج</option>'+
@@ -24315,57 +24335,265 @@ stats.questions++;
 return stats;
 }
 
+let helpState={view:"subjects",subject:"",scope:"lesson",waiting:""};
+
+function helpBooksFor(subject){
+const name=String(subject||"");
+if(/إنجليزي|انجليزي|english/i.test(name))
+return ["جاينت","المعاصر"];
+if(/كيمياء/.test(name))
+return ["مندليف","الامتحان","المعاصر"];
+return ["كيان","الأضواء","الامتحان","المعاصر"];
+}
+
+function quizSourceLine(question){
+const src=String((question&&question.src)||"").trim();
+return src?src:"مستوى الكتاب";
+}
+
+function helpReset(){
+helpState={view:"subjects",subject:"",scope:"lesson",waiting:""};
+showHelp();
+}
+
+function helpSubjectCards(){
+const list=trackSubjects();
+return list.map(function(subject){
+return '<div class="mini-card"><div class="mini-head"><div><div class="mini-title">'+escText(subject)+'</div>'+
+'<div class="mini-sub">ملخص الدرس، أو تدريب على الدرس.</div></div></div>'+
+'<div class="help-two">'+
+'<button class="plan-btn ghost" onclick="helpSummaryStart(\''+escText(subject)+'\')">📄 ملخص</button>'+
+'<button class="plan-btn" onclick="helpPracticeStart(\''+escText(subject)+'\')">✍️ اتمرن عليها</button>'+
+'</div></div>';
+}).join("");
+}
+
+function helpLessonChips(subject,handler){
+const lessons=asksumLessons(subject);
+if(!lessons.length)
+return '<p class="hint-text">لسه مفيش دروس متسجلة للمادة دي. اكتب اسم الدرس تحت.</p>';
+return '<div class="sum-chip-row">'+lessons.map(function(name){
+return '<button class="sum-chip" onclick="'+handler+'(\''+escText(name)+'\')">'+escText(name)+'</button>';
+}).join("")+'</div>';
+}
+
 function showHelp(){
 const box=document.getElementById("helpBox");
 if(!box)
 return;
+if(helpState.view==="summaryPick")
+return helpRenderSummaryPick(box);
+if(helpState.view==="summary")
+return helpRenderSummaryView(box);
+if(helpState.view==="practicePick")
+return helpRenderPracticePick(box);
+if(helpState.view==="practice")
+return helpRenderPracticeWait(box);
 const track=trackGet();
-const list=trackSubjects();
 let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">مسارك: '+escText(track.sub)+'</div>'+
-'<div class="mini-sub">الاقتراحات دي مبنية على مسارك وعلى اللي على المنصة.</div></div>'+
+'<div class="mini-sub">اختار المادة، وبعدها ملخص الدرس أو تدريب عليه.</div></div>'+
 '<span class="mini-tag">'+escText(track.sub)+'</span></div>'+
-'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="openPage(\'settings\')">غيّر المسار</button></div></div>';
-list.forEach(function(subject){
-const stats=helpSubjectStats(subject);
-const tip=HELP_TIPS[subject]||"ابدأ بملخص صغير، بعدها أسئلة على نفس الدرس.";
-const lines=[];
-if(stats.undone)
-lines.push("فاضل "+arCount(stats.undone,"درس واحد","درسين","دروس","درس")+" مخلصتهاش.");
-else if(stats.lessons)
-lines.push("كل دروس المادة متعلّمة، وقت المراجعة بقى.");
-if(stats.summaries)
-lines.push("عندك "+arCount(stats.summaries,"ملخص واحد","ملخصين","ملخصات","ملخص")+" للمادة.");
-if(stats.questions)
-lines.push(arCount(stats.questions,"سؤال واحد","سؤالين","أسئلة","سؤال")+" في بنكك عن المادة.");
-html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">'+escText(subject)+'</div>'+
-'<div class="mini-sub">'+escText(tip)+'</div></div></div>'+
-(lines.length?'<div class="mini-sub">'+lines.map(function(line){return escText(line);}).join(" · ")+'</div>':"")+
-'<div class="plan-row" style="margin-top:10px">'+
-'<button class="plan-btn" onclick="helpPractice(\''+escText(subject)+'\')">اتمرّن عليها</button>'+
-'</div></div>';
-});
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="openPage(\'settings\')">غيّر المسار</button></div></div>'+
+helpSubjectCards();
 box.innerHTML=html;
 }
 
-function helpSummary(subject){
-sumPick.subject=String(subject||"");
-sumPick.scope="book";
-sumPickSave();
-openPage("sumtool");
-sumMode("ask");
-summaryPreview();
+function helpSummaryStart(subject){
+helpState={view:"summaryPick",subject:String(subject||""),scope:"lesson",waiting:""};
+showHelp();
 }
 
-function helpPractice(subject){
-openPage("askquiz");
-setTimeout(function(){
-const box=document.getElementById("quizSubject");
-if(box){
-box.value=String(subject||"");
-if(box.onchange)
-try{box.onchange();}catch(error){}
+function helpScopeSet(scope){
+helpState.scope=(scope==="chapter")?"chapter":"lesson";
+showHelp();
 }
-},220);
+
+function helpRenderSummaryPick(box){
+const subject=helpState.subject;
+const chapter=helpState.scope==="chapter";
+const chapters=treeBranchesOf(subject);
+let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">📄 ملخص '+escText(subject)+'</div>'+
+'<div class="mini-sub">'+(chapter?"اختار الباب، والملخص بييجي على طول.":"اختار الدرس، والملخص بييجي على طول.")+'</div></div></div>'+
+'<div class="help-two" style="margin-top:10px">'+
+'<button class="plan-btn '+(chapter?"ghost":"")+'" onclick="helpScopeSet(\'lesson\')">درس</button>'+
+'<button class="plan-btn '+(chapter?"":"ghost")+'" onclick="helpScopeSet(\'chapter\')">باب كامل</button>'+
+'</div>';
+if(chapter){
+if(chapters.length)
+html+='<div class="sum-chip-row">'+chapters.map(function(name){
+return '<button class="sum-chip" onclick="helpSummaryGo(\''+escText(name)+'\')">'+escText(name)+'</button>';
+}).join("")+'</div>';
+html+='<input class="quiz-input" id="helpLessonText" placeholder="أو اكتب اسم الباب">'+
+'<button class="add-btn" style="margin-top:10px" onclick="helpSummaryTyped()">هات ملخص الباب</button>';
+}else{
+html+=helpLessonChips(subject,"helpSummaryGo");
+html+='<input class="quiz-input" id="helpLessonText" placeholder="أو اكتب اسم الدرس">'+
+'<button class="add-btn" style="margin-top:10px" onclick="helpSummaryTyped()">هات ملخص الدرس</button>';
+}
+html+='<div class="plan-row" style="margin-top:14px"><button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
+box.innerHTML=html;
+}
+
+function helpSummaryTyped(){
+const field=document.getElementById("helpLessonText");
+const value=(field?field.value:"").trim();
+if(!value){
+instinctFlash("اكتب اسم الدرس الأول");
+return;
+}
+helpSummaryGo(value);
+}
+
+function helpSummaryGo(lesson){
+const subject=helpState.subject;
+const scope=(helpState.scope==="chapter")?"chapter":"lesson";
+const payload={
+id:"sum-"+Date.now(),
+kind:"summary-request",
+at:new Date().toISOString(),
+year:"تالتة ثانوي",
+subject:subject,
+scope:scope,
+lesson:String(lesson||""),
+books:helpBooksFor(subject)
+};
+try{
+const requests=readList("summaryReq-v1");
+requests.push(payload);
+writeList("summaryReq-v1",requests.slice(-30));
+}catch(error){}
+quizPostRequest(payload);
+helpState.view="summary";
+helpState.waiting=String(lesson||"");
+showHelp();
+}
+
+function helpSavedSummary(lesson,subject){
+let list=[];
+try{list=summariesGet();}catch(error){return null;}
+const exact=list.filter(function(row){
+return String(row.lesson||"").trim()===String(lesson||"").trim()&&(!subject||String(row.subject||"")===String(subject));
+})[0];
+if(exact)
+return exact;
+return list.filter(function(row){
+return String(row.lesson||"").trim()===String(lesson||"").trim();
+})[0]||null;
+}
+
+function helpRenderSummaryView(box){
+const lesson=helpState.waiting;
+const saved=helpSavedSummary(lesson,helpState.subject);
+let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">📄 '+escText(lesson)+'</div>'+
+'<div class="mini-sub">'+escText(helpState.subject)+(helpState.scope==="chapter"?" · باب كامل":"")+'</div></div></div>';
+if(saved&&Array.isArray(saved.points)&&saved.points.length){
+html+='<div class="sumdoc-body" style="margin-top:10px">'+saved.points.map(function(point){
+return '<div class="lib-point">• '+escText(point)+'</div>';
+}).join("")+'</div>';
+}else{
+html+='<p class="hint-text" style="margin-top:10px">الملخص بينزل لوحده. تقدر تقفل الصفحة، وهتلاقيه هنا وفي مكتبة الملخصات.</p>';
+}
+html+='<div class="plan-row" style="margin-top:12px">'+
+'<button class="plan-btn ghost" onclick="helpSummaryStart(\''+escText(helpState.subject)+'\')">ملخص تاني</button>'+
+'<button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
+box.innerHTML=html;
+}
+
+function helpSummaryArrived(lesson,points,subject){
+try{
+if(helpState.view!=="summary")
+return;
+if(String(lesson||"").trim()!==String(helpState.waiting||"").trim())
+return;
+showHelp();
+}catch(error){}
+}
+
+function helpPracticeStart(subject){
+helpState={view:"practicePick",subject:String(subject||""),scope:"lesson",waiting:""};
+showHelp();
+}
+
+function helpRenderPracticePick(box){
+const subject=helpState.subject;
+box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">✍️ اتمرن على '+escText(subject)+'</div>'+
+'<div class="mini-sub">اختار الدرس، والأسئلة بتبدأ على طول.</div></div></div>'+
+helpLessonChips(subject,"helpPracticeGo")+
+'<input class="quiz-input" id="helpLessonText" placeholder="أو اكتب اسم الدرس">'+
+'<button class="add-btn" style="margin-top:10px" onclick="helpPracticeTyped()">ابدأ الأسئلة</button>'+
+'<div class="plan-row" style="margin-top:14px"><button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
+}
+
+function helpPracticeTyped(){
+const field=document.getElementById("helpLessonText");
+const value=(field?field.value:"").trim();
+if(!value){
+instinctFlash("اكتب اسم الدرس الأول");
+return;
+}
+helpPracticeGo(value);
+}
+
+function helpPracticeGo(lesson){
+const subject=helpState.subject;
+const payload={
+id:"req-"+Date.now(),
+kind:"quiz-request",
+lesson:String(lesson||""),
+subject:subject,
+count:20,
+type:"mixed",
+scope:"lessons",
+level:"medium-hard",
+mode:"curriculum-practice",
+books:helpBooksFor(subject),
+labelRule:"لكل سؤال اكتب مصدره: «من كتاب <اسم الكتاب>» لو السؤال من الكتاب نفسه، أو «مستوى <اسم الكتاب>» لو متولّد على مستواه.",
+mcqPercent:70,
+writtenPercent:30,
+mcqCount:14,
+writtenCount:6,
+mcqLevel:"medium-hard",
+writtenLevel:"easier",
+note:"تدريب على الدرس من كتب المنهج، والمقالي أسهل درجة.",
+at:new Date().toISOString()
+};
+try{
+const requests=readList("quizReq-v1");
+requests.push(payload);
+writeList("quizReq-v1",requests.slice(-50));
+}catch(error){}
+quizPostRequest(payload);
+helpState.view="practice";
+helpState.waiting=String(lesson||"");
+showHelp();
+}
+
+function helpRenderPracticeWait(box){
+const lesson=helpState.waiting;
+box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">✍️ '+escText(lesson)+'</div>'+
+'<div class="mini-sub">بجهز الأسئلة، وهتبدأ لوحدها أول ما تنزل.</div></div></div>'+
+'<p class="hint-text" style="margin-top:10px">تقدر تقفل الصفحة وتعمل حاجة تانية، والتدريب مستنيك في كويزات.</p>'+
+'<div class="plan-row" style="margin-top:12px"><button class="plan-btn ghost" onclick="helpPracticeStart(\''+escText(helpState.subject)+'\')">درس تاني</button>'+
+'<button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
+}
+
+function helpQuizArrived(item){
+if(helpState.view!=="practice")
+return;
+const lesson=String(item.lesson||"");
+if(lesson&&String(helpState.waiting||"").trim()!==lesson.trim())
+return;
+const quiz=quizzesGet().filter(function(row){
+return row.id===String(item.id);
+})[0];
+if(!quiz)
+return;
+helpState={view:"subjects",subject:"",scope:"lesson",waiting:""};
+startQuiz(quiz.id);
+if(quizState)
+quizState.practice=true;
+renderQuizAll();
+showHelp();
 }
 
 </script>
