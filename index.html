@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1108";
+window.__BUILD_STAMP="2026-12-15T1118";
 (function(){
 try{
 var seen="";
@@ -1988,7 +1988,7 @@ margin:10px 0 0 !important;
 box-shadow:0 6px 16px rgba(var(--gold-rgb),.28);
 }
 
-#lessons,#sumtool,#txexam,#exhub{
+#lessons,#sumtool,#txexam,#exhub,#testhub{
 padding-bottom:112px;
 }
 
@@ -5080,7 +5080,7 @@ body[data-pg="review"]{--pg-bg:#f8fafc;--pg-card:#ffffff;--pg-soft:#e2e8f0;--pg-
 body[data-pg="sumsubject"]{--pg-bg:#f8fafc;--pg-card:#ffffff;--pg-soft:#e2e8f0;--pg-line:#e2e8f0;--pg-accent:var(--gold);--pg-text:#0f172a;--pg-muted:#64748b;--pg-on:#ffffff;}
 body[data-pg="askquiz"]{--pg-bg:#f8f3e6;--pg-card:#f6f7ed;--pg-soft:#d5dae5;--pg-line:#e2e8f0;--pg-accent:#1f438a;--pg-text:#1e293b;--pg-muted:#565e6f;--pg-on:#ffffff;}
 body[data-pg="mockpage"]{--pg-bg:#f2f0ea;--pg-card:#ffffff;--pg-soft:#e0ded8;--pg-line:#c8cdd6;--pg-accent:#4f5a4c;--pg-text:#26251f;--pg-muted:#6b675c;--pg-on:#fdfcf8;}
-body[data-pg="exhub"]{--pg-bg:#f6efe2;--pg-card:#f3f7f1;--pg-soft:#d1d7e4;--pg-line:#b6c3de;--pg-accent:#525b6c;--pg-text:#21252c;--pg-muted:#5a6375;--pg-on:#fffaf1;}
+body[data-pg="testhub"],body[data-pg="exhub"]{--pg-bg:#f6efe2;--pg-card:#f3f7f1;--pg-soft:#d1d7e4;--pg-line:#b6c3de;--pg-accent:#525b6c;--pg-text:#21252c;--pg-muted:#5a6375;--pg-on:#fffaf1;}
 body[data-pg="qbank"]{--pg-bg:#f8f3e6;--pg-card:#f6f7ed;--pg-soft:#d5dae5;--pg-line:#e2e8f0;--pg-accent:#1f438a;--pg-text:#1e293b;--pg-muted:#565e6f;--pg-on:#ffffff;}
 body[data-pg="sumtool"]{--pg-bg:#f1f5f9;--pg-card:#faf5ea;--pg-soft:#d8e1dc;--pg-line:#cbd5e1;--pg-accent:var(--gold-deep);--pg-text:#1c212b;--pg-muted:#566b60;--pg-on:#ffffff;}
 body[data-pg="notes"]{--pg-bg:#f8fafc;--pg-card:#ffffff;--pg-soft:#e2e8f0;--pg-line:#e2e8f0;--pg-accent:var(--gold);--pg-text:#0f172a;--pg-muted:#64748b;--pg-on:#ffffff;}
@@ -10454,11 +10454,48 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <div id="exHubGrid" class="mh-grid"></div>
 
-<button class="hub-card" onclick="openPage('sumtool')" style="margin-top:14px">
+</section>
+
+<section id="testhub" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+🧪 الاختبارات
+</h2>
+
+<p>
+الملخص لوحده، والكويزات لوحدها
+</p>
+
+</div>
+
+<div class="qz-line" id="qzLineHub">
+<span id="qzLineHubText">بكتبلك الكويز — من ٥ لـ ٧ دقايق</span>
+<button type="button" class="add-btn" id="qzLineHubOpen" style="display:none" onclick="qzLineOpenTap()">افتحه</button>
+</div>
+
+<div class="hub-grid">
+
+<button class="hub-card" onclick="openPage('sumtool')">
 <div class="hub-ico">📄</div>
 <div class="hub-name">الملخص</div>
 <div class="hub-sub">اشرح لنفسك، أو اطلب ملخص درس</div>
 </button>
+
+<button class="hub-card" onclick="openPage('askquiz')">
+<div class="hub-ico">🧠</div>
+<div class="hub-name">كويزات</div>
+<div class="hub-sub">اطلب كويز، واختار العدد والنوع</div>
+</button>
+
+</div>
+
+<div id="exQuizList"></div>
 
 </section>
 
@@ -11853,8 +11890,8 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 ملاحظات
 </button>
 
-<button class="bar-tab" data-tab="qbank" onclick="barOpen('exhub')">
-<span>🧠</span>
+<button class="bar-tab" data-tab="qbank" onclick="barOpen('testhub')">
+<span>🧪</span>
 اختبارات
 </button>
 
@@ -12326,7 +12363,7 @@ study:{title:"الدراسة",sub:"دروسك وجدولك وواجباتك في
 ]},
 
 tests:{title:"الاختبارات والأسئلة",sub:"كويزات وبنك أسئلة وامتحان محاكي",items:[
-{ico:"🧪",name:"الاختبارات",sub:"الملخص والكويزات",page:"exhub",soft:"#e5e7ec"},
+{ico:"🧪",name:"الاختبارات",sub:"الملخص والكويزات",page:"testhub",soft:"#e5e7ec"},
 {ico:"⏱️",name:"الامتحان المحاكي",sub:"بوقت، زي اللجنة",page:"mockpage",soft:"#e2e5ea"},
 {ico:"📚",name:"بنك الأسئلة",sub:"أسئلة المنهج الحقيقية",page:"qbank",soft:"#f1f5f9"},
 {ico:"⚡",name:"تحدي اليوم",sub:"٥ أسئلة على السريع",page:"challenge",soft:"#e6e8ed"},
@@ -12402,7 +12439,7 @@ function openPage(page,options){
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
 if(page==="settings"){try{displayNamePaint();}catch(error){}try{teacherStorePaint();}catch(error){}}
 if(page==="lessons"){try{planRender();}catch(error){}}
-if(page==="missions"){try{missionHubRender();}catch(error){}}try{if(page==="exhub"){exHubRender();}}catch(error){}},30);
+if(page==="missions"){try{missionHubRender();}catch(error){}}try{if(page==="exhub"){exHubRender();}if(page==="testhub"){showQuizzes();}}catch(error){}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
 clearTimeout(navTimer);
@@ -17653,7 +17690,7 @@ const busy=
 (bar&&bar.style.display&&bar.style.display!=="none");
 
 const allowed=
-(currentPage==="pdf")?!!pdfDoc:(["exhub","qbank","mynotes","notes","lessons","sumtool"].indexOf(currentPage)>=0);
+(currentPage==="pdf")?!!pdfDoc:(["exhub","testhub","qbank","mynotes","notes","lessons","sumtool"].indexOf(currentPage)>=0);
 
 fab.style.display=
 (allowed&&!busy)?"block":"none";
@@ -24790,7 +24827,7 @@ startQuiz(String(id));
 return;
 }
 }catch(error){}
-openPage("exhub");
+openPage("testhub");
 try{showQuizzes();}catch(error){}
 }
 
@@ -26711,7 +26748,7 @@ txSave([]);
 showTx();
 if(titleBox)titleBox.value="";
 notify("الامتحان جاهز في الاختبارات ✓");
-openPage("exhub");
+openPage("testhub");
 openPage("qbank");
 }
 
@@ -32025,7 +32062,7 @@ if(page==="help")
 showHelp();
 if(page==="qbank")
 qbFlowRender();
-if(page==="exhub")
+if(page==="exhub"||page==="testhub")
 showQuizzes();
 }catch(error){}
 }
@@ -33139,7 +33176,7 @@ function helpRenderReady(box){
 box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">✍️ '+escText(helpState.waiting)+'</div>'+
 '<div class="mini-sub">الأسئلة جاهزة ونزلت في الاختبارات.</div></div></div>'+
 '<div class="plan-row" style="margin-top:12px">'+
-'<button class="plan-btn" onclick="openPage(\'exhub\')">روح للاختبارات</button>'+
+'<button class="plan-btn" onclick="openPage(\'testhub\')">روح للاختبارات</button>'+
 '<button class="plan-btn ghost" onclick="helpPracticeStart(\''+escText(helpState.subject)+'\')">درس تاني</button>'+
 '<button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
 }
