@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0120";
+window.__BUILD_STAMP="2026-12-15T0130";
 (function(){
 try{
 var seen="";
@@ -10389,7 +10389,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div id="quizWait" class="quiz-wait" style="display:none">
 
 <div class="quiz-wait-title">
-🧪 جاري تحميل الكويز
+بجهزلك الكويز
 </div>
 
 <p class="quiz-wait-line" id="quizWaitLine">
@@ -22749,6 +22749,97 @@ instinctFlash("الدرس ده لسه مش متجهز في بنك الأسئلة
 });
 }
 
+/* ---- quiz pool (served from the repo, no network wait) ---- */
+var QP_FILES={
+"عربي":"ar","لغة عربية":"ar","عربى":"ar","ar":"ar",
+"انجليزي":"en","إنجليزي":"en","لغة إنجليزية":"en","english":"en",
+"رياضيات":"math","رياضة":"math","بحتة":"math","تطبيقية":"math",
+"فيزياء":"physics","كيمياء":"chem","أحياء":"bio","احياء":"bio","جيولوجيا":"geo","علوم":"sci"
+};
+var QP_CACHE={};
+var QP_LAST={};
+function qpSlugFor(subject){
+var k=String(subject||"").trim();
+if(QP_FILES[k])return QP_FILES[k];
+var low=k.toLowerCase();
+if(QP_FILES[low])return QP_FILES[low];
+return null;
+}
+function qpLoad(subject,yearSlug){
+var slug=qpSlugFor(subject);
+if(!slug)return Promise.resolve(null);
+var ys=yearSlug||"3sec";
+var key=slug+"|"+ys;
+if(QP_CACHE[key])return Promise.resolve(QP_CACHE[key]);
+return fetch("quiz-pool/"+slug+"-"+ys+".json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+if(d)QP_CACHE[key]=d;
+return d;
+}).catch(function(){return null;});
+}
+function qpPick(data,lesson,level){
+if(!data||!Array.isArray(data.babs))return null;
+var L=String(lesson||"").trim();
+var lvl=level||"متوسط";
+var lessons=[];
+data.babs.forEach(function(b){(b.lessons||[]).forEach(function(ls){lessons.push({bab:b.name,lesson:ls});});});
+var hit=lessons.filter(function(x){
+var n=String(x.lesson.name||"");
+if(!L)return true;
+return n===L||n.indexOf(L)>=0||L.indexOf(n)>=0;
+});
+var out=[];
+var push=function(how,babName,ls,q){out.push({how:how,bab:babName,lesson:ls,quiz:q});};
+if(hit.length){
+hit.forEach(function(x){((x.lesson.quizzes||{})[lvl]||[]).forEach(function(q){push("exact",x.bab,x.lesson,q);});});
+if(!out.length)hit.forEach(function(x){Object.keys(x.lesson.quizzes||{}).forEach(function(k){(x.lesson.quizzes[k]||[]).forEach(function(q){push("lesson-any-level",x.bab,x.lesson,q);});});});
+if(!out.length){
+var babName=hit[0].bab;
+data.babs.forEach(function(b){
+if(b.name!==babName)return;
+(b.lessons||[]).forEach(function(ls){Object.keys(ls.quizzes||{}).forEach(function(k){(ls.quizzes[k]||[]).forEach(function(q){push("same-bab",b.name,ls,q);});});});
+});
+}
+}
+if(!out.length)lessons.forEach(function(x){Object.keys(x.lesson.quizzes||{}).forEach(function(k){(x.lesson.quizzes[k]||[]).forEach(function(q){push("same-subject",x.bab,x.lesson,q);});});});
+if(!out.length)return null;
+var key=L+"|"+lvl;
+if(out.length>1&&out[0].quiz.id===QP_LAST[key])out.push(out.shift());
+var pick=out[0];
+QP_LAST[key]=pick.quiz.id;
+return pick;
+}
+function qpToRecord(pick,data){
+var q=pick.quiz;
+return {
+id:q.id,
+lesson:pick.lesson.name,
+subject:data.subject||"",
+bab:pick.bab||"",
+level:q.level||"",
+minutes:q.minutes||null,
+summary:[],
+recap:[],
+questions:(q.questions||[]).map(function(x,i){
+return {q:x.q,a:x.a,why:x.why||"",options:x.options||null,ci:(typeof x.ci==="number")?x.ci:null,id:i,group:x.group||"",no:x.no||(i+1)};
+}),
+at:Date.now(),
+done:false
+};
+}
+function qpServe(subject,lesson,level){
+return qpLoad(subject).then(function(data){
+if(!data)return null;
+var pick=qpPick(data,lesson,level);
+if(!pick)return null;
+var quiz=qpToRecord(pick,data);
+var list=quizzesGet().filter(function(row){return row.id!==quiz.id;});
+list.push(quiz);
+quizzesSave(list);
+try{showQuizzes();}catch(error){}
+return {quiz:quiz,how:pick.how};
+}).catch(function(){return null;});
+}
+
 function quizRequestRemote(){
 
 
@@ -22844,9 +22935,15 @@ requests.push(payload);
 
 writeList("quizReq-v1",requests.slice(-50));
 
+qpServe(subjectName,lesson,"متوسط").then(function(hit){
+if(hit){
+quizWaitHide();
+startQuiz(hit.quiz.id);
+return;
+}
 quizWaitShow();
-
 quizPostRequest(payload);
+});
 
 }
 
@@ -25141,7 +25238,7 @@ return;
 const list=quizzesGet().slice().reverse();
 
 if(!list.length){
-box.innerHTML='<div class="home-block"><p class="hint-text">مفيش كويز جديد دلوقتي. الكويز والامتحان بقوا في «بنك الأسئلة».</p></div>';
+box.innerHTML='<div class="home-block"><p class="hint-text">مفيش كويز جديد دلوقتي. اطلب واحد من «اطلب كويز».</p></div>';
 return;
 }
 
