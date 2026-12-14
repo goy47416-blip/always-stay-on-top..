@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2050";
+window.__BUILD_STAMP="2026-12-14T2055";
 (function(){
 try{
 var seen="";
@@ -29322,7 +29322,7 @@ function recUploadPiece(blob,name,meta){
 const headers={
 "Filename":name,
 "Title":"جزء محاضرة "+meta.part+" من "+meta.total,
-"Message":JSON.stringify(meta)
+"Message":JSON.stringify(Object.assign({},meta,{key:feedKeyGet()}))
 };
 return fetch(QUIZ_FEED.url,{method:"PUT",body:blob,headers:headers}).then(function(response){
 if(!response.ok)
