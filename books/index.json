@@ -1,7 +1,7 @@
 {
  "version": 1,
  "updated": "2026-12-14",
- "note": "كل عنصر: id, title, author, category (ملخصات/روايات/كتب دينية), subject, file, pages, source_url.",
+ "note": "كل عنصر: id, title, author, category, subject, file, pages, source_url. category واحدة من: ملخصات / كتب خارجية / روايات / قصص وعبر / قصص الأنبياء / كتب حكم / رعب.",
  "categories": [
   {
    "id": "ملخصات",
@@ -10,29 +10,50 @@
    "icon": "📝"
   },
   {
+   "id": "كتب خارجية",
+   "kind": "book",
+   "label": "كتب خارجية لكل مادة",
+   "icon": "📗"
+  },
+  {
    "id": "روايات",
    "kind": "book",
-   "label": "روايات وحكايات",
+   "label": "روايات",
    "icon": "📚"
+  },
+  {
+   "id": "قصص وعبر",
+   "kind": "book",
+   "label": "قصص فيها عبر",
+   "icon": "🪶"
+  },
+  {
+   "id": "قصص الأنبياء",
+   "kind": "book",
+   "label": "قصص الأنبياء",
+   "icon": "🕌"
+  },
+  {
+   "id": "كتب حكم",
+   "kind": "book",
+   "label": "كتب حكم",
+   "icon": "🧭"
   },
   {
    "id": "رعب",
    "kind": "book",
    "label": "رعب وغرائب",
    "icon": "🕯️"
-  },
-  {
-   "id": "كتب دينية",
-   "kind": "book",
-   "label": "كتب دينية",
-   "icon": "🕌"
   }
  ],
  "counts": {
-  "total": 85,
+  "total": 91,
   "ملخصات": 75,
-  "روايات": 6,
-  "كتب دينية": 2,
+  "كتب خارجية": 4,
+  "روايات": 5,
+  "قصص وعبر": 3,
+  "قصص الأنبياء": 2,
+  "كتب حكم": 0,
   "رعب": 2
  },
  "items": [
@@ -1237,20 +1258,68 @@
    "bytes": 73867
   },
   {
-   "id": "al-bukhala",
-   "title": "البخلاء",
-   "author": "الجاحظ",
-   "category": "روايات",
-   "subject": null,
-   "file": "books/books/al-bukhala.pdf",
-   "pages": 255,
-   "source_url": "https://ar.wikisource.org/wiki/البخلاء",
+   "id": "elements-of-style",
+   "title": "The Elements of Style",
+   "author": "William Strunk Jr.",
+   "category": "كتب خارجية",
+   "subject": "إنجليزي",
+   "file": "books/books/elements-of-style.pdf",
+   "pages": 53,
+   "source_url": "https://en.wikisource.org/wiki/The_Elements_of_Style",
    "lesson": null,
    "kind": "book",
-   "description": "حكايات وأخبار عن البخلاء في البصرة وبغداد، ساخرة دقيقة، تُقرأ قصةً قصة.",
+   "description": "A short, blunt guide to English writing: rules of punctuation and usage, and the principles of clear prose. Useful for the writing and translation parts of the exam.",
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1979570
+   "bytes": 298908
+  },
+  {
+   "id": "al-jabr-wa-al-muqabala",
+   "title": "الكتاب المختصر في حساب الجبر والمقابلة",
+   "author": "محمد بن موسى الخوارزمي",
+   "category": "كتب خارجية",
+   "subject": "رياضة",
+   "file": "books/books/al-jabr-wa-al-muqabala.pdf",
+   "pages": 119,
+   "source_url": "https://ar.wikisource.org/wiki/الكتاب_المختصر_في_حساب_الجبر_والمقابلة",
+   "lesson": null,
+   "kind": "book",
+   "description": "أول كتاب في الجبر: حل المعادلات من الدرجة الثانية، ومنه جاء اسم الجبر. يصلح لمن يريد أن يرى من أين جاءت القاعدة التي يحفظها.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 856589
+  },
+  {
+   "id": "al-manazir",
+   "title": "كتاب المناظر",
+   "author": "الحسن بن الهيثم",
+   "category": "كتب خارجية",
+   "subject": "فيزياء",
+   "file": "books/books/al-manazir.pdf",
+   "pages": 216,
+   "source_url": "https://ar.wikisource.org/wiki/كتاب_المناظر",
+   "lesson": null,
+   "kind": "book",
+   "description": "أصول علم الضوء: كيف نرى، وانعكاس الضوء وانكساره والصورة في المرايا. أول كتاب منهجي في البصريات، ويصلح لطالب الفيزياء الذي يريد الأصل.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 1545689
+  },
+  {
+   "id": "dalail-al-ijaz",
+   "title": "دلائل الإعجاز",
+   "author": "عبد القاهر الجرجاني",
+   "category": "كتب خارجية",
+   "subject": "لغة عربية",
+   "file": "books/books/dalail-al-ijaz.pdf",
+   "pages": 67,
+   "source_url": "https://ar.wikisource.org/wiki/دلائل_الإعجاز_-_الجزء_الأول",
+   "lesson": null,
+   "kind": "book",
+   "description": "أصول البلاغة العربية: لماذا كان النظم القرآني معجزًا، ولماذا تُدرس البلاغة. يصلح لمن يريد أن يفهم البلاغة لا أن يحفظها.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 555708
   },
   {
    "id": "alf-layla-1",
@@ -1285,22 +1354,6 @@
    "bytes": 526673
   },
   {
-   "id": "khalila-wa-dimna",
-   "title": "كليلة ودمنة",
-   "author": "ابن المقفع",
-   "category": "روايات",
-   "subject": null,
-   "file": "books/books/khalila-wa-dimna.pdf",
-   "pages": 146,
-   "source_url": "https://ar.wikisource.org/wiki/كليلة_ودمنة",
-   "lesson": null,
-   "kind": "book",
-   "description": "حكايات على ألسنة الحيوان، يرويها فيلسوف هندي لملك، وفي كل باب قصة تحمل عبرة في السياسة والصداقة والحيلة والوفاء.",
-   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
-   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 1251186
-  },
-  {
    "id": "maqamat-al-hariri",
    "title": "مقامات الحريري",
    "author": "القاسم الحريري",
@@ -1333,6 +1386,102 @@
    "bytes": 1199806
   },
   {
+   "id": "tawq-al-hamama",
+   "title": "طوق الحمامة",
+   "author": "ابن حزم الأندلسي",
+   "category": "روايات",
+   "subject": null,
+   "file": "books/books/tawq-al-hamama.pdf",
+   "pages": 219,
+   "source_url": "https://ar.wikisource.org/wiki/طوق_الحمامة",
+   "lesson": null,
+   "kind": "book",
+   "description": "رسالة في الحب وأحواله، بأخبار وأشعار من الأندلس، تُقرأ كقصص وتُدرس كأدب.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 1578177
+  },
+  {
+   "id": "akhbar-al-humqa",
+   "title": "أخبار الحمقى والمغفلين",
+   "author": "ابن الجوزي",
+   "category": "قصص وعبر",
+   "subject": null,
+   "file": "books/books/akhbar-al-humqa.pdf",
+   "pages": 187,
+   "source_url": "https://ar.wikisource.org/wiki/أخبار_الحمقى_والمغفلين",
+   "lesson": null,
+   "kind": "book",
+   "description": "طرائف وأخبار في الحمق والتغفيل، تُقرأ للعبرة والضحك معًا، وفيها من الحكمة ما يُستخرج من المواقف.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 1430727
+  },
+  {
+   "id": "al-bukhala",
+   "title": "البخلاء",
+   "author": "الجاحظ",
+   "category": "قصص وعبر",
+   "subject": null,
+   "file": "books/books/al-bukhala.pdf",
+   "pages": 255,
+   "source_url": "https://ar.wikisource.org/wiki/البخلاء",
+   "lesson": null,
+   "kind": "book",
+   "description": "حكايات وأخبار عن البخلاء في البصرة وبغداد، ساخرة دقيقة، تُقرأ قصةً قصة.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 1979570
+  },
+  {
+   "id": "khalila-wa-dimna",
+   "title": "كليلة ودمنة",
+   "author": "ابن المقفع",
+   "category": "قصص وعبر",
+   "subject": null,
+   "file": "books/books/khalila-wa-dimna.pdf",
+   "pages": 146,
+   "source_url": "https://ar.wikisource.org/wiki/كليلة_ودمنة",
+   "lesson": null,
+   "kind": "book",
+   "description": "حكايات على ألسنة الحيوان، يرويها فيلسوف هندي لملك، وفي كل باب قصة تحمل عبرة في السياسة والصداقة والحيلة والوفاء.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 1251186
+  },
+  {
+   "id": "qisas-al-anbiya",
+   "title": "قصص الأنبياء",
+   "author": "ابن كثير",
+   "category": "قصص الأنبياء",
+   "subject": null,
+   "file": "books/books/qisas-al-anbiya.pdf",
+   "pages": 260,
+   "source_url": "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير/الجزء_الأول",
+   "lesson": null,
+   "kind": "book",
+   "description": "قصص الأنبياء كما جمعها ابن كثير من القرآن والحديث وأخبار السلف، وفيها من العبر ما يُنتفع به.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 2122670
+  },
+  {
+   "id": "qisas-al-anbiya-2",
+   "title": "قصص الأنبياء — الجزء الثاني",
+   "author": "ابن كثير",
+   "category": "قصص الأنبياء",
+   "subject": null,
+   "file": "books/books/qisas-al-anbiya-2.pdf",
+   "pages": 345,
+   "source_url": "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير/الجزء_الثاني",
+   "lesson": null,
+   "kind": "book",
+   "description": "تكملة قصص الأنبياء لابن كثير: من أخبار الأنبياء والرسل وما فيها من عبر، كما جمعها من القرآن والحديث وأخبار السلف.",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 2742063
+  },
+  {
    "id": "ajaib-al-makhluqat",
    "title": "عجائب المخلوقات وغرائب الموجودات",
    "author": "زكريا القزويني",
@@ -1363,38 +1512,6 @@
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
    "bytes": 530500
-  },
-  {
-   "id": "qisas-al-anbiya",
-   "title": "قصص الأنبياء",
-   "author": "ابن كثير",
-   "category": "كتب دينية",
-   "subject": null,
-   "file": "books/books/qisas-al-anbiya.pdf",
-   "pages": 260,
-   "source_url": "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير/الجزء_الأول",
-   "lesson": null,
-   "kind": "book",
-   "description": "قصص الأنبياء كما جمعها ابن كثير من القرآن والحديث وأخبار السلف، وفيها من العبر ما يُنتفع به.",
-   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
-   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 2122670
-  },
-  {
-   "id": "qisas-al-anbiya-2",
-   "title": "قصص الأنبياء — الجزء الثاني",
-   "author": "ابن كثير",
-   "category": "كتب دينية",
-   "subject": null,
-   "file": "books/books/qisas-al-anbiya-2.pdf",
-   "pages": 345,
-   "source_url": "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير/الجزء_الثاني",
-   "lesson": null,
-   "kind": "book",
-   "description": "تكملة قصص الأنبياء لابن كثير: من أخبار الأنبياء والرسل وما فيها من عبر، كما جمعها من القرآن والحديث وأخبار السلف.",
-   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
-   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-   "bytes": 2742063
   }
  ]
 }
