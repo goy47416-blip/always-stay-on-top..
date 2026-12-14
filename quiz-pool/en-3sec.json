@@ -444,9 +444,150 @@
        }
       ]
      }
+    },
+    {
+     "name": "Reported Speech (الكلام غير المباشر)",
+     "quizzes": {
+      "سهل": [
+       {
+        "id": "en-3sec-reported-easy-01",
+        "level": "سهل",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He said, \"I am tired.\" → He said that ______.",
+          "options": [
+           "he was tired",
+           "he is tired",
+           "he were tired",
+           "he has been tired"
+          ],
+          "ci": 0,
+          "a": "he was tired",
+          "why": "المطلوب هنا إرجاع الزمن خطوة إلى الوراء. am تعود إلى was لأن فعل القول said ماضٍ. الفخ: تبقي is لأن المعنى لم يتغير، والقاعدة تطلب الإرجاع بعد فعل قول ماضٍ."
+         },
+         {
+          "no": 2,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "She said, \"I will call you.\" → She said that she ______ call me.",
+          "options": [
+           "would",
+           "will",
+           "can",
+           "shall"
+          ],
+          "ci": 0,
+          "a": "would",
+          "why": "المطلوب هنا تحويل will في الكلام غير المباشر. will تعود إلى would بعد فعل قول ماضٍ. الفخ: تبقي will لأن الوعد لم ينفذ بعد، والقاعدة على الزمن النحوي."
+         },
+         {
+          "no": 3,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "Which verb is followed directly by the person? \"He ______ me that he was busy.\"",
+          "options": [
+           "told",
+           "said",
+           "spoke",
+           "talked"
+          ],
+          "ci": 0,
+          "a": "told",
+          "why": "المطلوب هنا الفرق بين say و tell. tell يأخذ مفعولاً شخصياً مباشراً، وsay يحتاج to. الفخ: تختار said، والصواب said to me أو told me."
+         },
+         {
+          "no": 4,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "They said, \"We are working now.\" → They said that they ______ working ______.",
+          "options": [
+           "were / then",
+           "are / now",
+           "were / now",
+           "are / then"
+          ],
+          "ci": 0,
+          "a": "were / then",
+          "why": "المطلوب هنا إرجاع الفعل والظرف معاً. are تصبح were، و now تصبح then في الكلام غير المباشر. الفخ: تصحح الفعل وتنسى تغيير الظرف."
+         },
+         {
+          "no": 5,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He said, \"I can swim.\" → He said that he ______ swim.",
+          "options": [
+           "could",
+           "can",
+           "would",
+           "may"
+          ],
+          "ci": 0,
+          "a": "could",
+          "why": "المطلوب هنا تحويل can. can تعود إلى could بعد فعل قول ماضٍ. الفخ: تبقي can لأنها قدرة ثابتة، والإرجاع قاعدة صورية في هذا المستوى."
+         },
+         {
+          "no": 6,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "She said to me, \"I like your car.\" → She told me that she liked ______ car.",
+          "options": [
+           "my",
+           "her",
+           "your",
+           "his"
+          ],
+          "ci": 0,
+          "a": "my",
+          "why": "المطلوب هنا تغيير ضمير الملكية. الكلام نُقل عن المتكلم الأول، فـ your تعود إلى my بالنسبة للمتحدث الجديد. الفخ: تبقي your كما هي في الجملة الأصلية."
+         },
+         {
+          "no": 7,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He said, \"I bought a new phone yesterday.\" → He said he ______ a new phone ______.",
+          "options": [
+           "had bought / the day before",
+           "bought / yesterday",
+           "has bought / yesterday",
+           "bought / the day before"
+          ],
+          "ci": 0,
+          "a": "had bought / the day before",
+          "why": "المطلوب هنا إرجاع الماضي إلى الماضي التام مع تغيير الظرف. bought تصبح had bought، و yesterday تصبح the day before. الفخ: تكتفي بتغيير الظرف أو بتغيير الفعل، والمطلوب الاثنان."
+         },
+         {
+          "no": 8,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "She said, \"I am here.\" → She said she ______ there.",
+          "options": [
+           "was",
+           "is",
+           "were",
+           "had been"
+          ],
+          "ci": 0,
+          "a": "was",
+          "why": "المطلوب هنا تغيير الظرف here. here تصبح there في الكلام غير المباشر، والفعل يُرجع إلى was. الفخ: تحافظ على here لأن المكان لم يتغير فعلياً."
+         },
+         {
+          "no": 9,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "Turn into reported speech: \"I don't understand this lesson,\" said Ali.",
+          "a": "Ali said that he didn't understand that lesson. والفعل don't understand يعود إلى didn't understand، و this يعود إلى that.",
+          "why": "المطلوب هنا ثلاثة تغييرات: الزمن والضمير وظرف الإشارة. الفخ: تصحح الزمن وتترك this كما هي."
+         },
+         {
+          "no": 10,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "Explain the difference between 'He said me' and 'He told me'.",
+          "a": "الصحيحة هي He told me. الفعل tell يأخذ المفعول الشخصي مباشرة بلا حرف جر، أما say فيحتاج to قبل المفعول: He said to me. ولا يصح say me بلا to.",
+          "why": "المطلوب هنا قاعدة الاستخدام لا الترجمة. الفخ: تعتبر الفعلين مترادفين تماماً، والفرق في المفعول الذي يأخذه كل منهما."
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   }
  ],
- "updated": "2026-12-14T21:52:16Z"
+ "updated": "2026-12-14T21:56:58Z"
 }
