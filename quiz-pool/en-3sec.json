@@ -40,12 +40,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "Look! The baby ______.",
           "options": [
-           "is crying",
            "cries",
            "cried",
-           "cry"
+           "cry",
+           "is crying"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "is crying",
           "why": "المطلوب هنا الزمن الذي يصف حدثاً يجري الآن. Look! إشارة إلى اللحظة الحاضرة، فالمطلوب Present Continuous. الفخ: تختار cries لأن الفاعل مفرد، والحدث هنا آني لا عادة."
          },
@@ -54,12 +54,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "They ______ football yesterday.",
           "options": [
-           "played",
            "have played",
+           "played",
            "play",
            "were playing"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "played",
           "why": "المطلوب هنا الزمن مع ظرف زمن منتهٍ. yesterday ظرف ماضٍ منتهٍ فيأخذ Past Simple، لا Present Perfect. الفخ: تختار have played لأن الفعل ماضٍ في المعنى، والقاعدة تمنع الـ perfect مع زمن منتهٍ محدد."
          },
@@ -68,12 +68,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "Water ______ at 100°C.",
           "options": [
-           "boils",
            "is boiling",
            "boiled",
+           "boils",
            "has boiled"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "boils",
           "why": "المطلوب هنا الزمن للحقائق العلمية. الحقائق الثابتة تأخذ Present Simple دائماً. الفخ: تختار is boiling لأن الفعل يحدث أمامك في المعمل، والحقيقة العامة لا تُصاغ بالـ continuous."
          },
@@ -82,12 +82,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "I ______ my keys. I can't open the door now.",
           "options": [
-           "have lost",
            "lost",
+           "have lost",
            "lose",
            "was losing"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "have lost",
           "why": "المطلوب هنا الزمن الذي يربط حدثاً ماضياً بأثر حاضر. النتيجة الآن (لا أستطيع فتح الباب) تجعل Present Perfect مناسباً. الفخ: تختار lost لأن الحدث وقع فعلاً، والـ perfect يربط الماضي بالحاضر."
          },
@@ -96,12 +96,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "He ______ TV when the phone rang.",
           "options": [
-           "was watching",
            "watched",
+           "was watching",
            "watches",
            "has watched"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "was watching",
           "why": "المطلوب هنا الفعل الذي كان مستمراً عند وقوع حدث آخر. الفعل الأطول في الخلفية يأخذ Past Continuous، والحدث القاطع Past Simple. الفخ: تجعل الفعلين في Past Simple فتلغي فكرة الاستمرار."
          },
@@ -110,12 +110,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "We ______ to Alexandria last summer.",
           "options": [
-           "went",
            "have gone",
            "go",
+           "went",
            "are going"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "went",
           "why": "المطلوب هنا Past Simple مع زمن محدد في الماضي. last summer زمن منتهٍ فلا يصح معه Present Perfect. الفخ: تختار have gone لأن الرحلة انتهت، والقاعدة على الظرف لا على النتيجة."
          },
@@ -124,12 +124,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "She ______ like coffee.",
           "options": [
-           "doesn't",
            "don't",
            "isn't",
+           "doesn't",
            "not"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "doesn't",
           "why": "المطلوب هنا النفي في Present Simple مع فاعل مفرد. الفاعل she يأخذ doesn't ثم الفعل في المصدر. الفخ: تختار don't لأنها الأشهر، وتنسى مطابقة الفاعل."
          },
@@ -138,12 +138,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "______ you ever ______ to London?",
           "options": [
-           "Have / been",
            "Did / be",
+           "Have / been",
            "Are / going",
            "Do / go"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "Have / been",
           "why": "المطلوب هنا السؤال عن خبرة حياتية. ever مع السؤال عن تجربة يأخذ Present Perfect: Have you ever been. الفخ: تختار Did / go، وهي صحيحة مع زمن محدد كـ last year لا مع ever."
          },
@@ -169,12 +169,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "I ______ in Cairo since 2019.",
           "options": [
-           "have lived",
            "live",
            "lived",
-           "am living"
+           "am living",
+           "have lived"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "have lived",
           "why": "المطلوب هنا since مع Present Perfect. since يحدد نقطة بداية ممتدة إلى الحاضر، فيأخذ Perfect لا Simple. الفخ: تختار live لأن الحال مستمر الآن، والامتداد من نقطة في الماضي يحتاج perfect."
          },
@@ -183,12 +183,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "She ______ her homework two hours ago.",
           "options": [
-           "finished",
            "has finished",
+           "finished",
            "finishes",
            "was finishing"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "finished",
           "why": "المطلوب هنا ago مع Past Simple. ago زمن منتهٍ محدد فلا يقبل Present Perfect. الفخ: تختار has finished لأن الحدث قريب، والقاعدة على الظرف لا على القرب."
          },
@@ -197,12 +197,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "They ______ for three hours when the lights went out.",
           "options": [
-           "had been studying",
            "were studying",
            "have studied",
+           "had been studying",
            "study"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "had been studying",
           "why": "المطلوب هنا مدة مستمرة قبل حدث ماضٍ آخر. Past Perfect Continuous يعبّر عن استمرار مدة قبل نقطة ماضية. الفخ: تختار were studying وهي تصف الاستمرار لحظياً لا مدة ممتدة قبل الحدث."
          },
@@ -225,12 +225,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "He ______ smoke when he was young, but now he doesn't.",
           "options": [
-           "used to",
            "is used to",
+           "used to",
            "uses to",
            "was used to"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "used to",
           "why": "المطلوب هنا التعبير عن عادة ماضية انتهت. used to + مصدر تفيد عادة سابقة لم تستمر. الفخ: تختار is used to وهي تعني معتاد على شيء، والمعنى مختلف تماماً."
          },
@@ -239,12 +239,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "Look at those clouds! It ______ rain.",
           "options": [
-           "is going to",
            "will",
+           "is going to",
            "is raining",
            "rains"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "is going to",
           "why": "المطلوب هنا التوقع المبني على دليل حاضر. وجود دليل مرئي (clouds) يرجّح be going to على will. الفخ: تختار will لأنها الأسهل، وwill للتوقع بلا دليل حاضر أو للقرار اللحظي."
          },
@@ -267,12 +267,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "She ______ her keys yet, so we can't leave.",
           "options": [
-           "hasn't found",
            "didn't find",
            "doesn't find",
+           "hasn't found",
            "isn't finding"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "hasn't found",
           "why": "المطلوب هنا yet في النفي مع Present Perfect. yet في النفي تعني حتى الآن، والمطلوب perfect. الفخ: تختار didn't find، وyet مع النفي تحتاج perfect في هذا السياق."
          },
@@ -281,12 +281,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "By the time we arrived, the match ______.",
           "options": [
-           "had finished",
            "finished",
            "has finished",
+           "had finished",
            "was finishing"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "had finished",
           "why": "المطلوب هنا حدث سبق حدثاً ماضياً آخر. By the time + past simple يحتاج Past Perfect للحدث الأسبق. الفخ: تضع الفعلين في Past Simple فتضيع الترتيب الزمني."
          },
@@ -326,12 +326,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "By next June, we ______ this project for two years.",
           "options": [
-           "will have been working on",
            "will work on",
            "have worked on",
-           "are working on"
+           "are working on",
+           "will have been working on"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "will have been working on",
           "why": "المطلوب هنا مدة تكتمل عند نقطة في المستقبل. التركيب By + زمن مستقبلي + مدة يحتاج Future Perfect Continuous. الفخ: تختار will work، وهي تعبّر عن حدث مستقبلي بسيط لا عن مدة مكتملة."
          },
@@ -340,12 +340,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "If it ______ tomorrow, we will cancel the trip.",
           "options": [
-           "rains",
            "will rain",
            "rained",
+           "rains",
            "is raining"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "rains",
           "why": "المطلوب هنا الزمن في جملة الشرط الأول. بعد if لا نستخدم will، بل المضارع البسيط للدلالة على المستقبل. الفخ: تختار will rain لأن المعنى مستقبلي، والقاعدة تمنع will بعد if الشرطية."
          },
@@ -354,12 +354,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "I ______ TV when the electricity went off, so I missed the end.",
           "options": [
-           "was watching",
            "watched",
+           "was watching",
            "had watched",
            "have watched"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "was watching",
           "why": "المطلوب هنا الحدث المستمر الذي قاطعه حدث آخر. past continuous مع past simple هو التركيب الصحيح للخلفية والقاطع. الفخ: تختار had watched، والـ perfect يفيد الانتهاء قبل الحدث لا الاستمرار عنده."
          },
@@ -382,12 +382,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "As soon as he ______ his work, he will call you.",
           "options": [
-           "finishes",
            "will finish",
            "finished",
-           "has been finishing"
+           "has been finishing",
+           "finishes"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "finishes",
           "why": "المطلوب هنا زمن الفعل بعد as soon as في سياق مستقبلي. روابط الزمن (as soon as, when, until) تأخذ مضارعاً بسيطاً لا will. الفخ: تختار will finish لأن الحدث مستقبلي، وwill ممنوعة بعد روابط الزمن."
          },
@@ -396,12 +396,12 @@
           "group": "Tenses (الأزمنة)",
           "q": "This time next week, I ______ on a beach in Hurghada.",
           "options": [
-           "will be lying",
            "will lie",
            "am lying",
+           "will be lying",
            "will have lain"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "will be lying",
           "why": "المطلوب هنا حدث سيكون جارياً في لحظة مستقبلية محددة. This time next week يطلب Future Continuous. الفخ: تختار will lie، وهي تفيد حدثاً مستقبلياً بسيطاً لا استمراراً في لحظة معينة."
          },
@@ -460,12 +460,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "He said, \"I am tired.\" → He said that ______.",
           "options": [
-           "he was tired",
            "he is tired",
            "he were tired",
-           "he has been tired"
+           "he has been tired",
+           "he was tired"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "he was tired",
           "why": "المطلوب هنا إرجاع الزمن خطوة إلى الوراء. am تعود إلى was لأن فعل القول said ماضٍ. الفخ: تبقي is لأن المعنى لم يتغير، والقاعدة تطلب الإرجاع بعد فعل قول ماضٍ."
          },
@@ -474,12 +474,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "She said, \"I will call you.\" → She said that she ______ call me.",
           "options": [
-           "would",
            "will",
            "can",
+           "would",
            "shall"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "would",
           "why": "المطلوب هنا تحويل will في الكلام غير المباشر. will تعود إلى would بعد فعل قول ماضٍ. الفخ: تبقي will لأن الوعد لم ينفذ بعد، والقاعدة على الزمن النحوي."
          },
@@ -488,12 +488,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "Which verb is followed directly by the person? \"He ______ me that he was busy.\"",
           "options": [
-           "told",
            "said",
            "spoke",
-           "talked"
+           "talked",
+           "told"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "told",
           "why": "المطلوب هنا الفرق بين say و tell. tell يأخذ مفعولاً شخصياً مباشراً، وsay يحتاج to. الفخ: تختار said، والصواب said to me أو told me."
          },
@@ -502,12 +502,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "They said, \"We are working now.\" → They said that they ______ working ______.",
           "options": [
-           "were / then",
            "are / now",
+           "were / then",
            "were / now",
            "are / then"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "were / then",
           "why": "المطلوب هنا إرجاع الفعل والظرف معاً. are تصبح were، و now تصبح then في الكلام غير المباشر. الفخ: تصحح الفعل وتنسى تغيير الظرف."
          },
@@ -516,12 +516,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "He said, \"I can swim.\" → He said that he ______ swim.",
           "options": [
-           "could",
            "can",
+           "could",
            "would",
            "may"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "could",
           "why": "المطلوب هنا تحويل can. can تعود إلى could بعد فعل قول ماضٍ. الفخ: تبقي can لأنها قدرة ثابتة، والإرجاع قاعدة صورية في هذا المستوى."
          },
@@ -530,12 +530,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "She said to me, \"I like your car.\" → She told me that she liked ______ car.",
           "options": [
-           "my",
            "her",
+           "my",
            "your",
            "his"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "my",
           "why": "المطلوب هنا تغيير ضمير الملكية. الكلام نُقل عن المتكلم الأول، فـ your تعود إلى my بالنسبة للمتحدث الجديد. الفخ: تبقي your كما هي في الجملة الأصلية."
          },
@@ -544,12 +544,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "He said, \"I bought a new phone yesterday.\" → He said he ______ a new phone ______.",
           "options": [
-           "had bought / the day before",
            "bought / yesterday",
            "has bought / yesterday",
+           "had bought / the day before",
            "bought / the day before"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "had bought / the day before",
           "why": "المطلوب هنا إرجاع الماضي إلى الماضي التام مع تغيير الظرف. bought تصبح had bought، و yesterday تصبح the day before. الفخ: تكتفي بتغيير الظرف أو بتغيير الفعل، والمطلوب الاثنان."
          },
@@ -558,12 +558,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "She said, \"I am here.\" → She said she ______ there.",
           "options": [
-           "was",
            "is",
            "were",
-           "had been"
+           "had been",
+           "was"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "was",
           "why": "المطلوب هنا تغيير الظرف here. here تصبح there في الكلام غير المباشر، والفعل يُرجع إلى was. الفخ: تحافظ على here لأن المكان لم يتغير فعلياً."
          },
@@ -596,12 +596,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "He asked, \"Do you like tea?\" → He asked ______ I liked tea.",
           "options": [
-           "if",
            "that",
            "what",
-           "whether or"
+           "whether or",
+           "if"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "if",
           "why": "المطلوب هنا نقل السؤال المغلق. أسئلة نعم/لا تُنقل بـ if أو whether، ويأخذ الفعل ترتيب الجملة الخبرية. الفخ: تستخدم that كما في الخبر، والسؤال يحتاج if."
          },
@@ -610,12 +610,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "She asked, \"Where do you live?\" → She asked me where ______.",
           "options": [
-           "I lived",
            "did I live",
            "I live",
+           "I lived",
            "do I live"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "I lived",
           "why": "المطلوب هنا ترتيب الكلمات في السؤال المنقول. بعد أداة الاستفهام يعود الترتيب خبراً: فاعل ثم فعل، بلا do. الفخ: تحافظ على ترتيب السؤال فتكتب did I live."
          },
@@ -624,12 +624,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "The teacher said to us, \"Open your books.\" → The teacher told us ______ our books.",
           "options": [
-           "to open",
            "open",
            "opening",
+           "to open",
            "that we open"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "to open",
           "why": "المطلوب هنا نقل الأمر. الأمر يُنقل بـ told + مفعول + to + مصدر. الفخ: تنقله بـ that، والأمر لا يُنقل كخبر."
          },
@@ -652,12 +652,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "She said, \"I must finish the report today.\" → She said she ______ finish the report ______.",
           "options": [
-           "had to / that day",
            "must / today",
            "has to / today",
-           "would must / that day"
+           "would must / that day",
+           "had to / that day"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "had to / that day",
           "why": "المطلوب هنا تحويل must و today معاً. must تصبح had to في الماضي، و today تصبح that day. الفخ: تبقي must لأنها لا تتغير في كل السياقات، والإرجاع هنا مطلوب."
          },
@@ -666,12 +666,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "He asked me, \"Have you finished your homework?\" → He asked me ______ I had finished my homework.",
           "options": [
-           "whether",
            "that",
            "what",
-           "if not"
+           "if not",
+           "whether"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "whether",
           "why": "المطلوب هنا نقل سؤال مغلق بالفعل المساعد. have you finished تصبح whether/if I had finished، و whether و if كلتاهما صحيحة. الفخ: تختار that فتحول السؤال إلى خبر."
          },
@@ -680,12 +680,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "She said, \"Don't touch the wire.\" → She warned me ______ the wire.",
           "options": [
-           "not to touch",
            "to not touch",
            "don't touch",
+           "not to touch",
            "not touching"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "not to touch",
           "why": "المطلوب هنا نقل النهي. النهي يُنقل بـ told/warned + not to + مصدر. الفخ: تضع not بعد to، والترتيب الصحيح not to."
          },
@@ -694,12 +694,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "They said, \"We are going to travel next week.\" → They said they ______ travel ______.",
           "options": [
-           "were going to / the following week",
            "are going to / next week",
            "were going to / next week",
-           "went to / the following week"
+           "went to / the following week",
+           "were going to / the following week"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "were going to / the following week",
           "why": "المطلوب هنا إرجاع are going to وظرف الزمن. are تصبح were، و next week تصبح the following week. الفخ: تصحح الفعل وحده وتترك الظرف."
          },
@@ -746,12 +746,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "She asked, \"Why didn't you come early?\" → She asked why ______ early.",
           "options": [
-           "I hadn't come",
            "didn't I come",
+           "I hadn't come",
            "I didn't come",
            "hadn't I come"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "I hadn't come",
           "why": "المطلوب هنا نقل سؤال منفي بأداة استفهام. did didn't come تصبح hadn't come بترتيب خبري، والماضي يرجع خطوة. الفخ: تترك didn't come فتفقد الإرجاع، أو تحافظ على ترتيب السؤال."
          },
@@ -760,12 +760,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "The manager said, \"I will be working when you arrive.\" → The manager said he ______ working when I ______.",
           "options": [
-           "would be / arrived",
            "will be / arrive",
            "would be / would arrive",
+           "would be / arrived",
            "was / arrived"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "would be / arrived",
           "why": "المطلوب هنا نقل المستقبل المستمر مع جملة زمن. will be تصبح would be، وجملة when تعود إلى الماضي arrive → arrived. الفخ: تصحح الفعل الأول وتترك الثاني في المضارع."
          },
@@ -774,12 +774,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "He said, \"This is the house where I was born.\" → He said that ______ was the house where he ______ born.",
           "options": [
-           "that / had been",
            "this / was",
+           "that / had been",
            "that / was",
            "it / had been"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "that / had been",
           "why": "المطلوب هنا تغيير this وإرجاع الفعلين. this تصبح that، و was born تصبح had been born لأنها أسبق. الفخ: تبقي this لأن الإشارة لم تتغير في الواقع."
          },
@@ -788,12 +788,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "They said, \"We had already left when the fire started.\" → They said they ______ already left when the fire ______.",
           "options": [
-           "had / started",
            "have / had started",
+           "had / started",
            "had / had started",
            "would have / started"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "had / started",
           "why": "المطلوب هنا إرجاع الماضي البسيط فقط. had already left ماضٍ تام يبقى، و started تصبح had started لأنها أسبق من فعل القول. الفخ: ترجع الماضي التام إلى ماضٍ بسيط فتفقد الأسبقية."
          },
@@ -802,12 +802,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "She said to me, \"You should see a doctor.\" → She advised me ______ a doctor.",
           "options": [
-           "to see",
            "seeing",
            "that I see",
-           "should see"
+           "should see",
+           "to see"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "to see",
           "why": "المطلوب هنا نقل النصيحة بفعل مناسب. should see تُنقل عادة بـ advised + to + مصدر. الفخ: تحتفظ بـ should داخل الجملة المنقولة، والنقل الطبيعي يغير البناء."
          },
@@ -816,12 +816,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "He asked, \"Where are you staying tonight?\" → He asked where I ______ staying ______.",
           "options": [
-           "was / that night",
            "am / tonight",
            "was / tonight",
-           "were / that night"
+           "were / that night",
+           "was / that night"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "was / that night",
           "why": "المطلوب هنا سؤال مستمر مع ظرف زمن. are تصبح was (مع I)، و tonight تصبح that night. الفخ: تصحح الفعل وتترك الظرف."
          },
@@ -830,12 +830,12 @@
           "group": "Reported Speech (الكلام غير المباشر)",
           "q": "Which is correct after 'He said'?",
           "options": [
-           "He said that he had seen the film two days before",
            "He said that he saw the film two days ago",
            "He said that he has seen the film two days ago",
-           "He said that he had seen the film two days ago"
+           "He said that he had seen the film two days ago",
+           "He said that he had seen the film two days before"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "He said that he had seen the film two days before",
           "why": "المطلوب هنا تحويل ago في الكلام غير المباشر. ago تصبح before مع إرجاع الفعل إلى الماضي التام. الفخ: تختار الخيار الذي يبقي ago مع الماضي التام، والتركيب غير متسق."
          },
@@ -873,12 +873,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If you heat ice, it ______.",
           "options": [
-           "melts",
            "will melt",
            "melted",
+           "melts",
            "would melt"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "melts",
           "why": "المطلوب هنا الشرط الصفري للحقائق العامة. Zero Conditional يأخذ مضارعاً بسيطاً في الشقين: If + present, present. الفخ: تختار will melt لأن if تبدو مستقبلية، والحقيقة العامة لا تحتاج will."
          },
@@ -887,12 +887,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If it rains tomorrow, we ______ at home.",
           "options": [
-           "will stay",
            "stayed",
            "would stay",
-           "stay"
+           "stay",
+           "will stay"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "will stay",
           "why": "المطلوب هنا الشرط الأول للاحتمال المستقبلي. First Conditional يأخذ مضارعاً بعد if و will في الجواب. الفخ: تختار would stay وهي للنوع الثاني غير الواقعي."
          },
@@ -943,12 +943,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If he ______, tell him to wait.",
           "options": [
-           "comes",
            "will come",
            "came",
-           "would come"
+           "would come",
+           "comes"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "comes",
           "why": "المطلوب هنا منع will بعد if الشرطية. الشق الشرطي يأخذ مضارعاً بسيطاً للدلالة على المستقبل. الفخ: تضع will come لأن المعنى مستقبلي، والقاعدة تمنع will بعد if."
          },
@@ -971,12 +971,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If you don't water the plant, it ______.",
           "options": [
-           "dies",
            "will die",
            "died",
+           "dies",
            "would die"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "dies",
           "why": "المطلوب هنا شرط صفري لنتيجة حتمية. النتيجة مؤكدة كقانون طبيعي فتأخذ مضارعاً بسيطاً. الفخ: تختار will die، وهي مقبولة في الكلام اليومي لكن الشرط الصفري هنا هو الأدق للحتمية."
          },
@@ -1009,12 +1009,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If she had left earlier, she ______ the train.",
           "options": [
-           "wouldn't have missed",
            "wouldn't miss",
+           "wouldn't have missed",
            "didn't miss",
            "won't miss"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "wouldn't have missed",
           "why": "المطلوب هنا الشرط الثالث بنفي الجواب. التركيب would have + التصريف الثالث، والنفي على would. الفخ: تختار wouldn't miss وهي تخص الحاضر لا الماضي."
          },
@@ -1037,12 +1037,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "Had I known about the meeting, I ______ attended.",
           "options": [
-           "would have",
            "would",
            "had",
-           "will have"
+           "will have",
+           "would have"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "would have",
           "why": "المطلوب هنا الشرط الثالث بالقلب (inversion). Had I known = If I had known، والجواب would have + التصريف الثالث. الفخ: تظن Had هنا زمن ماضٍ بسيط فينقص الجواب would have."
          },
@@ -1051,12 +1051,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "You ______ if you had listened to my advice.",
           "options": [
-           "wouldn't have failed",
            "wouldn't fail",
            "didn't fail",
+           "wouldn't have failed",
            "hadn't failed"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "wouldn't have failed",
           "why": "المطلوب هنا جواب شرط ثالث في صيغة النفي. الفعل failed وقع في الماضي والافتراض يعكسه، فالمطلوب would have + التصريف الثالث. الفخ: تختار didn't fail وهي خبر عن الماضي لا افتراض."
          },
@@ -1079,12 +1079,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If he ______ the truth, he would tell us.",
           "options": [
-           "knew",
            "knows",
+           "knew",
            "had known",
            "will know"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "knew",
           "why": "المطلوب هنا النوع الثاني في الشق الشرطي. would tell في الجواب يحدد ماضياً بسيطاً بعد if. الفخ: تختار knows لأن المعرفة حاضرة، والشرط افتراضي غير واقعي."
          },
@@ -1107,12 +1107,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If I hadn't been so tired, I ______ to the party.",
           "options": [
-           "would have gone",
            "would go",
+           "would have gone",
            "went",
            "had gone"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "would have gone",
           "why": "المطلوب هنا شرط ثالث مع نفي في الشق الأول. النتيجة الافتراضية في الماضي تحتاج would have + التصريف الثالث. الفخ: تختار would go وهي للنوع الثاني غير الواقعي في الحاضر."
          },
@@ -1145,12 +1145,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If she ______ the earlier train, she would be in Cairo now.",
           "options": [
-           "had taken",
            "took",
            "takes",
-           "would take"
+           "would take",
+           "had taken"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "had taken",
           "why": "المطلوب هنا الشرط المختلط: ماضٍ في الشق الشرطي ونتيجة في الحاضر. had taken مع would be الآن. الفخ: تختار took فتخلط بين النوع الثاني والثالث."
          },
@@ -1159,12 +1159,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If I were to accept the offer, I ______ relocate to another city.",
           "options": [
-           "would have to",
            "will have to",
            "had to",
+           "would have to",
            "would have had to"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "would have to",
           "why": "المطلوب هنا صيغة were to للافتراض الرسمي. تعمل عمل النوع الثاني فيأخذ الجواب would + مصدر. الفخ: تختار will لأن القرار مستقبلي، والتركيب افتراضي."
          },
@@ -1187,12 +1187,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If he ______ harder at school, he would be a doctor today.",
           "options": [
-           "had worked",
            "worked",
            "works",
-           "would work"
+           "would work",
+           "had worked"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "had worked",
           "why": "المطلوب هنا شرط مختلط آخر: ماضٍ بعيد الأثر على حاضر. had worked مع نتيجة في الحاضر would be. الفخ: تختار worked، والنتيجة الحاضرة تتطلب ماضياً تاماً في الشرط."
          },
@@ -1201,12 +1201,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "______ you need anything, please contact me.",
           "options": [
-           "Should",
            "Would",
+           "Should",
            "If",
            "Had"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "Should",
           "why": "المطلوب هنا القلب بـ Should للشرط الرسمي. Should you need = If you should need، ويأتي بلا if. الفخ: تختار If لأنها الأشهر، والفراغ يطلب صيغة قلب لأن if غير موجودة."
          },
@@ -1215,12 +1215,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "I'd rather you ______ smoke here.",
           "options": [
-           "didn't",
            "don't",
+           "didn't",
            "won't",
            "wouldn't"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "didn't",
           "why": "المطلوب هنا تركيب I'd rather you. يأخذ ماضياً بسيطاً للدلالة على تمنٍّ عن الحاضر. الفخ: تختار don't لأن المعنى نهي حاضر، والتركيب يطلب ماضياً."
          },
@@ -1229,12 +1229,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "If it ______ for the traffic, we would have arrived on time.",
           "options": [
-           "hadn't been",
            "wasn't",
            "isn't",
+           "hadn't been",
            "weren't"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "hadn't been",
           "why": "المطلوب هنا التركيب if it hadn't been for. يعبر عن سبب ماضٍ منع نتيجة، ويأخذ ماضياً تاماً. الفخ: تختار wasn't لأنها الأبسط، والتركيب الاصطلاحي يطلب التام."
          },
@@ -1243,12 +1243,12 @@
           "group": "Conditionals (الجمل الشرطية)",
           "q": "Provided that he ______ on time, the plan will succeed.",
           "options": [
-           "arrives",
            "will arrive",
            "arrived",
-           "would arrive"
+           "would arrive",
+           "arrives"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "arrives",
           "why": "المطلوب هنا provided that كأداة شرط. تعمل عمل if فتأخذ مضارعاً بسيطاً مع جواب will. الفخ: تضع will arrive بعد provided that كما تفعل مع if خطأً."
          },
@@ -1300,12 +1300,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "English ______ all over the world.",
           "options": [
-           "is spoken",
            "speaks",
+           "is spoken",
            "is speaking",
            "was spoken"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "is spoken",
           "why": "المطلوب هنا المبني للمجهول في المضارع لحقيقة عامة. is + التصريف الثالث spoken. الفخ: تختار speaks فتجعل الفعل مبنياً للمعلوم بلا فاعل."
          },
@@ -1314,12 +1314,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "What is the passive form of 'They build houses'?",
           "options": [
-           "Houses are built",
            "Houses are building",
+           "Houses are built",
            "Houses built",
            "Houses were built"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "Houses are built",
           "why": "المطلوب هنا تحويل المفعول إلى مبتدأ. houses جمع فيأخذ are + built، والزمن يبقى حاضراً. الفخ: تختار were built فتغير الزمن دون سبب."
          },
@@ -1342,12 +1342,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "Which verb has NO passive form?",
           "options": [
-           "sleep",
            "build",
            "write",
+           "sleep",
            "arrest"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "sleep",
           "why": "المطلوب هنا شرط وجود مفعول. الأفعال اللازمة بلا مفعول لا تُبنى للمجهول لأنها لا تنقل مفعولاً ليصبح مبتدأ. الفخ: تحوّل كل فعل إلى مجهول دون النظر إلى وجود مفعول."
          },
@@ -1356,12 +1356,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "The room ______ every day.",
           "options": [
-           "is cleaned",
            "cleans",
+           "is cleaned",
            "is cleaning",
            "cleaned"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "is cleaned",
           "why": "المطلوب هنا مجهول مضارع مع ظرف تكرار. every day مع حاضر بسيط، فالمطلوب is cleaned. الفخ: تختار cleans فتبقي الجملة معلومة بلا فاعل."
          },
@@ -1370,12 +1370,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "This song ______ by a famous singer.",
           "options": [
-           "was sung",
            "sang",
+           "was sung",
            "was sang",
            "is singing"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "was sung",
           "why": "المطلوب هنا التصريف الثالث للفعل sing. التصريف الثالث sung وليس sang. الفخ: تختار was sang لأن sang تبدو مألوفة، وهي تصريف ثانٍ لا ثالث."
          },
@@ -1384,12 +1384,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "The homework ______ before the lesson.",
           "options": [
-           "must be done",
            "must do",
+           "must be done",
            "must done",
            "must be did"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "must be done",
           "why": "المطلوب هنا المبني للمجهول مع الأفعال الناقصة. التركيب modal + be + التصريف الثالث. الفخ: تختار must do فتبقي المعلوم، أو must done بلا be."
          },
@@ -1422,12 +1422,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "The report ______ by the manager at the moment.",
           "options": [
-           "is being written",
            "is writing",
            "is written",
+           "is being written",
            "was being written"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "is being written",
           "why": "المطلوب هنا المجهول المستمر في الحاضر. التركيب is being + التصريف الثالث، و at the moment تحدد الاستمرار. الفخ: تختار is written وهي بسيطة لا مستمرة."
          },
@@ -1436,12 +1436,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "The house ______ yet.",
           "options": [
-           "hasn't been sold",
            "hasn't sold",
            "wasn't sold",
-           "isn't sold"
+           "isn't sold",
+           "hasn't been sold"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "hasn't been sold",
           "why": "المطلوب هنا المجهول في المضارع التام مع yet. التركيب has/have been + التصريف الثالث. الفخ: تختار wasn't sold، و yet مع النفي تحتاج التام."
          },
@@ -1450,12 +1450,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "The results ______ tomorrow.",
           "options": [
-           "will be announced",
            "will announce",
            "are announced",
-           "will announced"
+           "will announced",
+           "will be announced"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "will be announced",
           "why": "المطلوب هنا المجهول في المستقبل. will be + التصريف الثالث. الفخ: تنسى be فتكسر التركيب."
          },
@@ -1478,12 +1478,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "Somebody has stolen my bike. → My bike ______.",
           "options": [
-           "has been stolen",
            "has stolen",
+           "has been stolen",
            "was stolen",
            "is stolen"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "has been stolen",
           "why": "المطلوب هنا تحويل مجهول في المضارع التام. الفاعل somebody يُحذف، والزمن يبقى حاضراً تاماً: has been stolen. الفخ: تختار was stolen فتغير الزمن."
          },
@@ -1492,12 +1492,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "The problem ______ at the meeting.",
           "options": [
-           "was discussed",
            "discussed",
            "was discussing",
-           "has discussing"
+           "has discussing",
+           "was discussed"
           ],
-          "ci": 0,
+          "ci": 3,
           "a": "was discussed",
           "why": "المطلوب هنا مجهول ماضٍ بسيط. was + discussed. الفخ: تختار was discussing وهي ماضٍ مستمر معلوم."
          },
@@ -1506,12 +1506,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "He ______ a good job. → He was offered a good job.",
           "options": [
-           "was offered",
            "offered",
            "was offering",
+           "was offered",
            "has offered"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "was offered",
           "why": "المطلوب هنا الفعل الذي يأخذ مفعولين. offer يمكن تحويله بمفعوله الأول أو الثاني، والمثال يبدأ بالفاعل الشخصي. الفخ: تظن أن الأفعال بمفعولين لا تُبنى للمجهول."
          },
@@ -1572,12 +1572,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "It is said that he is rich. → He ______ to be rich.",
           "options": [
-           "is said",
            "said",
+           "is said",
            "was said",
            "is saying"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "is said",
           "why": "المطلوب هنا تركيب المجهول غير الشخصي. It is said that ... = He is said to be، وهو أسلوب شائع في الأخبار. الفخ: تختار was said فتغير زمن القول."
          },
@@ -1586,12 +1586,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "Nobody can solve this problem. → This problem ______.",
           "options": [
-           "cannot be solved",
            "cannot solve",
            "can be not solved",
+           "cannot be solved",
            "is not solving"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "cannot be solved",
           "why": "المطلوب هنا نفي مجهول مع modal. cannot + be + التصريف الثالث، والنفي يقع على الفعل الناقص. الفخ: تضع not بعد be فتخرج بترتيب غير صحيح."
          },
@@ -1614,12 +1614,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "They made him work late. → He ______ work late.",
           "options": [
-           "was made to",
            "was made",
+           "was made to",
            "made to",
            "was making to"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "was made to",
           "why": "المطلوب هنا مجهول الأفعال التي تأخذ مصدراً بلا to. بعد التحويل إلى المجهول تعود to قبل المصدر: was made to work. الفخ: تنسى to، وهي تعود وجوباً في المبني للمجهول."
          },
@@ -1628,12 +1628,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "Which sentence is correct?",
           "options": [
-           "The book is believed to have been written in 1900",
            "The book is believed to have written in 1900",
            "The book believes to be written in 1900",
+           "The book is believed to have been written in 1900",
            "The book is believing to have written in 1900"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "The book is believed to have been written in 1900",
           "why": "المطلوب هنا مجهول التام داخل تركيب المجهول غير الشخصي. الحدث أسبق فالمطلوب to have been + التصريف الثالث. الفخ: تنسى been فيصبح المعنى أن الكتاب هو الذي كتب."
          },
@@ -1642,12 +1642,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "The children ______ to bed early.",
           "options": [
-           "are put",
            "put",
            "are putting",
+           "are put",
            "were putting"
           ],
-          "ci": 0,
+          "ci": 2,
           "a": "are put",
           "why": "المطلوب هنا مجهول مضارع لعادة. are + put، والتصريف الثالث للفعل put هو put نفسه. الفخ: تظن أن put لا تصلح لأنها لا تتغير، وهي تصريفها الثالث أيضاً."
          },
@@ -1656,12 +1656,12 @@
           "group": "Passive Voice (المبني للمجهول)",
           "q": "He got his car ______ yesterday.",
           "options": [
-           "repaired",
            "repair",
+           "repaired",
            "repairing",
            "to repair"
           ],
-          "ci": 0,
+          "ci": 1,
           "a": "repaired",
           "why": "المطلوب هنا تركيب have/get something done. يُستخدم للمبني للمجهول بمعنى أن الخدمة نُفذت له، ويأتي بالتصريف الثالث. الفخ: تختار to repair، والتركيب يطلب التصريف الثالث."
          },
