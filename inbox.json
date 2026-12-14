@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:57:55.000000Z",
+ "updated": "2026-12-14T09:47:26.000000Z",
  "items": [
   {
    "id": "summary-derivrules-1797227005935",
@@ -4496,6 +4496,112 @@
     }
    ],
    "note": "أحدث 235 فيديو من القناة"
+  },
+  {
+   "id": "teachers-applied-1797241385433",
+   "kind": "teachers",
+   "req": "sub-1797241385433",
+   "subject": "رياضة تطبيقية",
+   "list": [
+    {
+     "name": "Eng. Ahmed Essam — مستر أحمد عصام",
+     "subject": "رياضة تطبيقية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCQD8uNiJMOJpchiot75v3MQ",
+     "channelId": "UCQD8uNiJMOJpchiot75v3MQ"
+    },
+    {
+     "name": "مستر أحمد فتح الله — Mr Ahmed Fathallah",
+     "subject": "رياضة تطبيقية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCvF2K1P8uQuFYLS7wmyGMNw",
+     "channelId": "UCvF2K1P8uQuFYLS7wmyGMNw"
+    },
+    {
+     "name": "التميز في الرياضيات — أ. محمود رجب",
+     "subject": "رياضة تطبيقية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UC5e18zC5G2yUJ6XsZq0g34g",
+     "channelId": "UC5e18zC5G2yUJ6XsZq0g34g"
+    }
+   ],
+   "teachers": [
+    {
+     "name": "Eng. Ahmed Essam — مستر أحمد عصام",
+     "subject": "رياضة تطبيقية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCQD8uNiJMOJpchiot75v3MQ",
+     "channelId": "UCQD8uNiJMOJpchiot75v3MQ"
+    },
+    {
+     "name": "مستر أحمد فتح الله — Mr Ahmed Fathallah",
+     "subject": "رياضة تطبيقية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCvF2K1P8uQuFYLS7wmyGMNw",
+     "channelId": "UCvF2K1P8uQuFYLS7wmyGMNw"
+    },
+    {
+     "name": "التميز في الرياضيات — أ. محمود رجب",
+     "subject": "رياضة تطبيقية",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UC5e18zC5G2yUJ6XsZq0g34g",
+     "channelId": "UC5e18zC5G2yUJ6XsZq0g34g"
+    }
+   ],
+   "note": "اتأكدت من فيديوهات كل قناة إن فيها استاتيكا/ديناميكا للصف الثالث الثانوي."
+  },
+  {
+   "id": "teachers-physics-1797241395016",
+   "kind": "teachers",
+   "req": "sub-1797241395016",
+   "subject": "فيزياء",
+   "list": [
+    {
+     "name": "أ. محمد عبد المعبود — Mr Mohamed AbdelMaaboud",
+     "subject": "فيزياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCuFTsaKokXaSn3LlbvA9tdg",
+     "channelId": "UCuFTsaKokXaSn3LlbvA9tdg"
+    },
+    {
+     "name": "مستر حسن ماهر — Mr. Hassan Maher",
+     "subject": "فيزياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCyjn_S0LMScPO0Kn0lJghLw",
+     "channelId": "UCyjn_S0LMScPO0Kn0lJghLw"
+    },
+    {
+     "name": "المهندس أشرف حسام",
+     "subject": "فيزياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCyW17NZf7bVW1w6sZ4BDbbQ",
+     "channelId": "UCyW17NZf7bVW1w6sZ4BDbbQ"
+    }
+   ],
+   "teachers": [
+    {
+     "name": "أ. محمد عبد المعبود — Mr Mohamed AbdelMaaboud",
+     "subject": "فيزياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCuFTsaKokXaSn3LlbvA9tdg",
+     "channelId": "UCuFTsaKokXaSn3LlbvA9tdg"
+    },
+    {
+     "name": "مستر حسن ماهر — Mr. Hassan Maher",
+     "subject": "فيزياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCyjn_S0LMScPO0Kn0lJghLw",
+     "channelId": "UCyjn_S0LMScPO0Kn0lJghLw"
+    },
+    {
+     "name": "المهندس أشرف حسام",
+     "subject": "فيزياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCyW17NZf7bVW1w6sZ4BDbbQ",
+     "channelId": "UCyW17NZf7bVW1w6sZ4BDbbQ"
+    }
+   ],
+   "note": "اتأكدت من فيديوهات كل قناة إن فيها فيزياء للصف الثالث الثانوي (٣ ثانوي/تالتة ثانوي)."
   }
  ]
 }
