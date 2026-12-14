@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0405";
+window.__BUILD_STAMP="2026-12-15T0420";
 (function(){
 try{
 var seen="";
@@ -8333,6 +8333,9 @@ box-shadow:var(--ink-inner) !important;
 #homeTopRow .home-top-tile{justify-content:center;align-content:center;}
 /* assistant: full screen */
 #asstSheet{justify-content:stretch;z-index:1000 !important;}
+body.asst-open #bottomBar{display:none !important;}
+body.asst-open{overflow:hidden;}
+.asst-input-row{margin-top:auto;}
 .asst-greet,.asst-greet-body,.asst-greet-body b{text-align:right;direction:rtl;}
 #asstSheet .asst-panel{width:100%;height:100%;max-height:none;border-radius:0;border-top:0;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));}
 #asstSheet #asstThread{flex:1 1 auto;min-height:0;overflow-y:auto;}
@@ -24886,7 +24889,8 @@ box.setAttribute("data-set","1");
 function asstOpen(){
 const sheet=document.getElementById("asstSheet");
 if(sheet) sheet.classList.add("open");
-try{asstGreetingPaint();}catch(error){}
+document.body.classList.add("asst-open");
+try{asstGreetingPaint(true);}catch(error){}
 asstRender();
 setTimeout(function(){
 const box=document.getElementById("asstInput");
@@ -24897,6 +24901,7 @@ if(box) box.focus();
 function asstClose(){
 const sheet=document.getElementById("asstSheet");
 if(sheet) sheet.classList.remove("open");
+document.body.classList.remove("asst-open");
 }
 
 function asstChip(text){
