@@ -1,0 +1,755 @@
+{
+ "subject": "en",
+ "paper_name": "English (First Foreign Language)",
+ "title": "Mock exam — English — Third Secondary",
+ "duration_minutes": 150,
+ "total_marks": 60,
+ "structure_source": "وزارة التربية والتعليم 2025/2026: 42 سؤالاً و60 درجة (51 للموضوعي + 9 للمقالي)، و3 أسئلة مقالية (اليوم السابع، 27 أبريل 2026). الزمن 150 دقيقة تقدير مني: لم يظهر في المصدر الذي قرأته.",
+ "note": "العدد (42) والمجموع (60) وتوزيع 51/9 منقول؛ توزيع الأسئلة على الوحدات وتوزيع درجات الكتابة (3 لكل سؤال) اجتهادي.",
+ "sections": [
+  {
+   "name": "Reading, vocabulary and grammar",
+   "marks_total": 51,
+   "questions": [
+    {
+     "n": 1,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct form: She ... a doctor since 2020.",
+     "options": [
+      "has been",
+      "is",
+      "was being",
+      "be"
+     ],
+     "answer_index": 0,
+     "answer_text": "has been",
+     "explanation": "المضارع التام مع since.",
+     "section": "Unit 1: Inside the World of Care",
+     "lesson": "en-01-u1-l3"
+    },
+    {
+     "n": 2,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct preposition: She is good ... caring for children.",
+     "options": [
+      "at",
+      "in",
+      "on",
+      "for"
+     ],
+     "answer_index": 0,
+     "answer_text": "at",
+     "explanation": "good at + v-ing.",
+     "section": "Unit 1: Inside the World of Care",
+     "lesson": "en-01-u1-l2"
+    },
+    {
+     "n": 3,
+     "type": "mcq",
+     "marks": 2,
+     "text": "\"Emergency\" means:",
+     "options": [
+      "حالة طارئة",
+      "موعد",
+      "إجازة",
+      "فاتورة"
+     ],
+     "answer_index": 0,
+     "answer_text": "حالة طارئة",
+     "explanation": "emergency = طارئ.",
+     "section": "Unit 1: Inside the World of Care",
+     "lesson": "en-01-u1-l1"
+    },
+    {
+     "n": 4,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct word: The doctor ... the patient's blood pressure.",
+     "options": [
+      "measured",
+      "counted",
+      "played",
+      "cooked"
+     ],
+     "answer_index": 0,
+     "answer_text": "measured",
+     "explanation": "قياس ضغط الدم measured.",
+     "section": "Unit 1: Inside the World of Care",
+     "lesson": "en-01-u1-l3"
+    },
+    {
+     "n": 5,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct passive: The patient ... by a specialist.",
+     "options": [
+      "was examined",
+      "examined",
+      "examines",
+      "is examining"
+     ],
+     "answer_index": 0,
+     "answer_text": "was examined",
+     "explanation": "المبني للمجهول: was + p.p.",
+     "section": "Unit 1: Inside the World of Care",
+     "lesson": "en-01-u1-l3"
+    },
+    {
+     "n": 6,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct word: Doctors should ... their patients with respect.",
+     "options": [
+      "treat",
+      "trick",
+      "taste",
+      "trace"
+     ],
+     "answer_index": 0,
+     "answer_text": "treat",
+     "explanation": "treat = يعامل ويعالج.",
+     "section": "Unit 1: Inside the World of Care",
+     "lesson": "en-01-u1-l3"
+    },
+    {
+     "n": 7,
+     "type": "mcq",
+     "marks": 2,
+     "text": "The word \"bandage\" means:",
+     "options": [
+      "رباط",
+      "مقص",
+      "حقنة",
+      "سرير"
+     ],
+     "answer_index": 0,
+     "answer_text": "رباط",
+     "explanation": "bandage = رباط.",
+     "section": "Unit 1: Inside the World of Care",
+     "lesson": "en-01-u1-l3"
+    },
+    {
+     "n": 8,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct preposition: This machine works ... electricity.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "of"
+     ],
+     "answer_index": 0,
+     "answer_text": "on",
+     "explanation": "work on electricity = يعمل بالكهرباء.",
+     "section": "Unit 2: The Power of Machines",
+     "lesson": "en-02-u2-l3"
+    },
+    {
+     "n": 9,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct form: If machines disappeared, life ... harder.",
+     "options": [
+      "would be",
+      "will be",
+      "is",
+      "be"
+     ],
+     "answer_index": 0,
+     "answer_text": "would be",
+     "explanation": "الشرط الثاني.",
+     "section": "Unit 2: The Power of Machines",
+     "lesson": "en-02-u2-l1"
+    },
+    {
+     "n": 10,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct word: The factory ... 500 cars a day.",
+     "options": [
+      "produces",
+      "produces up",
+      "producing",
+      "production"
+     ],
+     "answer_index": 0,
+     "answer_text": "produces",
+     "explanation": "produce = ينتج.",
+     "section": "Unit 2: The Power of Machines",
+     "lesson": "en-02-u2-l4"
+    },
+    {
+     "n": 11,
+     "type": "mcq",
+     "marks": 2,
+     "text": "\"Robots\" are used to:",
+     "options": [
+      "do repetitive work",
+      "teach grammar only",
+      "cook only",
+      "fly only"
+     ],
+     "answer_index": 0,
+     "answer_text": "do repetitive work",
+     "explanation": "الروبوتات للأعمال المتكررة.",
+     "section": "Unit 2: The Power of Machines",
+     "lesson": "en-02-u2-l3"
+    },
+    {
+     "n": 12,
+     "type": "mcq",
+     "marks": 2,
+     "text": "Choose the correct comparative: This machine is ... than the old one.",
+     "options": [
+      "faster",
+      "fastest",
+      "fast",
+      "more fast"
+     ],
+     "answer_index": 0,
+     "answer_text": "faster",
+     "explanation": "المقارنة بـ than تحتاج faster.",
+     "section": "Unit 2: The Power of Machines",
+     "lesson": "en-02-u2-l4"
+    },
+    {
+     "n": 13,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: We must ... machines regularly.",
+     "options": [
+      "maintain",
+      "obtain",
+      "contain",
+      "explain"
+     ],
+     "answer_index": 0,
+     "answer_text": "maintain",
+     "explanation": "maintain = يصون.",
+     "section": "Unit 2: The Power of Machines",
+     "lesson": "en-02-u2-l1"
+    },
+    {
+     "n": 14,
+     "type": "mcq",
+     "marks": 1,
+     "text": "What is the meaning of \"breakdown\"?",
+     "options": [
+      "تعطل",
+      "اختراع",
+      "سرعة",
+      "تصميم"
+     ],
+     "answer_index": 0,
+     "answer_text": "تعطل",
+     "explanation": "breakdown = تعطل.",
+     "section": "Unit 2: The Power of Machines",
+     "lesson": "en-02-u2-l1"
+    },
+    {
+     "n": 15,
+     "type": "mcq",
+     "marks": 1,
+     "text": "\"Global warming\" means:",
+     "options": [
+      "الاحتباس الحراري",
+      "البرودة الشديدة",
+      "الأمطار الغزيرة",
+      "الزلازل"
+     ],
+     "answer_index": 0,
+     "answer_text": "الاحتباس الحراري",
+     "explanation": "global warming = ارتفاع حرارة الأرض.",
+     "section": "Unit 3: Protect Nature, Protect Future",
+     "lesson": "en-03-u3-l1"
+    },
+    {
+     "n": 16,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: Plastic bags ... a lot of damage to the sea.",
+     "options": [
+      "cause",
+      "make",
+      "do up",
+      "take"
+     ],
+     "answer_index": 0,
+     "answer_text": "cause",
+     "explanation": "cause damage = يسبب ضرراً.",
+     "section": "Unit 3: Protect Nature, Protect Future",
+     "lesson": "en-03-u3-l1"
+    },
+    {
+     "n": 17,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct preposition: We should reduce the use ... plastic.",
+     "options": [
+      "of",
+      "in",
+      "at",
+      "to"
+     ],
+     "answer_index": 0,
+     "answer_text": "of",
+     "explanation": "the use of = استخدام.",
+     "section": "Unit 3: Protect Nature, Protect Future",
+     "lesson": "en-03-u3-l3"
+    },
+    {
+     "n": 18,
+     "type": "mcq",
+     "marks": 1,
+     "text": "What is the meaning of \"climate change\"?",
+     "options": [
+      "تغير المناخ",
+      "تغير المكان",
+      "تغير السعر",
+      "تغير اللغة"
+     ],
+     "answer_index": 0,
+     "answer_text": "تغير المناخ",
+     "explanation": "climate change = تغير المناخ.",
+     "section": "Unit 3: Protect Nature, Protect Future",
+     "lesson": "en-03-u3-l2"
+    },
+    {
+     "n": 19,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: Factories ... harmful gases into the air.",
+     "options": [
+      "release",
+      "receive",
+      "reduce",
+      "refuse"
+     ],
+     "answer_index": 0,
+     "answer_text": "release",
+     "explanation": "release = يطلق.",
+     "section": "Unit 3: Protect Nature, Protect Future",
+     "lesson": "en-03-u3-l2"
+    },
+    {
+     "n": 20,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct preposition: We must protect wildlife ... danger.",
+     "options": [
+      "from",
+      "in to",
+      "at",
+      "of"
+     ],
+     "answer_index": 0,
+     "answer_text": "from",
+     "explanation": "protect from = يحمي من.",
+     "section": "Unit 3: Protect Nature, Protect Future",
+     "lesson": "en-03-u3-l3"
+    },
+    {
+     "n": 21,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: Air pollution can ... people's health.",
+     "options": [
+      "affect",
+      "effect",
+      "effort",
+      "afford"
+     ],
+     "answer_index": 0,
+     "answer_text": "affect",
+     "explanation": "affect فعل = يؤثر في.",
+     "section": "Unit 3: Protect Nature, Protect Future",
+     "lesson": "en-03-u3-l1"
+    },
+    {
+     "n": 22,
+     "type": "mcq",
+     "marks": 1,
+     "text": "\"Coral reef\" means:",
+     "options": [
+      "شعاب مرجانية",
+      "صخور بركانية",
+      "رمل الشاطئ",
+      "أعشاب بحرية"
+     ],
+     "answer_index": 0,
+     "answer_text": "شعاب مرجانية",
+     "explanation": "coral reef = شعاب مرجانية.",
+     "section": "Unit 4: Marine Life",
+     "lesson": "en-04-u4-l1"
+    },
+    {
+     "n": 23,
+     "type": "mcq",
+     "marks": 1,
+     "text": "\"Species\" in marine life means:",
+     "options": [
+      "نوع من الكائنات البحرية",
+      "معدات الصيد",
+      "نوع القارب",
+      "نوع الماء"
+     ],
+     "answer_index": 0,
+     "answer_text": "نوع من الكائنات البحرية",
+     "explanation": "species = نوع.",
+     "section": "Unit 4: Marine Life",
+     "lesson": "en-04-u4-l1"
+    },
+    {
+     "n": 24,
+     "type": "mcq",
+     "marks": 1,
+     "text": "The opposite of \"shallow\" is:",
+     "options": [
+      "deep",
+      "narrow",
+      "wide",
+      "low"
+     ],
+     "answer_index": 0,
+     "answer_text": "deep",
+     "explanation": "deep عكس shallow.",
+     "section": "Unit 4: Marine Life",
+     "lesson": "en-04-u4-l4"
+    },
+    {
+     "n": 25,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: Fish ... oxygen from water through their gills.",
+     "options": [
+      "take in",
+      "take off",
+      "take up",
+      "take out"
+     ],
+     "answer_index": 0,
+     "answer_text": "take in",
+     "explanation": "take in = يمتص.",
+     "section": "Unit 4: Marine Life",
+     "lesson": "en-04-u4-l3"
+    },
+    {
+     "n": 26,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct preposition: Many animals depend ... the sea for food.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "of"
+     ],
+     "answer_index": 0,
+     "answer_text": "on",
+     "explanation": "depend on = يعتمد على.",
+     "section": "Unit 4: Marine Life",
+     "lesson": "en-04-u4-l4"
+    },
+    {
+     "n": 27,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: Plastic waste ... marine animals.",
+     "options": [
+      "threatens",
+      "thinks",
+      "thanks",
+      "thickens"
+     ],
+     "answer_index": 0,
+     "answer_text": "threatens",
+     "explanation": "threaten = يهدد.",
+     "section": "Unit 4: Marine Life",
+     "lesson": "en-04-u4-l1"
+    },
+    {
+     "n": 28,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct form: You ... exercise every day to stay fit.",
+     "options": [
+      "should",
+      "should to",
+      "must to",
+      "can to"
+     ],
+     "answer_index": 0,
+     "answer_text": "should",
+     "explanation": "should + مصدر بدون to.",
+     "section": "Unit 5: From Muscles to Mindset",
+     "lesson": "en-05-u5-l3"
+    },
+    {
+     "n": 29,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct passive: The match ... by thousands of people.",
+     "options": [
+      "was watched",
+      "watched",
+      "watching",
+      "is watch"
+     ],
+     "answer_index": 0,
+     "answer_text": "was watched",
+     "explanation": "المبني للمجهول في الماضي.",
+     "section": "Unit 5: From Muscles to Mindset",
+     "lesson": "en-05-u5-l3"
+    },
+    {
+     "n": 30,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: He ... a new record last year.",
+     "options": [
+      "set",
+      "sits",
+      "sitting",
+      "sets"
+     ],
+     "answer_index": 0,
+     "answer_text": "set",
+     "explanation": "set a record في الماضي.",
+     "section": "Unit 5: From Muscles to Mindset",
+     "lesson": "en-05-u5-l4"
+    },
+    {
+     "n": 31,
+     "type": "mcq",
+     "marks": 1,
+     "text": "\"Positive thinking\" means:",
+     "options": [
+      "التفكير الإيجابي",
+      "التفكير السلبي",
+      "التفكير السريع",
+      "التفكير البطيء"
+     ],
+     "answer_index": 0,
+     "answer_text": "التفكير الإيجابي",
+     "explanation": "positive = إيجابي.",
+     "section": "Unit 5: From Muscles to Mindset",
+     "lesson": "en-05-u5-l1"
+    },
+    {
+     "n": 32,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: Losing a match should not ... you.",
+     "options": [
+      "discourage",
+      "encourage",
+      "enlarge",
+      "engage"
+     ],
+     "answer_index": 0,
+     "answer_text": "discourage",
+     "explanation": "discourage = يثبط.",
+     "section": "Unit 5: From Muscles to Mindset",
+     "lesson": "en-05-u5-l3"
+    },
+    {
+     "n": 33,
+     "type": "mcq",
+     "marks": 1,
+     "text": "What does \"recovery\" mean after exercise?",
+     "options": [
+      "استشفاء",
+      "تدريب",
+      "إصابة",
+      "تغذية"
+     ],
+     "answer_index": 0,
+     "answer_text": "استشفاء",
+     "explanation": "recovery = تعافٍ.",
+     "section": "Unit 5: From Muscles to Mindset",
+     "lesson": "en-05-u5-l4"
+    },
+    {
+     "n": 34,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: The internet ... people around the world.",
+     "options": [
+      "connects",
+      "collects",
+      "corrects",
+      "contains"
+     ],
+     "answer_index": 0,
+     "answer_text": "connects",
+     "explanation": "connect = يربط.",
+     "section": "Unit 6: Let's Hang Out!",
+     "lesson": "en-06-u6-l4"
+    },
+    {
+     "n": 35,
+     "type": "mcq",
+     "marks": 1,
+     "text": "\"Social media\" means:",
+     "options": [
+      "وسائل التواصل الاجتماعي",
+      "الصحف الورقية",
+      "البريد الرسمي",
+      "التلفاز فقط"
+     ],
+     "answer_index": 0,
+     "answer_text": "وسائل التواصل الاجتماعي",
+     "explanation": "social media = وسائل التواصل.",
+     "section": "Unit 6: Let's Hang Out!",
+     "lesson": "en-06-u6-l4"
+    },
+    {
+     "n": 36,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct preposition: You should keep your data ... danger.",
+     "options": [
+      "out of",
+      "in",
+      "on",
+      "at"
+     ],
+     "answer_index": 0,
+     "answer_text": "out of",
+     "explanation": "keep out of danger = يبعد عن الخطر.",
+     "section": "Unit 6: Let's Hang Out!",
+     "lesson": "en-06-u6-l3"
+    },
+    {
+     "n": 37,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct form: If you share your password, you ... your account.",
+     "options": [
+      "will lose",
+      "lost",
+      "losing",
+      "would lose"
+     ],
+     "answer_index": 0,
+     "answer_text": "will lose",
+     "explanation": "الشرط الأول.",
+     "section": "Unit 6: Let's Hang Out!",
+     "lesson": "en-06-u6-l3"
+    },
+    {
+     "n": 38,
+     "type": "mcq",
+     "marks": 1,
+     "text": "Choose the correct word: Fake news can ... quickly online.",
+     "options": [
+      "spread",
+      "spend",
+      "speak",
+      "speed"
+     ],
+     "answer_index": 0,
+     "answer_text": "spread",
+     "explanation": "spread = ينتشر.",
+     "section": "Unit 6: Let's Hang Out!",
+     "lesson": "en-06-u6-l5"
+    },
+    {
+     "n": 39,
+     "type": "mcq",
+     "marks": 1,
+     "text": "\"Screen time\" means:",
+     "options": [
+      "وقت استخدام الشاشات",
+      "وقت النوم",
+      "وقت الطعام",
+      "وقت القراءة"
+     ],
+     "answer_index": 0,
+     "answer_text": "وقت استخدام الشاشات",
+     "explanation": "screen time = وقت الشاشة.",
+     "section": "Unit 6: Let's Hang Out!",
+     "lesson": "en-06-u6-l2"
+    }
+   ]
+  },
+  {
+   "name": "Writing",
+   "marks_total": 9,
+   "questions": [
+    {
+     "n": 40,
+     "type": "essay",
+     "marks": 3,
+     "section": "Writing",
+     "text": "Write a short paragraph (about 60 words) about the qualities a good nurse needs. Use at least three of these words: patient, caring, calm, responsible, helpful.",
+     "model_answer": "A good nurse needs to be patient with people who are ill and afraid. She must stay calm in an emergency so that she can think clearly. Being caring and helpful makes patients feel safe, and being responsible means she never forgets a dose or a step in a treatment plan.",
+     "mark_scheme": [
+      {
+       "step": "Content: three qualities developed with a reason",
+       "marks": 1
+      },
+      {
+       "step": "Language: correct tenses and sentence structure",
+       "marks": 1
+      },
+      {
+       "step": "Vocabulary and linking words used correctly",
+       "marks": 1
+      }
+     ],
+     "explanation": "Three marks: one for content, one for grammar accuracy, one for vocabulary and linking."
+    },
+    {
+     "n": 41,
+     "type": "essay",
+     "marks": 3,
+     "section": "Writing",
+     "text": "Write a short email (about 60 words) to a friend inviting him or her to spend Friday with you. Say where you will go, what you will do, and ask for a reply.",
+     "model_answer": "Hi Omar, How are you? I would like to invite you to spend Friday with me. We could go to the park in the morning and then have lunch at the new restaurant near the river. Would you like to come? Please tell me before Thursday so I can book a table. See you soon, Youssef",
+     "mark_scheme": [
+      {
+       "step": "Content: invitation, place, activity and request for reply",
+       "marks": 1
+      },
+      {
+       "step": "Language: correct structures and suitable greeting and closing",
+       "marks": 1
+      },
+      {
+       "step": "Vocabulary and register suitable for a friend",
+       "marks": 1
+      }
+     ],
+     "explanation": "Three marks: content, language accuracy, and suitable informal register."
+    },
+    {
+     "n": 42,
+     "type": "essay",
+     "marks": 3,
+     "section": "Writing",
+     "text": "Write a short review (about 60 words) of a book or a film you have read or seen. Say what it is about, give your opinion, and recommend it or not.",
+     "model_answer": "I have just read a novel called The Old Man and the Sea. It tells the story of an old fisherman who fights a huge fish alone at sea. The language is simple but the story is powerful, and I could not stop reading. I recommend it to anyone who likes stories about patience and courage.",
+     "mark_scheme": [
+      {
+       "step": "Content: subject, opinion and recommendation",
+       "marks": 1
+      },
+      {
+       "step": "Language: correct tenses and sentence structure",
+       "marks": 1
+      },
+      {
+       "step": "Vocabulary: suitable adjectives for evaluation",
+       "marks": 1
+      }
+     ],
+     "explanation": "Three marks: content, accuracy, and evaluative vocabulary."
+    }
+   ]
+  }
+ ]
+}
