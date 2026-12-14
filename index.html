@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0110";
+window.__BUILD_STAMP="2026-12-15T0120";
 (function(){
 try{
 var seen="";
@@ -22846,30 +22846,8 @@ writeList("quizReq-v1",requests.slice(-50));
 
 quizWaitShow();
 
-const posted=quizPostRequest(payload);
+quizPostRequest(payload);
 
-if(posted&&posted.then){
-posted.then(function(ok){
-if(!ok)
-quizDeskDown(payload);
-});
-}
-
-}
-
-function quizDeskDown(payload){
-const started=Date.now();
-setTimeout(function(){
-const arrived=quizzesGet().some(function(row){return row&&row.at&&row.at>=started;});
-if(arrived)
-return;
-quizWaitHide();
-instinctFlash("الكويز مش جاي بسرعة، فهجيبلك أسئلة من بنك الأسئلة دلوقتي");
-bankTryInstant(payload.subject,payload.lesson,payload.count,payload.type,payload.mcqPercent).then(function(ok){
-if(!ok)
-instinctFlash("مفيش أسئلة للدرس ده دلوقتي، جرّب تاني بعد شوية");
-});
-},4000);
 }
 
 function summaryItems(lesson){
