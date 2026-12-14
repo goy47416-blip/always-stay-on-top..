@@ -6960,6 +6960,47 @@ box-shadow:0 14px 28px rgba(10,24,19,.32),0 6px 0 rgba(0,0,0,.30),inset 0 1px 0 
 
 body[data-pg] #hubItems .hblock h3{color:#f6f2e4 !important;}
 body[data-pg] #hubItems .hblock p{color:rgba(240,236,222,.76) !important;}
+
+/* ===== الشريط السفلي: بلاطات 3D ===== */
+
+#bottomBar{
+background:linear-gradient(180deg,#1c352d,#0c1c17) !important;
+border-top:1px solid rgba(255,255,255,.10) !important;
+box-shadow:0 -12px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08) !important;
+padding:7px 3px calc(7px + env(safe-area-inset-bottom)) !important;
+}
+
+.bar-tab{
+gap:4px !important;
+font-size:10px !important;
+letter-spacing:0 !important;
+white-space:nowrap !important;
+color:rgba(240,236,222,.72) !important;
+padding:2px 0 0 !important;
+}
+
+.bar-tab span{
+width:36px;
+height:31px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:11px;
+background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+box-shadow:0 2px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.22);
+font-size:18px !important;
+line-height:1;
+}
+
+.bar-tab.active{
+color:#e9b949 !important;
+}
+
+.bar-tab.active span{
+background:linear-gradient(180deg,#21926e,#10624a);
+box-shadow:0 3px 0 rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(233,185,73,.28);
+}
+
 </style>
 
 </head>
