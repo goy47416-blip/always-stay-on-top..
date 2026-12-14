@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2316";
+window.__BUILD_STAMP="2026-12-14T2322";
 (function(){
 try{
 var seen="";
@@ -1842,7 +1842,18 @@ line-height:1.7;
 
 .start-adhkar p{margin:0;}
 
-#startScreen.gate-mode{background:#0a0d14;}
+#startScreen.gate-mode{
+background:#080b11 url('bg/gate-desk.png') center 62% / cover no-repeat;
+display:flex;flex-direction:column;justify-content:center;
+}
+#startScreen.gate-mode::before{
+content:'';
+position:absolute;
+inset:0;
+background:radial-gradient(120% 85% at 50% 45%,rgba(6,9,14,.94) 0%,rgba(6,9,14,.90) 45%,rgba(6,9,14,.78) 100%);
+pointer-events:none;
+}
+#startScreen.gate-mode>*{position:relative;z-index:1;}
 #startScreen.gate-mode .start-title{font-size:26px;color:#c3cfc4;opacity:.7;margin-bottom:34px;}
 .gate-adhkar{gap:14px;margin:0 0 28px;}
 .gate-adhkar .gate-dhikr{font-size:15px;line-height:1.95;color:#dbe4f3;font-weight:600;letter-spacing:.2px;text-align:center;}
