@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1320";
+window.__BUILD_STAMP="2026-12-14T1323";
 (function(){
 try{
 var seen="";
@@ -30648,7 +30648,7 @@ if(!response.ok)throw new Error("http "+response.status);
 return response.arrayBuffer();
 });
 }).then(function(buffer){
-return window.pdfjsLib.getDocument({data:new Uint8Array(buffer)}).promise;
+return window.pdfjsLib.getDocument({data:new Uint8Array(buffer),cMapUrl:"assets/pdfjs/cmaps/",cMapPacked:true,standardFontDataUrl:"assets/pdfjs/standard_fonts/",useSystemFonts:false}).promise;
 }).then(function(doc){
 pdfDoc=doc;
 pdfCurrentId="shelf:"+url;
