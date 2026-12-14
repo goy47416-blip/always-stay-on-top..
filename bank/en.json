@@ -1977,6 +1977,19 @@
      "a": "A pharmacist explains how to take the medicine safely.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"outpatient\" means...",
+     "options": [
+      "مريض يتلقى العلاج دون إقامة",
+      "مريض مقيم",
+      "طبيب",
+      "ممرض"
+     ],
+     "ci": 0,
+     "a": "مريض يتلقى العلاج دون إقامة",
+     "why": "outpatient = مريض خارجي.",
+     "src": "مستوى سهل"
     }
    ]
   },
@@ -3853,6 +3866,19 @@
      "a": "The old pump failed because nobody maintained it.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"efficient\" means...",
+     "options": [
+      "يعمل بكفاءة بأقل هدر",
+      "بطيء",
+      "غالٍ",
+      "ثقيل"
+     ],
+     "ci": 0,
+     "a": "يعمل بكفاءة بأقل هدر",
+     "why": "efficient = كفء.",
+     "src": "مستوى سهل"
     }
    ]
   },
@@ -5780,6 +5806,19 @@
      "a": "The government passed a law to ban single-use plastic bags.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"greenhouse\" in \"greenhouse effect\" refers to...",
+     "options": [
+      "احتباس الحرارة كما في البيوت الزجاجية",
+      "زراعة النباتات",
+      "بناء المصانع",
+      "تنقية الهواء"
+     ],
+     "ci": 0,
+     "a": "احتباس الحرارة كما في البيوت الزجاجية",
+     "why": "greenhouse effect.",
+     "src": "مستوى سهل"
     }
    ]
   },
@@ -7816,6 +7855,19 @@
      "a": "Oil spills kill fish and birds along the coast.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"seawater\" means...",
+     "options": [
+      "مياه البحر",
+      "مياه الأمطار",
+      "مياه الآبار",
+      "مياه الأنهار"
+     ],
+     "ci": 0,
+     "a": "مياه البحر",
+     "why": "seawater = مياه مالحة.",
+     "src": "مستوى سهل"
     }
    ]
   },
@@ -9473,6 +9525,19 @@
      "a": "I watch football matches with my friends every week.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"wellbeing\" means...",
+     "options": [
+      "الصحة والرفاهية",
+      "المرض",
+      "التعب",
+      "الوزن"
+     ],
+     "ci": 0,
+     "a": "الصحة والرفاهية",
+     "why": "wellbeing = رفاهية.",
+     "src": "مستوى سهل"
     }
    ]
   },
@@ -11163,6 +11228,19 @@
      "a": "Students should keep their phones silent during lessons.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"connectivity\" means...",
+     "options": [
+      "القدرة على الاتصال بالشبكات",
+      "سرعة الكتابة",
+      "حجم الشاشة",
+      "قوة الصوت"
+     ],
+     "ci": 0,
+     "a": "القدرة على الاتصال بالشبكات",
+     "why": "connectivity = اتصال.",
+     "src": "مستوى سهل"
     }
    ]
   }
