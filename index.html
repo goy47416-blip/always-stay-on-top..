@@ -887,6 +887,119 @@ color:#fff;
    موبايل
 ========================= */
 
+/* =========================
+   السبورة و PDF
+========================= */
+
+#whiteboardTab{
+position:fixed;
+top:45%;
+left:0;
+z-index:60;
+display:none;
+writing-mode:vertical-rl;
+text-orientation:mixed;
+border:0;
+background:#172033;
+color:#fff;
+padding:14px 8px;
+border-radius:0 12px 12px 0;
+font-weight:bold;
+font-size:14px;
+letter-spacing:1px;
+box-shadow:0 6px 18px rgba(15,23,42,.25);
+}
+
+#whiteboardPanel{
+position:fixed;
+inset:0;
+z-index:70;
+background:#fff;
+display:none;
+flex-direction:column;
+}
+
+#whiteboardPanel.open{
+display:flex;
+}
+
+.wb-toolbar{
+display:flex;
+gap:8px;
+align-items:center;
+padding:10px;
+background:#f3f6fb;
+border-bottom:1px solid #e2e8f0;
+flex-wrap:wrap;
+}
+
+.wb-color{
+width:26px;
+height:26px;
+border-radius:50%;
+border:2px solid #fff;
+box-shadow:0 0 0 1px #cbd5e1;
+}
+
+.wb-c1{background:#0f766e;}
+.wb-c2{background:#a16207;}
+.wb-c3{background:#1d4ed8;}
+.wb-c4{background:#b91c1c;}
+
+.wb-btn{
+border:0;
+background:#e2e8f0;
+color:#172033;
+padding:7px 9px;
+border-radius:9px;
+font-weight:bold;
+font-size:12px;
+}
+
+.wb-close{
+background:#172033;
+color:#fff;
+}
+
+#wbCanvas{
+flex:1;
+width:100%;
+display:block;
+touch-action:none;
+background:#fff;
+cursor:crosshair;
+}
+
+.pdf-tools{
+display:none;
+gap:8px;
+align-items:center;
+margin-bottom:12px;
+flex-wrap:wrap;
+}
+
+.pdf-tools button{
+border:0;
+background:#e2e8f0;
+padding:9px 12px;
+border-radius:9px;
+font-weight:bold;
+}
+
+#pdfViewer{
+background:#fff;
+border-radius:14px;
+padding:8px;
+box-shadow:0 10px 30px rgba(15,23,42,.08);
+overflow:auto;
+}
+
+#pdfCanvas{
+display:block;
+margin:0 auto;
+max-width:100%;
+}
+
 @media(max-width:700px){
 
 .dashboard{
@@ -1071,6 +1184,21 @@ Always Stay on Top.
 </button>
 
 
+<button class="card" onclick="openPage('pdf')">
+
+<span>📄</span>
+
+<h3>
+ملفاتي
+</h3>
+
+<p>
+افتح PDF واقراه
+</p>
+
+</button>
+
+
 <button class="card" onclick="openPage('diary')">
 
 <span>📔</span>
@@ -1152,7 +1280,7 @@ Always Stay on Top.
 <div class="form-box">
 
 <label>
-📅 التاريخ
+التاريخ
 </label>
 
 <input id="studyDate" type="date">
@@ -1877,6 +2005,69 @@ onchange="showGoals()">
      الإنجاز
 ========================= -->
 
+<section id="pdf" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📄 ملفاتي
+</h2>
+
+<p>
+افتح أي PDF واقراه جوه المنصة، وافتح السبورة من الجنب واكتب عليها.
+</p>
+
+</div>
+
+
+<div class="form-box">
+
+<label>
+اختار ملف PDF
+</label>
+
+<input
+id="pdfFile"
+type="file"
+accept="application/pdf"
+onchange="pdfPick(this)">
+
+</div>
+
+
+<p id="pdfStatus" class="empty"></p>
+
+
+<div class="pdf-tools" id="pdfTools">
+
+<button onclick="pdfStep(-1)">
+‹ السابق
+</button>
+
+<span id="pdfPageInfo">
+1 / 1
+</span>
+
+<button onclick="pdfStep(1)">
+التالي ›
+</button>
+
+</div>
+
+
+<div id="pdfViewer" style="display:none">
+
+<canvas id="pdfCanvas"></canvas>
+
+</div>
+
+</section>
+
+
 <section id="achievement" class="page">
 
 <button class="back" onclick="openPage('home')">
@@ -1903,6 +2094,56 @@ onchange="showGoals()">
 
 </main>
 
+
+<button id="whiteboardTab" onclick="wbToggle()">
+
+<span>
+✎
+</span>
+
+السبورة
+
+</button>
+
+
+<div id="whiteboardPanel">
+
+<div class="wb-toolbar">
+
+<button class="wb-btn wb-close" onclick="wbToggle()">
+إغلاق ✕
+</button>
+
+<button class="wb-color wb-c1" onclick="wbSetColor('#0f766e')" aria-label="أخضر"></button>
+
+<button class="wb-color wb-c2" onclick="wbSetColor('#a16207')" aria-label="أصفر"></button>
+
+<button class="wb-color wb-c3" onclick="wbSetColor('#1d4ed8')" aria-label="أزرق"></button>
+
+<button class="wb-color wb-c4" onclick="wbSetColor('#b91c1c')" aria-label="أحمر"></button>
+
+<button class="wb-btn" onclick="wbSetSize(3)">
+رفيع
+</button>
+
+<button class="wb-btn" onclick="wbSetSize(8)">
+تخين
+</button>
+
+<button class="wb-btn" onclick="wbEraser()">
+ممحاة
+</button>
+
+<button class="wb-btn" onclick="wbClear()">
+مسح الكل
+</button>
+
+</div>
+
+<canvas id="wbCanvas"></canvas>
+
+</div>
+
 </div>
 
 
@@ -1928,6 +2169,8 @@ let selectedGymDays=[];
 function startPlatform(){
 
 document.getElementById("startScreen").style.display="none";
+
+document.getElementById("whiteboardTab").style.display="block";
 
 document.getElementById("platform")
 .classList.remove("hidden");
@@ -2074,6 +2317,10 @@ showGoals();
 
 if(page==="achievement"){
 showAchievement();
+}
+
+if(page==="pdf"&&pdfDoc){
+pdfRender();
 }
 
 window.scrollTo({
@@ -2499,81 +2746,7 @@ showPrayer();
 
 }
 
-function showPrayer(){
-
-const box=
-document.getElementById("prayerDays");
-
-const data=
-getPrayerData();
-
-const today=
-todayString();
-
-const key=
-prayerMonthKey();
-
-const days=
-prayerMonthDays(key);
-
-const first=
-key+"-01";
-
-const last=
-key+"-"+String(days).padStart(2,"0");
-
-const label=
-dateFromString(first)
-.toLocaleDateString(
-"ar-EG",
-{
-month:"long",
-year:"numeric"
-}
-);
-
-document.getElementById("prayerRange")
-.textContent=
-`من ${formatDate(first)} حتى ${formatDate(last)}`;
-
-
-let html=`
-
-<div class="date-navigation">
-
-<button onclick="prayerMonthStep(-1)">
-‹ الشهر السابق
-</button>
-
-<button onclick="prayerMonthStep(0)">
-الشهر الحالي
-</button>
-
-<button onclick="prayerMonthStep(1)">
-الشهر التالي ›
-</button>
-
-</div>
-
-<div class="month-title">
-
-<h3>
-📅 ${safe(label)}
-</h3>
-
-</div>
-
-`;
-
-
-for(
-let day=1;
-day<=days;
-day++
-){
-
-const date=
-key+"-"+String(day).padStart(2,"0");
+function prayerDayCard(date,data,today){
 
 let buttons="";
 
@@ -2602,12 +2775,12 @@ ${name}
 
 });
 
-html+=`
+return `
 
 <div class="prayer-day${date===today?" is-today":""}">
 
 <h3>
-📅 ${safe(formatDate(date))}
+${safe(formatDate(date))}
 ${date===today?
 `<span class="today-badge">اليوم</span>`:
 ""}
@@ -2624,6 +2797,94 @@ ${buttons}
 `;
 
 }
+
+function showPrayer(){
+
+const box=
+document.getElementById("prayerDays");
+
+const data=
+getPrayerData();
+
+const today=
+todayString();
+
+const key=
+prayerMonthKey();
+
+const days=
+prayerMonthDays(key);
+
+const label=
+dateFromString(key+"-01")
+.toLocaleDateString(
+"ar-EG",
+{
+month:"long",
+year:"numeric"
+}
+);
+
+document.getElementById("prayerRange")
+.textContent=
+`النهاردة: ${formatDate(today)}`;
+
+
+let html=`
+
+<div class="date-navigation">
+
+<button onclick="prayerMonthStep(-1)">
+‹ الشهر السابق
+</button>
+
+<button onclick="prayerMonthStep(0)">
+الشهر الحالي
+</button>
+
+<button onclick="prayerMonthStep(1)">
+الشهر التالي ›
+</button>
+
+</div>
+
+<div class="month-title">
+
+<h3>
+${safe(label)}
+</h3>
+
+</div>
+
+`;
+
+const order=[];
+
+const todayDay=
+key===today.slice(0,7)?
+Number(today.slice(8,10)):
+0;
+
+if(todayDay){
+order.push(todayDay);
+}
+
+for(let day=1;day<=days;day++){
+
+if(day!==todayDay){
+order.push(day);
+}
+
+}
+
+order.forEach(day=>{
+
+const date=
+key+"-"+String(day).padStart(2,"0");
+
+html+=prayerDayCard(date,data,today);
+
+});
 
 box.innerHTML=html;
 
@@ -5762,6 +6023,448 @@ document.getElementById(
 /* =====================================================
    منع الروابط الخاطئة من كسر الصفحة
 ===================================================== */
+
+/* =====================================================
+   السبورة
+===================================================== */
+
+var wbCanvas=null;
+
+var wbCtx=null;
+
+var wbDrawing=false;
+
+var wbLast=null;
+
+var wbColor="#0f766e";
+
+var wbSize=4;
+
+var wbReady=false;
+
+function wbToggle(){
+
+const panel=
+document.getElementById("whiteboardPanel");
+
+if(!panel)
+return;
+
+const open=
+panel.classList.toggle("open");
+
+if(open){
+
+wbInit();
+
+setTimeout(wbResize,30);
+
+}
+
+}
+
+function wbInit(){
+
+if(wbReady)
+return;
+
+wbCanvas=
+document.getElementById("wbCanvas");
+
+wbCtx=
+wbCanvas.getContext("2d");
+
+wbCanvas.addEventListener("pointerdown",wbDown);
+
+wbCanvas.addEventListener("pointermove",wbMove);
+
+wbCanvas.addEventListener("pointerup",wbUp);
+
+wbCanvas.addEventListener("pointercancel",wbUp);
+
+window.addEventListener("resize",function(){
+
+if(document.getElementById("whiteboardPanel")
+.classList.contains("open")){
+wbResize();
+}
+
+});
+
+wbReady=true;
+
+}
+
+function wbResize(){
+
+if(!wbCanvas)
+return;
+
+const rect=
+wbCanvas.getBoundingClientRect();
+
+const w=
+Math.max(1,Math.floor(rect.width));
+
+const h=
+Math.max(1,Math.floor(rect.height));
+
+const old=
+document.createElement("canvas");
+
+old.width=wbCanvas.width;
+
+old.height=wbCanvas.height;
+
+if(old.width&&old.height){
+old.getContext("2d")
+.drawImage(wbCanvas,0,0);
+}
+
+const dpr=
+window.devicePixelRatio||1;
+
+wbCanvas.width=Math.floor(w*dpr);
+
+wbCanvas.height=Math.floor(h*dpr);
+
+wbCtx.setTransform(dpr,0,0,dpr,0,0);
+
+wbCtx.lineCap="round";
+
+wbCtx.lineJoin="round";
+
+wbCtx.lineWidth=wbSize;
+
+wbCtx.strokeStyle=wbColor;
+
+if(old.width&&old.height){
+
+wbCtx.save();
+
+wbCtx.setTransform(1,0,0,1,0,0);
+
+wbCtx.drawImage(old,0,0);
+
+wbCtx.restore();
+
+}
+
+}
+
+function wbPoint(event){
+
+const rect=
+wbCanvas.getBoundingClientRect();
+
+return {
+x:event.clientX-rect.left,
+y:event.clientY-rect.top
+};
+
+}
+
+function wbDown(event){
+
+if(!wbCtx)
+return;
+
+event.preventDefault();
+
+wbDrawing=true;
+
+wbLast=wbPoint(event);
+
+wbCtx.fillStyle=wbColor;
+
+wbCtx.beginPath();
+
+wbCtx.arc(wbLast.x,wbLast.y,wbSize/2,0,Math.PI*2);
+
+wbCtx.fill();
+
+}
+
+function wbMove(event){
+
+if(!wbDrawing||!wbCtx)
+return;
+
+event.preventDefault();
+
+const point=
+wbPoint(event);
+
+wbCtx.strokeStyle=wbColor;
+
+wbCtx.lineWidth=wbSize;
+
+wbCtx.beginPath();
+
+wbCtx.moveTo(wbLast.x,wbLast.y);
+
+wbCtx.lineTo(point.x,point.y);
+
+wbCtx.stroke();
+
+wbLast=point;
+
+}
+
+function wbUp(){
+
+wbDrawing=false;
+
+wbLast=null;
+
+}
+
+function wbSetColor(color){
+
+wbColor=color;
+
+}
+
+function wbSetSize(size){
+
+wbSize=size;
+
+}
+
+function wbEraser(){
+
+wbColor="#ffffff";
+
+wbSize=22;
+
+}
+
+function wbClear(){
+
+if(!wbCtx)
+return;
+
+wbCtx.save();
+
+wbCtx.setTransform(1,0,0,1,0,0);
+
+wbCtx.clearRect(0,0,wbCanvas.width,wbCanvas.height);
+
+wbCtx.restore();
+
+}
+
+
+/* =====================================================
+   PDF
+===================================================== */
+
+var pdfDoc=null;
+
+var pdfPage=1;
+
+var pdfLibPromise=null;
+
+function pdfLoadLib(){
+
+if(window.pdfjsLib)
+return Promise.resolve();
+
+if(pdfLibPromise)
+return pdfLibPromise;
+
+pdfLibPromise=
+new Promise(function(resolve,reject){
+
+const script=
+document.createElement("script");
+
+script.src=
+"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+
+script.onload=function(){
+
+try{
+
+window.pdfjsLib.GlobalWorkerOptions.workerSrc=
+"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+
+}catch(e){}
+
+resolve();
+
+};
+
+script.onerror=function(){
+
+pdfLibPromise=null;
+
+reject(new Error("مش قادر أحمل قارئ PDF، تأكد من الانترنت."));
+
+};
+
+document.head.appendChild(script);
+
+});
+
+return pdfLibPromise;
+
+}
+
+function pdfPick(input){
+
+const file=
+input.files&&input.files[0];
+
+if(!file)
+return;
+
+pdfOpenFile(file);
+
+}
+
+function pdfOpenFile(file){
+
+const status=
+document.getElementById("pdfStatus");
+
+status.textContent=
+"بفتح الملف...";
+
+pdfLoadLib()
+.then(function(){
+
+const reader=
+new FileReader();
+
+reader.onload=function(){
+
+window.pdfjsLib
+.getDocument({
+data:new Uint8Array(reader.result)
+})
+.promise
+.then(function(doc){
+
+pdfDoc=doc;
+
+pdfPage=1;
+
+document.getElementById("pdfTools")
+.style.display="flex";
+
+document.getElementById("pdfViewer")
+.style.display="block";
+
+status.textContent=
+file.name+" — "+doc.numPages+" صفحة";
+
+pdfRender();
+
+})
+.catch(function(error){
+
+status.textContent=
+"مش قادر أفتح الملف: "+error.message;
+
+});
+
+};
+
+reader.readAsArrayBuffer(file);
+
+})
+.catch(function(error){
+
+status.textContent=error.message;
+
+});
+
+}
+
+function pdfRender(){
+
+if(!pdfDoc)
+return;
+
+const status=
+document.getElementById("pdfStatus");
+
+const viewer=
+document.getElementById("pdfViewer");
+
+pdfDoc.getPage(pdfPage)
+.then(function(page){
+
+const width=
+Math.max(240,(viewer.clientWidth||360)-16);
+
+const base=
+page.getViewport({scale:1});
+
+const viewport=
+page.getViewport({
+scale:width/base.width
+});
+
+const canvas=
+document.getElementById("pdfCanvas");
+
+const dpr=
+window.devicePixelRatio||1;
+
+canvas.width=Math.floor(viewport.width*dpr);
+
+canvas.height=Math.floor(viewport.height*dpr);
+
+canvas.style.width=viewport.width+"px";
+
+canvas.style.height=viewport.height+"px";
+
+const context=
+canvas.getContext("2d");
+
+context.setTransform(dpr,0,0,dpr,0,0);
+
+return page.render({
+canvasContext:context,
+viewport:viewport
+}).promise;
+
+})
+.then(function(){
+
+document.getElementById("pdfPageInfo")
+.textContent=
+pdfPage+" / "+pdfDoc.numPages;
+
+})
+.catch(function(error){
+
+status.textContent=
+"مش قادر أعرض الصفحة: "+error.message;
+
+});
+
+}
+
+function pdfStep(delta){
+
+if(!pdfDoc)
+return;
+
+const next=
+pdfPage+delta;
+
+if(next<1||next>pdfDoc.numPages)
+return;
+
+pdfPage=next;
+
+pdfRender();
+
+}
+
 
 window.addEventListener(
 "error",
