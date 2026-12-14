@@ -4655,6 +4655,28 @@ margin-top:5px;
 
 .mock-answer.bad{color:#ffb4b4;}
 
+
+.start-pill{
+border:0;
+border-radius:999px;
+padding:14px 42px;
+background:#e9b949;
+color:#20180a;
+font-family:inherit;
+font-size:19px;
+font-weight:900;
+box-shadow:0 10px 26px rgba(0,0,0,.28);
+cursor:pointer;
+}
+
+.start-subtitle.fade{
+animation:startPitchOut .5s forwards;
+}
+
+@keyframes startPitchOut{
+to{opacity:0;transform:translateY(-6px);}
+}
+
 </style>
 
 </head>
@@ -4682,8 +4704,14 @@ document.documentElement.setAttribute("data-theme",savedTheme);
 Always Stay on Top
 </div>
 
-<div class="start-subtitle">
+<div class="start-subtitle" id="startPitch">
 مذاكرة أذكى، ودرجات أعلى.
+</div>
+
+<div id="startGo" style="display:none">
+<button class="start-pill" onclick="startGoFocus()">
+ابدأ
+</button>
 </div>
 
 <div id="authArea"></div>
@@ -6195,6 +6223,36 @@ onchange="pdfPick(this)">
 
 </div>
 
+
+<div class="home-block">
+
+<h3 class="block-title">
+🏷️ لقبك
+</h3>
+
+<p class="hint-text">
+بيتقال مع اسمك في الترحيب.
+</p>
+
+<div class="sum-chip-row" id="titleRow"></div>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
+🧭 مسارك
+</h3>
+
+<p class="hint-text">
+عشان الاقتراحات تبقى على مقاسك.
+</p>
+
+<div class="sum-chip-row" id="trackRow"></div>
+
+<div class="sum-chip-row" id="trackSubRow"></div>
+
+</div>
 
 <div class="home-block">
 
@@ -7833,6 +7891,8 @@ if(page==="settings"){
 toastSettingsFill();
 notifyFill();
 bgApply();
+titleRender();
+trackRender();
 }
 
 if(page==="teachers"){
@@ -13295,11 +13355,11 @@ return;
 const data=
 authData();
 
-if(data&&authSessionValid(data)){
+if(data){
 
 authTouch();
 
-showStartGate();
+startPlatform();
 
 return;
 
@@ -14185,7 +14245,7 @@ document.getElementById("welcomeName");
 
 if(heading)
 heading.textContent=
-name?"أهلاً يا "+name+" 👋":"أهلاً بيك 👋";
+name?("أهلاً يا "+greetName(name)+" 👋"):"أهلاً بيك 👋";
 
 }
 
@@ -19767,11 +19827,16 @@ if(platform&&!platform.classList.contains("hidden"))topToastsStart();
 function showWelcome(){
 const overlay=document.getElementById("welcomeOverlay");
 if(!overlay)return;
+try{
+if(localStorage.getItem("welcomeShown-v1")===todayKey())
+return;
+localStorage.setItem("welcomeShown-v1",todayKey());
+}catch(error){}
 const days=updateStreak();
 const data=authData();
 const name=data&&data.user?data.user:"";
 const greeting=document.getElementById("welcomeGreeting");
-if(greeting)greeting.textContent=name?"نورت يا "+name:"نورت";
+if(greeting)greeting.textContent=name?("نورت يا "+greetName(name)):"نورت";
 const streakText=document.getElementById("welcomeStreakText");
 if(streakText)streakText.textContent=streakWords(days);
 const sub=document.getElementById("welcomeSub");
@@ -19887,7 +19952,7 @@ try{
 summariesGet().forEach(function(row){push(row.subject);});
 }catch(error){}
 if(!out.length){
-["لغة عربية","إنجليزي","رياضة","فيزياء","كيمياء","أحياء","تاريخ","جغرافيا","فلسفة"].forEach(push);
+trackSubjects().forEach(push);
 }
 return out;
 }
@@ -21838,6 +21903,127 @@ if(page==="exhub")
 mockRenderHome();
 }catch(error){}
 }
+
+
+/* =====================================================
+   اللقب والمسار وشاشة البداية
+===================================================== */
+
+const TITLES=["دكتور","بشمهندس","أستاذ","كابتن","من غير لقب"];
+
+const TRACK_SUBJECTS={
+"علمي علوم":["لغة عربية","إنجليزي","أحياء","كيمياء","فيزياء"],
+"علمي رياضة":["لغة عربية","إنجليزي","رياضة","كيمياء","فيزياء"],
+"أدبي":["لغة عربية","إنجليزي","تاريخ","جغرافيا","فلسفة","علم نفس"]
+};
+
+function titleGet(){
+try{
+return localStorage.getItem("title-v1")||"";
+}catch(error){
+return "";
+}
+}
+
+function titleSet(value){
+try{
+localStorage.setItem("title-v1",String(value||""));
+}catch(error){}
+titleRender();
+updateWelcomeName();
+instinctFlash("اللقب اتغير ✓");
+}
+
+function greetName(name){
+const title=titleGet();
+return title?title+" "+name:name;
+}
+
+function titleRender(){
+const row=document.getElementById("titleRow");
+if(!row)
+return;
+const current=titleGet();
+row.innerHTML=TITLES.map(function(title){
+const value=(title==="من غير لقب")?"":title;
+return '<button class="sum-chip'+(current===value?" on":"")+'" data-t="'+escText(value)+'" onclick="titleSet(this.dataset.t)">'+escText(title)+'</button>';
+}).join("");
+}
+
+function trackGet(){
+try{
+const raw=JSON.parse(localStorage.getItem("track-v1"));
+if(raw&&raw.sub)
+return raw;
+}catch(error){}
+return {sub:"علمي علوم"};
+}
+
+function trackSet(sub){
+try{
+localStorage.setItem("track-v1",JSON.stringify({sub:String(sub||"علمي علوم")}));
+}catch(error){}
+trackRender();
+instinctFlash("المسار اتغير ✓");
+}
+
+function trackSubjects(){
+const track=trackGet();
+return TRACK_SUBJECTS[track.sub]||TRACK_SUBJECTS["علمي علوم"];
+}
+
+function trackRender(){
+const row=document.getElementById("trackRow");
+const subRow=document.getElementById("trackSubRow");
+const track=trackGet();
+const branch=/أدبي/.test(track.sub)?"أدبي":"علمي";
+if(row){
+row.innerHTML=["علمي","أدبي"].map(function(name){
+return '<button class="sum-chip'+(branch===name?" on":"")+'" data-b="'+name+'" onclick="trackBranch(this.dataset.b)">'+name+'</button>';
+}).join("");
+}
+if(subRow){
+if(branch==="أدبي"){
+subRow.innerHTML="";
+}else{
+subRow.innerHTML=["علمي علوم","علمي رياضة"].map(function(name){
+return '<button class="sum-chip'+(track.sub===name?" on":"")+'" data-s="'+name+'" onclick="trackSet(this.dataset.s)">'+name+'</button>';
+}).join("");
+}
+}
+}
+
+function trackBranch(branch){
+trackSet(branch==="أدبي"?"أدبي":"علمي علوم");
+}
+
+function startPitchRun(){
+const pitch=document.getElementById("startPitch");
+const go=document.getElementById("startGo");
+if(!pitch||!go)
+return;
+setTimeout(function(){
+pitch.classList.add("fade");
+setTimeout(function(){
+pitch.style.display="none";
+go.style.display="block";
+},480);
+},1900);
+}
+
+function startGoFocus(){
+const box=document.getElementById("authUser");
+if(box&&box.focus)
+box.focus();
+const area=document.getElementById("authArea");
+if(area&&area.scrollIntoView)
+area.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+if(document.readyState!=="loading")
+setTimeout(startPitchRun,60);
+else
+document.addEventListener("DOMContentLoaded",function(){setTimeout(startPitchRun,60);});
 
 </script>
 
