@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2138";
+window.__BUILD_STAMP="2026-12-14T2145";
 (function(){
 try{
 var seen="";
@@ -4456,6 +4456,76 @@ font-size:12.5px;
 color:#cbd5e1;
 margin-top:4px;
 line-height:1.8;
+}
+
+.qb-mode-row{
+display:flex;
+gap:8px;
+margin-top:6px;
+}
+.qb-mode{
+flex:1 1 0;
+font-family:inherit;
+font-size:12.5px;
+font-weight:700;
+padding:11px 10px;
+border-radius:13px;
+border:1px solid rgba(30,41,59,.18);
+background:rgba(255,255,255,.55);
+color:#334155;
+cursor:pointer;
+transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;
+}
+.qb-mode:active{transform:scale(.985);}
+.qb-mode.on{
+background:var(--gold);
+border-color:var(--gold);
+color:#10233f;
+}
+.qb-log-row{
+display:flex;
+align-items:center;
+gap:8px;
+margin-top:12px;
+flex-wrap:wrap;
+}
+.qb-log-btn{
+font-family:inherit;
+font-size:11.5px;
+font-weight:700;
+padding:7px 14px;
+border-radius:999px;
+border:1px solid rgba(30,41,59,.2);
+background:rgba(255,255,255,.6);
+color:#334155;
+cursor:pointer;
+}
+.qb-log-line{
+font-size:11.5px;
+color:#565e6f;
+line-height:1.7;
+}
+.qb-log-item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:9px 11px;
+margin-top:7px;
+border-radius:11px;
+background:rgba(255,255,255,.6);
+border:1px solid rgba(30,41,59,.12);
+}
+.qb-log-name{
+font-size:12px;
+color:#1e293b;
+font-weight:600;
+line-height:1.6;
+}
+.qb-log-score{
+font-size:12px;
+font-weight:700;
+color:#1f438a;
 }
 
 .qbank-divider{
@@ -10738,6 +10808,19 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="home-block">
 
 <h3 class="block-title">
+عايز إيه؟
+</h3>
+
+<div class="qb-mode-row">
+<button type="button" class="qb-mode on" id="qbModeQ" onclick="qbModeSet('q')">أسئلة</button>
+<button type="button" class="qb-mode" id="qbModeExam" onclick="qbModeSet('exam')">امتحان</button>
+</div>
+
+</div>
+
+<div class="home-block" id="qbAskBlock">
+
+<h3 class="block-title">
 🎯 عايز أسئلة على إيه؟
 </h3>
 
@@ -10762,6 +10845,29 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </button>
 
 </div>
+
+</div>
+
+<div class="home-block" id="qbExamBlock" style="display:none">
+
+<h3 class="block-title">
+⏱️ امتحان من بنك المنهج
+</h3>
+
+<p class="hint-text">
+اختار المادة والنطاق وعدد الأسئلة والوقت، والأسئلة بتتولّد من جديد كل مرة تبدأ.
+</p>
+
+<button class="add-btn act-dock" onclick="qbExamOpen()">
+اختار الامتحان وابدأ
+</button>
+
+<div class="qb-log-row">
+<button type="button" class="qb-log-btn" onclick="qbExamLogToggle()">سجل</button>
+<span class="qb-log-line" id="qbExamLogLine"></span>
+</div>
+
+<div id="qbExamLogBox" style="display:none"></div>
 
 </div>
 
@@ -12206,6 +12312,7 @@ quizFab.style.display="block";
 qbBookRender();
 showQb();
 showQuizzes();
+qbModeSet(QB_MODE);
 
 feedStart();
 
@@ -24880,7 +24987,7 @@ return;
 const list=quizzesGet().slice().reverse();
 
 if(!list.length){
-box.innerHTML=examEntryHtml();
+box.innerHTML='<div class="home-block"><p class="hint-text">مفيش كويز جديد دلوقتي. الكويز والامتحان بقوا في «بنك الأسئلة».</p></div>';
 return;
 }
 
@@ -24896,7 +25003,7 @@ return '<div class="lib-item quiz-card"><div class="lib-lesson">'+escText(quiz.l
 '<button class="secondary-btn" onclick="removeQuiz(\''+quiz.id+'\')">حذف</button></div></div>';
 };
 
-let html=examEntryHtml();
+let html="";
 
 if(fresh.length){
 html+='<div class="home-block"><h3 class="block-title">🧪 كويزاتك الجديدة ('+fresh.length+')</h3>'+
@@ -31059,6 +31166,67 @@ if(field)
 field.value=qbFlow.name;
 }
 
+var QB_MODE="q";
+
+function qbModeSet(mode){
+QB_MODE=(mode==="exam")?"exam":"q";
+const ask=document.getElementById("qbAskBlock");
+const exam=document.getElementById("qbExamBlock");
+const qBtn=document.getElementById("qbModeQ");
+const eBtn=document.getElementById("qbModeExam");
+if(ask)ask.style.display=(QB_MODE==="q")?"block":"none";
+if(exam)exam.style.display=(QB_MODE==="exam")?"block":"none";
+if(qBtn)qBtn.classList.toggle("on",QB_MODE==="q");
+if(eBtn)eBtn.classList.toggle("on",QB_MODE==="exam");
+if(QB_MODE==="exam")qbExamLogRender();
+}
+
+function qbExamOpen(){
+try{
+examSetupOpen("exam");
+}catch(error){}
+}
+
+function qbExamLogToggle(){
+const box=document.getElementById("qbExamLogBox");
+if(!box)return;
+const open=box.style.display==="none";
+box.style.display=open?"block":"none";
+if(open)qbExamLogRender();
+}
+
+function qbExamLogRender(){
+const line=document.getElementById("qbExamLogLine");
+const box=document.getElementById("qbExamLogBox");
+let all=[];
+try{all=quizzesGet().filter(function(row){return !!row.exam;});}catch(error){all=[];}
+const answers=quizAnsAll();
+const done=all.filter(function(row){
+const saved=answers[String(row.id)];
+return !!(saved&&saved.submitted);
+});
+if(line){
+if(!done.length){
+line.textContent="لسه مفيش امتحان خلّصته";
+}else{
+const last=done[done.length-1];
+const saved=answers[String(last.id)]||{};
+line.textContent="آخر امتحان: "+String(last.lesson||"امتحان")+" — "+(Number(saved.right)||0)+"/"+last.questions.length;
+}
+}
+if(!box)return;
+if(!done.length){
+box.innerHTML='<p class="hint-text">أول ما تخلّص امتحان، نتيجته بتتحفظ هنا.</p>';
+return;
+}
+box.innerHTML=done.slice().reverse().map(function(row){
+const saved=answers[String(row.id)]||{};
+const right=Number(saved.right)||0;
+return '<div class="qb-log-item"><span class="qb-log-name">'+escText(row.lesson||"امتحان")+'</span>'+
+'<span class="qb-log-score">'+right+'/'+row.questions.length+'</span></div>';
+}).join("");
+}
+
 function qbFlowNext(){
 const field=document.getElementById("qbFlowName");
 if(field)
@@ -32190,7 +32358,7 @@ if(!row)return;
 var status=missionStatus(key);
 if(status==="locked"){missionLockedWhy(key);return;}
 try{
-if(row.go==="quiz"&&typeof examSetupOpen==="function"){examSetupOpen("quiz");return;}
+if(row.go==="quiz"&&typeof qbExamOpen==="function"){qbExamOpen();return;}
 }catch(error){}
 try{openPage(row.go);}catch(error){}
 }
@@ -32240,7 +32408,7 @@ box.innerHTML=html;
 }
 
 function missionShortcut(go){
-if(go==="quiz"){try{examSetupOpen("quiz");return;}catch(error){}}
+if(go==="quiz"){try{qbExamOpen();return;}catch(error){}}
 try{openPage(go);}catch(error){}
 }
 
@@ -33089,14 +33257,7 @@ box.innerHTML='<p class="hint-text">مش متاح دلوقتي.</p>';
 });
 }
 
-function examEntryHtml(){
-return '<div class="home-block"><h3 class="block-title">📝 امتحان أو كويز جديد</h3>'+
-'<p class="hint-text">اختار المادة والنطاق وعدد الأسئلة، ولو امتحان كمان تحدّد الوقت.</p>'+
-'<div class="lib-actions" style="display:flex;gap:8px;flex-wrap:wrap">'+
-'<button class="add-btn" onclick="examSetupOpen(\'exam\')">اعمل امتحان</button>'+
-'<button class="secondary-btn" onclick="examSetupOpen(\'quiz\')">كويز سريع</button>'+
-'</div></div>';
-}
+
 
 </script>
 <style>
