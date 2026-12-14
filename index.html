@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1545";
+window.__BUILD_STAMP="2026-12-14T1550";
 (function(){
 try{
 var seen="";
@@ -7472,6 +7472,28 @@ html body[data-pg] #hubItems .hblock.inner{background:linear-gradient(158deg,col
 --font-ar:"Cairo","Tajawal","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
 }
 
+/* ===== لوحة الألوان: كل الأسطح بتقرأ من هنا ===== */
+html[data-palette="green"]{
+--ink-950:#07130d;
+--ink-900:#0a1a12;
+--ink-850:#0d1f15;
+--ink-800:#122a1c;
+--ink-750:#16331f;
+--ink-card:#0f2417;
+--ink-card2:#14301e;
+--ink-line:rgba(212,175,55,.30);
+--ink-line-soft:rgba(212,175,55,.18);
+--gold:#c9a227;
+--gold-bright:#f0d060;
+--gold-deep:#9c7c1e;
+--ink-text:#f2f5ec;
+--ink-text-soft:#dfe8d6;
+--ink-muted:#a4b7a8;
+--ink-muted2:#a4b7a8;
+--ink-shadow:0 10px 24px rgba(0,0,0,.5),0 3px 0 rgba(0,0,0,.4);
+}
+
+
 html{background:var(--ink-900);}
 body{
 font-family:var(--font-ar);
@@ -7821,6 +7843,12 @@ try{
 var savedTheme=localStorage.getItem("platformTheme-v1");
 if(savedTheme){
 document.documentElement.setAttribute("data-theme",savedTheme);
+}
+}catch(error){}
+try{
+var savedPalette=localStorage.getItem("astot-palette-v1");
+if(savedPalette){
+document.documentElement.setAttribute("data-palette",savedPalette);
 }
 }catch(error){}
 </script>
@@ -9461,6 +9489,13 @@ onchange="filesPick(this)">
 إضاءة ٥٥٪
 </p>
 
+</div>
+
+<div class="home-block set-6">
+<h3 class="block-title"> 🎨 الألوان </h3>
+<p class="hint-text">اللوحة النشطة: <b id="paletteRow">أزرق</b></p>
+<button class="add-btn" onclick="paletteSet('blue')"> أزرق </button>
+<button class="secondary-btn" onclick="paletteSet('green')"> أخضر وذهبي </button>
 </div>
 
 <div class="home-block set-6">
@@ -11853,6 +11888,7 @@ pollInbox();
 if(page==="settings"){
 try{
 feedKeyLoadUI();
+paletteRowPaint();
 }catch(error){}
 }
 
@@ -23638,6 +23674,35 @@ cpBuild();
 if(typeof info.currentTime==="number")
 cpTick(info.currentTime);
 });
+
+function paletteGet(){
+try{
+return String(localStorage.getItem("astot-palette-v1")||"blue");
+}catch(error){
+return "blue";
+}
+}
+
+function paletteSet(name){
+const value=(name==="green")?"green":"blue";
+try{
+localStorage.setItem("astot-palette-v1",value);
+}catch(error){}
+try{
+if(value==="blue")
+document.documentElement.removeAttribute("data-palette");
+else
+document.documentElement.setAttribute("data-palette",value);
+}catch(error){}
+paletteRowPaint();
+}
+
+function paletteRowPaint(){
+try{
+const row=document.getElementById("paletteRow");
+if(row) row.textContent=(paletteGet()==="green")?"أخضر وذهبي":"أزرق";
+}catch(error){}
+}
 
 function saveFeedKey(){
 const box=document.getElementById("settingsConnectCode");
