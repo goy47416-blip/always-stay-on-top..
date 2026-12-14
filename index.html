@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0350";
+window.__BUILD_STAMP="2026-12-15T0405";
 (function(){
 try{
 var seen="";
@@ -8332,7 +8332,8 @@ box-shadow:var(--ink-inner) !important;
 #homeTopRow #dashTaskTitle{white-space:normal !important;overflow:visible !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:11.5px;line-height:1.3;text-align:center;}
 #homeTopRow .home-top-tile{justify-content:center;align-content:center;}
 /* assistant: full screen */
-#asstSheet{justify-content:stretch;}
+#asstSheet{justify-content:stretch;z-index:1000 !important;}
+.asst-greet,.asst-greet-body,.asst-greet-body b{text-align:right;direction:rtl;}
 #asstSheet .asst-panel{width:100%;height:100%;max-height:none;border-radius:0;border-top:0;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));}
 #asstSheet #asstThread{flex:1 1 auto;min-height:0;overflow-y:auto;}
 .asst-greet{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--ink-line);border-radius:16px;padding:12px 13px;}
