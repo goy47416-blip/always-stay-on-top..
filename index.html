@@ -1189,10 +1189,10 @@ grid-template-columns:repeat(4,1fr);
 ========================= */
 
 :root{
---theme-primary:#172554;
---theme-bg:#f3f6fb;
---theme-accent:#2563eb;
---theme-soft:#dbeafe;
+--theme-primary:#4b3bd6;
+--theme-bg:#0e1024;
+--theme-accent:#7c6cff;
+--theme-soft:#221f45;
 }
 
 html[data-theme="mint"]{--theme-primary:#0f5132;--theme-bg:#f1fbf5;--theme-accent:#16a34a;--theme-soft:#dcfce7;}
@@ -2419,6 +2419,439 @@ font-family:inherit;
 #printArea p{font-size:13px;line-height:1.9;margin:4px 0;}
 
 }
+
+/* ===== واجهة ليلية بنفسجية ===== */
+
+body{
+background:#0e1024;
+color:#eef0ff;
+}
+
+header{
+background:linear-gradient(150deg,#5b47e0,#332a72 62%,#1b1a3d);
+box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+
+header p{color:#c9c6f5;}
+
+.card,
+.home-block,
+.welcome,
+.today-card,
+.form-box,
+.day-box,
+.prayer-day,
+.exercise,
+.study-task,
+.subject-box,
+.diary-box,
+.homework-box,
+.goal-box,
+.progress,
+.achievement-card,
+.schedule-box,
+.qb-item,
+.search-hit,
+.yt-search-link,
+.pdf-draw-bar,
+#pdfViewer,
+#bottomBar,
+.pw-card{
+background:#161a33 !important;
+border:1px solid rgba(255,255,255,.12);
+color:#eef0ff;
+box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+
+.card{
+background:#171b36 !important;
+}
+
+.card h3{
+color:#f2f3ff;
+}
+
+.card p,
+.hint-text,
+.welcome p,
+.home-block p,
+.page-title p,
+.today-empty,
+.qb-lesson,
+.search-hit-label{
+color:#a9aede;
+}
+
+.block-title,
+.page-title h2,
+.welcome h2,
+.home-block h3,
+.pw-title,
+.qb-text,
+.search-hit-text{
+color:#eef0ff;
+}
+
+.today-card .today-head h3,
+.today-row,
+.today-row b{
+color:#e7e9ff;
+}
+
+input,
+select,
+textarea{
+background:#1c2040 !important;
+color:#eef0ff !important;
+border:1px solid rgba(255,255,255,.14) !important;
+}
+
+input::placeholder,
+textarea::placeholder{
+color:#8d93c4;
+}
+
+.back,
+.secondary-btn,
+.pr-nav{
+background:#232847 !important;
+color:#e6e8ff !important;
+border:1px solid rgba(255,255,255,.12) !important;
+}
+
+.bar-tab{
+color:#a9aede;
+}
+
+.bar-tab.active,
+.bar-tab[data-tab].active{
+color:#fff;
+}
+
+#bottomBar{
+background:#12152c !important;
+border-top:1px solid rgba(255,255,255,.1);
+}
+
+.site-footer{
+color:#7f86b8;
+}
+
+.teacher-strip{
+display:flex;
+gap:14px;
+overflow-x:auto;
+padding:6px 2px 12px;
+margin-bottom:6px;
+}
+
+.teacher-chip{
+flex:0 0 auto;
+width:74px;
+text-align:center;
+text-decoration:none;
+}
+
+.teacher-avatar{
+width:62px;
+height:62px;
+margin:0 auto 6px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+font-weight:bold;
+color:#fff;
+background:linear-gradient(140deg,#6d5bf0,#3b2fa8);
+border:2px solid rgba(255,255,255,.22);
+box-shadow:0 8px 18px rgba(0,0,0,.32);
+}
+
+.teacher-chip-name{
+font-size:11px;
+color:#c3c7ee;
+line-height:1.35;
+overflow:hidden;
+text-overflow:ellipsis;
+display:-webkit-box;
+-webkit-line-clamp:2;
+-webkit-box-orient:vertical;
+}
+
+.teacher-add .teacher-avatar{
+background:#1c2040;
+border:2px dashed rgba(255,255,255,.28);
+font-size:24px;
+}
+
+.feature-stack{
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-bottom:14px;
+}
+
+.feature-card{
+display:flex;
+align-items:center;
+gap:14px;
+width:100%;
+text-align:right;
+background:#161a33;
+border:1px solid rgba(255,255,255,.14);
+border-radius:22px;
+padding:16px 16px;
+box-shadow:0 12px 26px rgba(0,0,0,.3);
+font-family:inherit;
+}
+
+.feature-soon{
+opacity:.72;
+}
+
+.feature-art{
+flex:0 0 auto;
+width:62px;
+height:62px;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+background:linear-gradient(150deg,#2a2f5c,#1b1f3d);
+border:1px solid rgba(255,255,255,.1);
+}
+
+.feature-text{
+flex:1;
+min-width:0;
+}
+
+.feature-text h3{
+font-size:16px;
+color:#f2f3ff;
+margin:0 0 4px;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.feature-text p{
+font-size:12.5px;
+color:#a9aede;
+margin:0;
+line-height:1.5;
+}
+
+.soon-badge{
+font-size:10px;
+font-weight:bold;
+color:#ffd166;
+background:rgba(255,209,102,.14);
+border:1px solid rgba(255,209,102,.35);
+border-radius:999px;
+padding:2px 8px;
+}
+
+.mistakes-card{
+display:flex;
+align-items:center;
+gap:12px;
+background:#161a33;
+border:1px solid rgba(255,255,255,.14);
+border-radius:20px;
+padding:14px;
+margin-bottom:14px;
+box-shadow:0 12px 26px rgba(0,0,0,.28);
+}
+
+.mistakes-art{
+flex:0 0 auto;
+width:46px;
+height:46px;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+background:rgba(255,209,102,.14);
+border:1px solid rgba(255,209,102,.3);
+}
+
+.mistakes-text{flex:1;min-width:0;}
+
+.mistakes-text h3{
+font-size:15px;
+color:#f2f3ff;
+margin:0 0 3px;
+}
+
+.mistakes-text p{
+font-size:12px;
+color:#a9aede;
+margin:0;
+}
+
+.mistakes-start{
+flex:0 0 auto;
+border:0;
+border-radius:14px;
+padding:11px 20px;
+background:linear-gradient(135deg,#6d5bf0,#3b2fa8);
+color:#fff;
+font-family:inherit;
+font-size:14px;
+font-weight:bold;
+}
+
+#streakPop{
+display:none;
+position:fixed;
+inset:0;
+z-index:130;
+align-items:center;
+justify-content:center;
+padding:16px;
+background:rgba(6,7,20,.72);
+-webkit-backdrop-filter:blur(4px);
+backdrop-filter:blur(4px);
+}
+
+#streakPop.show{display:flex;}
+
+.sp-card{
+position:relative;
+width:100%;
+max-width:330px;
+background:linear-gradient(180deg,#151834,#101228);
+border:1px solid rgba(255,255,255,.14);
+border-radius:26px;
+padding:18px 18px 16px;
+text-align:center;
+box-shadow:0 26px 60px rgba(0,0,0,.55);
+}
+
+.sp-close{
+position:absolute;
+top:10px;
+left:10px;
+width:30px;
+height:30px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,.18);
+background:rgba(255,255,255,.08);
+color:#fff;
+font-size:16px;
+font-family:inherit;
+}
+
+.sp-badge{
+display:inline-block;
+font-size:12.5px;
+font-weight:bold;
+color:#ffb347;
+background:rgba(255,140,0,.12);
+border:1px solid rgba(255,140,0,.45);
+border-radius:999px;
+padding:6px 16px;
+}
+
+.sp-mascot{
+margin:10px 0 2px;
+}
+
+.sp-number{
+font-size:64px;
+font-weight:bold;
+line-height:1;
+background:linear-gradient(180deg,#ffd166,#ff8a3d);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.sp-pill{
+display:inline-block;
+margin-top:8px;
+font-size:13px;
+font-weight:bold;
+color:#ffb347;
+background:rgba(255,140,0,.12);
+border:1px solid rgba(255,140,0,.4);
+border-radius:999px;
+padding:6px 18px;
+}
+
+.sp-sub{
+font-size:12.5px;
+color:#a9aede;
+margin:10px 0 12px;
+}
+
+.sp-stats{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.1);
+border-radius:18px;
+padding:12px;
+}
+
+.sp-stat strong{
+display:block;
+font-size:17px;
+color:#ffd166;
+}
+
+.sp-stat span{
+font-size:11px;
+color:#a9aede;
+}
+
+.sp-divider{
+width:1px;
+height:30px;
+background:rgba(255,255,255,.14);
+}
+
+.sp-how{
+margin-top:12px;
+width:100%;
+border:1px solid rgba(255,255,255,.14);
+background:rgba(255,255,255,.04);
+color:#cfd2f7;
+border-radius:14px;
+padding:11px;
+font-family:inherit;
+font-size:13px;
+font-weight:bold;
+}
+
+.sp-how-text{
+display:none;
+font-size:12px;
+color:#a9aede;
+line-height:1.7;
+margin:8px 0 0;
+}
+
+.sp-how-text.open{display:block;}
+
+.sp-ok{
+margin-top:12px;
+width:100%;
+border:0;
+border-radius:16px;
+padding:14px;
+background:linear-gradient(135deg,#6d5bf0,#3b2fa8);
+color:#fff;
+font-family:inherit;
+font-size:15px;
+font-weight:bold;
+}
 </style>
 
 </head>
@@ -2509,6 +2942,96 @@ Always Stay on Top.
 
 </div>
 
+
+<div id="homeTeachers" class="teacher-strip"></div>
+
+
+<div class="feature-stack">
+
+<button class="feature-card" onclick="openPage('timer')">
+
+<div class="feature-art">📚</div>
+
+<div class="feature-text">
+<h3>
+غرفة المذاكرة
+</h3>
+<p>
+اقفل الدنيا وركّز في جلسة واحدة
+</p>
+</div>
+
+</button>
+
+
+<button class="feature-card" onclick="openPage('achievement')">
+
+<div class="feature-art">🎁</div>
+
+<div class="feature-text">
+<h3>
+مكافآتي
+</h3>
+<p>
+اجمع نقاط من مهامك وافتح اللي بعدها
+</p>
+</div>
+
+</button>
+
+
+<div class="feature-card feature-soon">
+
+<div class="feature-art">🎥</div>
+
+<div class="feature-text">
+<h3>
+حصص لايف <span class="soon-badge">قريبًا</span>
+</h3>
+<p>
+شرح مباشر مع مدرسينك
+</p>
+</div>
+
+</div>
+
+
+<button class="feature-card" onclick="openPage('qbank')">
+
+<div class="feature-art">🤖</div>
+
+<div class="feature-text">
+<h3>
+مساعد المنهج
+</h3>
+<p>
+اسأل في أي حاجة في المنهج
+</p>
+</div>
+
+</button>
+
+</div>
+
+
+<div class="mistakes-card">
+
+<div class="mistakes-art">🎯</div>
+
+<div class="mistakes-text">
+<h3 id="mistakesTitle">
+غلطات النهارده
+</h3>
+<p id="mistakesSub">
+راجعها في دقيقتين وخلّي سلسلتك مكمّلة
+</p>
+</div>
+
+<button class="mistakes-start" onclick="openPage('qbank')">
+ابدأ
+</button>
+
+</div>
 
 <div class="home-block search-block">
 
@@ -4189,29 +4712,29 @@ placeholder="اسم الفيديو - اختياري">
 
 <nav id="bottomBar">
 
-<button class="bar-tab" data-tab="whiteboard" onclick="barOpen('whiteboard')">
-<span>✎</span>
-السبورة
-</button>
-
-<button class="bar-tab" data-tab="notes" onclick="barOpen('notes')">
-<span>📝</span>
-ملاحظات
-</button>
-
-<button class="bar-tab" data-tab="videos" onclick="barOpen('videos')">
-<span>▶️</span>
-يوتيوب
-</button>
-
 <button class="bar-tab" data-tab="home" onclick="barOpen('home')">
-<span>☑️</span>
-المهام
+<span>🏠</span>
+الرئيسية
 </button>
 
-<button class="bar-tab" data-tab="timer" onclick="barOpen('timer')">
-<span>⏱️</span>
-المؤقت
+<button class="bar-tab" data-tab="lessons" onclick="barOpen('lessons')">
+<span>📖</span>
+المذاكرة
+</button>
+
+<button class="bar-tab" data-tab="schedule" onclick="barOpen('schedule')">
+<span>🗓️</span>
+التنظيم
+</button>
+
+<button class="bar-tab" data-tab="pdf" onclick="barOpen('pdf')">
+<span>📚</span>
+المكتبة
+</button>
+
+<button class="bar-tab" data-tab="qbank" onclick="barOpen('qbank')">
+<span>🧠</span>
+الاختبارات
 </button>
 
 </nav>
@@ -4281,6 +4804,82 @@ placeholder="اسم الفيديو - اختياري">
 
 
 <div id="printArea"></div>
+
+
+<div id="streakPop">
+
+<div class="sp-card">
+
+<button class="sp-close" onclick="streakPopClose()" aria-label="إغلاق">×</button>
+
+<div class="sp-badge">
+🔥 الحماسة
+</div>
+
+<div class="sp-mascot">
+<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+<defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8f7dff"/>
+<stop offset="1" stop-color="#4b3bd6"/>
+</linearGradient>
+</defs>
+<ellipse cx="60" cy="104" rx="30" ry="6" fill="rgba(0,0,0,.35)"/>
+<path d="M60 18c19 0 32 14 32 33 0 22-14 40-32 40S28 73 28 51c0-19 13-33 32-33z" fill="url(#mg)"/>
+<circle cx="48" cy="50" r="9" fill="#0e1024"/>
+<circle cx="72" cy="50" r="9" fill="#0e1024"/>
+<circle cx="50" cy="47" r="3" fill="#fff"/>
+<circle cx="74" cy="47" r="3" fill="#fff"/>
+<path d="M60 62l7 8-7 6-7-6z" fill="#ffd166"/>
+<path d="M32 34c-6-8-2-16 6-14-2 6 0 10 4 12z" fill="#7c6cff"/>
+<path d="M88 34c6-8 2-16-6-14 2 6 0 10-4 12z" fill="#7c6cff"/>
+<circle cx="94" cy="30" r="4" fill="#ffd166"/>
+</svg>
+</div>
+
+<div class="sp-number" id="spNumber">
+1
+</div>
+
+<div class="sp-pill">
+يوم متتالي!
+</div>
+
+<p class="sp-sub" id="spSub">
+كسبت نقاط النهاردة
+</p>
+
+<div class="sp-stats">
+
+<div class="sp-stat">
+<strong id="spXp">+15</strong>
+<span>نقطة</span>
+</div>
+
+<div class="sp-divider"></div>
+
+<div class="sp-stat">
+<strong id="spCoins">+5</strong>
+<span>عملات</span>
+</div>
+
+</div>
+
+<button class="sp-how" onclick="streakHowToggle()">
+كيف تعمل السلسلة؟
+</button>
+
+<p class="sp-how-text" id="spHowText">
+كل يوم تفتح المنصة وتذاكر فيه، السلسلة بتزيد يوم. لو فوّت يوم، بتبدأ من جديد.
+</p>
+
+<button class="sp-ok" onclick="streakPopClose()">
+يلا نكمل 🚀
+</button>
+
+</div>
+
+</div>
 
 
 <div id="lessonAlert"></div>
@@ -4359,6 +4958,8 @@ loadTimerData();
 startLessonWatcher();
 
 openPage("home");
+
+renderHomeTeachers();
 
 showWelcome();
 
@@ -4524,6 +5125,10 @@ showTeachers();
 
 if(page==="qbank"){
 showQb();
+}
+
+if(page==="home"){
+renderHomeTeachers();
 }
 
 currentPage=page;
@@ -11451,6 +12056,111 @@ showTeachers();
 
 }
 
+
+
+function streakPopClose(){
+
+const box=
+document.getElementById("streakPop");
+
+if(box)
+box.classList.remove("show");
+
+try{
+localStorage.setItem("streakPop-v1",todayString());
+}catch(error){}
+
+}
+
+function streakHowToggle(){
+
+const text=
+document.getElementById("spHowText");
+
+if(text)
+text.classList.toggle("open");
+
+}
+
+function streakPopShow(){
+
+const box=
+document.getElementById("streakPop");
+
+if(!box)
+return;
+
+let seen="";
+
+try{
+seen=localStorage.getItem("streakPop-v1")||"";
+}catch(error){}
+
+if(seen===todayString())
+return;
+
+const days=
+Number(currentStreak())||1;
+
+const numberBox=
+document.getElementById("spNumber");
+
+if(numberBox)
+numberBox.textContent=String(days);
+
+const xp=
+document.getElementById("spXp");
+
+if(xp)
+xp.textContent="+"+(days*15);
+
+const coins=
+document.getElementById("spCoins");
+
+if(coins)
+coins.textContent="+"+(days*5);
+
+const sub=
+document.getElementById("spSub");
+
+if(sub)
+sub.textContent="سلسلتك الحالية: "+streakWords(days);
+
+box.classList.add("show");
+
+}
+
+function renderHomeTeachers(){
+
+const box=
+document.getElementById("homeTeachers");
+
+if(!box)
+return;
+
+const list=
+getTeachers().filter(function(item){
+return item.followed;
+});
+
+let html="";
+
+html+='<a class="teacher-chip teacher-add" onclick="openPage(\'teachers\')"><div class="teacher-avatar">+</div><div class="teacher-chip-name">ضيف مدرس</div></a>';
+
+list.slice(0,8).forEach(function(item){
+
+const initial=
+String(item.name).replace(/^أ\.\s*/,"").trim().charAt(0)||"م";
+
+html+='<div class="teacher-chip"><div class="teacher-avatar">'+escText(initial)+'</div><div class="teacher-chip-name">'+
+escText(item.name)+'</div></div>';
+
+});
+
+box.innerHTML=html;
+
+}
+
 function showTeachers(){
 
 const box=
@@ -12849,6 +13559,7 @@ const overlay=document.getElementById("welcomeOverlay");
 if(overlay)overlay.classList.remove("show");
 if(welcomeTimer){clearTimeout(welcomeTimer);welcomeTimer=null;}
 topToastsStart();
+setTimeout(streakPopShow,600);
 }
 
 function eggSeenToday(){
