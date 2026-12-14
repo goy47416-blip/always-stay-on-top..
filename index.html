@@ -7001,6 +7001,16 @@ background:linear-gradient(180deg,#21926e,#10624a);
 box-shadow:0 3px 0 rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(233,185,73,.28);
 }
 
+
+.hblock.inner{
+background:linear-gradient(170deg,var(--inner-bg,#eaf0e6),var(--inner-bg,#eaf0e6)) !important;
+border:1px solid rgba(20,50,40,.14) !important;
+box-shadow:0 10px 22px rgba(20,50,40,.12),0 4px 0 rgba(20,50,40,.10),inset 0 1px 0 rgba(255,255,255,.65) !important;
+}
+
+body[data-pg] #hubItems .hblock.inner h3{color:#1d2b22 !important;}
+body[data-pg] #hubItems .hblock.inner p{color:#4d5f53 !important;}
+
 </style>
 
 </head>
@@ -7096,6 +7106,58 @@ Always Stay on Top
 </div>
 
 
+<div class="feature-stack">
+
+<button class="feature-card" onclick="askMe()">
+
+<div class="feature-art">🤔</div>
+
+<div class="feature-text">
+<h3>
+اسألني
+</h3>
+<p>
+اكتب أي سؤال وأنا أبعتهولك
+</p>
+</div>
+
+</button>
+
+
+<div class="feature-card feature-soon">
+
+<div class="feature-art">🎥</div>
+
+<div class="feature-text">
+<h3>
+حصص لايف <span class="soon-badge">قريبًا</span>
+</h3>
+<p>
+شرح مباشر مع مدرسينك
+</p>
+</div>
+
+</div>
+
+
+<button class="feature-card" id="teacherCard" style="display:none" onclick="openPage('txexam')">
+
+<div class="feature-art">🧑‍🏫</div>
+
+<div class="feature-text">
+<h3>
+ضع أسئلة / ضع امتحان
+</h3>
+<p>
+اكتب الامتحان بنفسك، والتصحيح زي أي كويز
+</p>
+</div>
+
+</button>
+
+</div>
+
+
 <div id="homeTeachers" class="teacher-strip"></div>
 
 
@@ -7135,7 +7197,7 @@ Always Stay on Top
 
 <div class="hblocks">
 
-<button class="hblock" style="--tile-soft:#e8f0ea" onclick="openHub('study')">
+<button class="hblock" style="--blk-a:#1b5e46;--blk-b:#123f31" onclick="openHub('study')">
 
 <div class="hblock-art">📚</div>
 
@@ -7152,7 +7214,7 @@ Always Stay on Top
 </button>
 
 
-<button class="hblock" style="--blk-a:#1b5e46;--blk-b:#123f31" onclick="openHub('tests')">
+<button class="hblock" style="--blk-a:#8a4a2f;--blk-b:#67341f" onclick="openHub('tests')">
 
 <div class="hblock-art">🧪</div>
 
@@ -7169,7 +7231,7 @@ Always Stay on Top
 </button>
 
 
-<button class="hblock" style="--blk-a:#8a4a2f;--blk-b:#67341f" onclick="openHub('follow')">
+<button class="hblock" style="--blk-a:#5f6a2a;--blk-b:#454e1c" onclick="openHub('follow')">
 
 <div class="hblock-art">📈</div>
 
@@ -7186,7 +7248,7 @@ Always Stay on Top
 </button>
 
 
-<button class="hblock" style="--blk-a:#5f6a2a;--blk-b:#454e1c" onclick="openHub('progress')">
+<button class="hblock" style="--blk-a:#6d3b46;--blk-b:#4f2a33" onclick="openHub('progress')">
 
 <div class="hblock-art">🎯</div>
 
@@ -7203,7 +7265,7 @@ Always Stay on Top
 </button>
 
 
-<button class="hblock wide" style="--blk-a:#6d3b46;--blk-b:#4f2a33" onclick="openHub('routine')">
+<button class="hblock wide" style="--blk-a:#17564f;--blk-b:#0f3d38" onclick="openHub('routine')">
 
 <div class="hblock-art">🌿</div>
 
@@ -7220,58 +7282,6 @@ Always Stay on Top
 </div>
 
 <span class="hblock-count">٣</span>
-
-</button>
-
-</div>
-
-
-<div class="feature-stack">
-
-<div class="feature-card feature-soon">
-
-<div class="feature-art">🎥</div>
-
-<div class="feature-text">
-<h3>
-حصص لايف <span class="soon-badge">قريبًا</span>
-</h3>
-<p>
-شرح مباشر مع مدرسينك
-</p>
-</div>
-
-</div>
-
-
-<button class="feature-card" onclick="askMe()">
-
-<div class="feature-art">🤔</div>
-
-<div class="feature-text">
-<h3>
-اسألني
-</h3>
-<p>
-اكتب أي سؤال وأنا أبعتهولك
-</p>
-</div>
-
-</button>
-
-
-<button class="feature-card" id="teacherCard" style="--blk-a:#17564f;--blk-b:#0f3d38" onclick="openPage('txexam')">
-
-<div class="feature-art">🧑‍🏫</div>
-
-<div class="feature-text">
-<h3>
-ضع أسئلة / ضع امتحان
-</h3>
-<p>
-اكتب الامتحان بنفسك، والتصحيح زي أي كويز
-</p>
-</div>
 
 </button>
 
@@ -7314,28 +7324,7 @@ Always Stay on Top
 
 
 
-<div class="home-block">
 
-<h3 class="block-title">
-💾 نسخة احتياطية
-</h3>
-
-<p class="hint-text">
-نزّل ملف فيه كل بياناتك، وارجعه في أي وقت.
-</p>
-
-<button class="add-btn" onclick="exportBackup()">
-⬇️ نزّل نسخة من بياناتي
-</button>
-
-<label class="file-label">
-⬆️ رجّع من ملف
-<input type="file" accept="application/json,.json" onchange="importBackup(this)">
-</label>
-
-<p id="backupStatus" class="hint-text"></p>
-
-</div>
 
 </section>
 
@@ -8492,6 +8481,31 @@ onchange="filesPick(this)">
 <p class="hint-text" style="text-align:center;margin:18px 0 6px;opacity:.6">
 نسخة المنصة: <span dir="ltr" style="unicode-bidi:isolate">2026-12-14-3</span>
 </p>
+
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+💾 نسخة احتياطية
+</h3>
+
+<p class="hint-text">
+نزّل ملف فيه كل بياناتك، وارجعه في أي وقت.
+</p>
+
+<button class="add-btn" onclick="exportBackup()">
+⬇️ نزّل نسخة من بياناتي
+</button>
+
+<label class="file-label">
+⬆️ رجّع من ملف
+<input type="file" accept="application/json,.json" onchange="importBackup(this)">
+</label>
+
+<p id="backupStatus" class="hint-text"></p>
+
+</div>
 
 </section>
 
@@ -10393,6 +10407,14 @@ openPage(previous);
 navSkip=false;
 });
 
+const HUB_TINT={
+study:"#e6edf7",
+tests:"#f6ece0",
+follow:"#e7f1e9",
+progress:"#f2e9f0",
+routine:"#eef0e0"
+};
+
 const HUB_DATA={
 
 study:{title:"الدراسة",sub:"دروسك وجدولك وواجباتك في مكان واحد",items:[
@@ -10463,9 +10485,11 @@ const box=document.getElementById("hubItems");
 if(!box)
 return;
 
+const tint=(HUB_TINT[hubKey]||"#eaf0e6");
+
 box.innerHTML=data.items.map(function(item){
 
-return '<button class="hblock inner" onclick="openPage(\''+item.page+'\')">'+
+return '<button class="hblock inner" style="--inner-bg:'+tint+'" onclick="openPage(\''+item.page+'\')">'+
 '<div class="hblock-art">'+item.ico+'</div>'+
 '<h3>'+escText(item.name)+'</h3>'+
 '<p>'+escText(item.sub)+'</p>'+
