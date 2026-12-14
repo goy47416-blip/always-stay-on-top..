@@ -1848,6 +1848,141 @@
      "a": "أمواج",
      "why": "waves = أمواج.",
      "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Shore\" means...",
+     "options": [
+      "الشاطئ",
+      "القاع",
+      "العمق",
+      "التيار"
+     ],
+     "ci": 0,
+     "a": "الشاطئ",
+     "why": "shore = شاطئ.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Dolphin\" and \"whale\" are...",
+     "options": [
+      "mammals",
+      "fish",
+      "birds",
+      "reptiles"
+     ],
+     "ci": 0,
+     "a": "mammals",
+     "why": "ثدييات بحرية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: The sea ... warmer because of climate change.",
+     "options": [
+      "is becoming",
+      "become",
+      "became to",
+      "becoming"
+     ],
+     "ci": 0,
+     "a": "is becoming",
+     "why": "المضارع المستمر للتغير الجاري.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Fishing net\" means...",
+     "options": [
+      "شبكة صيد",
+      "قارب صيد",
+      "صنارة",
+      "سنارة"
+     ],
+     "ci": 0,
+     "a": "شبكة صيد",
+     "why": "fishing net = شبكة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct preposition: Sea turtles feed ... jellyfish.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "to"
+     ],
+     "ci": 0,
+     "a": "on",
+     "why": "feed on = يتغذى على.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"predator\" means...",
+     "options": [
+      "كائن مفترس",
+      "كائن نباتي",
+      "سمكة صغيرة",
+      "صخرة"
+     ],
+     "ci": 0,
+     "a": "كائن مفترس",
+     "why": "predator = مفترس.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Overfishing ... fish populations.",
+     "options": [
+      "reduces",
+      "reduces to",
+      "reducing",
+      "reduction"
+     ],
+     "ci": 0,
+     "a": "reduces",
+     "why": "الفعل مع الجمع بلا s على الفاعل المفرد هنا.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Coral bleaching\" means...",
+     "options": [
+      "ابيضاض المرجان",
+      "نمو المرجان",
+      "تكسر الصخور",
+      "تلوث الرمل"
+     ],
+     "ci": 0,
+     "a": "ابيضاض المرجان",
+     "why": "bleaching = ابيضاض.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the passive: Fishermen catch too many fish.",
+     "a": "Too many fish are caught.",
+     "why": "المبني للمجهول في المضارع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"ocean floor\"?",
+     "options": [
+      "قاع المحيط",
+      "سطح الماء",
+      "الشاطئ",
+      "الموج"
+     ],
+     "ci": 0,
+     "a": "قاع المحيط",
+     "why": "ocean floor = قاع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"so ... that\" in a sentence about pollution.",
+     "a": "The water was so polluted that many fish died.",
+     "why": "so + صفة + that للنتيجة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"in order to\" about protecting reefs.",
+     "a": "We reduce plastic in order to protect coral reefs.",
+     "why": "in order to + مصدر للغرض.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -2193,6 +2328,141 @@
      "a": "broke",
      "why": "break a record في الماضي = broke.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Warm-up\" and \"cool-down\" are parts of...",
+     "options": [
+      "a training session",
+      "a match result",
+      "a diet only",
+      "a stadium"
+     ],
+     "ci": 0,
+     "a": "a training session",
+     "why": "جزء من التمرين.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Athlete\" means...",
+     "options": [
+      "رياضي",
+      "مدرب",
+      "حكم",
+      "متفرج"
+     ],
+     "ci": 0,
+     "a": "رياضي",
+     "why": "athlete = رياضي.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: He has ... his goal of running a marathon.",
+     "options": [
+      "achieved",
+      "achieve",
+      "achieving",
+      "achieves"
+     ],
+     "ci": 0,
+     "a": "achieved",
+     "why": "المضارع التام: has + p.p.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Self-confidence\" means...",
+     "options": [
+      "الثقة بالنفس",
+      "الخوف",
+      "الغضب",
+      "الهدوء"
+     ],
+     "ci": 0,
+     "a": "الثقة بالنفس",
+     "why": "self-confidence = ثقة بالنفس.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: She is proud ... her team.",
+     "options": [
+      "of",
+      "in",
+      "at",
+      "to"
+     ],
+     "ci": 0,
+     "a": "of",
+     "why": "proud of = فخور بـ.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"opponent\" means...",
+     "options": [
+      "منافس",
+      "زميل",
+      "مدرب",
+      "جمهور"
+     ],
+     "ci": 0,
+     "a": "منافس",
+     "why": "opponent = منافس.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Losing teaches us to be more ...",
+     "options": [
+      "resilient",
+      "resilience",
+      "resiliently",
+      "resile"
+     ],
+     "ci": 0,
+     "a": "resilient",
+     "why": "صفة بعد be.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Perseverance\" means...",
+     "options": [
+      "المثابرة",
+      "الاستسلام",
+      "الراحة",
+      "السرعة"
+     ],
+     "ci": 0,
+     "a": "المثابرة",
+     "why": "perseverance = مثابرة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"motivate\".",
+     "a": "motivation",
+     "why": "motivation = دافع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What does \"set a goal\" mean?",
+     "options": [
+      "يحدد هدفاً",
+      "يحقق هدفاً",
+      "يفشل",
+      "يترك الرياضة"
+     ],
+     "ci": 0,
+     "a": "يحدد هدفاً",
+     "why": "set a goal = يحدد هدفاً.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"as long as\" in a sentence about training.",
+     "a": "You will improve as long as you train regularly.",
+     "why": "as long as = ما دام.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"not only ... but also\".",
+     "a": "Sport builds not only muscles but also character.",
+     "why": "تركيب للتأكيد.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -2537,6 +2807,141 @@
      "ci": 0,
      "a": "allows",
      "why": "allow + مفعول + to + مصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Wi-Fi\" means...",
+     "options": [
+      "اتصال لاسلكي بالإنترنت",
+      "كابل كهرباء",
+      "نوع من الشاشات",
+      "برنامج رسم"
+     ],
+     "ci": 0,
+     "a": "اتصال لاسلكي بالإنترنت",
+     "why": "Wi-Fi شبكة لاسلكية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Username\" means...",
+     "options": [
+      "اسم المستخدم",
+      "كلمة المرور",
+      "البريد",
+      "الجهاز"
+     ],
+     "ci": 0,
+     "a": "اسم المستخدم",
+     "why": "username = اسم الدخول.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: The app ... users to chat safely.",
+     "options": [
+      "allows",
+      "allow",
+      "allowing",
+      "allows to"
+     ],
+     "ci": 0,
+     "a": "allows",
+     "why": "allow + مفعول + to.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Hacker\" means...",
+     "options": [
+      "مخترق",
+      "مستخدم جديد",
+      "مدير",
+      "مبرمج فقط"
+     ],
+     "ci": 0,
+     "a": "مخترق",
+     "why": "hacker = مخترق.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: Do not share personal data ... strangers.",
+     "options": [
+      "with",
+      "to",
+      "at",
+      "in"
+     ],
+     "ci": 0,
+     "a": "with",
+     "why": "share with = يشارك مع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"misleading\" means...",
+     "options": [
+      "مضلل",
+      "واضح",
+      "صحيح",
+      "مباشر"
+     ],
+     "ci": 0,
+     "a": "مضلل",
+     "why": "misleading = مضلل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: You should ... your software regularly.",
+     "options": [
+      "update",
+      "up date",
+      "updated",
+      "updating"
+     ],
+     "ci": 0,
+     "a": "update",
+     "why": "should + مصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Privacy settings\" means...",
+     "options": [
+      "إعدادات الخصوصية",
+      "سرعة الاتصال",
+      "عدد الأصدقاء",
+      "حجم الشاشة"
+     ],
+     "ci": 0,
+     "a": "إعدادات الخصوصية",
+     "why": "privacy = خصوصية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the passive: Someone stole the account password.",
+     "a": "The account password was stolen.",
+     "why": "المبني للمجهول في الماضي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"verify\"?",
+     "options": [
+      "يتحقق",
+      "يحذف",
+      "ينشر",
+      "ينسخ"
+     ],
+     "ci": 0,
+     "a": "يتحقق",
+     "why": "verify = يتحقق من.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"unless\" in a sentence about passwords.",
+     "a": "Your account is not safe unless you use a strong password.",
+     "why": "unless = إلا إذا.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"whereas\" comparing online and face-to-face learning.",
+     "a": "Online learning saves time, whereas face-to-face learning gives more interaction.",
+     "why": "whereas للمقابلة.",
      "src": "مستوى متوسط"
     }
    ]
