@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0840";
+window.__BUILD_STAMP="2026-12-15T0915";
 (function(){
 try{
 var seen="";
@@ -8983,6 +8983,7 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <span class="asst-greet-body">
 <b id="asstGreet">إزيك يا يوسف</b>
 <small id="asstGreetSub">اسأل في أي مادة، والرد بيوصلك هنا.</small>
+<small id="asstModeNote" style="display:none;color:#ffb4a2">المساعد مش متوصل بموديل لسه — الكويزات والملخصات شغالة عادي.</small>
 </span>
 </div>
 <p id="asstNetRow" class="asst-net" style="display:none">الاتصال بالقناة واقف دلوقتي، بنحاول نوصّل تاني. لو الكلام ده فضل كتير اتأكد من النت.</p>
@@ -25459,6 +25460,10 @@ function asstOpen(){
 const sheet=document.getElementById("asstSheet");
 if(sheet) sheet.classList.add("open");
 document.body.classList.add("asst-open");
+try{
+var note=document.getElementById("asstModeNote");
+if(note)note.style.display=asstCloudConfigured()?"none":"block";
+}catch(error){}
 try{asstGreetingPaint(true);}catch(error){}
 asstRender();
 setTimeout(function(){
@@ -25480,6 +25485,33 @@ box.value=text;
 box.focus();
 }
 
+var ASST_CLOUD=STORE.url+"/functions/v1/assistant";
+function asstCloudConfigured(){return !!STORE.url;}
+function asstCloudAsk(question){
+return fetch(ASST_CLOUD,{
+method:"POST",
+headers:storeHeaders(),
+body:JSON.stringify({question:String(question||""),identity:ASST_IDENTITY})
+}).then(function(res){
+if(!res.ok)return null;
+return res.text().then(function(text){
+var data=null;
+try{data=text?JSON.parse(text):null;}catch(error){data=null;}
+var answer=data&&(data.answer||data.reply||data.text);
+return answer?String(answer):null;
+});
+}).catch(function(){return null;});
+}
+function asstMarkNoAnswer(id){
+const list=asstThreadGet();
+const row=list.filter(function(x){return x&&x.id===id;})[0];
+if(!row||row.noAnswer)return;
+const answered=list.some(function(other){return other.role==="desk"&&other.req===id;});
+if(answered)return;
+row.noAnswer=true;
+asstThreadSave(list);
+asstRender();
+}
 function asstSendText(inputId){
 const box=document.getElementById(inputId);
 const text=box?String(box.value||"").trim():"";
@@ -25495,6 +25527,22 @@ asstThreadSave(list);
 box.value="";
 quizPostRequest({kind:"assistant-ask",id:id,at:Date.now(),subject:"general",question:text,identity:ASST_IDENTITY});
 asstRender();
+try{
+asstCloudAsk(text).then(function(answer){
+if(!answer){
+setTimeout(function(){try{asstMarkNoAnswer(id);}catch(error){}},9000);
+return;
+}
+const rows=asstThreadGet();
+rows.push({id:"ans-"+id,role:"desk",req:id,text:answer,at:Date.now()});
+asstThreadSave(rows);
+asstRender();
+}).catch(function(){
+setTimeout(function(){try{asstMarkNoAnswer(id);}catch(error){}},9000);
+});
+}catch(error){
+setTimeout(function(){try{asstMarkNoAnswer(id);}catch(error){}},9000);
+}
 }
 
 function asstAsk(){
@@ -25530,8 +25578,11 @@ if(row.role==="me"){
 html+='<div class="asst-msg me"><span>'+escText(row.text)+'</span></div>';
 const answered=list.some(function(other){return other.role==="desk"&&other.req===row.id;});
 if(!answered){
-const late=(now-Number(row.at||0))>180000;
-html+='<div class="asst-msg wait"><span>'+(late?"الطلب وصل، الرد جاي":"بيفكر…")+'</span></div>';
+const waited=now-Number(row.at||0);
+let line="بيفكر…";
+if(row.noAnswer||waited>9000)line="مفيش رد دلوقتي — المساعد محتاج يتوصل بموديل. الكويزات والملخصات شغالة عادي.";
+else if(waited>4000)line="بيحاول يرد…";
+html+='<div class="asst-msg wait'+(row.noAnswer?" dead":"")+'"><span>'+escText(line)+'</span></div>';
 }
 }else if(row.role==="desk"){
 html+='<div class="asst-msg desk"><span>'+escText(row.text)+'</span></div>';
@@ -30360,6 +30411,26 @@ const BG_SETS=[
 id:"none",
 name:"من غير صورة",
 css:""
+},
+{
+id:"geo",
+name:"زخرفة هندسية",
+css:'repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 16px), repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 16px), linear-gradient(160deg,#0a1225,#0d1b33)'
+},
+{
+id:"mesh",
+name:"تدرّج ناعم",
+css:'radial-gradient(60% 50% at 18% 8%, rgba(37,99,235,.45), transparent 70%), radial-gradient(50% 45% at 88% 22%, rgba(255,209,102,.20), transparent 70%), radial-gradient(60% 60% at 50% 100%, rgba(16,185,129,.26), transparent 70%), linear-gradient(180deg,#070d1a,#0a1225)'
+},
+{
+id:"dots",
+name:"شبكة نقطية",
+css:'radial-gradient(rgba(255,255,255,.11) 1px, transparent 1.4px) 0 0/16px 16px, radial-gradient(70% 42% at 50% 0%, rgba(99,102,241,.34), transparent 70%), linear-gradient(180deg,#070d1a,#0a1225)'
+},
+{
+id:"waves",
+name:"موجات ناعمة",
+css:'url("data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22240%22 viewBox=%220 0 360 240%22><path d=%22M0 140 Q90 100 180 140 T360 140 V240 H0Z%22 fill=%22%232563eb%22 fill-opacity=%220.35%22/><path d=%22M0 172 Q90 136 180 172 T360 172 V240 H0Z%22 fill=%22%23ffd166%22 fill-opacity=%220.18%22/></svg>") bottom center/100% 62% no-repeat, linear-gradient(180deg,#070d1a,#0a1225)'
 },
 {
 id:"sea",
