@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2105";
+window.__BUILD_STAMP="2026-12-14T2112";
 (function(){
 try{
 var seen="";
@@ -10238,7 +10238,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <div class="rec-state">
 <span class="rec-dot"></span>
-<span id="recStateText">جاهز تسجّل</span>
+<span id="recStateText">جاهز تسجّل — الرفع بياخد كام دقيقة بعد ما توقف</span>
 </div>
 
 <div class="rec-clock" id="recClock">00:00:00</div>
@@ -10284,6 +10284,10 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <p class="rec-note">
 التسجيل بيتخزن على تليفونك، ومش بيطلع منه غير لما تطلب تلخيصه.
+</p>
+
+<p class="rec-note">
+المحاضرة بتتبعت على أجزاء، وبتاخد كام دقيقة على حسب طولها. مفيش حاجة بتنزل غير لما كل الأجزاء توصل، والملخص بيظهر هنا لوحده بعدها.
 </p>
 
 <p class="rec-warn" id="recWarn" style="display:none"></p>
@@ -29387,7 +29391,7 @@ src:QUIZ_FEED.token
 recProgress(Math.round(part/total*100),"بيتبعت جزء "+index+" من "+total);
 recUploadPiece(blob,name,meta).then(function(){
 part++;
-recProgress(Math.round(part/total*100),"اتبعtt جزء "+part+" من "+total);
+recProgress(Math.round(part/total*100),"اتبعت جزء "+part+" من "+total);
 next();
 }).catch(function(){
 recUploading=false;
