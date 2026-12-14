@@ -906,6 +906,25 @@ color:#fff;
    السبورة و PDF
 ========================= */
 
+#quizFab{
+position:fixed;
+left:12px;
+bottom:calc(96px + env(safe-area-inset-bottom));
+width:46px;
+height:46px;
+opacity:.94;
+z-index:60;
+display:none;
+border:0;
+border-radius:50%;
+background:#0b1a2b;
+color:#eaf2ff;
+border:1px solid rgba(96,165,250,.5);
+font-size:19px;
+line-height:1;
+box-shadow:0 8px 18px rgba(0,0,0,.35);
+}
+
 #wbFab{
 position:fixed;
 right:12px;
@@ -4290,6 +4309,14 @@ body[data-pg="settings"] .page .set-6 h3{
 color:#9d174d !important;
 }
 
+body[data-pg="quizlog"]{--pg-bg:#0b1a2b;--pg-card:#12263c;--pg-soft:#193350;--pg-line:rgba(96,165,250,.22);--pg-accent:#60a5fa;--pg-text:#eaf2ff;--pg-muted:#9db6d3;--pg-on:#061626;}
+
+body[data-pg="quizlog"] .page .lib-item{
+background:#12263c !important;
+border:1px solid rgba(96,165,250,.22) !important;
+color:#eaf2ff !important;
+}
+
 body[data-pg="adhkar"] .page .adhkar-item{
 background:#172723 !important;
 border:1px solid rgba(110,231,183,.22) !important;
@@ -5831,6 +5858,21 @@ Always Stay on Top
 
 </button>
 
+
+<button class="card" style="--tone:#334155;--tone-soft:#e6efe6" onclick="openPage('quizlog')">
+
+<span>📋</span>
+
+<h3>
+سجل الأسئلة
+</h3>
+
+<p>
+كل كويز طلبته، والأرشيف
+</p>
+
+</button>
+
 </div>
 
 
@@ -6794,7 +6836,7 @@ onchange="filesPick(this)">
 </h2>
 
 <p>
-الألوان، اسمك، والباسورد
+اسمك، باسوردك، مسارك، والخلفية
 </p>
 
 </div>
@@ -7770,7 +7812,9 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </button>
 
 
-<div id="quizList"></div>
+<p class="hint-text">
+سجل الأسئلة في الأيقونة اللي تحت على الشمال.
+</p>
 
 
 <div id="askStrip" class="ask-strip">
@@ -7953,6 +7997,29 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 <div id="summariesList"></div>
+
+</section>
+
+
+<section id="quizlog" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📋 سجل الأسئلة
+</h2>
+
+<p>
+كل كويز طلبته، واللي خلصته في الأرشيف
+</p>
+
+</div>
+
+<div id="quizList"></div>
 
 </section>
 
@@ -8527,6 +8594,11 @@ Always Stay on Top
 <div id="lessonAlert"></div>
 
 
+<button id="quizFab" aria-label="سجل الأسئلة" onclick="openPage('quizlog')">
+📋
+</button>
+
+
 <button id="wbFab" aria-label="السبورة">
 ✎
 </button>
@@ -8747,6 +8819,9 @@ document.body.setAttribute("data-pg",String(page||"home"));
 const bar=document.getElementById("bottomBar");
 if(bar)
 bar.classList.add("show");
+const quizFab=document.getElementById("quizFab");
+if(quizFab)
+quizFab.style.display=(page==="qbank")?"block":"none";
 }catch(error){}
 
 if(page==="pdf"){
@@ -8802,6 +8877,11 @@ sumMode("self");
 askStripShow(page==="qbank");
 
 if(page==="qbank"){
+try{
+const quizFab=document.getElementById("quizFab");
+if(quizFab)
+quizFab.style.display="block";
+}catch(error){}
 fillQuizSubjects();
 showQb();
 showQuizzes();
@@ -8842,6 +8922,10 @@ asksumRender();
 if(page==="adhkar"){
 renderAdhkar();
 toastSettingsFill();
+}
+
+if(page==="quizlog"){
+showQuizzes();
 }
 
 if(page==="askquiz"){
@@ -15489,7 +15573,13 @@ if(!row)
 return false;
 const id=String(row.id||"");
 const title=String(row.lesson||"");
-return MIXCHECK_IDS.indexOf(id)<0&&title!==MIXCHECK_TITLE;
+if(MIXCHECK_IDS.indexOf(id)>=0)
+return false;
+if(id.indexOf("mixcheck")>=0)
+return false;
+if(title===MIXCHECK_TITLE||title.indexOf("تجربة تحقق")>=0)
+return false;
+return true;
 });
 if(kept.length===list.length)
 return;
