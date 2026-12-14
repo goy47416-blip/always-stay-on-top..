@@ -491,6 +491,64 @@
      "a": "persons (وأيضاً people في الاستخدام العام)",
      "why": "persons تستخدم رسمياً.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: A ... is a place where patients stay overnight.",
+     "options": [
+      "hospital",
+      "library",
+      "market",
+      "station"
+     ],
+     "ci": 0,
+     "a": "hospital",
+     "why": "hospital = مستشفى.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Painkiller\" means...",
+     "options": [
+      "مسكن للألم",
+      "مضاد حيوي",
+      "فيتامين",
+      "مطهر"
+     ],
+     "ci": 0,
+     "a": "مسكن للألم",
+     "why": "painkiller = مسكن.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The doctor asked me to ... a blood test.",
+     "options": [
+      "take",
+      "do up",
+      "make in",
+      "get on"
+     ],
+     "ci": 0,
+     "a": "take",
+     "why": "take a test = يجري اختباراً.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Ward\" in a hospital means...",
+     "options": [
+      "عنبر المرضى",
+      "الحديقة",
+      "الصيدلية",
+      "المكتب"
+     ],
+     "ci": 0,
+     "a": "عنبر المرضى",
+     "why": "ward = قسم/عنبر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"in order to\" about visiting a doctor.",
+     "a": "I went to the clinic in order to get a prescription.",
+     "why": "in order to + مصدر.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -991,6 +1049,64 @@
      "a": "يدوي",
      "why": "manual = يدوي.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Lever\" means...",
+     "options": [
+      "عتلة",
+      "مسمار",
+      "مقص",
+      "سلك"
+     ],
+     "ci": 0,
+     "a": "عتلة",
+     "why": "lever = عتلة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The mechanic ... the engine carefully.",
+     "options": [
+      "checked",
+      "checking",
+      "checks to",
+      "check up"
+     ],
+     "ci": 0,
+     "a": "checked",
+     "why": "الماضي البسيط للسرد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Wrench\" means...",
+     "options": [
+      "مفتاح ربط",
+      "مطرقة",
+      "منشار",
+      "مسطرة"
+     ],
+     "ci": 0,
+     "a": "مفتاح ربط",
+     "why": "wrench = مفتاح ربط.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Machines need ... to work properly.",
+     "options": [
+      "maintenance",
+      "maintain",
+      "maintained",
+      "maintaining"
+     ],
+     "ci": 0,
+     "a": "maintenance",
+     "why": "اسم بعد need.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"so that\" about machine safety.",
+     "a": "We wear gloves so that our hands stay safe.",
+     "why": "so that + جملة.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -1483,6 +1599,64 @@
      "q": "Write one sentence with \"if\" about recycling.",
      "a": "If we recycle paper, we save many trees.",
      "why": "الشرط الأول.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Wildlife\" means...",
+     "options": [
+      "الحياة البرية",
+      "الحياة المدنية",
+      "الزراعة",
+      "الصناعة"
+     ],
+     "ci": 0,
+     "a": "الحياة البرية",
+     "why": "wildlife = حياة فطرية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Cutting trees ... animals without homes.",
+     "options": [
+      "leaves",
+      "leave",
+      "leaving",
+      "left to"
+     ],
+     "ci": 0,
+     "a": "leaves",
+     "why": "فاعل مفرد + s.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Landfill\" means...",
+     "options": [
+      "مكب نفايات",
+      "مزرعة",
+      "مصنع",
+      "محطة"
+     ],
+     "ci": 0,
+     "a": "مكب نفايات",
+     "why": "landfill = مكب.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: We should ... water in summer.",
+     "options": [
+      "conserve",
+      "consume",
+      "confuse",
+      "connect"
+     ],
+     "ci": 0,
+     "a": "conserve",
+     "why": "conserve = يحافظ على.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"must\" about protecting trees.",
+     "a": "We must stop cutting trees in our city.",
+     "why": "must للالتزام.",
      "src": "مستوى متوسط"
     }
    ]
@@ -1983,6 +2157,51 @@
      "a": "We reduce plastic in order to protect coral reefs.",
      "why": "in order to + مصدر للغرض.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Seaweed\" means...",
+     "options": [
+      "أعشاب بحرية",
+      "صخور",
+      "أسماك",
+      "أصداف"
+     ],
+     "ci": 0,
+     "a": "أعشاب بحرية",
+     "why": "seaweed = أعشاب بحرية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The sea is ... home to thousands of species.",
+     "options": [
+      "a",
+      "an",
+      "the",
+      "of"
+     ],
+     "ci": 0,
+     "a": "a",
+     "why": "a home to = موطن لـ.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Turtle\" means...",
+     "options": [
+      "سلحفاة",
+      "سمكة",
+      "طائر",
+      "قرش"
+     ],
+     "ci": 0,
+     "a": "سلحفاة",
+     "why": "turtle = سلحفاة بحرية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"in addition\" about protecting the sea.",
+     "a": "In addition, we should clean the beaches every month.",
+     "why": "in addition = بالإضافة.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -2463,6 +2682,70 @@
      "a": "Sport builds not only muscles but also character.",
      "why": "تركيب للتأكيد.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Team spirit\" means...",
+     "options": [
+      "روح الفريق",
+      "الانفراد",
+      "المنافسة الضارة",
+      "الخوف"
+     ],
+     "ci": 0,
+     "a": "روح الفريق",
+     "why": "team spirit = روح الفريق.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: He never ... up when he fails.",
+     "options": [
+      "gives",
+      "give",
+      "giving",
+      "gave to"
+     ],
+     "ci": 0,
+     "a": "gives",
+     "why": "give up = يستسلم.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Focus\" means...",
+     "options": [
+      "التركيز",
+      "الراحة",
+      "الغضب",
+      "السرعة"
+     ],
+     "ci": 0,
+     "a": "التركيز",
+     "why": "focus = تركيز.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Sport teaches us to accept ...",
+     "options": [
+      "defeat",
+      "defeated",
+      "defeating",
+      "defeats to"
+     ],
+     "ci": 0,
+     "a": "defeat",
+     "why": "accept defeat = يتقبل الهزيمة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"even though\" about a hard match.",
+     "a": "Even though the match was hard, we did not give up.",
+     "why": "even though للتنازل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the adjective form of \"energy\".",
+     "a": "energetic",
+     "why": "energetic = نشيط.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -2942,6 +3225,70 @@
      "q": "Write one sentence with \"whereas\" comparing online and face-to-face learning.",
      "a": "Online learning saves time, whereas face-to-face learning gives more interaction.",
      "why": "whereas للمقابلة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Browser\" means...",
+     "options": [
+      "متصفح",
+      "محرك بحث",
+      "برنامج رسم",
+      "كابل"
+     ],
+     "ci": 0,
+     "a": "متصفح",
+     "why": "browser = متصفح.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Never ... on strange links.",
+     "options": [
+      "click",
+      "clicked",
+      "clicking",
+      "clicks to"
+     ],
+     "ci": 0,
+     "a": "click",
+     "why": "الأمر يبدأ بالمصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Attachment\" in email means...",
+     "options": [
+      "ملف مرفق",
+      "عنوان الرسالة",
+      "كلمة المرور",
+      "خادم"
+     ],
+     "ci": 0,
+     "a": "ملف مرفق",
+     "why": "attachment = مرفق.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Strong passwords ... your data.",
+     "options": [
+      "protect",
+      "protects",
+      "protecting",
+      "protection"
+     ],
+     "ci": 0,
+     "a": "protect",
+     "why": "فاعل جمع + مصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"although\" about technology.",
+     "a": "Although phones are useful, they can waste our time.",
+     "why": "although للتنازل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"secure\".",
+     "a": "security",
+     "why": "security = أمان.",
      "src": "مستوى متوسط"
     }
    ]
