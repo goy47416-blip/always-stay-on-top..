@@ -1786,6 +1786,95 @@ font-size:15px;
 opacity:.9;
 }
 
+#liveBanner{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:95;
+display:none;
+flex-direction:column;
+align-items:center;
+gap:8px;
+padding:calc(14px + env(safe-area-inset-top)) 12px 0;
+pointer-events:none;
+}
+
+#liveBanner.show{display:flex;}
+
+.live-card{
+pointer-events:auto;
+width:100%;
+max-width:360px;
+background:#12312a;
+border:1px solid #e9b949;
+border-radius:16px;
+padding:12px 14px;
+box-shadow:0 12px 30px rgba(0,0,0,.55);
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.live-head{
+display:flex;
+align-items:center;
+gap:8px;
+font-weight:700;
+font-size:15px;
+color:#f4e3b6;
+}
+
+.live-dot{
+width:9px;
+height:9px;
+border-radius:50%;
+background:#e2574c;
+box-shadow:0 0 0 0 rgba(226,87,76,.6);
+animation:livePulse 1.4s infinite;
+}
+
+@keyframes livePulse{
+0%{box-shadow:0 0 0 0 rgba(226,87,76,.6);}
+70%{box-shadow:0 0 0 10px rgba(226,87,76,0);}
+100%{box-shadow:0 0 0 0 rgba(226,87,76,0);}
+}
+
+.live-name{font-size:16px;font-weight:800;color:#fff;}
+
+.live-where{font-size:13px;opacity:.85;}
+
+.live-actions{display:flex;gap:8px;}
+
+.live-actions button{
+flex:1;
+border:0;
+border-radius:12px;
+padding:9px 10px;
+font-family:inherit;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+}
+
+.live-open{background:#e9b949;color:#14201c;}
+
+.live-close{background:rgba(255,255,255,.1);color:#dfe7e3;}
+
+.live-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+background:#12312a;
+border:1px solid rgba(233,185,73,.35);
+border-radius:14px;
+padding:11px 13px;
+margin-bottom:8px;
+}
+
+.live-row .live-who{display:flex;flex-direction:column;gap:3px;}
+
 #topToasts{
 position:fixed;
 top:0;
@@ -3456,7 +3545,7 @@ Always Stay on Top.
 
 <header>
 
-<h1>eng goo, Always Stay on Top.</h1>
+<h1>Always Stay on Top.</h1>
 
 <p>
 دراستي • صلاتي • الجيم • حياتي
@@ -4874,6 +4963,25 @@ onchange="pdfPick(this)">
 <div class="home-block">
 
 <h3 class="block-title">
+🔕 الإشعارات
+</h3>
+
+<label class="switch-row">
+<span>
+الإشعارات كلها (البث المباشر، الأذكار، والجديد اللي بينزل)
+</span>
+<input type="checkbox" id="notifyAll" onchange="notifySave()">
+</label>
+
+<p class="hint-text">
+لو قفلتها، مفيش أي حاجة هتظهرلك لوحدها. الكويزات والملخصات والجوابات بتنزل عادي وتلاقيها في مكانها.
+</p>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
 🔔 إشعارات الأذكار
 </h3>
 
@@ -5022,6 +5130,8 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </p>
 
 </div>
+
+<div id="liveList"></div>
 
 <div class="home-block">
 
@@ -5757,6 +5867,8 @@ placeholder="اسم الفيديو - اختياري">
 
 <div id="topToasts"></div>
 
+<div id="liveBanner"></div>
+
 
 <div id="pdfWaiting">
 
@@ -6088,10 +6200,12 @@ showSubjects();
 
 if(page==="settings"){
 toastSettingsFill();
+notifyFill();
 }
 
 if(page==="teachers"){
 showTeachers();
+showLiveAlerts();
 }
 
 if(page==="qbank"){
@@ -13173,6 +13287,9 @@ text.classList.toggle("open");
 
 function streakPopShow(){
 
+if(!notifyOn())
+return;
+
 const box=
 document.getElementById("streakPop");
 
@@ -14749,6 +14866,26 @@ return;
 
 }
 
+if(item.kind==="live"){
+
+const alert={id:String(item.id),teacher:String(item.teacher||item.name||"مدرس"),platform:String(item.platform||item.where||""),url:String(item.url||item.link||""),at:item.at?String(item.at):new Date().toISOString()};
+
+const live=liveGet();
+
+live.push(alert);
+
+liveSave(live);
+
+liveShowBanner(alert);
+
+showLiveAlerts();
+
+added++;
+
+return;
+
+}
+
 if(item.kind==="summary"){
 
 const points=Array.isArray(item.points)?item.points.map(function(point){
@@ -14876,6 +15013,7 @@ showQb();
 
 showNotesPage();
 
+if(notifyOn())
 instinctFlash("نزل "+added+" جديد على المنصة ✓");
 
 }
@@ -16713,6 +16851,8 @@ let welcomeTimer=null;
 
 let toastTimer=null;
 
+let liveBannerTimer=null;
+
 let toastQueue=[];
 
 let toastIndex=0;
@@ -16784,6 +16924,130 @@ setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},430);
 },4600);
 }
 
+function notifyOn(){
+try{
+const saved=localStorage.getItem("notify-v1");
+if(saved===null)
+return true;
+return saved!=="0";
+}catch(error){
+return true;
+}
+}
+
+function notifyFill(){
+const box=document.getElementById("notifyAll");
+if(box)box.checked=notifyOn();
+}
+
+function notifySave(){
+const box=document.getElementById("notifyAll");
+const on=box?!!box.checked:true;
+try{
+localStorage.setItem("notify-v1",on?"1":"0");
+}catch(error){}
+if(!on){
+topToastsStop();
+const top=document.getElementById("topToasts");
+if(top)top.innerHTML="";
+liveHideBanner();
+const sp=document.getElementById("streakPop");
+if(sp)sp.classList.remove("show");
+instinctFlash("الإشعارات اتقفلت، مفيش حاجة هتظهرلك لوحدها");
+}else{
+topToastsStart();
+instinctFlash("الإشعارات اتفتحت تاني");
+}
+}
+
+function livePlatformLabel(platform){
+const key=String(platform||"").toLowerCase();
+if(key.indexOf("youtube")>=0||key.indexOf("يوتيوب")>=0)
+return "يوتيوب";
+if(key.indexOf("facebook")>=0||key.indexOf("فيسبوك")>=0)
+return "فيسبوك";
+if(key.indexOf("tiktok")>=0||key.indexOf("تيك")>=0)
+return "تيك توك";
+return platform?String(platform):"بث مباشر";
+}
+
+function liveGet(){
+try{
+const raw=localStorage.getItem("live-v1");
+const list=raw?JSON.parse(raw):[];
+return Array.isArray(list)?list:[];
+}catch(error){
+return [];
+}
+}
+
+function liveSave(list){
+try{
+localStorage.setItem("live-v1",JSON.stringify(list.slice(-30)));
+}catch(error){}
+}
+
+function liveShowBanner(item){
+const box=document.getElementById("liveBanner");
+if(!box)
+return;
+if(!notifyOn())
+return;
+const where=livePlatformLabel(item.platform);
+const url=item.url?String(item.url):"";
+box.innerHTML='<div class="live-card"><div class="live-head"><span class="live-dot"></span><span>بث مباشر دلوقتي</span></div>'+
+'<div class="live-name">'+escText(item.teacher||"مدرس")+'</div>'+
+'<div class="live-where">على '+escText(where)+'</div>'+
+'<div class="live-actions">'+
+(url?'<button class="live-open" onclick="liveOpen(\''+escText(url)+'\')">افتح البث</button>':'')+
+'<button class="live-close" onclick="liveHideBanner()">تمام</button>'+
+'</div></div>';
+box.classList.add("show");
+if(liveBannerTimer)
+clearTimeout(liveBannerTimer);
+liveBannerTimer=setTimeout(function(){
+liveHideBanner();
+},15000);
+}
+
+function liveHideBanner(){
+const box=document.getElementById("liveBanner");
+if(box){
+box.classList.remove("show");
+box.innerHTML="";
+}
+if(liveBannerTimer){
+clearTimeout(liveBannerTimer);
+liveBannerTimer=null;
+}
+}
+
+function liveOpen(url){
+liveHideBanner();
+try{
+window.open(url,"_blank");
+}catch(error){}
+}
+
+function showLiveAlerts(){
+const box=document.getElementById("liveList");
+if(!box)
+return;
+const list=liveGet().slice().reverse();
+if(!list.length){
+box.innerHTML="";
+return;
+}
+box.innerHTML='<div class="home-block"><h3 class="block-title">🔴 بث مباشر</h3>'+
+list.slice(0,6).map(function(item){
+const url=item.url?String(item.url):"";
+return '<div class="live-row"><div class="live-who"><span class="live-name">'+escText(item.teacher||"مدرس")+'</span>'+
+'<span class="live-where">'+escText(livePlatformLabel(item.platform))+(item.at?' • '+escText(String(item.at).slice(11,16)):'')+'</span></div>'+
+(url?'<button class="live-open" onclick="liveOpen(\''+escText(url)+'\')">افتح</button>':'')+
+'</div>';
+}).join("")+'</div>';
+}
+
 function toastSettings(){
 try{
 const saved=JSON.parse(localStorage.getItem("toastCfg-v1"));
@@ -16821,6 +17085,7 @@ if(everyBox)everyBox.value=String(cfg.every);
 
 function topToastsStart(){
 if(toastTimer)return;
+if(!notifyOn())return;
 if(!toastSettings().on)return;
 toastQueue=buildToastQueue();
 if(!toastQueue.length)return;
