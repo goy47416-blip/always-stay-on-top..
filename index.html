@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1505";
+window.__BUILD_STAMP="2026-12-14T1512";
 (function(){
 try{
 var seen="";
@@ -4245,6 +4245,29 @@ margin-top:10px;
 
 .note-actions button{
 flex:1;
+}
+
+.qr-figure{
+margin:10px 0 2px;
+padding:8px;
+background:#ffffff;
+border:1px solid #c8d1e4;
+border-radius:14px;
+}
+
+.qr-figure-img{
+display:block;
+width:100%;
+max-width:100%;
+height:auto;
+border-radius:8px;
+}
+
+.qr-figure-note{
+margin:6px 0 0;
+font-size:12.5px;
+color:#b91c1c;
+font-weight:700;
 }
 
 .qr-option{
@@ -24397,6 +24420,33 @@ quizAnsSave();
 
 }
 
+function qImageSrc(path){
+var src=String(path||"").trim();
+if(!src) return "";
+if(/^https?:\/\//i.test(src)) return src;
+return src.replace(/^\.?\/+/,"");
+}
+
+function qImageHtml(question){
+var src=qImageSrc(question&&question.img);
+if(!src) return "";
+return '<figure class="qr-figure">'+
+'<img class="qr-figure-img" src="'+escText(src)+'" alt="رسم السؤال" loading="lazy" onerror="qImageFail(this)">'+
+'<figcaption class="qr-figure-note" hidden>الرسم مش رحّم، السؤال تحت من غير صورة.</figcaption>'+
+'</figure>';
+}
+
+function qImageFail(img){
+try{
+var figure=img.closest(".qr-figure");
+if(img) img.style.display="none";
+if(figure){
+var note=figure.querySelector(".qr-figure-note");
+if(note) note.hidden=false;
+}
+}catch(error){}
+}
+
 function renderQuizAll(){
 
 const body=document.getElementById("quizRunnerBody");
@@ -24441,6 +24491,8 @@ html+='<div class="qr-review-item" id="qrQ'+qi+'" data-type="'+escText(question.
 '<div class="qr-review-q">'+escText(qStem(question.q))+'</div></div>'+
 '<div class="q-src">'+escText(quizSourceLine(question))+'</div>'+
 '</div>';
+
+html+=qImageHtml(question);
 
 if(question.type==="match"){
 
@@ -24601,6 +24653,7 @@ row.a=String((q&&q.a)||"");
 row.why=String((q&&q.why)||"");
 row.options=Array.isArray(q&&q.options)?q.options.map(function(option){return String(option);}):[];
 row.ci=(q&&typeof q.ci==="number")?q.ci:-1;
+row.img=String((q&&q.img)||"");
 if(row.type==="match"){
 row.left=Array.isArray(q.left)?q.left.map(String):[];
 row.right=Array.isArray(q.right)?q.right.map(String):[];
