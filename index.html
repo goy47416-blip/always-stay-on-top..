@@ -4,6 +4,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="build" content="2026-12-14-3">
 
 <title>Always Stay on Top..</title>
 
@@ -4963,6 +4966,54 @@ background-position:center !important;
 background-repeat:no-repeat !important;
 }
 
+#bgVeil{
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background:#04100c;
+opacity:.45;
+transition:opacity .18s ease;
+}
+
+body.has-bg #bgLayer{
+filter:blur(1.4px) saturate(.9);
+}
+
+/* الكروت والأيقونات فوق الصورة: الخلفية تفضل في الضهر */
+body.has-bg .hub-card{
+background:#0b2a22;
+border-color:rgba(233,185,73,.55);
+box-shadow:0 16px 34px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+body.has-bg .hub-name{
+text-shadow:0 2px 8px rgba(0,0,0,.85);
+}
+
+body.has-bg .hub-sub{
+opacity:.92;
+text-shadow:0 2px 6px rgba(0,0,0,.8);
+}
+
+body.has-bg .feature-card{
+background:#101a16;
+box-shadow:0 16px 34px rgba(0,0,0,.66);
+}
+
+body.has-bg .mini-card{
+background:#0c1613;
+box-shadow:0 12px 26px rgba(0,0,0,.55);
+}
+
+body.has-bg .home-block{
+box-shadow:0 16px 32px rgba(0,0,0,.5);
+}
+
+body.has-bg #bottomBar{
+box-shadow:0 -10px 26px rgba(0,0,0,.6);
+}
+
 
 /* =========================
    تسجيل المحاضرة
@@ -7100,6 +7151,10 @@ onchange="filesPick(this)">
 
 </div>
 
+<p class="hint-text" style="text-align:center;margin:18px 0 6px;opacity:.6">
+نسخة المنصة: <span dir="ltr" style="unicode-bidi:isolate">2026-12-14-3</span>
+</p>
+
 </section>
 
 
@@ -8802,6 +8857,8 @@ navStack=["home"];
 
 document.getElementById("bottomBar")
 .classList.add("show");
+
+try{bgApply();}catch(error){}
 
 renderAdhkar();
 
@@ -22615,14 +22672,14 @@ mountains: File:Allgäu alps autumn 2017-10-13.jpg — Tommy Rau — CC0 — htt
 desert: File:Clayton Valley Sand Dunes and Silver Peak (54459081233).jpg — BLM Nevada — Public domain — https://commons.wikimedia.org/wiki/File:Clayton_Valley_Sand_Dunes_and_Silver_Peak_(54459081233).jpg
 forest: File:Beech forest Mátra in winter.jpg — Susulyka — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Beech_forest_M%C3%A1tra_in_winter.jpg
 night: File:ALMA and a Starry Night.jpg — ESO/B. Tafreshi (twanight.org) — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:ALMA_and_a_Starry_Night.jpg
-coffee: File:A coffee cup hand painted.jpg — Pixloom — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:A_coffee_cup_hand_painted.jpg
-animals: File:014 Wild Red Deer Switzerland Photo by Giles Laurent.jpg — Giles Laurent — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:014_Wild_Red_Deer_Switzerland_Photo_by_Giles_Laurent.jpg
+coffee: File:Club Big Breakfast, The Coffee Club Riverton, 2026 (01).jpg — Bahnfrend — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Club_Big_Breakfast,_The_Coffee_Club_Riverton,_2026_(01).jpg
+animals: File:Barasingha and chital.JPG — T. R. Shankar Raman — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Barasingha_and_chital.JPG
 */
 
 const BG_SETS=[
 {
 id:"none",
-name:"الافتراضي",
+name:"من غير صورة",
 css:""
 },
 {
@@ -22669,11 +22726,60 @@ css:'url("bg/animals.jpg")'
 
 function bgChoiceGet(){
 try{
-return localStorage.getItem("bgChoice-v1")||"none";
-}catch(error){
-return "none";
+const saved=localStorage.getItem("bgChoice-v1");
+if(saved)
+return String(saved);
+}catch(error){}
+return "sea";
 }
 
+function bgCustomGet(){
+try{
+return localStorage.getItem("bgCustom-v1")||"";
+}catch(error){
+return "";
+}
+
+}
+
+function bgDimGet(){
+let value=45;
+try{
+const raw=localStorage.getItem("bgDim-v1");
+if(raw!=null&&raw!=="")
+value=parseInt(raw,10);
+}catch(error){}
+if(isNaN(value)||value<5)
+value=5;
+if(value>92)
+value=92;
+return value;
+}
+
+function bgDimSet(value){
+let num=parseInt(value,10);
+if(isNaN(num))
+num=45;
+if(num<5)
+num=5;
+if(num>92)
+num=92;
+try{localStorage.setItem("bgDim-v1",String(num));}catch(error){}
+bgDimApply();
+}
+
+function bgDimApply(){
+let veil=document.getElementById("bgVeil");
+if(!veil){
+veil=document.createElement("div");
+veil.id="bgVeil";
+document.body.appendChild(veil);
+}
+const dim=bgDimGet();
+veil.style.opacity=String(dim/100);
+const label=document.getElementById("bgDimLabel");
+if(label)
+label.textContent="التعتيم "+String(100-dim)+"٪ — الصورة بتخف والكروت بتوضح";
 }
 
 function bgApply(){
@@ -22750,6 +22856,13 @@ reader.readAsDataURL(file);
 }
 
 function bgRender(){
+try{
+bgRenderNow();
+}catch(error){}
+
+}
+
+function bgRenderNow(){
 const grid=document.getElementById("bgGrid");
 if(!grid)
 return;
@@ -23498,98 +23611,241 @@ box.innerHTML=html;
 
 /* ---------- تحدي اليوم ---------- */
 
-function challengeState(){
+const GENERAL_BANK=[
+{q:"كم عدد أركان الإسلام؟",options:["أربعة","خمسة","ستة","سبعة"],ci:1,a:"خمسة",why:"الشهادتان، الصلاة، الزكاة، الصوم، الحج."},
+{q:"في أي شهر هجري بيجي الحج؟",options:["رمضان","شعبان","ذو الحجة","محرم"],ci:2,a:"ذو الحجة",why:"الحج في ذي الحجة."},
+{q:"إيه أطول نهر في العالم؟",options:["النيل","الأمازون","المسيسيبي","اليانجتسي"],ci:0,a:"النيل",why:"النيل أطول نهر (حوالي ٦٦٥٠ كم)."},
+{q:"كم عدد كواكب المجموعة الشمسية؟",options:["سبعة","ثمانية","تسعة","عشرة"],ci:1,a:"ثمانية",why:"بلوتو بقى كوكب قزم من ٢٠٠٦."},
+{q:"إيه أكبر محيط في العالم؟",options:["الأطلسي","الهندي","الهادي","المتجمد الشمالي"],ci:2,a:"الهادي",why:"المحيط الهادي أكبر وأعمق محيط."},
+{q:"مين أول من مشى على سطح القمر؟",options:["يوري جاجارين","نيل أرمسترونج","باز ألدرين","جون جلين"],ci:1,a:"نيل أرمسترونج",why:"أبولو ١١ سنة ١٩٦٩."},
+{q:"إيه الغاز اللي النبات بياخده من الهوا في البناء الضوئي؟",options:["الأكسجين","النيتروجين","ثاني أكسيد الكربون","الهيدروجين"],ci:2,a:"ثاني أكسيد الكربون",why:"النبات بياخد CO2 ويدّي أكسجين."},
+{q:"كم عدد أضلاع الشكل السداسي؟",options:["خمسة","ستة","سبعة","ثمانية"],ci:1,a:"ستة",why:"سداسي = ستة أضلاع."},
+{q:"إيه أسرع حيوان بري؟",options:["الأسد","الفهد (الشيتا)","الحصان","الغزال"],ci:1,a:"الفهد (الشيتا)",why:"الشيتا بتوصل ١٠٠+ كم/س."},
+{q:"عاصمة مصر هي؟",options:["الإسكندرية","القاهرة","الجيزة","أسوان"],ci:1,a:"القاهرة",why:"القاهرة هي العاصمة."},
+{q:"كم عدد أيام السنة الميلادية العادية؟",options:["٣٦٤","٣٦٥","٣٦٦","٣٦٠"],ci:1,a:"٣٦٥",why:"والكبيسة ٣٦٦."},
+{q:"إيه أكبر عضو في جسم الإنسان؟",options:["الكبد","الجلد","المخ","الرئة"],ci:1,a:"الجلد",why:"الجلد أكبر عضو في الجسم."},
+{q:"إيه العملة الرسمية في اليابان؟",options:["اليوان","الوون","الين","الروبية"],ci:2,a:"الين",why:"الين الياباني."},
+{q:"أي كوكب مشهور بالحلقات؟",options:["المشتري","زحل","المريخ","نبتون"],ci:1,a:"زحل",why:"زحل أشهر كوكب بحلقات."},
+{q:"كم مرة ذكرت الصلاة في اليوم على المسلمين؟",options:["ثلاث","أربع","خمس","ست"],ci:2,a:"خمس",why:"خمس صلوات مفروضة."},
+{q:"إيه العنصر الكيميائي اللي رمزه O؟",options:["ذهب","أكسجين","أوزميوم","هيدروجين"],ci:1,a:"أكسجين",why:"O = Oxygen."},
+{q:"أطول سلسلة جبال في العالم فوق سطح البحر؟",options:["الأنديز","الهيمالايا","الألب","روكي"],ci:0,a:"الأنديز",why:"الأنديز أطول سلسلة جبلية ظاهرة."},
+{q:"مين اللي اخترع المصباح الكهربي التجاري؟",options:["أديسون","تسلا","نيوتن","أينشتاين"],ci:0,a:"أديسون",why:"توماس إديسون."},
+{q:"إيه أكبر دولة في العالم من حيث المساحة؟",options:["الصين","كندا","روسيا","أمريكا"],ci:2,a:"روسيا",why:"روسيا الأكبر مساحة."},
+{q:"كم عدد عظام جسم الإنسان البالغ؟",options:["٢٠٦","١٨٠","٢٤٠","٣٠٠"],ci:0,a:"٢٠٦",why:"البالغ عنده ٢٠٦ عظمة."}
+];
+
+let challengeRun=null;
+
+function challengeMixGet(){
 try{
-const raw=JSON.parse(localStorage.getItem("challenge-v1"));
-if(raw&&raw.date===todayKey())
-return {date:raw.date,score:Number(raw.score)||0,total:Number(raw.total)||0,done:!!raw.done,answers:raw.answers||{}};
-}catch(error){}
-return {date:todayKey(),score:0,total:0,done:false,answers:{}};
+return localStorage.getItem("challengeMix-v1")||"mixed";
+}catch(error){
+return "mixed";
+}
 }
 
-function challengeSave(state){
+function challengeMixSet(value){
 try{
-localStorage.setItem("challenge-v1",JSON.stringify(state));
+localStorage.setItem("challengeMix-v1",String(value||"mixed"));
 }catch(error){}
+challengeStart();
 }
 
-function challengeQuestions(){
-const pool=[];
+function challengeSubjectGet(){
 try{
-quizzesGet().forEach(function(quiz){
-(quiz.questions||[]).forEach(function(question){
-if(question&&question.q)
-pool.push({q:String(question.q),a:String(question.a||""),options:Array.isArray(question.options)?question.options:null,ci:(typeof question.ci==="number")?question.ci:null});
-});
-});
-}catch(error){}
-if(pool.length<5){
-try{
-qbGet().forEach(function(row){
-if(row&&row.text)
-pool.push({q:String(row.text),a:String(row.answer||""),options:null,ci:null});
-});
-}catch(error){}
+return localStorage.getItem("challengeSubject-v1")||"";
+}catch(error){
+return "";
 }
-const seed=todayKey().replace(/-/g,"");
+}
+
+function challengeSubjectSet(value){
+try{
+localStorage.setItem("challengeSubject-v1",String(value||""));
+}catch(error){}
+challengeStart();
+}
+
+function generalPick(count,seedText){
+const picked=[];
 let number=0;
+const seed=String(seedText||"")+todayKey();
 for(let i=0;i<seed.length;i++)
 number=(number*31+seed.charCodeAt(i))%99991;
-const picked=[];
 const used={};
-while(picked.length<5&&picked.length<pool.length){
+while(picked.length<count&&picked.length<GENERAL_BANK.length){
 number=(number*1103515245+12345)%2147483647;
-const index=number%pool.length;
+const index=number%GENERAL_BANK.length;
 if(!used[index]){
 used[index]=true;
-picked.push(pool[index]);
+picked.push(GENERAL_BANK[index]);
 }
 }
 return picked;
+}
+
+function challengeBookPool(subject){
+const pool=[];
+try{
+quizzesGet().forEach(function(quiz){
+if(subject&&String(quiz.subject||"")!==String(subject))
+return;
+(quiz.questions||[]).forEach(function(question){
+if(question&&question.q)
+pool.push({q:String(question.q),a:String(question.a||""),why:String(question.why||""),options:Array.isArray(question.options)?question.options:null,ci:(typeof question.ci==="number")?question.ci:null});
+});
+});
+}catch(error){}
+return pool;
 }
 
 function challengeStart(){
 const host=document.getElementById("challengeBody");
 if(!host)
 return;
-const questions=challengeQuestions();
-if(!questions.length){
-host.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⚡ تحدي اليوم</div>'+
-'<div class="mini-sub">لسه مفيش أسئلة في بنكك. اطلب كويز الأول، وبعدها التحدي بيشتغل.</div></div></div>'+
-'<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="openPage(\'askquiz\')">اطلب كويز</button></div></div>';
-return;
+const mix=challengeMixGet();
+const subject=challengeSubjectGet()||treeSubjectNames()[0]||"";
+const bookPool=challengeBookPool(subject);
+let questions=[];
+if(mix==="general")
+questions=generalPick(10,"g");
+else if(mix==="book")
+questions=bookPool.slice(0,10);
+else{
+const book=bookPool.slice(0,5);
+questions=generalPick(5,"m").concat(book);
 }
-const state=challengeState();
-state.total=Math.max(state.total,questions.length);
-const answered=Object.keys(state.answers||{}).length;
-if(answered>=questions.length)
-state.done=true;
-challengeSave(state);
-host.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⚡ تحدي اليوم</div>'+
-'<div class="mini-sub">٥ أسئلة على السريع، من غير ضغط.</div></div><span class="mini-tag">'+(state.done?"تم ✓":"جديد")+'</span></div>'+
-'<div class="home-block" id="challengeList">'+questions.map(function(question,index){
-return '<div class="ch-item" id="chq'+index+'"><div class="ch-q">'+(index+1)+'. '+escText(question.q)+'</div>'+
-'<div class="ch-a">'+escText(question.a||"مفيش إجابة محفوظة")+'</div>'+
-'<div class="sr-row"><button onclick="this.parentElement.parentElement.classList.add(\'open\')">شوف الإجابة</button>'+
-'<button class="ok" onclick="challengeMark('+index+',true)">عرفت ✓</button>'+
-'<button class="no" onclick="challengeMark('+index+',false)">محصلتش</button></div></div>';
-}).join("")+'<div id="challengeScore" class="mock-result-line">'+(answered?("نتيجتك: "+state.score+" من "+state.total+(state.done?" — خلصت التحدي ✓":"")):"")+'</div></div></div>';
+const subjectOptions=treeSubjectNames().map(function(name){
+return '<option value="'+escText(name)+'"'+(name===subject?" selected":"")+'>'+escText(name)+'</option>';
+}).join("");
+let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⚡ تحدي اليوم</div>'+
+'<div class="mini-sub">١٠ أسئلة: خمسة عامة وخمسة من المنهج، أو زي ما تختار.</div></div></div>'+
+'<label class="quiz-label" for="challengeMix">نوع التحدي</label>'+
+'<select id="challengeMix" onchange="challengeMixSet(this.value)">'+
+'<option value="mixed"'+(mix==="mixed"?" selected":"")+'>مشكل — ٥ عامة + ٥ من المنهج</option>'+
+'<option value="general"'+(mix==="general"?" selected":"")+'>عامة بس — ١٠ أسئلة من كل حاجة</option>'+
+'<option value="book"'+(mix==="book"?" selected":"")+'>منهج بس — ١٠ أسئلة من مادتك</option>'+
+'</select>'+
+'<label class="quiz-label" for="challengeSubject">المادة (لأسئلة المنهج)</label>'+
+'<select id="challengeSubject" onchange="challengeSubjectSet(this.value)">'+subjectOptions+'</select>';
+if(!bookPool.length&&mix!=="general")
+html+='<p class="hint-text">مفيش أسئلة منهج محفوظة لمادة '+escText(subject)+' لسه. اطلب كويز على المادة دي الأول، أو العب «عامة بس» دلوقتي.</p>';
+if(questions.length)
+html+='<div class="plan-row" style="margin-top:10px"><button class="plan-btn" onclick="challengeBegin()">ابدأ التحدي ('+questions.length+' سؤال)</button></div>';
+html+='</div>';
+host.innerHTML=html;
+challengeRun=null;
 }
 
-function challengeMark(index,known){
-const state=challengeState();
-state.answers[index]=known?1:0;
-state.score=Object.keys(state.answers).filter(function(key){return state.answers[key]===1;}).length;
-state.total=Math.max(state.total,Object.keys(state.answers).length);
-state.done=Object.keys(state.answers).length>=state.total;
-challengeSave(state);
-const line=document.getElementById("challengeScore");
-if(line)
-line.textContent="نتيجتك: "+state.score+" من "+state.total+(state.done?" — خلصت التحدي ✓":"");
-const card=document.getElementById("chq"+index);
-if(card)card.classList.add("open");
-if(state.done)
-instinctFlash("خلصت تحدي النهاردة ✓");
+function challengeBegin(){
+const mix=challengeMixGet();
+const subject=challengeSubjectGet()||treeSubjectNames()[0]||"";
+const bookPool=challengeBookPool(subject);
+let questions=[];
+if(mix==="general")
+questions=generalPick(10,"g");
+else if(mix==="book")
+questions=bookPool.slice(0,10);
+else
+questions=generalPick(5,"m").concat(bookPool.slice(0,5));
+if(!questions.length){
+instinctFlash("مفيش أسئلة كفاية للتحدي");
+return;
+}
+challengeRun={questions:questions,index:0,answers:{},score:0,subject:subject};
+challengeRenderOne();
+}
+
+function challengeRenderOne(){
+const host=document.getElementById("challengeBody");
+if(!host||!challengeRun)
+return;
+const total=challengeRun.questions.length;
+const index=challengeRun.index;
+const question=challengeRun.questions[index];
+const arabic=function(number){return String(number).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[Number(d)];});};
+let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⚡ سؤال '+arabic(index+1)+' من '+arabic(total)+'</div>'+
+'<div class="mini-sub">جاوب وبعدها دوس «التالي».</div></div></div>'+
+'<div class="qr-qhead" style="margin-top:10px"><span class="qr-qnum">'+arabic(index+1)+'</span>'+
+'<div class="qr-review-q">'+escText(question.q)+'</div></div>';
+if(question.options&&question.options.length){
+html+='<div class="qr-opts">'+question.options.map(function(option,oi){
+return '<button class="qr-option" id="chOpt'+oi+'" onclick="challengePick('+oi+')">'+
+'<span class="qr-letter">'+(QR_LETTERS[oi]||String(oi+1))+'</span><span class="qr-opt-text">'+escText(option)+'</span></button>';
+}).join("")+'</div>';
+}else{
+html+='<textarea class="qr-text" rows="3" id="chText" placeholder="اكتب إجابتك" oninput="challengeType(this.value)"></textarea>';
+}
+html+='<div class="plan-row" style="margin-top:12px"><button class="plan-btn" onclick="challengeNext()">'+(index+1>=total?"خلّص وشوف نتيجتك":"التالي")+'</button></div></div>';
+host.innerHTML=html;
+}
+
+function challengePick(oi){
+if(!challengeRun)
+return;
+challengeRun.answers[challengeRun.index]={picked:oi};
+for(let i=0;i<8;i++){
+const btn=document.getElementById("chOpt"+i);
+if(btn)btn.classList.toggle("picked",i===oi);
+}
+}
+
+function challengeType(value){
+if(!challengeRun)
+return;
+const answer=challengeRun.answers[challengeRun.index]||{};
+answer.text=String(value||"");
+challengeRun.answers[challengeRun.index]=answer;
+}
+
+function challengeNext(){
+if(!challengeRun)
+return;
+const total=challengeRun.questions.length;
+if(challengeRun.index+1>=total){
+challengeFinish();
+return;
+}
+challengeRun.index++;
+challengeRenderOne();
+}
+
+function challengeFinish(){
+const host=document.getElementById("challengeBody");
+if(!host||!challengeRun)
+return;
+let right=0;
+challengeRun.questions.forEach(function(question,index){
+const mine=challengeRun.answers[index]||{};
+let ok=false;
+if(question.options&&question.options.length)
+ok=(typeof mine.picked==="number"&&typeof question.ci==="number"&&mine.picked===question.ci);
+else
+ok=answerMatches(String(mine.text||""),question.a);
+if(ok)right++;
+});
+const total=challengeRun.questions.length;
+const arabic=function(number){return String(number).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[Number(d)];});};
+try{
+localStorage.setItem("challenge-v1",JSON.stringify({date:todayKey(),score:right,total:total,done:true}));
+}catch(error){}
+let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">⚡ نتيجتك</div>'+
+'<div class="mini-sub">'+arabic(right)+' صح من '+arabic(total)+'</div></div></div>';
+challengeRun.questions.forEach(function(question,index){
+const mine=challengeRun.answers[index]||{};
+const hisText=(question.options&&question.options.length)?((typeof mine.picked==="number")?question.options[mine.picked]:"مختارتش"):(String(mine.text||"").trim()||"مكتبتش");
+const ok=(question.options&&question.options.length)?(typeof mine.picked==="number"&&mine.picked===question.ci):answerMatches(String(mine.text||""),question.a);
+html+='<div class="qr-review-item" style="margin-top:10px"><div class="qr-qhead"><span class="qr-qnum">'+arabic(index+1)+'</span>'+
+'<div class="qr-review-q">'+escText(question.q)+'</div></div>'+
+'<div class="qr-review-line">إجابتك: <b>'+escText(hisText)+'</b> '+(ok?"✓":"✗")+'</div>'+
+(question.a?'<div class="qr-review-line">الصح: <b>'+escText(question.a)+'</b></div>':"")+
+(question.why?'<div class="qr-review-line">السبب: '+escText(question.why)+'</div>':"")+'</div>';
+});
+html+='<div class="plan-row" style="margin-top:12px"><button class="plan-btn" onclick="challengeStart()">تحدي تاني</button></div></div>';
+host.innerHTML=html;
+if(typeof cheer==="function")
+cheer();
+challengeRun=null;
 }
 
 /* ---------- امتحان محاكاة ---------- */
