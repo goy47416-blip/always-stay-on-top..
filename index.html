@@ -5621,7 +5621,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 <p class="hint-text">
-الكويز بينزل هنا لوحده أول ما يجهز.
+تقدر تروح أي مكان في المنصة وهو بيجهز، وهنبهك أول ما الكويز ينزل.
 </p>
 
 </div>
@@ -15271,6 +15271,38 @@ function quizzesGet(){return readList("quizzes-v1");}
 
 function quizzesSave(list){writeList("quizzes-v1",list);}
 
+function closeQuizNotice(){
+const card=document.getElementById("quizReadyCard");
+if(card&&card.parentNode)
+card.parentNode.removeChild(card);
+}
+
+function openQuizFromNotice(id){
+closeQuizNotice();
+openPage("exhub");
+openPage("qbank");
+startQuiz(id);
+}
+
+function quizReadyNotify(id,lesson){
+if(!notifyOn())
+return;
+const box=document.getElementById("topToasts");
+if(!box)
+return;
+closeQuizNotice();
+box.insertAdjacentHTML("beforeend",'<div class="live-card" id="quizReadyCard">'+
+'<div class="live-head"><span>🧪</span><span>الكويز جاهز</span></div>'+
+'<div class="live-name">'+escText(lesson||"كويز")+'</div>'+
+'<div class="live-actions">'+
+'<button class="live-open" onclick="openQuizFromNotice(\''+String(id).replace(/[^0-9A-Za-z_-]/g,"")+'\')">افتح الكويز</button>'+
+'<button class="live-close" onclick="closeQuizNotice()">بعدين</button>'+
+'</div></div>');
+setTimeout(function(){
+closeQuizNotice();
+},20000);
+}
+
 function quizWaitShow(){
 
 const box=document.getElementById("quizWait");
@@ -15388,6 +15420,8 @@ done:false
 });
 
 quizzesSave(list);
+
+quizReadyNotify(String(item.id),item.lesson||"كويز");
 
 added++;
 
