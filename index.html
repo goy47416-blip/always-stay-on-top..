@@ -2946,6 +2946,36 @@ box-shadow:0 10px 26px rgba(0,0,0,.28);
 background:#16261e !important;
 }
 
+.card:after{
+content:"";
+position:absolute;
+inset:0;
+background:var(--tone,#17876d);
+opacity:.13;
+pointer-events:none;
+z-index:0;
+}
+
+.card > *{
+position:relative;
+z-index:1;
+}
+
+.card span{
+display:flex;
+align-items:center;
+justify-content:center;
+width:46px;
+height:46px;
+margin:0 auto 9px;
+border-radius:15px;
+background:var(--tone,#17876d);
+font-size:23px;
+line-height:1;
+box-shadow:0 8px 18px rgba(0,0,0,.32);
+filter:none;
+}
+
 .card h3{
 color:#f5f1e4;
 }
@@ -4175,6 +4205,258 @@ color:#2b5b4d;
 
 }
 
+
+/* =========================
+   أزرار الملخص الإضافية
+========================= */
+
+.sum-actions-row{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:7px;
+margin:12px 0 6px;
+}
+
+.sum-action{
+border:1px solid rgba(255,255,255,.14);
+background:#122019;
+color:#dfe7e3;
+border-radius:14px;
+padding:12px 4px;
+font-family:inherit;
+font-size:12.5px;
+font-weight:800;
+line-height:1.35;
+cursor:pointer;
+white-space:nowrap;
+overflow:hidden;
+}
+
+.sum-action.on{
+background:#17876d;
+border-color:#17876d;
+color:#fff;
+}
+
+.sum-panel{
+margin:8px 0 4px;
+padding:12px;
+border-radius:16px;
+background:#0f1a16;
+border:1px solid rgba(255,255,255,.09);
+}
+
+.sum-panel .add-btn{
+margin-top:9px;
+width:100%;
+}
+
+.sum-panel textarea,
+.sum-panel input{
+margin-top:8px;
+}
+
+/* =========================
+   خلفيات المنصة
+========================= */
+
+.bg-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:10px;
+}
+
+.bg-swatch{
+border:2px solid rgba(255,255,255,.14);
+border-radius:14px;
+padding:0;
+overflow:hidden;
+background:#0f1a16;
+cursor:pointer;
+font-family:inherit;
+}
+
+.bg-swatch span{
+display:block;
+height:52px;
+background-size:cover;
+background-position:center;
+}
+
+.bg-swatch b{
+display:block;
+font-size:11.5px;
+font-weight:800;
+color:#dfe7e3;
+padding:6px 2px 7px;
+}
+
+.bg-swatch.on{
+border-color:#e9b949;
+box-shadow:0 0 0 2px rgba(233,185,73,.28);
+}
+
+body.has-bg{
+background-attachment:fixed !important;
+background-size:cover !important;
+background-position:center !important;
+background-repeat:no-repeat !important;
+}
+
+
+/* =========================
+   تسجيل المحاضرة
+========================= */
+
+.rec-card{
+border:1px solid rgba(255,255,255,.1);
+background:#0f1a16;
+border-radius:18px;
+padding:14px;
+margin-top:10px;
+}
+
+.rec-state{
+display:flex;
+align-items:center;
+gap:9px;
+font-size:14px;
+font-weight:900;
+color:#f2f3e4;
+}
+
+.rec-dot{
+width:11px;
+height:11px;
+border-radius:50%;
+background:#6b7f76;
+}
+
+.rec-card.on .rec-dot{
+background:#ef4444;
+animation:recPulse 1.1s infinite;
+}
+
+@keyframes recPulse{
+0%{box-shadow:0 0 0 0 rgba(239,68,68,.55);}
+70%{box-shadow:0 0 0 12px rgba(239,68,68,0);}
+100%{box-shadow:0 0 0 0 rgba(239,68,68,0);}
+}
+
+.rec-clock{
+font-size:34px;
+font-weight:900;
+color:#f2f3e4;
+letter-spacing:1px;
+margin:10px 0 2px;
+font-variant-numeric:tabular-nums;
+}
+
+.rec-card.on .rec-clock{
+color:#ff8a8a;
+}
+
+.rec-meta{
+font-size:12px;
+color:#9fb3a6;
+line-height:1.8;
+}
+
+.rec-level{
+height:8px;
+border-radius:6px;
+background:rgba(255,255,255,.08);
+overflow:hidden;
+margin:10px 0 8px;
+}
+
+.rec-level i{
+display:block;
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#17876d,#e9b949);
+transition:width .12s linear;
+}
+
+.rec-actions{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:10px;
+}
+
+.rec-btn{
+flex:1;
+min-width:120px;
+border:0;
+border-radius:13px;
+padding:13px 10px;
+font-family:inherit;
+font-size:14px;
+font-weight:900;
+cursor:pointer;
+background:#1c2f27;
+color:#e6ece9;
+}
+
+.rec-btn.start{
+background:#b91c1c;
+color:#fff;
+}
+
+.rec-btn.stop{
+background:#e9b949;
+color:#20180a;
+}
+
+.rec-btn.main{
+background:#17876d;
+color:#fff;
+}
+
+.rec-note{
+font-size:12px;
+color:#9fb3a6;
+line-height:1.85;
+margin:9px 0 0;
+}
+
+.rec-warn{
+font-size:12.5px;
+color:#ffc9a3;
+line-height:1.8;
+margin:9px 0 0;
+}
+
+.rec-progress{
+display:none;
+margin-top:10px;
+}
+
+.rec-progress.show{display:block;}
+
+.rec-progress-bar{
+height:9px;
+border-radius:6px;
+background:rgba(255,255,255,.09);
+overflow:hidden;
+}
+
+.rec-progress-bar i{
+display:block;
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#17876d,#e9b949);
+transition:width .2s;
+}
+
+.rec-progress-text{
+font-size:12px;
+color:#9fb3a6;
+margin-top:6px;
+}
+
 </style>
 
 </head>
@@ -4405,7 +4687,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#b45309;--tone-soft:#e8f1e6" onclick="openPage('lessons')">
+<button class="card" style="--tone:#b45309;--tone-soft:#e6efe6" onclick="openPage('lessons')">
 
 <span>📚</span>
 
@@ -4420,7 +4702,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#17876d;--tone-soft:#eef5e9" onclick="openPage('homework')">
+<button class="card" style="--tone:#17876d;--tone-soft:#e6efe6" onclick="openPage('homework')">
 
 <span>📝</span>
 
@@ -4435,7 +4717,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#0f766e;--tone-soft:#e6f4f2" onclick="openPage('pdf')">
+<button class="card" style="--tone:#0f766e;--tone-soft:#e6efe6" onclick="openPage('pdf')">
 
 <span>📄</span>
 
@@ -4450,7 +4732,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#b91c1c;--tone-soft:#fdeaea" onclick="openPage('exhub')">
+<button class="card" style="--tone:#b91c1c;--tone-soft:#e6efe6" onclick="openPage('exhub')">
 
 <span>🧠</span>
 
@@ -4465,7 +4747,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#2f6f5e;--tone-soft:#e3f1f5" onclick="openPage('teachers')">
+<button class="card" style="--tone:#2f6f5e;--tone-soft:#e6efe6" onclick="openPage('teachers')">
 
 <span>👨‍🏫</span>
 
@@ -4484,7 +4766,7 @@ Always Stay on Top
 الروتين اليومي
 </div>
 
-<button class="card" style="--tone:#047857;--tone-soft:#e5f4ee" onclick="openPage('prayer')">
+<button class="card" style="--tone:#047857;--tone-soft:#e6efe6" onclick="openPage('prayer')">
 
 <span>🕌</span>
 
@@ -4499,7 +4781,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#b45309;--tone-soft:#fbf0e2" onclick="openPage('gym')">
+<button class="card" style="--tone:#c2410c;--tone-soft:#e6efe6" onclick="openPage('gym')">
 
 <span>🏋️</span>
 
@@ -4514,7 +4796,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#be123c;--tone-soft:#fce8ee" onclick="openPage('diary')">
+<button class="card" style="--tone:#be123c;--tone-soft:#e6efe6" onclick="openPage('diary')">
 
 <span>📔</span>
 
@@ -4533,7 +4815,7 @@ Always Stay on Top
 التقدّم
 </div>
 
-<button class="card" style="--tone:#0f6b57;--tone-soft:#e4f3f7" onclick="openPage('goals')">
+<button class="card" style="--tone:#0e7490;--tone-soft:#e6efe6" onclick="openPage('goals')">
 
 <span>🎯</span>
 
@@ -4548,7 +4830,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#35322c;--tone-soft:#eceff5" onclick="openPage('achievement')">
+<button class="card" style="--tone:#a16207;--tone-soft:#e6efe6" onclick="openPage('achievement')">
 
 <span>📊</span>
 
@@ -4563,7 +4845,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#b45309;--tone-soft:#e8f1e6" onclick="openPage('summaries')">
+<button class="card" style="--tone:#7c5c1e;--tone-soft:#e6efe6" onclick="openPage('summaries')">
 
 <span>📄</span>
 
@@ -4578,7 +4860,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#b91c1c;--tone-soft:#fdeaea" onclick="openPage('mistakes')">
+<button class="card" style="--tone:#9f1239;--tone-soft:#e6efe6" onclick="openPage('mistakes')">
 
 <span>🎯</span>
 
@@ -4593,7 +4875,7 @@ Always Stay on Top
 </button>
 
 
-<button class="card" style="--tone:#0f766e;--tone-soft:#e6f4f2" onclick="openPage('cards')">
+<button class="card" style="--tone:#4d7c0f;--tone-soft:#e6efe6" onclick="openPage('cards')">
 
 <span>🃏</span>
 
@@ -4617,7 +4899,7 @@ Always Stay on Top
 متابعة وتقدّم
 </div>
 
-<button class="card" style="--tone:#14735d;--tone-soft:#e6efe6" onclick="openPage('progress')">
+<button class="card" style="--tone:#1d4ed8;--tone-soft:#e6efe6" onclick="openPage('progress')">
 
 <span>📈</span>
 
@@ -4631,7 +4913,7 @@ Always Stay on Top
 
 </button>
 
-<button class="card" style="--tone:#b45309;--tone-soft:#fbf0e2" onclick="openPage('exams')">
+<button class="card" style="--tone:#0369a1;--tone-soft:#e6efe6" onclick="openPage('exams')">
 
 <span>⏳</span>
 
@@ -4645,7 +4927,7 @@ Always Stay on Top
 
 </button>
 
-<button class="card" style="--tone:#0f766e;--tone-soft:#e6f4f2" onclick="openPage('archive')">
+<button class="card" style="--tone:#6b7280;--tone-soft:#e6efe6" onclick="openPage('archive')">
 
 <span>🗂️</span>
 
@@ -5719,6 +6001,20 @@ onchange="pdfPick(this)">
 <div class="home-block">
 
 <h3 class="block-title">
+🖼️ خلفية المنصة
+</h3>
+
+<p class="hint-text">
+اختار اللي يريحك، وبيتحفظ على الموبايل.
+</p>
+
+<div class="bg-grid" id="bgGrid"></div>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
 🎭 إنت مين
 </h3>
 
@@ -6061,6 +6357,110 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <p class="hint-text">
 اختار السنة، بعدين المادة، بعدين الكتاب كله ولا درس معين.
 </p>
+
+<div class="sum-actions-row">
+
+<button class="sum-action" id="sumLinkBtn" onclick="sumOpenPanel('link')">
+🔗 من لينك
+</button>
+
+<button class="sum-action" id="sumTextBtn" onclick="sumOpenPanel('text')">
+📝 من نص
+</button>
+
+<button class="sum-action" id="sumRecBtn" onclick="sumOpenPanel('rec')">
+🎙️ محاضرة
+</button>
+
+</div>
+
+<div id="sumRecPanel" class="sum-panel" style="display:none">
+
+<div class="rec-card" id="recCard">
+
+<div class="rec-state">
+<span class="rec-dot"></span>
+<span id="recStateText">جاهز تسجّل</span>
+</div>
+
+<div class="rec-clock" id="recClock">00:00:00</div>
+
+<div class="rec-level"><i id="recLevelFill"></i></div>
+
+<div class="rec-meta" id="recMeta">
+التسجيل بيتحفظ على تليفونك كل ٥ ثواني.
+</div>
+
+<div class="rec-actions">
+
+<button class="rec-btn start" id="recStartBtn" onclick="recStart()">
+🔴 ابدأ التسجيل
+</button>
+
+<button class="rec-btn stop" id="recStopBtn" onclick="recStop()" style="display:none">
+⏹️ وقّف واحفظ
+</button>
+
+</div>
+
+<div class="rec-actions" id="recAfterRow" style="display:none">
+
+<button class="rec-btn main" onclick="recSummarise()">
+📄 لخّص المحاضرة
+</button>
+
+<button class="rec-btn" onclick="recSaveFile()">
+💾 احفظ الملف
+</button>
+
+</div>
+
+<div class="rec-progress" id="recProgress">
+<div class="rec-progress-bar"><i id="recProgressFill"></i></div>
+<div class="rec-progress-text" id="recProgressText"></div>
+</div>
+
+<p class="rec-note">
+التسجيل شغال وبيتحفظ كل ٥ ثواني — سيب الشاشة منوّرة، ولو التليفون قفل التسجيل بيقف.
+</p>
+
+<p class="rec-note">
+التسجيل بيتخزن على تليفونك، ومش بيطلع منه غير لما تطلب تلخيصه.
+</p>
+
+<p class="rec-warn" id="recWarn" style="display:none"></p>
+
+</div>
+
+</div>
+
+<div id="sumLinkPanel" class="sum-panel" style="display:none">
+
+<p class="hint-text">
+الصق لينك فيديو أو محاضرة، والملخص بينزل هنا لوحده.
+</p>
+
+<input id="sumLinkInput" placeholder="https://..." inputmode="url">
+
+<button class="add-btn" onclick="sumSendLink()">
+هات ملخص اللينك
+</button>
+
+</div>
+
+<div id="sumTextPanel" class="sum-panel" style="display:none">
+
+<p class="hint-text">
+الصق كلام الدرس، وهيتلخص ويترتب هنا.
+</p>
+
+<textarea id="sumTextInput" rows="6" placeholder="الصق نص الدرس هنا..."></textarea>
+
+<button class="add-btn" onclick="sumSendText()">
+هات ملخص النص
+</button>
+
+</div>
 
 <p class="sum-step">
 ١. السنة
@@ -7234,6 +7634,7 @@ roleApply();
 if(page==="settings"){
 toastSettingsFill();
 notifyFill();
+bgApply();
 }
 
 if(page==="teachers"){
@@ -17076,6 +17477,10 @@ level:payload.level||"",
 mode:payload.mode||"",
 ref:payload.ref||"",
 quizQuestion:payload.quizQuestion||"",
+url:payload.url||"",
+text:payload.text||"",
+part:payload.part||0,
+total:payload.total||0,
 src:QUIZ_FEED.token
 });
 
@@ -19967,6 +20372,727 @@ window.addEventListener("resize",function(){
 if(sumShown)
 setTimeout(sumInkDraw,120);
 });
+
+
+/* =====================================================
+   ملخص من لينك أو من نص
+===================================================== */
+
+function sumOpenPanel(which){
+const panels={
+link:document.getElementById("sumLinkPanel"),
+text:document.getElementById("sumTextPanel"),
+rec:document.getElementById("sumRecPanel")
+};
+const buttons={
+link:document.getElementById("sumLinkBtn"),
+text:document.getElementById("sumTextBtn"),
+rec:document.getElementById("sumRecBtn")
+};
+const target=panels[which]?""+which:"link";
+Object.keys(panels).forEach(function(key){
+if(panels[key])
+panels[key].style.display=(key===target)?"block":"none";
+if(buttons[key])
+buttons[key].classList.toggle("on",key===target);
+});
+const focusBox=document.getElementById(target==="link"?"sumLinkInput":(target==="text"?"sumTextInput":""));
+if(focusBox&&focusBox.focus)
+setTimeout(function(){try{focusBox.focus();}catch(error){}},80);
+}
+
+function sumSendLink(){
+const box=document.getElementById("sumLinkInput");
+const url=(box?box.value:"").trim();
+if(!/^https?:\/\/[^\s]+$/i.test(url)){
+instinctFlash("الصق لينك صح يبدأ بـ https");
+return;
+}
+const payload={
+id:"sum-link-"+Date.now(),
+kind:"link-summary",
+at:new Date().toISOString(),
+url:url,
+year:sumPick.year,
+subject:sumPick.subject,
+lesson:url
+};
+const requests=readList("summaryReq-v1");
+requests.push(payload);
+writeList("summaryReq-v1",requests.slice(-30));
+quizPostRequest(payload);
+if(box)box.value="";
+summaryWaitShow();
+instinctFlash("اللينك اتبعت، والملخص بينزل هنا لوحده");
+}
+
+function sumSendText(){
+const box=document.getElementById("sumTextInput");
+const text=(box?box.value:"").trim();
+if(text.length<40){
+instinctFlash("الصق كلام الدرس الأول");
+return;
+}
+const id="sum-text-"+Date.now();
+const pieces=[];
+for(let start=0;start<text.length;start+=2200)
+pieces.push(text.slice(start,start+2200));
+pieces.forEach(function(piece,index){
+quizPostRequest({
+id:id,
+kind:"text-summary",
+at:new Date().toISOString(),
+text:piece,
+part:index+1,
+total:pieces.length,
+year:sumPick.year,
+subject:sumPick.subject,
+lesson:sumPick.subject||"نص من عندي"
+});
+});
+const requests=readList("summaryReq-v1");
+requests.push({
+id:id,
+kind:"text-summary",
+at:new Date().toISOString(),
+text:text.slice(0,180),
+year:sumPick.year,
+subject:sumPick.subject,
+parts:pieces.length
+});
+writeList("summaryReq-v1",requests.slice(-30));
+if(box)box.value="";
+summaryWaitShow();
+instinctFlash("النص اتبعت في "+pieces.length+" جزء، والملخص بينزل هنا لوحده");
+}
+
+/* =====================================================
+   خلفيات المنصة
+===================================================== */
+
+const BG_SETS=[
+{
+id:"none",
+name:"الافتراضي",
+css:""
+},
+{
+id:"trees",
+name:"شجر",
+css:"linear-gradient(rgba(12,20,17,.86),rgba(12,20,17,.94)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%23102018'/><g fill='%231b4436'><path d='M40 300 L60 170 L80 300 Z'/><path d='M90 300 L115 140 L140 300 Z'/><path d='M150 300 L172 190 L194 300 Z'/><path d='M205 300 L232 120 L259 300 Z'/><path d='M270 300 L292 175 L314 300 Z'/><path d='M325 300 L350 150 L375 300 Z'/></g><g fill='%23265c47'><path d='M60 300 L78 205 L96 300 Z'/><path d='M232 300 L252 175 L272 300 Z'/><path d='M350 300 L368 205 L386 300 Z'/></g></svg>\")"
+},
+{
+id:"sea",
+name:"بحر",
+css:"linear-gradient(rgba(12,20,17,.86),rgba(12,20,17,.94)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%230e2a2e'/><path d='M0 210 Q50 190 100 210 T200 210 T300 210 T400 210 V300 H0 Z' fill='%23124b52'/><path d='M0 240 Q50 220 100 240 T200 240 T300 240 T400 240 V300 H0 Z' fill='%2317656b'/><path d='M0 270 Q50 255 100 270 T200 270 T300 270 T400 270 V300 H0 Z' fill='%231c7f7a'/></svg>\")"
+},
+{
+id:"sky",
+name:"سما",
+css:"linear-gradient(rgba(12,20,17,.86),rgba(12,20,17,.94)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%230d2230'/><circle cx='80' cy='60' r='1.6' fill='%23dfe9e3'/><circle cx='160' cy='40' r='1.2' fill='%23dfe9e3'/><circle cx='240' cy='80' r='1.8' fill='%23dfe9e3'/><circle cx='320' cy='50' r='1.3' fill='%23dfe9e3'/><circle cx='370' cy='110' r='1.1' fill='%23dfe9e3'/><circle cx='60' cy='130' r='1.2' fill='%23dfe9e3'/><circle cx='200' cy='150' r='1' fill='%23dfe9e3'/><circle cx='300' cy='170' r='1.4' fill='%23dfe9e3'/></svg>\")"
+},
+{
+id:"mountains",
+name:"جبال",
+css:"linear-gradient(rgba(12,20,17,.86),rgba(12,20,17,.94)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%23131f26'/><path d='M0 300 L90 130 L170 300 Z' fill='%231c3a35'/><path d='M120 300 L220 90 L320 300 Z' fill='%23224a42'/><path d='M260 300 L350 160 L400 300 Z' fill='%231c3a35'/></svg>\")"
+},
+{
+id:"paper",
+name:"ورق",
+css:"linear-gradient(rgba(12,20,17,.9),rgba(12,20,17,.95)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><rect width='60' height='60' fill='%230f1a16'/><path d='M0 30 H60' stroke='%231d322a' stroke-width='1'/><path d='M30 0 V60' stroke='%231d322a' stroke-width='1'/></svg>\")"
+}
+];
+
+function bgChoiceGet(){
+try{
+return localStorage.getItem("bgChoice-v1")||"none";
+}catch(error){
+return "none";
+}
+
+}
+
+function bgApply(){
+const id=bgChoiceGet();
+const set=BG_SETS.filter(function(row){return row.id===id;})[0]||BG_SETS[0];
+const body=document.body;
+if(!set||!set.css){
+body.style.backgroundImage="";
+body.classList.remove("has-bg");
+}else{
+body.style.backgroundImage=set.css;
+body.classList.add("has-bg");
+}
+bgRender();
+}
+
+function bgRender(){
+const grid=document.getElementById("bgGrid");
+if(!grid)
+return;
+const current=bgChoiceGet();
+grid.innerHTML=BG_SETS.map(function(row){
+return '<button class="bg-swatch'+(row.id===current?" on":"")+'" data-bg="'+row.id+'" onclick="bgSet(this.dataset.bg)">'+
+'<span style="background-image:'+(row.css?row.css.replace(/"/g,"&quot;"):"none")+';background:'+(row.css?"":"#16261e")+'"></span>'+
+'<b>'+escText(row.name)+'</b></button>';
+}).join("");
+}
+
+function bgSet(id){
+try{
+localStorage.setItem("bgChoice-v1",String(id||"none"));
+}catch(error){}
+bgApply();
+instinctFlash("الخلفية اتغيرت ✓");
+}
+
+
+/* =====================================================
+   تسجيل المحاضرة
+===================================================== */
+
+let recDb=null;
+let recDbFailed=false;
+let recStream=null;
+let recMedia=null;
+let recTake=null;
+let recClockTimer=null;
+let recWake=null;
+let recAudioCtx=null;
+let recAnalyser=null;
+let recLevelRaf=0;
+let recChunkCount=0;
+let recBytes=0;
+let recMemoryChunks=[];
+let recUploading=false;
+
+function recDbOpen(){
+if(recDb)
+return Promise.resolve(recDb);
+if(recDbFailed)
+return Promise.reject(new Error("no-idb"));
+return new Promise(function(resolve,reject){
+let request=null;
+try{
+request=indexedDB.open("astot-rec-v1",1);
+}catch(error){
+recDbFailed=true;
+reject(error);
+return;
+}
+request.onupgradeneeded=function(){
+const db=request.result;
+if(!db.objectStoreNames.contains("takes"))
+db.createObjectStore("takes",{keyPath:"id"});
+if(!db.objectStoreNames.contains("chunks"))
+db.createObjectStore("chunks",{keyPath:"key"});
+};
+request.onsuccess=function(){
+recDb=request.result;
+resolve(recDb);
+};
+request.onerror=function(){
+recDbFailed=true;
+reject(request.error);
+};
+});
+}
+
+function recDbPut(store,value){
+return recDbOpen().then(function(db){
+return new Promise(function(resolve,reject){
+const tx=db.transaction(store,"readwrite");
+tx.objectStore(store).put(value);
+tx.oncomplete=function(){resolve(true);};
+tx.onerror=function(){reject(tx.error);};
+});
+});
+}
+
+function recDbAll(store){
+return recDbOpen().then(function(db){
+return new Promise(function(resolve,reject){
+const tx=db.transaction(store,"readonly");
+const request=tx.objectStore(store).getAll();
+request.onsuccess=function(){resolve(request.result||[]);};
+request.onerror=function(){reject(request.error);};
+});
+});
+}
+
+function recDbDelete(key){
+return recDbOpen().then(function(db){
+return new Promise(function(resolve){
+const tx=db.transaction("chunks","readwrite");
+tx.objectStore("chunks").delete(key);
+tx.oncomplete=function(){resolve(true);};
+tx.onerror=function(){resolve(false);};
+});
+});
+}
+
+function recFmt(ms){
+const total=Math.max(0,Math.floor(ms/1000));
+const hours=Math.floor(total/3600);
+const minutes=Math.floor((total%3600)/60);
+const seconds=total%60;
+const pad=function(value){return String(value).padStart(2,"0");};
+return pad(hours)+":"+pad(minutes)+":"+pad(seconds);
+}
+
+function recStateSet(text,warn){
+const stateBox=document.getElementById("recStateText");
+if(stateBox)stateBox.textContent=text;
+const warnBox=document.getElementById("recWarn");
+if(warnBox){
+if(warn){
+warnBox.textContent=warn;
+warnBox.style.display="block";
+}else{
+warnBox.style.display="none";
+}
+}
+}
+
+function recMetaSet(text){
+const meta=document.getElementById("recMeta");
+if(meta)meta.textContent=text;
+}
+
+function recCardOn(on){
+const card=document.getElementById("recCard");
+if(card)card.classList.toggle("on",!!on);
+}
+
+function recClockSet(ms){
+const clock=document.getElementById("recClock");
+if(clock)clock.textContent=recFmt(ms);
+}
+
+function recButtonsFor(status){
+const startBtn=document.getElementById("recStartBtn");
+const stopBtn=document.getElementById("recStopBtn");
+const afterRow=document.getElementById("recAfterRow");
+const running=status==="recording";
+if(startBtn)startBtn.style.display=running?"none":"block";
+if(stopBtn)stopBtn.style.display=running?"block":"none";
+if(afterRow)afterRow.style.display=(status==="done")?"flex":"none";
+}
+
+function recSupported(){
+return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+}
+
+function recPickMime(){
+const options=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"];
+for(let i=0;i<options.length;i++){
+try{
+if(MediaRecorder.isTypeSupported(options[i]))
+return options[i];
+}catch(error){}
+}
+return "";
+}
+
+function recStart(){
+if(recUploading)
+return;
+if(!recSupported()){
+recStateSet("المتصفح ده مش بيسجل صوت",'');
+instinctFlash("المتصفح ده مش بيسجل صوت");
+return;
+}
+const mime=recPickMime();
+navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}}).then(function(stream){
+recStream=stream;
+let recorder=null;
+try{
+recorder=mime?new MediaRecorder(stream,{mimeType:mime,audioBitsPerSecond:24000}):new MediaRecorder(stream);
+}catch(error){
+try{recorder=new MediaRecorder(stream);}catch(inner){
+recStateSet("مش قادر أبدأ التسجيل",'');
+return;
+}
+}
+recMedia=recorder;
+recTake={
+id:"take-"+Date.now(),
+startedAt:Date.now(),
+endedAt:0,
+mime:recorder.mimeType||mime||"audio/webm",
+chunks:0,
+bytes:0,
+finished:false
+};
+recChunkCount=0;
+recBytes=0;
+recMemoryChunks=[];
+recCardOn(true);
+recButtonsFor("recording");
+recStateSet("التسجيل شغال",'');
+recMetaSet("بيتحفظ كل ٥ ثواني على تليفونك.");
+recClockSet(0);
+try{
+localStorage.setItem("recState-v1",JSON.stringify({id:recTake.id,startedAt:recTake.startedAt,mime:recTake.mime}));
+}catch(error){}
+recDbPut("takes",recTake).catch(function(){});
+recClockTimer=setInterval(function(){
+if(recTake)
+recClockSet(Date.now()-recTake.startedAt);
+},1000);
+recStartLevel(stream);
+recHoldWake();
+const track=stream.getAudioTracks()[0];
+if(track){
+track.onended=function(){
+if(recMedia&&recMedia.state==="recording")
+recInterrupt("الميكروفون وقف — التسجيل اتحفظ اللي اتسجل");
+};
+track.onmute=function(){
+recStateSet("الميكروفون مكتوم","لو الميكروفون رجع تاني كمّل عادي، ولو قفل التسجيل بيقف.");
+};
+track.onunmute=function(){
+recStateSet("التسجيل شغال",'');
+};
+}
+recorder.ondataavailable=function(event){
+if(!event.data||!event.data.size)
+return;
+recChunkCount++;
+recBytes+=event.data.size;
+const index=recChunkCount;
+const chunk=event.data;
+if(recTake){
+recTake.chunks=recChunkCount;
+recTake.bytes=recBytes;
+}
+recDbPut("chunks",{key:recTake.id+"-"+String(index).padStart(5,"0"),takeId:recTake.id,index:index,at:Date.now(),blob:chunk}).catch(function(){
+recMemoryChunks.push(chunk);
+});
+recMetaSet("اتحفظ "+recChunkCount+" جزء · "+recSizeText(recBytes));
+};
+recorder.onerror=function(){
+recInterrupt("حصلت مشكلة في التسجيل — اللي اتسجل اتحفظ");
+};
+recorder.onstop=function(){
+recFinish();
+};
+recorder.start(5000);
+instinctFlash("التسجيل بدأ");
+}).catch(function(){
+recStateSet("مش قادر أفتح الميكروفون",'');
+instinctFlash("مش قادر أفتح الميكروفون، اتأكد من الإذن");
+});
+}
+
+function recSizeText(bytes){
+const mb=bytes/1048576;
+if(mb>=1)
+return mb.toFixed(1)+" ميجا";
+return Math.max(1,Math.round(bytes/1024))+" كيلو";
+}
+
+function recStartLevel(stream){
+try{
+recAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+const source=recAudioCtx.createMediaStreamSource(stream);
+recAnalyser=recAudioCtx.createAnalyser();
+recAnalyser.fftSize=512;
+source.connect(recAnalyser);
+const buffer=new Uint8Array(recAnalyser.frequencyBinCount);
+const tick=function(){
+if(!recAnalyser)
+return;
+recAnalyser.getByteTimeDomainData(buffer);
+let peak=0;
+for(let i=0;i<buffer.length;i++){
+const value=Math.abs(buffer[i]-128);
+if(value>peak)
+peak=value;
+}
+const fill=document.getElementById("recLevelFill");
+if(fill)
+fill.style.width=Math.min(100,Math.round(peak/128*140))+"%";
+recLevelRaf=requestAnimationFrame(tick);
+};
+tick();
+}catch(error){}
+}
+
+function recStopLevel(){
+if(recLevelRaf)
+cancelAnimationFrame(recLevelRaf);
+recLevelRaf=0;
+recAnalyser=null;
+if(recAudioCtx){
+try{recAudioCtx.close();}catch(error){}
+recAudioCtx=null;
+}
+const fill=document.getElementById("recLevelFill");
+if(fill)fill.style.width="0%";
+}
+
+function recHoldWake(){
+if(!navigator.wakeLock||!navigator.wakeLock.request)
+return;
+navigator.wakeLock.request("screen").then(function(sentinel){
+recWake=sentinel;
+sentinel.addEventListener("release",function(){recWake=null;});
+}).catch(function(){});
+}
+
+function recReleaseWake(){
+if(recWake){
+try{recWake.release();}catch(error){}
+recWake=null;
+}
+}
+
+document.addEventListener("visibilitychange",function(){
+if(document.visibilityState==="visible"&&recMedia&&recMedia.state==="recording"&&!recWake)
+recHoldWake();
+});
+
+function recInterrupt(message){
+recStateSet("التسجيل وقف",message);
+if(recMedia&&recMedia.state==="recording"){
+try{recMedia.stop();}catch(error){}
+}
+}
+
+function recStop(){
+if(recMedia&&recMedia.state==="recording"){
+recStateSet("بوقف وأحفظ...",'');
+try{recMedia.stop();}catch(error){recFinish();}
+}else{
+recFinish();
+}
+}
+
+function recFinish(){
+if(recClockTimer){
+clearInterval(recClockTimer);
+recClockTimer=null;
+}
+recStopLevel();
+recReleaseWake();
+if(recStream){
+try{recStream.getTracks().forEach(function(track){track.stop();});}catch(error){}
+recStream=null;
+}
+recCardOn(false);
+if(recTake){
+recTake.endedAt=Date.now();
+recTake.finished=true;
+recTake.chunks=recChunkCount;
+recTake.bytes=recBytes;
+const minutes=Math.max(1,Math.round((recTake.endedAt-recTake.startedAt)/60000));
+recTake.minutes=minutes;
+recDbPut("takes",recTake).catch(function(){});
+try{
+localStorage.removeItem("recState-v1");
+localStorage.setItem("recLastTake-v1",JSON.stringify({id:recTake.id,startedAt:recTake.startedAt,endedAt:recTake.endedAt,minutes:minutes,chunks:recChunkCount,bytes:recBytes,mime:recTake.mime}));
+}catch(error){}
+recClockSet(recTake.endedAt-recTake.startedAt);
+recButtonsFor("done");
+recStateSet("التسجيل اتحفظ","");
+recMetaSet(minutes+" دقيقة · "+recSizeText(recBytes)+" · "+recChunkCount+" جزء على تليفونك.");
+instinctFlash("التسجيل اتحفظ على تليفونك");
+}
+}
+
+function recLastTake(){
+try{
+const raw=JSON.parse(localStorage.getItem("recLastTake-v1"));
+return raw&&raw.id?raw:null;
+}catch(error){
+return null;
+}
+}
+
+function recAllChunks(takeId){
+return recDbAll("chunks").then(function(rows){
+return rows.filter(function(row){return row.takeId===takeId;}).sort(function(a,b){return a.index-b.index;});
+}).catch(function(){
+return recMemoryChunks.map(function(blob,index){return {index:index+1,blob:blob};});
+});
+}
+
+function recTakeBlob(takeId){
+return recAllChunks(takeId).then(function(rows){
+const blobs=rows.map(function(row){return row.blob;});
+const type=(recTake&&recTake.mime)||"audio/webm";
+return new Blob(blobs,{type:type});
+});
+}
+
+function recSaveFile(){
+const take=recTake||recLastTake();
+if(!take){
+instinctFlash("مفيش تسجيل محفوظ");
+return;
+}
+recStateSet("بجهز الملف...",'');
+recTakeBlob(take.id).then(function(blob){
+if(!blob.size){
+recStateSet("التسجيل فاضي",'');
+return;
+}
+const extension=/mp4/.test(blob.type)?"m4a":"webm";
+const name="محاضرة-"+new Date(take.startedAt||Date.now()).toLocaleDateString("ar-EG").replace(/\//g,"-")+"."+extension;
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;
+link.download=name;
+document.body.appendChild(link);
+link.click();
+setTimeout(function(){
+URL.revokeObjectURL(url);
+link.remove();
+},4000);
+recStateSet("التسجيل جاهز","");
+instinctFlash("الملف اتحفظ في التنزيلات");
+}).catch(function(){
+recStateSet("مش قادر أجمع التسجيل",'');
+});
+}
+
+function recPiecePlan(rows){
+const plan=[];
+let current=[];
+let size=0;
+rows.forEach(function(row){
+const chunkSize=row.blob?row.blob.size:0;
+if(current.length&&(size+chunkSize>1600000||current.length>=60)){
+plan.push(current);
+current=[];
+size=0;
+}
+current.push(row);
+size+=chunkSize;
+});
+if(current.length)
+plan.push(current);
+return plan;
+}
+
+function recProgress(percent,text){
+const wrap=document.getElementById("recProgress");
+const fill=document.getElementById("recProgressFill");
+const label=document.getElementById("recProgressText");
+if(wrap)wrap.classList.add("show");
+if(fill)fill.style.width=Math.max(0,Math.min(100,percent))+"%";
+if(label)label.textContent=text||"";
+}
+
+function recUploadPiece(blob,name,meta){
+const headers={
+"Filename":name,
+"Title":"جزء محاضرة "+meta.part+" من "+meta.total,
+"Message":JSON.stringify(meta)
+};
+return fetch(QUIZ_FEED.url,{method:"PUT",body:blob,headers:headers}).then(function(response){
+if(!response.ok)
+throw new Error("upload failed "+response.status);
+return response;
+});
+}
+
+function recSummarise(){
+if(recUploading)
+return;
+const take=recTake||recLastTake();
+if(!take){
+instinctFlash("مفيش تسجيل ألخصه");
+return;
+}
+if(!QUIZ_FEED.url){
+instinctFlash("مفيش قناة مظبوطة");
+return;
+}
+recUploading=true;
+recStateSet("بجهز الأجزاء...",'');
+recAllChunks(take.id).then(function(rows){
+if(!rows.length){
+recUploading=false;
+recStateSet("التسجيل فاضي",'');
+return;
+}
+const plan=recPiecePlan(rows);
+const total=plan.length;
+const minutes=Math.max(1,Math.round(((take.endedAt||Date.now())-(take.startedAt||Date.now()))/60000));
+let part=0;
+const next=function(){
+if(part>=plan.length){
+recUploading=false;
+recProgress(100,"خلصت. الملخص بينزل هنا لوحده.");
+recStateSet("المحاضرة اتبعتت للتلخيص","");
+instinctFlash("المحاضرة اتبعتت، والملخص بينزل هنا لوحده");
+summaryWaitShow();
+return;
+}
+const group=plan[part];
+const index=part+1;
+const blob=new Blob(group.map(function(row){return row.blob;}),{type:take.mime||"audio/webm"});
+const extension=/mp4/.test(blob.type)?"m4a":"webm";
+const name="lecture-"+take.id+"-p"+String(index).padStart(2,"0")+"."+extension;
+const meta={
+v:1,
+kind:"lecture-audio",
+id:take.id,
+part:index,
+total:total,
+at:new Date().toISOString(),
+minutes:minutes,
+subject:sumPick.subject,
+year:sumPick.year,
+bytes:blob.size,
+src:QUIZ_FEED.token
+};
+recProgress(Math.round(part/total*100),"بيتبعت جزء "+index+" من "+total);
+recUploadPiece(blob,name,meta).then(function(){
+part++;
+recProgress(Math.round(part/total*100),"اتبعtt جزء "+part+" من "+total);
+next();
+}).catch(function(){
+recUploading=false;
+recStateSet("الرفع وقف","النت قطع في جزء "+index+" من "+total+"، والتسجيل لسه على تليفونك.");
+});
+};
+next();
+}).catch(function(){
+recUploading=false;
+recStateSet("مش قادر أقرا التسجيل",'');
+});
+}
+
+function recRecover(){
+if(!recSupported())
+return;
+if(recMedia&&recMedia.state==="recording")
+return;
+if(recTake&&!recTake.finished)
+return;
+recDbAll("takes").then(function(takes){
+const unfinished=(takes||[]).filter(function(row){
+return row&&!row.finished&&row.chunks>0;
+});
+if(!unfinished.length)
+return;
+const take=unfinished[unfinished.length-1];
+recTake=take;
+recChunkCount=take.chunks||0;
+recBytes=take.bytes||0;
+recClockSet((take.endedAt||Date.now())-(take.startedAt||Date.now()));
+recButtonsFor("done");
+recStateSet("في تسجيل لسه محفوظ","لقيت تسجيل من قبل كده محفوظ على تليفونك، تقدر تلخصه أو تحفظه.");
+recMetaSet((take.chunks||0)+" جزء · "+recSizeText(take.bytes||0));
+}).catch(function(){});
+}
+
+if(typeof window!=="undefined"){
+setTimeout(recRecover,1200);
+}
 
 </script>
 
