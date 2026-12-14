@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0155";
+window.__BUILD_STAMP="2026-12-15T0205";
 (function(){
 try{
 var seen="";
@@ -22756,11 +22756,24 @@ var QP_FILES={
 "رياضيات":"math","رياضة":"math","بحتة":"math","تطبيقية":"math",
 "فيزياء":"physics","كيمياء":"chem","أحياء":"bio","احياء":"bio","جيولوجيا":"geo","علوم":"sci"
 };
+var QP_SUBJECTS=[
+{label:"عربي",slug:"ar"},
+{label:"كيمياء",slug:"chem"},
+{label:"فيزياء",slug:"phys"},
+{label:"أحياء",slug:"bio"},
+{label:"رياضة — تفاضل وتكامل",slug:"math-calc"},
+{label:"رياضة — جبر وهندسة فراغية",slug:"math-algebra"},
+{label:"رياضة — ميكانيكا",slug:"math-mech"},
+{label:"إنجليزي",slug:"en"}
+];
 var QP_LEVELS=["سهل","متوسط","صعب"];
 var QP_CACHE={};
 var QP_LAST={};
 function qpSlugFor(subject){
 var k=String(subject||"").trim();
+for(var qi=0;qi<QP_SUBJECTS.length;qi++){
+if(QP_SUBJECTS[qi].label===k)return QP_SUBJECTS[qi].slug;
+}
 if(QP_FILES[k])return QP_FILES[k];
 var low=k.toLowerCase();
 if(QP_FILES[low])return QP_FILES[low];
@@ -23488,13 +23501,9 @@ return;
 
 const current=box.value;
 
-let html="";
-
-treeSubjectNames().forEach(function(name){
-html+='<option value="'+escText(name)+'">'+escText(name)+'</option>';
-});
-
-box.innerHTML=html;
+box.innerHTML=QP_SUBJECTS.map(function(row){
+return '<option value="'+escText(row.label)+'">'+escText(row.label)+'</option>';
+}).join("");
 
 if(current)
 box.value=current;
