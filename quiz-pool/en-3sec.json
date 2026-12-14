@@ -1545,11 +1545,147 @@
          }
         ]
        }
+      ],
+      "صعب": [
+       {
+        "id": "en-3sec-passive-hard-01",
+        "level": "صعب",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The committee ______ the plan. → The plan ______ by the committee.",
+          "options": [
+           "approved / was approved",
+           "approved / approved",
+           "was approved / approved",
+           "approved / has approved"
+          ],
+          "ci": 0,
+          "a": "approved / was approved",
+          "why": "المطلوب هنا التحويل الكامل بين المعلوم والمجهول. الفعل approve منتظم فيصبح was approved، والفاعل يبقى بعد by. الفخ: تعيد الفعل نفسه في الجملتين."
+         },
+         {
+          "no": 2,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "It is said that he is rich. → He ______ to be rich.",
+          "options": [
+           "is said",
+           "said",
+           "was said",
+           "is saying"
+          ],
+          "ci": 0,
+          "a": "is said",
+          "why": "المطلوب هنا تركيب المجهول غير الشخصي. It is said that ... = He is said to be، وهو أسلوب شائع في الأخبار. الفخ: تختار was said فتغير زمن القول."
+         },
+         {
+          "no": 3,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Nobody can solve this problem. → This problem ______.",
+          "options": [
+           "cannot be solved",
+           "cannot solve",
+           "can be not solved",
+           "is not solving"
+          ],
+          "ci": 0,
+          "a": "cannot be solved",
+          "why": "المطلوب هنا نفي مجهول مع modal. cannot + be + التصريف الثالث، والنفي يقع على الفعل الناقص. الفخ: تضع not بعد be فتخرج بترتيب غير صحيح."
+         },
+         {
+          "no": 4,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The car ______ when I saw it.",
+          "options": [
+           "was being repaired",
+           "was repairing",
+           "is being repaired",
+           "had repairing"
+          ],
+          "ci": 0,
+          "a": "was being repaired",
+          "why": "المطلوب هنا المجهول المستمر في الماضي. was being + التصريف الثالث، ويحدث متزامناً مع رؤية المتكلم. الفخ: تختار was repairing وهي معلوم مستمر."
+         },
+         {
+          "no": 5,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "They made him work late. → He ______ work late.",
+          "options": [
+           "was made to",
+           "was made",
+           "made to",
+           "was making to"
+          ],
+          "ci": 0,
+          "a": "was made to",
+          "why": "المطلوب هنا مجهول الأفعال التي تأخذ مصدراً بلا to. بعد التحويل إلى المجهول تعود to قبل المصدر: was made to work. الفخ: تنسى to، وهي تعود وجوباً في المبني للمجهول."
+         },
+         {
+          "no": 6,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Which sentence is correct?",
+          "options": [
+           "The book is believed to have been written in 1900",
+           "The book is believed to have written in 1900",
+           "The book believes to be written in 1900",
+           "The book is believing to have written in 1900"
+          ],
+          "ci": 0,
+          "a": "The book is believed to have been written in 1900",
+          "why": "المطلوب هنا مجهول التام داخل تركيب المجهول غير الشخصي. الحدث أسبق فالمطلوب to have been + التصريف الثالث. الفخ: تنسى been فيصبح المعنى أن الكتاب هو الذي كتب."
+         },
+         {
+          "no": 7,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The children ______ to bed early.",
+          "options": [
+           "are put",
+           "put",
+           "are putting",
+           "were putting"
+          ],
+          "ci": 0,
+          "a": "are put",
+          "why": "المطلوب هنا مجهول مضارع لعادة. are + put، والتصريف الثالث للفعل put هو put نفسه. الفخ: تظن أن put لا تصلح لأنها لا تتغير، وهي تصريفها الثالث أيضاً."
+         },
+         {
+          "no": 8,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "He got his car ______ yesterday.",
+          "options": [
+           "repaired",
+           "repair",
+           "repairing",
+           "to repair"
+          ],
+          "ci": 0,
+          "a": "repaired",
+          "why": "المطلوب هنا تركيب have/get something done. يُستخدم للمبني للمجهول بمعنى أن الخدمة نُفذت له، ويأتي بالتصريف الثالث. الفخ: تختار to repair، والتركيب يطلب التصريف الثالث."
+         },
+         {
+          "no": 9,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Change to passive and keep the tense: 'The manager will have signed the contract by Sunday.'",
+          "a": "The contract will have been signed by Sunday. والزمن مستقبل تام فيصبح will have been + التصريف الثالث، و the manager يُحذف أو يبقى بعد by manager.",
+          "why": "المطلوب هنا مجهول المستقبل التام. الفخ: تكتفي بـ will be signed فتفقد معنى الاكتمال قبل الأحد."
+         },
+         {
+          "no": 10,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Explain why the passive is used in scientific writing.",
+          "a": "لأن البحث العلمي يصف الإجراء والنتيجة لا من قام بهما، فيُحذف الفاعل ليصبح التركيز على العمل نفسه، ويصبح النص أكثر موضوعية وقابلية للتكرار. ومثل ذلك الأخبار الرسمية عندما يكون الفاعل مجهولاً أو غير مهم.",
+          "why": "المطلوب هنا سبب الاستخدام الأسلوبي. الفخ: تعلل بأن الفاعل مجهول دائماً في العلم، والاختيار أسلوبي لا جهل."
+         }
+        ]
+       }
       ]
      }
     }
    ]
   }
  ],
- "updated": "2026-12-14T22:07:03Z"
+ "updated": "2026-12-14T22:07:05Z"
 }
