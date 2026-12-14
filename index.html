@@ -2238,6 +2238,70 @@ background:var(--theme-accent);
 .section-tone{
 --tone:#1d4ed8;
 }
+
+.teacher-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.teacher-info{min-width:0;}
+
+.teacher-actions{
+display:flex;
+flex-direction:column;
+gap:6px;
+flex:0 0 auto;
+}
+
+.teacher-actions .add-btn,
+.teacher-actions .secondary-btn{
+width:auto;
+padding:8px 14px;
+font-size:13px;
+}
+
+.yt-search-link{
+display:block;
+background:#f8fafc;
+border:1px solid #e2e8f0;
+border-radius:12px;
+padding:11px 13px;
+margin-top:8px;
+color:#0f172a;
+font-size:13.5px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.search-hit{
+background:#f8fafc;
+border:1px solid #e2e8f0;
+border-radius:12px;
+padding:10px 12px;
+margin-top:8px;
+}
+
+.search-hit-label{
+font-size:11px;
+font-weight:bold;
+color:var(--theme-primary);
+opacity:.8;
+}
+
+.search-hit-text{
+font-size:13px;
+color:#475569;
+margin-top:3px;
+}
+
+.search-hit .secondary-btn{
+width:auto;
+margin-top:7px;
+padding:7px 14px;
+font-size:12.5px;
+}
 </style>
 
 </head>
@@ -2329,6 +2393,19 @@ Always Stay on Top.
 </div>
 
 
+<div class="home-block search-block">
+
+<h3 class="block-title">
+🔎 دوّر في المنصة
+</h3>
+
+<input id="globalSearchInput" placeholder="اسم درس، واجب، هدف، ملاحظة..." oninput="globalSearch()">
+
+<div id="globalSearchResults"></div>
+
+</div>
+
+
 <div id="todayCard" class="today-card"></div>
 
 
@@ -2393,6 +2470,21 @@ Always Stay on Top.
 
 <p>
 افتح PDF واقراه
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#155e75;--tone-soft:#e3f1f5" onclick="openPage('teachers')">
+
+<span>👨‍🏫</span>
+
+<h3>
+المدرسين
+</h3>
+
+<p>
+تابع مدرسينك
 </p>
 
 </button>
@@ -3608,6 +3700,77 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </section>
 
 
+<section id="teachers" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+👨‍🏫 المدرسين
+</h2>
+
+<p>
+اختار السنة، تابِع مدرسينك، وابقى لاقي دروسهم
+</p>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
+🎓 السنة الدراسية
+</h3>
+
+<select id="teacherYear" onchange="showTeachers()">
+<option value="أولى ثانوي">
+أولى ثانوي
+</option>
+
+<option value="تانية ثانوي">
+تانية ثانوي
+</option>
+
+<option value="تالتة ثانوي" selected>
+تالتة ثانوي
+</option>
+
+<option value="كلية">
+كلية
+</option>
+</select>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+➕ ضيف مدرس
+</h3>
+
+<input id="teacherName" placeholder="اسم المدرس">
+
+<input id="teacherChannel" placeholder="لينك قناته على يوتيوب (اختياري)">
+
+<button class="add-btn" onclick="addTeacher()">
+ضيف المدرس
+</button>
+
+<p class="hint-text">
+لو حطيت لينك القناة، البحث عن الدرس بيدوّر جوه قناته بنفسه.
+</p>
+
+</div>
+
+
+<div id="teachersList"></div>
+
+</section>
+
+
 <section id="videos" class="page">
 
 <button class="back" onclick="openPage('home')">
@@ -3639,6 +3802,41 @@ placeholder="اسم الفيديو - اختياري">
 <button class="add-btn" onclick="addVideo()">
 + إضافة فيديو
 </button>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+🔎 دوّر على درس بالاسم
+</h3>
+
+<input id="lessonQuery" placeholder="اكتب اسم الدرس">
+
+<select id="lessonYear">
+<option value="أولى ثانوي">
+أولى ثانوي
+</option>
+
+<option value="تانية ثانوي">
+تانية ثانوي
+</option>
+
+<option value="تالتة ثانوي" selected>
+تالتة ثانوي
+</option>
+
+<option value="كلية">
+كلية
+</option>
+</select>
+
+<button class="add-btn" onclick="lessonSearch()">
+دوّر على الدرس
+</button>
+
+<div id="lessonResults"></div>
 
 </div>
 
@@ -4073,6 +4271,10 @@ showSubjects();
 
 if(page==="settings"){
 toastSettingsFill();
+}
+
+if(page==="teachers"){
+showTeachers();
 }
 
 currentPage=page;
@@ -10888,6 +11090,345 @@ JSON.stringify(list)
 );
 
 }catch(error){}
+
+}
+
+
+/* =====================================================
+   المدرسين والبحث
+===================================================== */
+
+const STUDY_YEARS=[
+"أولى ثانوي",
+"تانية ثانوي",
+"تالتة ثانوي",
+"كلية"
+];
+
+function escText(value){
+
+return String(value==null?"":value)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;");
+
+}
+
+function getTeachers(){
+
+try{
+const saved=JSON.parse(localStorage.getItem("teachers-v1"));
+return Array.isArray(saved)?saved:[];
+}catch(error){
+return [];
+}
+
+}
+
+function saveTeachers(list){
+
+try{
+localStorage.setItem("teachers-v1",JSON.stringify(list));
+}catch(error){}
+
+}
+
+function addTeacher(){
+
+const nameBox=
+document.getElementById("teacherName");
+
+const channelBox=
+document.getElementById("teacherChannel");
+
+const yearBox=
+document.getElementById("teacherYear");
+
+const name=
+(nameBox?nameBox.value:"").trim();
+
+if(!name)
+return;
+
+const list=
+getTeachers();
+
+list.push({
+id:Date.now(),
+name:name,
+year:yearBox?yearBox.value:"تالتة ثانوي",
+channel:(channelBox?channelBox.value:"").trim(),
+followed:true
+});
+
+saveTeachers(list);
+
+if(nameBox)nameBox.value="";
+
+if(channelBox)channelBox.value="";
+
+showTeachers();
+
+}
+
+function toggleTeacher(id){
+
+const list=
+getTeachers().map(function(item){
+
+if(item.id===id)
+item.followed=!item.followed;
+
+return item;
+
+});
+
+saveTeachers(list);
+
+showTeachers();
+
+}
+
+function removeTeacher(id){
+
+saveTeachers(
+getTeachers().filter(function(item){
+return item.id!==id;
+})
+);
+
+showTeachers();
+
+}
+
+function showTeachers(){
+
+const box=
+document.getElementById("teachersList");
+
+if(!box)
+return;
+
+const yearBox=
+document.getElementById("teacherYear");
+
+const year=
+yearBox?yearBox.value:"تالتة ثانوي";
+
+const list=
+getTeachers().filter(function(item){
+return item.year===year;
+});
+
+if(!list.length){
+
+box.innerHTML=
+'<div class="home-block"><p class="hint-text">لسه مفيش مدرسين في السنة دي. ضيف أول مدرس من فوق.</p></div>';
+
+return;
+
+}
+
+box.innerHTML=
+list.map(function(item){
+
+return '<div class="home-block"><div class="teacher-row"><div class="teacher-info"><h3 class="block-title">'+
+escText(item.name)+'</h3><p class="hint-text">'+
+(item.followed?"متابَع ✓":"مش متابَع")+
+'</p></div><div class="teacher-actions"><button class="add-btn" onclick="toggleTeacher('+
+item.id+')">'+
+(item.followed?"إلغاء المتابعة":"متابعة")+
+'</button><button class="secondary-btn" onclick="removeTeacher('+
+item.id+')">حذف</button></div></div></div>';
+
+}).join("");
+
+}
+
+function channelSearchUrl(channel,query){
+
+const raw=
+String(channel||"").trim();
+
+if(!raw)
+return "";
+
+const q=
+encodeURIComponent(query);
+
+if(raw.indexOf("youtube.com")>=0||raw.indexOf("youtu.be")>=0){
+
+const match=
+raw.match(/youtube\.com\/(@[^\/?#]+|channel\/[^\/?#]+|c\/[^\/?#]+|user\/[^\/?#]+)/);
+
+if(!match)
+return "";
+
+return "https://www.youtube.com/"+match[1]+"/search?query="+q;
+
+}
+
+if(raw.charAt(0)==="@")
+return "https://www.youtube.com/"+raw+"/search?query="+q;
+
+return "";
+
+}
+
+function lessonSearch(){
+
+const queryBox=
+document.getElementById("lessonQuery");
+
+const yearBox=
+document.getElementById("lessonYear");
+
+const box=
+document.getElementById("lessonResults");
+
+if(!box)
+return;
+
+const query=
+(queryBox?queryBox.value:"").trim();
+
+if(!query){
+
+box.innerHTML='<p class="hint-text">اكتب اسم الدرس الأول.</p>';
+
+return;
+
+}
+
+const year=
+yearBox?yearBox.value:"تالتة ثانوي";
+
+const followed=
+getTeachers().filter(function(item){
+return item.year===year&&item.followed;
+});
+
+let html=
+'<a class="yt-search-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+
+encodeURIComponent(query)+'">🔎 بحث عام على يوتيوب عن «'+escText(query)+'»</a>';
+
+followed.forEach(function(item){
+
+const inside=
+channelSearchUrl(item.channel,query);
+
+const href=
+inside||("https://www.youtube.com/results?search_query="+encodeURIComponent(query+" "+item.name));
+
+html+='<a class="yt-search-link" target="_blank" rel="noopener" href="'+href+'">▶️ «'+
+escText(query)+'» '+(inside?"جوه قناة ":"مع ")+escText(item.name)+'</a>';
+
+});
+
+if(!followed.length){
+html+='<p class="hint-text">لسه مش متابع مدرسين في السنة دي. روح قسم المدرسين وتابِع اللي تحبه.</p>';
+}
+
+box.innerHTML=html;
+
+}
+
+function globalSearch(){
+
+const input=
+document.getElementById("globalSearchInput");
+
+const box=
+document.getElementById("globalSearchResults");
+
+if(!input||!box)
+return;
+
+const query=
+input.value.trim();
+
+if(query.length<2){
+
+box.innerHTML="";
+
+return;
+
+}
+
+const pages=[
+{key:"lesson",page:"lessons",label:"دروسي"},
+{key:"homework",page:"homework",label:"واجباتي"},
+{key:"goal",page:"goals",label:"أهدافي"},
+{key:"diary",page:"diary",label:"يومياتي"},
+{key:"note",page:"notes",label:"ملاحظاتي"},
+{key:"video",page:"videos",label:"يوتيوب"},
+{key:"teacher",page:"teachers",label:"المدرسين"},
+{key:"schedule",page:"schedule",label:"جدول المذاكرة"},
+{key:"subject",page:"lessons",label:"المواد"}
+];
+
+const hits=[];
+
+for(let i=0;i<localStorage.length;i++){
+
+const key=
+localStorage.key(i);
+
+if(!key)
+continue;
+
+if(key==="platformAuth-v1"||key==="platformTheme-v1"||key==="toastCfg-v1")
+continue;
+
+let value="";
+
+try{
+value=localStorage.getItem(key)||"";
+}catch(error){
+continue;
+}
+
+if(value.toLowerCase().indexOf(query.toLowerCase())<0)
+continue;
+
+const found=
+pages.filter(function(item){
+return key.toLowerCase().indexOf(item.key)>=0;
+})[0];
+
+const label=
+found?found.label:"بيانات تانية";
+
+const at=
+value.toLowerCase().indexOf(query.toLowerCase());
+
+const snippet=
+value.substr(Math.max(0,at-30),80).replace(/[{}"\[\]]/g," ");
+
+hits.push({
+label:label,
+page:found?found.page:"",
+snippet:snippet
+});
+
+}
+
+if(!hits.length){
+
+box.innerHTML='<p class="hint-text">مفيش نتيجة لـ«'+escText(query)+'».</p>';
+
+return;
+
+}
+
+box.innerHTML=
+hits.map(function(hit){
+
+return '<div class="search-hit"><div class="search-hit-label">'+escText(hit.label)+'</div><div class="search-hit-text">'+
+escText(hit.snippet)+'</div>'+(hit.page?'<button class="secondary-btn" onclick="openPage(\''+hit.page+'\')">افتح</button>':'')+'</div>';
+
+}).join("");
 
 }
 
