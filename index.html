@@ -1831,6 +1831,13 @@ line-height:1.7;
 
 .start-adhkar p{margin:0;}
 
+#startScreen.gate-mode{background:#0a1411;}
+#startScreen.gate-mode .start-title{font-size:26px;color:#c3cfc4;opacity:.7;margin-bottom:34px;}
+.gate-adhkar{gap:16px;margin:0 0 34px;}
+.gate-adhkar p{font-size:27px;line-height:1.6;color:#efe8d4;font-weight:600;letter-spacing:.4px;}
+#startScreen.gate-mode .gate-btn{min-height:54px;font-size:19px;padding:16px 62px;background:#d8b45c;color:#20180a;box-shadow:0 8px 22px rgba(0,0,0,.35);}
+@media(max-width:380px){.gate-adhkar p{font-size:24px;}}
+
 .start-tasbih{
 margin-top:12px !important;
 font-size:15px;
@@ -7507,74 +7514,95 @@ Always Stay on Top
 
 
 <style>
-/* ===== داشبورد الرئيسية (خطوة 2) ===== */
+/* ===== داشبورد الرئيسية على الموك أب ===== */
 .dash{display:block;margin:14px 0 6px;}
 .dash-card{
 display:block;width:100%;margin:0 0 12px;padding:14px;
 text-align:start;font-family:inherit;color:var(--ink-text);
-background:linear-gradient(165deg,var(--ink-card),var(--ink-850));
-border:1px solid var(--ink-line);border-radius:var(--r-lg);
-box-shadow:var(--ink-shadow),var(--ink-inner);
+background:linear-gradient(168deg,#12261d,#0d1a15);
+border:1px solid rgba(201,162,39,.26);border-radius:var(--r-lg);
+box-shadow:var(--ink-shadow),inset 0 1px 0 rgba(255,255,255,.06);
 }
-.dash-hero{display:flex;align-items:center;gap:14px;}
+.tile3d{
+width:48px;height:48px;flex:0 0 auto;border-radius:14px;
+display:grid;place-items:center;
+background:linear-gradient(180deg,#1e3d2f,#11251c);
+border:1px solid rgba(201,162,39,.3);
+box-shadow:0 7px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.tile3d>span{font-size:24px;line-height:1;}
+.tile3d.sm{width:44px;height:44px;border-radius:13px;}
+.tile3d.sm>span{font-size:21px;}
+.dash-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.dash-head-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;}
+.dash-head-text strong{font-size:14px;color:#f6f1e2;}
+.dash-head-text small{font-size:11px;color:var(--ink-muted);}
+.dash-head-num{font-size:12px;color:var(--gold-bright);white-space:nowrap;}
+.dash-today-body{display:flex;align-items:center;gap:14px;}
+.dash-today-side{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:9px;}
+.dash-today-side small{font-size:11px;color:var(--ink-muted);}
+.hero-date{font-size:11.5px;color:#bfd8c6;margin:0 0 4px;letter-spacing:.2px;}
+.dash-more-head{display:flex;flex-direction:column;gap:3px;margin:22px 0 10px;padding:0 2px;}
+.dash-more-head strong{font-size:13px;color:#f2ecd9;}
+.dash-more-head small{font-size:10.5px;color:var(--ink-muted2);}
 .dash-ring{position:relative;width:104px;height:104px;flex:0 0 auto;}
-.dash-ring svg{width:104px;height:104px;display:block;transform:rotate(-90deg);}
-.dash-ring-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:9;}
+.dash-ring.sm{width:86px;height:86px;}
+.dash-ring svg{width:100%;height:100%;display:block;transform:rotate(-90deg);}
+.dash-ring-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10;}
 .dash-ring-fill{
-fill:none;stroke:var(--gold-bright);stroke-width:9;stroke-linecap:round;
+fill:none;stroke:#7fce9a;stroke-width:10;stroke-linecap:round;
 stroke-dasharray:326.7;stroke-dashoffset:326.7;
 transition:stroke-dashoffset .6s ease;
 }
-.dash-ring-mid{
-position:absolute;inset:0;display:flex;flex-direction:column;
-align-items:center;justify-content:center;gap:1px;text-align:center;
+.dash-ring-mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.dash-ring-mid b{font-size:20px;color:#eaf6ec;font-weight:800;}
+.dash-today-bar{flex:1 1 auto;height:12px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;}
+.dash-today-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4f9f6d,#8fd6a6);width:0;}
+.dash-task{
+display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;
+position:relative;padding-bottom:52px;
 }
-.dash-ring-mid b{font-size:23px;line-height:1;color:var(--gold-bright);}
-.dash-ring-mid span{font-size:9.5px;color:var(--ink-muted);}
-.dash-side{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px;}
-.dash-chip{
-display:flex;align-items:center;gap:8px;padding:9px 11px;
-border-radius:var(--r-sm);border:1px solid var(--ink-line-soft);
-background:linear-gradient(160deg,#16281f,#101d17);
-}
-.dash-chip i{font-style:normal;font-size:15px;line-height:1;}
-.dash-chip b{font-size:17px;line-height:1;color:var(--gold-bright);}
-.dash-chip small{font-size:11px;color:var(--ink-muted);line-height:1.2;}
-.dash-goal-line{font-size:11px;color:var(--ink-muted2);padding-inline-start:2px;}
-.dash-task{display:flex;align-items:center;gap:12px;justify-content:space-between;cursor:pointer;}
-.dash-task-text{display:flex;flex-direction:column;gap:3px;min-width:0;}
 .dash-task-kind{
-font-size:10px;letter-spacing:.4px;color:var(--gold);
-background:rgba(201,162,39,.12);border:1px solid var(--ink-line-soft);
-border-radius:999px;padding:2px 9px;align-self:flex-start;
+font-size:10.5px;color:#1a1405;background:linear-gradient(160deg,#e3c46a,#c9a227);
+border-radius:999px;padding:3px 10px;font-weight:800;
 }
-.dash-task-text strong{font-size:14.5px;color:#f6f1e2;line-height:1.4;word-break:break-word;}
-.dash-task-text small{font-size:11.5px;color:var(--ink-muted);line-height:1.3;}
+.dash-task strong{font-size:15px;color:#f8f4e6;line-height:1.4;}
+.dash-task small{font-size:11.5px;color:var(--ink-muted);}
 .dash-task-go{
-flex:0 0 auto;width:34px;height:34px;border-radius:50%;
-display:grid;place-items:center;font-size:16px;color:#1a1405;
-background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));
-box-shadow:0 3px 10px rgba(201,162,39,.32);
+position:absolute;inset-inline-start:14px;bottom:14px;
+font-size:12px;font-weight:800;color:#1a1405;
+background:linear-gradient(160deg,#e3c46a,#c9a227);
+border-radius:11px;padding:9px 14px;
 }
-.dash-week-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;}
-.dash-week-head strong{font-size:13px;color:#f2ecd9;}
-.dash-week-head small{font-size:11px;color:var(--ink-muted);}
-.dash-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;direction:rtl;}
-.dash-bar{flex:1 1 0;max-width:30px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;}
-.dash-bar-track{
-width:100%;height:58px;display:flex;align-items:flex-end;
-border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden;
+.dash-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px;}
+.dash-chip{
+display:flex;align-items:center;gap:8px;padding:12px 12px;min-height:56px;
+border-radius:var(--r-md);border:1px solid rgba(201,162,39,.22);
+background:linear-gradient(168deg,#12261d,#0d1a15);
+box-shadow:var(--ink-shadow),inset 0 1px 0 rgba(255,255,255,.06);
 }
-.dash-bar-track span{
-display:block;width:100%;border-radius:7px 7px 0 0;
-background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));
+.dash-chip i{font-style:normal;font-size:17px;line-height:1;}
+.dash-chip b{font-size:19px;line-height:1;color:var(--gold-bright);}
+.dash-chip small{font-size:10.5px;color:var(--ink-muted);line-height:1.25;}
+.dash-shortcuts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.dash-sc{
+display:flex;flex-direction:column;align-items:center;gap:7px;min-height:88px;
+padding:10px 6px;border-radius:var(--r-md);cursor:pointer;font-family:inherit;
+background:linear-gradient(168deg,#132a20,#0e1d17);
+border:1px solid rgba(201,162,39,.2);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
 }
-.dash-bar small{font-size:10px;color:var(--ink-muted2);line-height:1;white-space:nowrap;}
-.dash-bar.on .dash-bar-track{box-shadow:inset 0 0 0 1px var(--gold);}
-.dash-bar.on small{color:var(--gold-bright);}
+.dash-sc small{font-size:11px;color:#dfe8e0;}
+.dash-week-head{display:flex;align-items:baseline;justify-content:space-between;}
 .dash-empty-week{font-size:11px;color:var(--ink-muted2);margin-top:8px;}
-@media(prefers-reduced-motion:reduce){.dash-ring-fill{transition:none !important;}}
-
+.dash-srow{margin:0 0 11px;}
+.dash-srow:last-child{margin-bottom:0;}
+.dash-srow-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px;}
+.dash-srow-top span{font-size:11.5px;color:var(--ink-text-soft);}
+.dash-srow-top b{font-size:11.5px;color:var(--gold-bright);}
+.dash-srow-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;}
+.dash-srow-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4f9f6d,#8fd6a6);}
+@media(prefers-reduced-motion:reduce){.dash-ring-fill,.dash-today-bar i{transition:none !important;}}
 /* كروت غرفة المذاكرة والأذكار: نفس النظام الغامق */
 .focus-side{
 background:linear-gradient(165deg,var(--ink-card),var(--ink-850)) !important;
@@ -7697,73 +7725,87 @@ box-shadow:0 6px 18px rgba(201,162,39,.3);
 
 <div class="hero-info">
 
+<p class="hero-date" id="heroDate"></p>
+
 <h2 id="welcomeName">
 أهلاً بيك 👋
 </h2>
 
 <p id="heroSub">
-نظم يومك وأنجز أهدافك 💪
+دائماً في القمة ✨
 </p>
 
 </div>
 
 </div>
 
-<div class="level-bar" id="levelBar">
-
-<div class="level-top">
-<span id="levelName">المستوى 1</span>
-<span id="levelXp">0 / 100 XP</span>
-</div>
-
-<div class="level-track"><div class="level-fill" id="levelFill"></div></div>
-
-</div>
-
-
-
 <div class="dash" id="homeDash">
 
-<div class="dash-card dash-hero">
-
-<div class="dash-ring">
+<div class="dash-card dash-today">
+<div class="dash-head">
+<div class="tile3d"><span>🏆</span></div>
+<div class="dash-head-text"><strong>إنجاز اليوم</strong></div>
+</div>
+<div class="dash-today-body">
+<div class="dash-today-side">
+<div class="dash-today-bar"><i id="dashTodayFill"></i></div>
+<small id="dashTodayNote">مفيش مهام النهاردة</small>
+</div>
+<div class="dash-ring sm">
 <svg viewBox="0 0 120 120" aria-hidden="true">
 <circle class="dash-ring-track" cx="60" cy="60" r="52"></circle>
 <circle class="dash-ring-fill" id="dashRingFill" cx="60" cy="60" r="52"></circle>
 </svg>
-<div class="dash-ring-mid">
-<b id="dashXpToday">0</b>
-<span>XP النهاردة</span>
+<div class="dash-ring-mid"><b id="dashPct">0%</b></div>
 </div>
 </div>
-
-<div class="dash-side">
-<div class="dash-chip"><i>🔥</i><b id="dashStreak">0</b><small>يوم متواصل</small></div>
-<div class="dash-chip"><i>⏱️</i><b id="dashMinutes">0</b><small>دقيقة النهاردة</small></div>
-<div class="dash-goal-line" id="dashGoalLeft">هدف النهاردة 50 XP</div>
-</div>
-
 </div>
 
 <button class="dash-card dash-task" id="dashTaskCard" onclick="dashTaskOpen()">
-<div class="dash-task-text">
-<span class="dash-task-kind" id="dashTaskKind">مهمة اليوم</span>
+<span class="dash-task-kind" id="dashTaskKind">★ مهمة اليوم</span>
 <strong id="dashTaskTitle">مفيش مهمة محددة النهاردة</strong>
 <small id="dashTaskMeta">ضيف مهمة صغيرة وابدأ بيها</small>
-</div>
-<span class="dash-task-go" aria-hidden="true">←</span>
+<span class="dash-task-go">← ابدأ المذاكرة</span>
 </button>
 
-<div class="dash-card dash-week">
-<div class="dash-week-head">
-<strong>آخر ٧ أيام</strong>
-<small id="dashWeekTotal">0 دقيقة</small>
+<div class="dash-chips">
+<div class="dash-chip"><i>🔥</i><b id="dashStreak">0</b><small>سلسلة الالتزام</small></div>
+<div class="dash-chip"><i>⏱️</i><b id="dashMinutes">0</b><small>دقيقة مذاكرة النهاردة</small></div>
 </div>
-<div class="dash-bars" id="dashBars"></div>
+
+<div class="dash-card">
+<div class="dash-head">
+<div class="tile3d"><span>⚡</span></div>
+<div class="dash-head-text"><strong>اختصارات سريعة</strong></div>
+</div>
+<div class="dash-shortcuts">
+<button class="dash-sc" onclick="openPage('lessons')"><span class="tile3d sm"><span>📖</span></span><small>دروسي</small></button>
+<button class="dash-sc" onclick="openPage('exhub')"><span class="tile3d sm"><span>🧠</span></span><small>اختبرني</small></button>
+<button class="dash-sc" onclick="openPage('goals')"><span class="tile3d sm"><span>🎯</span></span><small>أهدافي</small></button>
+</div>
+</div>
+
+<div class="dash-card dash-week">
+<div class="dash-head">
+<div class="tile3d"><span>📊</span></div>
+<div class="dash-head-text"><strong>تطورك الأسبوعي</strong><small>عدد ساعات المذاكرة لكل يوم</small></div>
+<small class="dash-head-num" id="dashWeekTotal">0</small>
+</div>
+<div id="dashChart"></div>
 <div class="dash-empty-week" id="dashWeekEmpty" style="display:none">لسه مفيش جلسات مذاكرة مسجّلة — أول جلسة على المؤقت هتظهر هنا.</div>
 </div>
 
+<div class="dash-card" id="dashSubjectCard" style="display:none">
+<div class="dash-head">
+<div class="tile3d"><span>📚</span></div>
+<div class="dash-head-text"><strong>نسبة الإنجاز لكل مادة</strong></div>
 </div>
+<div id="dashSubjectRows"></div>
+</div>
+
+</div>
+
+<div class="dash-more-head"><strong>أدوات إضافية</strong><small>مش في الموك أب، بس عليها شغلك اليومي</small></div>
 
 <div class="feature-stack">
 
@@ -7781,22 +7823,6 @@ box-shadow:0 6px 18px rgba(201,162,39,.3);
 </div>
 
 </button>
-
-
-<div class="feature-card feature-soon">
-
-<div class="feature-art">🎥</div>
-
-<div class="feature-text">
-<h3>
-حصص لايف <span class="soon-badge">قريبًا</span>
-</h3>
-<p>
-شرح مباشر مع مدرسينك
-</p>
-</div>
-
-</div>
 
 
 <button class="feature-card" id="teacherCard" style="display:none" onclick="openPage('txexam')">
@@ -17218,9 +17244,27 @@ document.getElementById("authArea");
 if(!box)
 return;
 
+const screen=
+document.getElementById("startScreen");
+
+if(screen)
+screen.classList.add("gate-mode");
+
+const pitch=
+document.getElementById("startPitch");
+
+if(pitch)
+pitch.style.display="none";
+
+const goBox=
+document.getElementById("startGo");
+
+if(goBox)
+goBox.style.display="none";
+
 box.innerHTML=`
 
-<div class="start-adhkar">
+<div class="start-adhkar gate-adhkar">
 
 <p>
 أستغفر الله
@@ -17232,15 +17276,11 @@ box.innerHTML=`
 
 <p>
 أستغفر الله
-</p>
-
-<p class="start-tasbih">
-سبحان الله وبحمده، سبحان الله العظيم
 </p>
 
 </div>
 
-<button class="start-btn" onclick="startPlatform()">
+<button class="start-btn gate-btn" onclick="startPlatform()">
 ابدأ
 </button>
 
@@ -17258,16 +17298,6 @@ return;
 
 const data=
 authData();
-
-if(data){
-
-authTouch();
-
-startPlatform();
-
-return;
-
-}
 
 if(!data){
 
@@ -17394,7 +17424,7 @@ lastVisit:Date.now()
 
 roleSet(pickedRole);
 
-startPlatform();
+showStartGate();
 
 });
 
@@ -17421,7 +17451,7 @@ if(hash===data.hash){
 
 authTouch();
 
-startPlatform();
+showStartGate();
 
 }else{
 
@@ -18439,7 +18469,7 @@ return sum;
 }
 
 function dashDayLabel(day){
-const names=["حد","اتنين","تلات","أربع","خميس","جمعة","سبت"];
+const names=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const parts=String(day).split("-");
 const date=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
 if(isNaN(date.getTime()))return "";
@@ -18489,61 +18519,39 @@ if(typeof openPage==="function")openPage(dashTaskPage||"schedule");
 }
 
 function dashRender(){
-const ring=document.getElementById("dashRingFill");
-const xpBox=document.getElementById("dashXpToday");
-if(!xpBox||!ring)return;
-
+const pctBox=document.getElementById("dashPct");
+if(!pctBox)return;
 const today=todayString();
-const xpTodayNow=xpToday();
-const circumference=2*Math.PI*52;
-const ratio=Math.max(0,Math.min(1,xpTodayNow/XP_DAY_GOAL));
-ring.style.strokeDasharray=circumference.toFixed(1);
-ring.style.strokeDashoffset=(circumference*(1-ratio)).toFixed(1);
-xpBox.textContent=String(xpTodayNow);
 
-const goal=document.getElementById("dashGoalLeft");
-if(goal){
-goal.textContent=xpTodayNow>=XP_DAY_GOAL?
-"هدف النهاردة اكتمل 🎉":
-("باقي "+String(XP_DAY_GOAL-xpTodayNow)+" XP على هدف النهاردة");
-}
-
-const streakBox=document.getElementById("dashStreak");
-if(streakBox){
-let streak=0;
-try{streak=xpStreakDays()||0;}catch(error){}
-streakBox.textContent=String(Math.max(0,Math.floor(streak)));
-}
-
-const minutesToday=dashMinutesDay(today);
-const minutesBox=document.getElementById("dashMinutes");
-if(minutesBox)minutesBox.textContent=String(minutesToday);
-
-const bars=document.getElementById("dashBars");
-if(bars){
-const days=[];
-for(let i=6;i>=0;i--){
-const day=addDays(today,-i);
-days.push({day:day,label:dashDayLabel(day),minutes:dashMinutesDay(day)});
-}
-let max=1;
+let done=0;
 let total=0;
-days.forEach(function(row){
-if(row.minutes>max)max=row.minutes;
-total+=row.minutes;
+try{
+dashReadList("studies-v3").forEach(function(row){
+if(!row||String(row.date||"")!==today)return;
+total++;
+if(row.done)done++;
 });
-bars.innerHTML=days.map(function(row){
-const height=row.minutes?Math.max(10,Math.round(row.minutes/max*100)):4;
-return '<div class="dash-bar'+(row.day===today?" on":"")+'">'+
-'<div class="dash-bar-track"><span style="height:'+height+'%"></span></div>'+
-'<small>'+escText(row.label)+'</small>'+
-'</div>';
-}).join("");
-const totalBox=document.getElementById("dashWeekTotal");
-if(totalBox)totalBox.textContent=total+" دقيقة";
-const empty=document.getElementById("dashWeekEmpty");
-if(empty)empty.style.display=total>0?"none":"block";
+}catch(error){}
+try{
+dashReadList("myHomeworks-v3").forEach(function(row){
+if(!row||String(row.date||"")!==today)return;
+total++;
+if(row.done)done++;
+});
+}catch(error){}
+
+const pct=total?Math.round(done/total*100):0;
+const circumference=2*Math.PI*52;
+const ring=document.getElementById("dashRingFill");
+if(ring){
+ring.style.strokeDasharray=circumference.toFixed(1);
+ring.style.strokeDashoffset=(circumference*(1-pct/100)).toFixed(1);
 }
+pctBox.textContent=pct+"%";
+const fillBar=document.getElementById("dashTodayFill");
+if(fillBar)fillBar.style.width=Math.max(2,pct)+"%";
+const note=document.getElementById("dashTodayNote");
+if(note)note.textContent=total?(done+" مهام مكتملة من "+total):"مفيش مهام النهاردة";
 
 const titleBox=document.getElementById("dashTaskTitle");
 const kindBox=document.getElementById("dashTaskKind");
@@ -18553,14 +18561,88 @@ const tasks=dashTasks();
 if(tasks.length){
 const first=tasks[0];
 dashTaskPage=first.page;
-kindBox.textContent=first.kind;
+kindBox.textContent="★ مهمة اليوم";
 titleBox.textContent=first.title;
-metaBox.textContent=(first.meta?first.meta+" • ":"")+(tasks.length>1?("و"+(tasks.length-1)+" كمان"):"مستنياك النهاردة");
+metaBox.textContent=[first.kind,first.meta,tasks.length>1?("و"+(tasks.length-1)+" كمان"):""].filter(Boolean).join(" • ");
 }else{
 dashTaskPage="schedule";
-kindBox.textContent="مهمة اليوم";
+kindBox.textContent="★ مهمة اليوم";
 titleBox.textContent="مفيش مهمة محددة النهاردة";
 metaBox.textContent="ضيف مهمة صغيرة وابدأ بيها";
+}
+}
+
+const streakBox=document.getElementById("dashStreak");
+if(streakBox){
+let streak=0;
+try{streak=xpStreakDays()||0;}catch(error){}
+streakBox.textContent=String(Math.max(0,Math.floor(streak)));
+}
+const minutesToday=dashMinutesDay(today);
+const minutesBox=document.getElementById("dashMinutes");
+if(minutesBox)minutesBox.textContent=String(minutesToday);
+
+const chart=document.getElementById("dashChart");
+if(chart){
+const days=[];
+for(let i=6;i>=0;i--){
+const day=addDays(today,-i);
+days.push({day:day,label:dashDayLabel(day),minutes:dashMinutesDay(day)});
+}
+let max=1;
+let sum=0;
+days.forEach(function(row){
+if(row.minutes>max)max=row.minutes;
+sum+=row.minutes;
+});
+const baseY=92;
+const topY=22;
+const slot=300/7;
+let body="";
+days.forEach(function(row,index){
+const value=row.minutes?Math.max(4,Math.round(row.minutes/max*(baseY-topY))):0;
+const x=8+index*slot+(slot-22)/2;
+const y=baseY-value;
+const isToday=row.day===today;
+body+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="22" height="'+Math.max(2,value)+'" rx="6" fill="'+(isToday?"#e3c46a":"url(#dashBarGrad)")+'"></rect>';
+body+='<text x="'+(x+11).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" text-anchor="middle" font-size="9" fill="'+(isToday?"#e3c46a":"#9db1a5")+'">'+(row.minutes?(row.minutes/60).toFixed(1):"")+'</text>';
+body+='<text x="'+(x+11).toFixed(1)+'" y="'+(baseY+15)+'" text-anchor="middle" font-size="8.5" fill="'+(isToday?"#e3c46a":"#7d9187")+'">'+escText(row.label)+'</text>';
+});
+chart.innerHTML='<svg viewBox="0 0 300 112" preserveAspectRatio="none" role="img">'+
+'<defs><linearGradient id="dashBarGrad" x1="0" y1="1" x2="0" y2="0">'+
+'<stop offset="0" stop-color="#2f6a45"></stop><stop offset="1" stop-color="#7fce9a"></stop>'+
+'</linearGradient></defs>'+
+'<line x1="0" y1="'+baseY+'" x2="300" y2="'+baseY+'" stroke="rgba(201,162,39,.18)" stroke-width="1"></line>'+
+body+'</svg>';
+const totalBox=document.getElementById("dashWeekTotal");
+if(totalBox)totalBox.textContent=(sum/60).toFixed(1)+" ساعة";
+const empty=document.getElementById("dashWeekEmpty");
+if(empty)empty.style.display=sum>0?"none":"block";
+}
+
+const subjectCard=document.getElementById("dashSubjectCard");
+const subjectRows=document.getElementById("dashSubjectRows");
+if(subjectCard&&subjectRows){
+const map={};
+try{
+dashReadList("studies-v3").forEach(function(row){
+if(!row||!row.subject)return;
+if(!map[row.subject])map[row.subject]={total:0,done:0};
+map[row.subject].total++;
+if(row.done)map[row.subject].done++;
+});
+}catch(error){}
+const keys=Object.keys(map);
+if(keys.length){
+subjectCard.style.display="block";
+subjectRows.innerHTML=keys.map(function(name){
+const row=map[name];
+const rowPct=Math.round(row.done/row.total*100);
+return '<div class="dash-srow"><div class="dash-srow-top"><span>'+escText(name)+'</span><b>'+rowPct+'%</b></div>'+
+'<div class="dash-srow-bar"><i style="width:'+Math.max(2,Math.min(100,rowPct))+'%"></i></div></div>';
+}).join("");
+}else{
+subjectCard.style.display="none";
 }
 }
 }
@@ -18571,7 +18653,6 @@ let dwShown=false;
 function dayWelcomeShow(){
 const box=document.getElementById("dayWelcome");
 if(!box||dwShown)return;
-try{if(sessionStorage.getItem(DW_FLAG)==="1")return;}catch(error){}
 dwShown=true;
 let name="";
 try{
@@ -18617,6 +18698,16 @@ heading.textContent=
 name?("أهلاً يا "+greetName(name)+" 👋"):"أهلاً بيك 👋";
 
 const avatar=document.getElementById("heroAvatar");
+
+const dateBox=document.getElementById("heroDate");
+
+if(dateBox){
+const months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const parts=String(todayString()).split("-");
+const now=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+dateBox.textContent=isNaN(now.getTime())?"":(days[now.getDay()]+" "+now.getDate()+" "+(months[now.getMonth()]||""));
+}
 
 if(avatar){
 const first=String(greetName(name||"")||"").trim().charAt(0);
@@ -18932,7 +19023,7 @@ html+='<div class="scr-side">'+
 box.innerHTML=html;
 box.classList.add("daybar");
 todayPage=0;
-try{todayTopMount();}catch(error){}
+try{if(!document.body.hasAttribute("data-pg"))todayTopMount();}catch(error){}
 weatherLoad();
 todaySwipeBind();
 }
@@ -25616,6 +25707,11 @@ if(localStorage.getItem("welcomeShown-v1")===todayKey())
 return;
 localStorage.setItem("welcomeShown-v1",todayKey());
 }catch(error){}
+const dayCard=document.getElementById("dayWelcome");
+if(dayCard){
+try{updateStreak();}catch(error){}
+return;
+}
 const days=updateStreak();
 const data=authData();
 const name=data&&data.user?data.user:"";
@@ -28400,17 +28496,9 @@ trackSet("علمي علوم");
 }
 
 function startPitchRun(){
-const pitch=document.getElementById("startPitch");
 const go=document.getElementById("startGo");
-if(!pitch||!go)
-return;
-setTimeout(function(){
-pitch.classList.add("fade");
-setTimeout(function(){
-pitch.style.display="none";
-go.style.display="block";
-},480);
-},1900);
+if(go)
+go.style.display="none";
 }
 
 function startGoFocus(){
