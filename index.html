@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1250";
+window.__BUILD_STAMP="2026-12-14T1252";
 (function(){
 try{
 var seen="";
@@ -7800,6 +7800,7 @@ box-shadow:0 6px 18px rgba(37,99,235,.3);
 <button class="dash-sc" onclick="openPage('lessons')"><span class="tile3d sm"><span>📖</span></span><small>دروسي</small></button>
 <button class="dash-sc" onclick="openPage('exhub')"><span class="tile3d sm"><span>🧠</span></span><small>اختبرني</small></button>
 <button class="dash-sc" onclick="openPage('goals')"><span class="tile3d sm"><span>🎯</span></span><small>أهدافي</small></button>
+<button class="dash-sc" onclick="openPage('missions')"><span class="tile3d sm"><span>🗂️</span></span><small>المهام</small></button>
 </div>
 </div>
 
@@ -9434,6 +9435,12 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 
 
+
+<section id="missions" class="page">
+<button class="back" onclick="openPage('home')">← الرئيسية</button>
+<div class="page-title"><h2>المهام</h2><p>اختار مهمة وابدأ، وكل مهمة بتفتح الشغل الحقيقي بتاعها.</p></div>
+<div id="missionHub"></div>
+</section>
 
 <section id="challenge" class="page">
 
@@ -11321,7 +11328,8 @@ return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+it
 }
 
 function openPage(page,options){
-setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}},30);
+setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
+if(page==="missions"){try{missionHubRender();}catch(error){}}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
 clearTimeout(navTimer);
@@ -30069,6 +30077,170 @@ var listBox=document.getElementById("shelfList");
 if(listBox)listBox.innerHTML="";
 }
 
+
+var MISSION_XP={
+knowledge:50,streak:30,save:40,weekly:100,main:60,side:25,secret:35,boss:120,wit:40,speed:45,review:35,memory:30
+};
+
+var M_ICONS={
+target:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="24" cy="24" r="17" fill="none" stroke="url(#mi-t)" stroke-width="4"/><circle cx="24" cy="24" r="9" fill="none" stroke="url(#mi-t)" stroke-width="4"/><circle cx="24" cy="24" r="3.6" fill="#dbeafe"/></svg>',
+brain:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7d2fe"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs><rect x="7" y="9" width="34" height="30" rx="10" fill="url(#mi-b)"/><path d="M17 20h14M17 25h14M17 30h9" stroke="#eef2ff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+book:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><path d="M24 13c-5-3-11-3-15 0v24c4-3 10-3 15 0 5-3 11-3 15 0V13c-4-3-10-3-15 0z" fill="url(#mi-k)"/><path d="M24 13v24" stroke="#e0f2fe" stroke-width="2"/></svg>',
+bolt:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><path d="M27 7 15 27h8l-2 14 12-20h-8z" fill="url(#mi-s)" stroke="#e0e7ff" stroke-width="1.5"/></svg>',
+shield:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#334155"/></linearGradient></defs><path d="M24 7l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V12z" fill="url(#mi-sh)" stroke="#e2e8f0" stroke-width="1.4"/><path d="M18 24l4 4 8-8" stroke="#e2e8f0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+chart:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset="1" stop-color="#3730a3"/></linearGradient></defs><rect x="8" y="8" width="32" height="32" rx="9" fill="url(#mi-c)"/><path d="M16 31V21M24 31V15M32 31V25" stroke="#eef2ff" stroke-width="3.4" stroke-linecap="round"/></svg>',
+flag:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs><path d="M15 40V9" stroke="#93c5fd" stroke-width="3.4" stroke-linecap="round"/><path d="M15 11h18l-4 7 4 7H15z" fill="url(#mi-f)"/></svg>',
+layers:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><path d="M24 9l16 8-16 8L8 17z" fill="url(#mi-l)"/><path d="M8 25l16 8 16-8" stroke="#c4b5fd" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 32l16 8 16-8" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+eye:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs><path d="M6 24s7-11 18-11 18 11 18 11-7 11-18 11S6 24 6 24z" fill="url(#mi-e)"/><circle cx="24" cy="24" r="5.5" fill="#0f172a"/></svg>',
+clock:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7d2fe"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs><circle cx="24" cy="24" r="16" fill="url(#mi-cl)"/><path d="M24 15v9l6 4" stroke="#eef2ff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+crown:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs><path d="M9 34l-2-17 9 7 8-13 8 13 9-7-2 17z" fill="url(#mi-cr)" stroke="#e0e7ff" stroke-width="1.4"/><rect x="9" y="35" width="30" height="4" rx="2" fill="#93c5fd"/></svg>',
+grid4:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7d2fe"/><stop offset="1" stop-color="#312e81"/></linearGradient></defs><rect x="9" y="9" width="13" height="13" rx="4" fill="url(#mi-g4)"/><rect x="26" y="9" width="13" height="13" rx="4" fill="#60a5fa"/><rect x="9" y="26" width="13" height="13" rx="4" fill="#60a5fa"/><rect x="26" y="26" width="13" height="13" rx="4" fill="url(#mi-g4)"/></svg>',
+repeat:'<svg viewBox="0 0 48 48"><defs><linearGradient id="mi-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset="1" stop-color="#155e75"/></linearGradient></defs><path d="M14 20a10 10 0 0 1 17-5" stroke="url(#mi-r)" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M34 28a10 10 0 0 1-17 5" stroke="url(#mi-r)" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M31 11v5h-5M17 37v-5h5" stroke="#a5f3fc" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+};
+
+function missionQuizzesToday(){
+var out=[];
+try{
+var list=JSON.parse(localStorage.getItem("quizzes-v1")||"[]");
+if(Array.isArray(list))list.forEach(function(row){
+if(row&&row.done)out.push(row);
+});
+}catch(error){}
+return out;
+}
+
+function missionStats(){
+var stats={quizzes:0,questions:0,right:0};
+try{
+var raw=JSON.parse(localStorage.getItem("astot-stats-v1")||"{}");
+stats.quizzes=Number(raw.quizzes)||0;
+stats.questions=Number(raw.questions)||0;
+stats.right=Number(raw.right)||0;
+}catch(error){}
+return stats;
+}
+
+function missionOverdue(){
+var today=todayString();
+var n=0;
+try{
+var studies=JSON.parse(localStorage.getItem("studies-v3")||"[]");
+if(Array.isArray(studies))studies.forEach(function(row){
+if(row&&!row.done&&String(row.date||"")<today)n++;
+});
+}catch(error){}
+return n;
+}
+
+function missionSecretReady(){
+var today=todayString();
+var old=0;
+try{
+var list=JSON.parse(localStorage.getItem("quizzes-v1")||"[]");
+if(Array.isArray(list))list.forEach(function(row){
+if(row&&row.done&&String(row.date||row.at||"")!==today)old++;
+});
+}catch(error){}
+return old>0;
+}
+
+function missionStatus(key){
+var today=missionQuizzesToday();
+var doneToday=today.length>0;
+var stats=missionStats();
+if(key==="main"||key==="side")return doneToday?"done":"open";
+if(key==="save")return missionOverdue()>0?"open":"locked";
+if(key==="secret")return missionSecretReady()?"open":"locked";
+if(key==="boss")return stats.quizzes>=2?"open":"locked";
+if(key==="review")return stats.questions>=20?"open":"locked";
+if(key==="weekly")return doneToday?"open":"locked";
+return doneToday?"done":"open";
+}
+
+var MISSIONS=[
+{key:"main",title:"المهمة الرئيسية",desc:"أهم هدف دراسي في يومك، زي إنهاء درس أو حل مجموعة مسائل.",ico:"flag",go:"schedule"},
+{key:"side",title:"المهام الجانبية",desc:"مهام صغيرة وسريعة، زي مراجعة قانون أو حفظ كلمات.",ico:"layers",go:"schedule"},
+{key:"secret",title:"المهمة السرية",desc:"تظهر لك مفاجئة: سؤال صعب أو مراجعة درس قديم.",ico:"eye",go:"quiz"},
+{key:"boss",title:"تحدي الزعيم",desc:"اختبار أقوى من المعتاد في نهاية كل باب أو وحدة.",ico:"crown",go:"exams"},
+{key:"knowledge",title:"مهمة المعرفة",desc:"أسئلة معلومات ومراجعة سريعة من موادك.",ico:"brain",go:"quiz"},
+{key:"speed",title:"تحدي السرعة",desc:"١٠ أسئلة في ٥ دقائق.",ico:"bolt",go:"quiz"},
+{key:"review",title:"تحدي المراجعة",desc:"أسئلة من دروس سابقة.",ico:"repeat",go:"quiz"},
+{key:"wit",title:"اختبر ذكاءك",desc:"أسئلة تحتاج تفكير، مش حفظ.",ico:"grid4",go:"quiz"},
+{key:"save",title:"مهمة الإنقاذ",desc:"لو عندك تراكمات، النظام يقسمها لمهام صغيرة قابلة للإنجاز.",ico:"shield",go:"schedule"},
+{key:"weekly",title:"التحدي الأسبوعي",desc:"أهداف واختبارات تتنافس فيها مع نفسك.",ico:"chart",go:"progress"},
+{key:"memory",title:"اختبر ذاكرتك",desc:"مراجعة سريعة لدرس قديم قبل ما تنساه.",ico:"book",go:"quiz"},
+{key:"streak",title:"تحدي الاستمرارية",desc:"المحافظة على عادة دراسية صغيرة بانتظام.",ico:"clock",go:"timer"}
+];
+
+var M_STATUS_TEXT={open:"متاحة",done:"مكتملة",locked:"مقفلة"};
+
+function missionRoute(key){
+try{
+if(key==="save"){var n=missionOverdue();alert?0:0;return missionRouteSave();}
+}catch(error){}
+return null;
+}
+
+function missionGo(key){
+var row=MISSIONS.filter(function(item){return item.key===key;})[0];
+if(!row)return;
+var status=missionStatus(key);
+if(status==="locked"){missionLockedWhy(key);return;}
+try{
+if(row.go==="quiz"&&typeof examSetupOpen==="function"){examSetupOpen("quiz");return;}
+}catch(error){}
+try{openPage(row.go);}catch(error){}
+}
+
+function missionLockedWhy(key){
+var box=document.getElementById("missionNote");
+if(!box)return;
+var why={
+save:"مفيش تراكمات عندك دلوقتي، فمفيش حاجة تتقسم.",
+secret:"لسه مفيش درس قديم خلصته، فأول ما تخلص امتحان تفتح.",
+boss:"محتاج امتحانين مكتملين الأول.",
+review:"محتاج ٢٠ سؤال محلول الأول.",
+weekly:"لازم تخلص نشاط النهاردة الأول."
+}[key]||"مش متاحة دلوقتي.";
+box.textContent=why;
+box.style.display="block";
+}
+
+function missionRouteSave(){}
+
+function missionHubRender(){
+var box=document.getElementById("missionHub");
+if(!box)return;
+var shortcuts=[
+{name:"أهدافي",ico:"target",go:"goals"},
+{name:"اختبرني",ico:"brain",go:"quiz"},
+{name:"دروسي",ico:"book",go:"lessons"}
+];
+var html='<div class="mh-block"><div class="mh-head"><span>اختصارات سريعة</span><i>'+M_ICONS.bolt+'</i></div><div class="mh-shortcuts">';
+shortcuts.forEach(function(item){
+html+='<button type="button" class="mh-short" onclick="missionShortcut(\''+item.go+'\')"><span class="mh-short-ico">'+M_ICONS[item.ico]+'</span><span>'+item.name+'</span></button>';
+});
+html+='</div></div>';
+html+='<div class="mh-grid">';
+MISSIONS.forEach(function(row){
+var status=missionStatus(row.key);
+var xp=MISSION_XP[row.key]||0;
+html+='<button type="button" class="mh-card'+(status==="locked"?" is-locked":"")+'" onclick="missionGo(\''+row.key+'\')">'+
+'<span class="mh-ico">'+M_ICONS[row.ico]+'</span>'+
+'<span class="mh-title">'+escText(row.title)+'</span>'+
+'<span class="mh-desc">'+escText(row.desc)+'</span>'+
+'<span class="mh-meta"><i class="mh-chip '+status+'">'+M_STATUS_TEXT[status]+'</i><em>+'+xp+' نقطة خبرة</em></span>'+
+'</button>';
+});
+html+='</div><p id="missionNote" class="mh-note" style="display:none"></p>';
+box.innerHTML=html;
+}
+
+function missionShortcut(go){
+if(go==="quiz"){try{examSetupOpen("quiz");return;}catch(error){}}
+try{openPage(go);}catch(error){}
+}
+
 function libRender(){
 const shelves=document.getElementById("libShelves");
 if(!shelves)return;
@@ -31197,6 +31369,32 @@ box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
 </style>
 <style>
 .shelf-row{width:100%;text-align:start;font-family:inherit;cursor:pointer;border:1px solid rgba(15,23,42,.08);}
+</style>
+<style>
+#missionHub{margin:10px 0 0;}
+.mh-block{background:#1e293b;border:1px solid rgba(148,163,184,.22);border-radius:16px;padding:12px;margin:0 0 12px;}
+.mh-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;}
+.mh-head span{font-size:13px;font-weight:800;color:#f1f5f9;}
+.mh-head i{width:34px;height:34px;display:block;}
+.mh-head svg{width:100%;height:100%;}
+.mh-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.mh-short{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px;border-radius:14px;background:#0f172a;border:1px solid rgba(148,163,184,.2);color:#e2e8f0;font-family:inherit;font-size:11.5px;cursor:pointer;}
+.mh-short-ico{width:42px;height:42px;display:block;}
+.mh-short-ico svg{width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(2,6,23,.55));}
+.mh-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.mh-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border-radius:16px;background:linear-gradient(165deg,#1e293b,#0f172a);border:1px solid rgba(148,163,184,.2);font-family:inherit;text-align:start;cursor:pointer;}
+.mh-card.is-locked{opacity:.62;}
+.mh-ico{width:40px;height:40px;display:block;}
+.mh-ico svg{width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(2,6,23,.5));}
+.mh-title{font-size:12.5px;font-weight:800;color:#f1f5f9;line-height:1.35;}
+.mh-desc{font-size:10.5px;color:#94a3b8;line-height:1.55;}
+.mh-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:2px;}
+.mh-chip{font-style:normal;font-size:9.5px;border-radius:999px;padding:2px 8px;border:1px solid transparent;}
+.mh-chip.open{background:rgba(37,99,235,.18);border-color:rgba(96,165,250,.55);color:#bfdbfe;}
+.mh-chip.done{background:rgba(37,99,235,.42);border-color:#93c5fd;color:#eff6ff;}
+.mh-chip.locked{background:rgba(148,163,184,.14);border-color:rgba(148,163,184,.4);color:#cbd5e1;}
+.mh-meta em{font-style:normal;font-size:9.5px;color:#93c5fd;}
+.mh-note{margin:10px 0 0;font-size:11px;color:#cbd5e1;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:9px 11px;}
 </style>
 </body>
 
