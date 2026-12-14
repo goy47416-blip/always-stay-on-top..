@@ -1137,7 +1137,25 @@ max-width:100%;
 @media(max-width:700px){
 
 .dashboard{
-grid-template-columns:1fr;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.card{
+padding:16px 6px;
+}
+
+.card span{
+font-size:28px;
+margin-bottom:6px;
+}
+
+.card h3{
+font-size:15px;
+}
+
+.card p{
+font-size:12px;
 }
 
 .prayers{
@@ -1166,11 +1184,143 @@ grid-template-columns:repeat(4,1fr);
 
 }
 
+/* =========================
+   الألوان والتنسيق
+========================= */
+
+:root{
+--theme-primary:#172554;
+--theme-bg:#f3f6fb;
+--theme-accent:#2563eb;
+--theme-soft:#dbeafe;
+}
+
+html[data-theme="mint"]{--theme-primary:#0f5132;--theme-bg:#f1fbf5;--theme-accent:#16a34a;--theme-soft:#dcfce7;}
+
+html[data-theme="sky"]{--theme-primary:#0c4a6e;--theme-bg:#f0f9ff;--theme-accent:#0284c7;--theme-soft:#e0f2fe;}
+
+html[data-theme="violet"]{--theme-primary:#3b2a63;--theme-bg:#f6f4fd;--theme-accent:#6d28d9;--theme-soft:#ede9fe;}
+
+html[data-theme="sand"]{--theme-primary:#4a2f24;--theme-bg:#fdf8f3;--theme-accent:#b45309;--theme-soft:#fef3c7;}
+
+html[data-theme="slate"]{--theme-primary:#1f2937;--theme-bg:#f7f9fc;--theme-accent:#475569;--theme-soft:#e2e8f0;}
+
+body{background:var(--theme-bg);}
+
+header{background:var(--theme-primary);}
+
+#startScreen{background:linear-gradient(135deg,var(--theme-primary),var(--theme-accent));}
+
+.add-btn{background:var(--theme-accent);}
+
+.today-badge{background:var(--theme-soft);color:var(--theme-primary);}
+
+.progress strong{color:var(--theme-accent);}
+
+.date-navigation button.active{background:var(--theme-accent);}
+
+.prayer-button.checked{background:var(--theme-soft);}
+
+.card h3{color:var(--theme-primary);}
+
+#wbFab{background:var(--theme-primary);}
+
+.wb-close{background:var(--theme-primary);}
+
+.theme-btn{left:auto;right:12px;}
+
+.dash-group-title{
+grid-column:1/-1;
+font-size:13px;
+font-weight:bold;
+color:#64748b;
+letter-spacing:.4px;
+margin:10px 2px -4px;
+}
+
+.dashboard{gap:12px;}
+
+.card{
+border:1px solid #edf1f7;
+border-radius:16px;
+box-shadow:0 6px 18px rgba(15,23,42,.05);
+}
+
+.card:active{transform:scale(.98);}
+
+.page-title{
+border-bottom:1px solid #e6ebf2;
+padding-bottom:12px;
+}
+
+.info-box{margin-bottom:18px;}
+
+#themePanel{
+position:fixed;
+inset:0;
+z-index:85;
+background:rgba(15,23,42,.45);
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+
+#themePanel.open{display:flex;}
+
+.theme-card{
+background:#fff;
+border-radius:18px;
+padding:18px;
+width:100%;
+max-width:360px;
+}
+
+.theme-card h3{text-align:center;margin-bottom:14px;}
+
+.theme-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.theme-option{
+border:2px solid #e2e8f0;
+border-radius:14px;
+padding:10px 8px;
+background:#fff;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:8px;
+font-family:inherit;
+font-size:13px;
+font-weight:bold;
+color:#172033;
+}
+
+.theme-option.active{border-color:var(--theme-accent);}
+
+.theme-chips{display:flex;gap:4px;}
+
+.theme-chip{width:22px;height:22px;border-radius:7px;}
+
+.theme-close{display:block;width:100%;margin-top:14px;background:var(--theme-primary);color:#fff;}
+
 </style>
 
 </head>
 
 <body>
+
+<script>
+try{
+var savedTheme=localStorage.getItem("platformTheme-v1");
+if(savedTheme){
+document.documentElement.setAttribute("data-theme",savedTheme);
+}
+}catch(error){}
+</script>
 
 <!-- =========================
      شاشة البداية
@@ -1217,6 +1367,10 @@ Always Stay on Top.
 🔒 قفل
 </button>
 
+<button id="themeBtn" class="lock-btn theme-btn" onclick="themePanelToggle()">
+🎨 الألوان
+</button>
+
 </header>
 
 
@@ -1244,6 +1398,9 @@ Always Stay on Top.
 
 <div class="dashboard">
 
+<div class="dash-group-title">
+الدراسة
+</div>
 
 <button class="card" onclick="openPage('schedule')">
 
@@ -1255,36 +1412,6 @@ Always Stay on Top.
 
 <p>
 نظم دراستك
-</p>
-
-</button>
-
-
-<button class="card" onclick="openPage('prayer')">
-
-<span>🕌</span>
-
-<h3>
-صلاتي
-</h3>
-
-<p>
-متابعة الصلوات
-</p>
-
-</button>
-
-
-<button class="card" onclick="openPage('gym')">
-
-<span>🏋️</span>
-
-<h3>
-الجيم
-</h3>
-
-<p>
-تمارين أسبوعية
 </p>
 
 </button>
@@ -1335,6 +1462,40 @@ Always Stay on Top.
 </button>
 
 
+<div class="dash-group-title">
+الروتين اليومي
+</div>
+
+<button class="card" onclick="openPage('prayer')">
+
+<span>🕌</span>
+
+<h3>
+صلاتي
+</h3>
+
+<p>
+متابعة الصلوات
+</p>
+
+</button>
+
+
+<button class="card" onclick="openPage('gym')">
+
+<span>🏋️</span>
+
+<h3>
+الجيم
+</h3>
+
+<p>
+تمارين أسبوعية
+</p>
+
+</button>
+
+
 <button class="card" onclick="openPage('diary')">
 
 <span>📔</span>
@@ -1349,6 +1510,10 @@ Always Stay on Top.
 
 </button>
 
+
+<div class="dash-group-title">
+التقدّم
+</div>
 
 <button class="card" onclick="openPage('goals')">
 
@@ -2313,6 +2478,29 @@ onchange="pdfPick(this)">
 
 
 <div id="lessonAlert"></div>
+
+
+<div id="themePanel">
+
+<div class="theme-card">
+
+<h3>
+🎨 اختار ألوان المنصة
+</h3>
+
+<div class="theme-grid" id="themeGrid"></div>
+
+<p class="hint-text">
+الاختيار بيتحفظ على الموبايل.
+</p>
+
+<button class="wb-btn theme-close" onclick="themePanelToggle()">
+إغلاق
+</button>
+
+</div>
+
+</div>
 
 
 <button id="wbFab" aria-label="السبورة">
@@ -6473,6 +6661,8 @@ document.getElementById(
 "platform"
 ).classList.add("hidden");
 
+themeInit();
+
 authInit();
 
 
@@ -7904,6 +8094,87 @@ link.remove();
 },3000);
 
 },"image/png");
+
+}
+
+
+/* =====================================================
+   الألوان
+===================================================== */
+
+const THEMES=[
+{id:"navy",name:"كحلي",primary:"#172554",bg:"#f3f6fb",accent:"#2563eb"},
+{id:"mint",name:"نعناعي",primary:"#0f5132",bg:"#f1fbf5",accent:"#16a34a"},
+{id:"sky",name:"سماوي",primary:"#0c4a6e",bg:"#f0f9ff",accent:"#0284c7"},
+{id:"violet",name:"بنفسجي",primary:"#3b2a63",bg:"#f6f4fd",accent:"#6d28d9"},
+{id:"sand",name:"رملي",primary:"#4a2f24",bg:"#fdf8f3",accent:"#b45309"},
+{id:"slate",name:"رمادي هادي",primary:"#1f2937",bg:"#f7f9fc",accent:"#475569"}
+];
+
+function currentThemeId(){
+
+return document.documentElement.getAttribute("data-theme")||"navy";
+
+}
+
+function themeInit(){
+
+const grid=
+document.getElementById("themeGrid");
+
+if(!grid)
+return;
+
+grid.innerHTML=
+THEMES.map(function(theme){
+
+return `<button class="theme-option${theme.id===currentThemeId()?" active":""}" data-theme-id="${theme.id}" onclick="applyTheme('${theme.id}')">
+
+<span class="theme-chips">
+<span class="theme-chip" style="background:${theme.primary}"></span>
+<span class="theme-chip" style="background:${theme.accent}"></span>
+<span class="theme-chip" style="background:${theme.bg};box-shadow:inset 0 0 0 1px #cbd5e1"></span>
+</span>
+
+${safe(theme.name)}
+
+</button>`;
+
+}).join("");
+
+}
+
+function applyTheme(id){
+
+document.documentElement.setAttribute("data-theme",id);
+
+try{
+
+localStorage.setItem("platformTheme-v1",id);
+
+}catch(error){}
+
+document.querySelectorAll(".theme-option")
+.forEach(function(button){
+
+button.classList.toggle(
+"active",
+button.getAttribute("data-theme-id")===id
+);
+
+});
+
+}
+
+function themePanelToggle(){
+
+const panel=
+document.getElementById("themePanel");
+
+if(!panel)
+return;
+
+panel.classList.toggle("open");
 
 }
 
