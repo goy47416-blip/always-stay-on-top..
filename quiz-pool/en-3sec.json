@@ -1409,11 +1409,147 @@
          }
         ]
        }
+      ],
+      "متوسط": [
+       {
+        "id": "en-3sec-passive-mid-01",
+        "level": "متوسط",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The report ______ by the manager at the moment.",
+          "options": [
+           "is being written",
+           "is writing",
+           "is written",
+           "was being written"
+          ],
+          "ci": 0,
+          "a": "is being written",
+          "why": "المطلوب هنا المجهول المستمر في الحاضر. التركيب is being + التصريف الثالث، و at the moment تحدد الاستمرار. الفخ: تختار is written وهي بسيطة لا مستمرة."
+         },
+         {
+          "no": 2,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The house ______ yet.",
+          "options": [
+           "hasn't been sold",
+           "hasn't sold",
+           "wasn't sold",
+           "isn't sold"
+          ],
+          "ci": 0,
+          "a": "hasn't been sold",
+          "why": "المطلوب هنا المجهول في المضارع التام مع yet. التركيب has/have been + التصريف الثالث. الفخ: تختار wasn't sold، و yet مع النفي تحتاج التام."
+         },
+         {
+          "no": 3,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The results ______ tomorrow.",
+          "options": [
+           "will be announced",
+           "will announce",
+           "are announced",
+           "will announced"
+          ],
+          "ci": 0,
+          "a": "will be announced",
+          "why": "المطلوب هنا المجهول في المستقبل. will be + التصريف الثالث. الفخ: تنسى be فتكسر التركيب."
+         },
+         {
+          "no": 4,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The thieves ______ by the police last night.",
+          "options": [
+           "were arrested",
+           "arrested",
+           "have arrested",
+           "were arresting"
+          ],
+          "ci": 0,
+          "a": "were arrested",
+          "why": "المطلوب هنا مجهول ماضٍ مع فاعل بـ by. were + arrested، والفاعل thieves جمع. الفخ: تختار were arresting وهي مستمرة مبنية للمعلوم."
+         },
+         {
+          "no": 5,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Somebody has stolen my bike. → My bike ______.",
+          "options": [
+           "has been stolen",
+           "has stolen",
+           "was stolen",
+           "is stolen"
+          ],
+          "ci": 0,
+          "a": "has been stolen",
+          "why": "المطلوب هنا تحويل مجهول في المضارع التام. الفاعل somebody يُحذف، والزمن يبقى حاضراً تاماً: has been stolen. الفخ: تختار was stolen فتغير الزمن."
+         },
+         {
+          "no": 6,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The problem ______ at the meeting.",
+          "options": [
+           "was discussed",
+           "discussed",
+           "was discussing",
+           "has discussing"
+          ],
+          "ci": 0,
+          "a": "was discussed",
+          "why": "المطلوب هنا مجهول ماضٍ بسيط. was + discussed. الفخ: تختار was discussing وهي ماضٍ مستمر معلوم."
+         },
+         {
+          "no": 7,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "He ______ a good job. → He was offered a good job.",
+          "options": [
+           "was offered",
+           "offered",
+           "was offering",
+           "has offered"
+          ],
+          "ci": 0,
+          "a": "was offered",
+          "why": "المطلوب هنا الفعل الذي يأخذ مفعولين. offer يمكن تحويله بمفعوله الأول أو الثاني، والمثال يبدأ بالفاعل الشخصي. الفخ: تظن أن الأفعال بمفعولين لا تُبنى للمجهول."
+         },
+         {
+          "no": 8,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The machine ______ regularly.",
+          "options": [
+           "must be checked",
+           "must check",
+           "must be check",
+           "must checked"
+          ],
+          "ci": 0,
+          "a": "must be checked",
+          "why": "المطلوب هنا مجهول مع modal. modal + be + التصريف الثالث، و regularly تدل على عادة. الفخ: تضع التصريف الثالث بلا be."
+         },
+         {
+          "no": 9,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Change to passive: 'They have repaired the road.'",
+          "a": "The road has been repaired. والفاعل they يُحذف لأنه غير محدد، والزمن مضارع تام فيصبح has been + repaired، و the road مفرد فيأخذ has.",
+          "why": "المطلوب هنا مطابقة be للمبتدأ الجديد لا للفاعل القديم. الفخ: تكتب have been repaired لأن الفاعل الأصلي جمع، والجديد مفرد."
+         },
+         {
+          "no": 10,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Explain the difference between 'The shop was closed' and 'The shop was closing'.",
+          "a": "الأولى مبنية للمجهول: was closed = أُغلق المتجر (closed تصريف ثالث). والثانية مبنية للمعلوم في الماضي المستمر: was closing = كان المتجر يُغلق. والفرق في التركيب والمعنى، لا في الكلمات وحدها.",
+          "why": "المطلوب هنا التمييز بين be + تصريف ثالث و be + ing. الفخ: تعتبر الجملتين متساويتين لأن الفعل واحد شكلاً في بعض الأفعال."
+         }
+        ]
+       }
       ]
      }
     }
    ]
   }
  ],
- "updated": "2026-12-14T22:07:02Z"
+ "updated": "2026-12-14T22:07:03Z"
 }
