@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-14T08:03:59Z",
- "count": 28,
+ "count": 31,
  "teachers": [
   {
    "id": "UCdur25RCItdfoXA89ORWSkw",
@@ -477,6 +477,55 @@
     "غير معروف": 69,
     "أولى ثانوي": 91,
     "ثانية ثانوي": 30
+   }
+  },
+  {
+   "id": "UCYs14j2k8VTTc_OcGAqBs9A",
+   "name": "مستر شريف المصري — Sherif El Massry",
+   "subject": "إنجليزي",
+   "channelId": "UCYs14j2k8VTTc_OcGAqBs9A",
+   "handle": "@Mr.sherifelmassry",
+   "channel": "https://www.youtube.com/channel/UCYs14j2k8VTTc_OcGAqBs9A",
+   "avatar": "https://yt3.googleusercontent.com/sZLpDxXb8H3minHmHjxQWQ3eXH4moxfjBBy9ClCyTYrzjgdezOpKi9ijUGp3FaeN0GWCP2ErPg=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCYs14j2k8VTTc_OcGAqBs9A.json",
+   "videos": 64,
+   "grades": {
+    "ثالثة ثانوي": 28,
+    "غير معروف": 36
+   }
+  },
+  {
+   "id": "UCndPJfSCMRiJTI2QuCqjn_Q",
+   "name": "مستر محمود رضوان — إنجلشاوي",
+   "subject": "إنجليزي",
+   "channelId": "UCndPJfSCMRiJTI2QuCqjn_Q",
+   "handle": "@MahmoudRadwan.Englishawy",
+   "channel": "https://www.youtube.com/channel/UCndPJfSCMRiJTI2QuCqjn_Q",
+   "avatar": "https://yt3.googleusercontent.com/Sz-2VfzbmCGRDtAFDqf3Cnqh_CFR2DkTTYuDREa3iPrn9ZDFESCxbBIVeYWQmIKC_Ea9j-7vCA=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCndPJfSCMRiJTI2QuCqjn_Q.json",
+   "videos": 345,
+   "grades": {
+    "ثالثة ثانوي": 124,
+    "غير معروف": 153,
+    "ثانية ثانوي": 56,
+    "أولى ثانوي": 12
+   }
+  },
+  {
+   "id": "UCr8ww_CG194ATkyyyYFcIjQ",
+   "name": "مستر أحمد طارق — عبقري لغة",
+   "subject": "إنجليزي",
+   "channelId": "UCr8ww_CG194ATkyyyYFcIjQ",
+   "handle": "@mr-genius.",
+   "channel": "https://www.youtube.com/channel/UCr8ww_CG194ATkyyyYFcIjQ",
+   "avatar": "https://yt3.googleusercontent.com/fwOMHsXFis4DFiaJTfnvfiNy_uv2deQZcj0i0lOgLDjCGhsIGM5ibb6q4_2QZ0BGxvXu8YYB=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCr8ww_CG194ATkyyyYFcIjQ.json",
+   "videos": 556,
+   "grades": {
+    "ثالثة ثانوي": 223,
+    "غير معروف": 204,
+    "أولى ثانوي": 44,
+    "ثانية ثانوي": 85
    }
   }
  ]
