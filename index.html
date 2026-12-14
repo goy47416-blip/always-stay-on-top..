@@ -7042,6 +7042,28 @@ body[data-pg="videos"] #videos .chan-name{color:#f2f6f0 !important;}
 body[data-pg="videos"] #videos :is(.grade-row label,.chan-sub,.grade-hint){color:#b9cdc2 !important;}
 #videos .vid-list{padding:0;background:transparent !important;border:0 !important;box-shadow:none !important;}
 
+
+#home .hblocks{gap:13px;}
+#home .hblocks .hblock{display:flex;flex-direction:column;isolation:isolate;overflow:hidden;position:relative;min-height:132px;text-align:start;align-items:flex-start;justify-content:flex-end;background:radial-gradient(ellipse at 88% 0,color-mix(in srgb,var(--blk-glow) 33%,transparent),transparent 62%),linear-gradient(145deg,var(--blk-a),var(--blk-b)) !important;border-color:color-mix(in srgb,var(--blk-glow) 23%,transparent) !important;box-shadow:0 9px 18px rgba(21,35,29,.22),0 4px 0 color-mix(in srgb,var(--blk-b) 70%,#101a15),inset 0 1px 0 rgba(255,255,255,.15) !important;}
+#home .hblocks .hblock::before{position:absolute;content:"";z-index:-1;width:124px;height:124px;inset-inline-start:-36px;top:-63px;border-radius:50%;border:1px solid color-mix(in srgb,var(--blk-glow) 45%,transparent);box-shadow:0 0 0 11px color-mix(in srgb,var(--blk-glow) 12%,transparent),0 0 0 24px color-mix(in srgb,var(--blk-glow) 7%,transparent);pointer-events:none;}
+#home .hblocks .hblock-art{height:41px;width:41px;display:grid;place-items:center;margin:0 0 6px;border:1px solid color-mix(in srgb,var(--blk-glow) 42%,transparent);border-radius:13px;background:rgba(255,255,255,.12);font-size:23px;filter:none;}
+#home .hblocks .hblock p{color:#f2eee4 !important;line-height:1.45;}
+#home .hblocks .hblock.wide{flex-direction:row;min-height:88px;align-items:center;justify-content:flex-start;}
+#home .hblocks .hblock.wide .hblock-art{margin:0;}
+html body[data-pg] #hubItems .hblock.inner{background:linear-gradient(155deg,color-mix(in srgb,var(--inner-bg) 74%,white),var(--inner-bg)) !important;border-color:color-mix(in srgb,var(--inner-bg) 70%,#8b9d91) !important;}
+#hubItems .hblock-art{display:grid;place-items:center;width:40px;height:39px;border-radius:12px;background:var(--item-wash,#eef1e7);border:1px solid rgba(39,63,51,.08);filter:none;}
+#quizRunner .qr-card{padding-top:0 !important;}
+#quizRunner .qr-toolbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;padding:10px 0;background:#f7f3e8;border-bottom:1px solid #d9e4d9;}
+#quizRunner .qr-close{position:static;color:#204438;background:#e5eee5;}
+#quizRunner .qr-home,#quizRunner .qr-leave button{border:1px solid #456759;border-radius:10px;padding:8px 12px;background:#1d372e;color:#edf2ed;font:inherit;font-size:13px;}
+#quizRunner .qr-leave{position:fixed;inset-inline:16px;max-width:486px;margin-inline:auto;top:52px;z-index:6;background:#1d3029;border:1px solid #456759;padding:10px;border-radius:12px;box-shadow:0 4px 14px #0006;margin-bottom:10px;}
+#quizRunner .qr-leave[hidden]{display:none !important;}
+#quizRunner .qr-leave p{color:#f2f4ee;margin:0 0 8px;}
+#quizRunner .qr-leave button+button{margin-inline-start:5px;}
+#quizRunner .qr-hint{margin-top:8px;line-height:1.7;background:#edf4ea;color:#243d31;border-color:#5b8b73;}
+#quizRunner .qr-hint strong{color:#19513d;}
+@media(prefers-reduced-motion:reduce){.page-in{animation:none !important;}}
+
 </style>
 
 </head>
@@ -7228,7 +7250,7 @@ Always Stay on Top
 
 <div class="hblocks">
 
-<button class="hblock" style="--blk-a:#1b5e46;--blk-b:#123f31" onclick="openHub('study')">
+<button class="hblock" style="--blk-a:#175c4b;--blk-b:#122e27;--blk-glow:#7addb0" onclick="openHub('study')">
 
 <div class="hblock-art">📚</div>
 
@@ -7245,7 +7267,7 @@ Always Stay on Top
 </button>
 
 
-<button class="hblock" style="--blk-a:#8a4a2f;--blk-b:#67341f" onclick="openHub('tests')">
+<button class="hblock" style="--blk-a:#754731;--blk-b:#35241f;--blk-glow:#ffb86b" onclick="openHub('tests')">
 
 <div class="hblock-art">🧪</div>
 
@@ -7262,7 +7284,7 @@ Always Stay on Top
 </button>
 
 
-<button class="hblock" style="--blk-a:#5f6a2a;--blk-b:#454e1c" onclick="openHub('follow')">
+<button class="hblock" style="--blk-a:#385a5c;--blk-b:#1c3033;--blk-glow:#8edddc" onclick="openHub('follow')">
 
 <div class="hblock-art">📈</div>
 
@@ -7279,7 +7301,7 @@ Always Stay on Top
 </button>
 
 
-<button class="hblock" style="--blk-a:#6d3b46;--blk-b:#4f2a33" onclick="openHub('progress')">
+<button class="hblock" style="--blk-a:#644863;--blk-b:#32283d;--blk-glow:#e9a8df" onclick="openHub('progress')">
 
 <div class="hblock-art">🎯</div>
 
@@ -7296,7 +7318,7 @@ Always Stay on Top
 </button>
 
 
-<button class="hblock wide" style="--blk-a:#17564f;--blk-b:#0f3d38" onclick="openHub('routine')">
+<button class="hblock wide" style="--blk-a:#4c5a32;--blk-b:#272f22;--blk-glow:#d9dc80" onclick="openHub('routine')">
 
 <div class="hblock-art">🌿</div>
 
@@ -10223,7 +10245,8 @@ Always Stay on Top
 
 <div class="qr-card">
 
-<button class="qr-close" onclick="closeQuizRunner()">×</button>
+<div class="qr-toolbar"><button type="button" class="qr-home" onclick="quizGoHome()">⌂ الرئيسية</button><button type="button" class="qr-close" aria-label="إغلاق الكويز" onclick="closeQuizRunner()">×</button></div>
+<div id="quizLeave" class="qr-leave" hidden><p>تروح للرئيسية؟ هنحفظ إجاباتك ومكانك.</p><button type="button" onclick="quizGoHome(true)">روح للرئيسية</button><button type="button" onclick="quizLeaveHide()">كمّل الكويز</button></div>
 
 <div id="quizRunnerBody"></div>
 
@@ -10312,11 +10335,6 @@ document.getElementById("platform")
 
 pdfBarLift();
 
-try{
-if(!history.state)history.pushState({page:"home"},"");
-}catch(error){}
-
-navStack=["home"];
 
 document.getElementById("bottomBar")
 .classList.add("show");
@@ -10439,26 +10457,83 @@ return String(text??"")
    التنقل
 ===================================================== */
 
-var navStack=["home"];
+let navCurrent="";
+let navRenderedHub="";
+let navTimer=0;
+let navAnim=[];
+let navHubReturns={};
+let navScroll=new Map();
+let navAudio=null;
+let navAudioAt=0;
+try{history.scrollRestoration="manual";}catch(error){}
 
-var navSkip=false;
+document.addEventListener("click",function(event){
+if(event.isTrusted&&event.target.closest(".back,.hblock,.bar-tab,.qr-home"))navAudioAt=performance.now();
+},true);
 
 function navPush(page){
-if(navSkip)
-return;
-navStack.push(page);
-try{history.pushState({page:page},"");}catch(error){}
+const state={platformPage:page,hub:page==="hub"?hubKey:null};
+try{
+if(history.state?.platformPage===page&&history.state?.hub===state.hub)return;
+if(!history.state?.platformPage)history.replaceState(state,"");
+else history.pushState(state,"");
+}catch(error){}
 }
 
-window.addEventListener("popstate",function(){
-if(navStack.length>1)
-navStack.pop();
-const previous=
-navStack.length?navStack[navStack.length-1]:"home";
-navSkip=true;
-openPage(previous);
-navSkip=false;
+window.addEventListener("popstate",function(event){
+if(quizState){closeQuizRunner();}
+const state=event.state;
+openPage(state?.platformPage||"home",{history:false,hub:state?.hub,instant:true});
 });
+
+function navItems(page){
+const section=document.getElementById(page);
+if(!section)return [];
+if(page==="hub")return [...section.querySelectorAll("#hubItems .hblock")];
+if(page==="home")return [...section.querySelectorAll(".hblocks > .hblock")];
+const groups=Array.from(section.children).filter(function(node){return !node.matches(".back,.page-title,script,style")&&node.getClientRects().length;});
+return groups.flatMap(function(node){
+const direct=Array.from(node.children).filter(function(child){return child.matches("button,article,.card,.mini-card,.file-row,.note-item,.subject-box,.week-card,.quiz-card,.lib-item,.qb-item,.home-block");});
+return direct.length>1?direct:[node];
+});
+}
+
+function navSound(out){
+if(!navAudioAt||performance.now()-navAudioAt>550)return;
+try{
+const Context=window.AudioContext||window.webkitAudioContext;
+if(!Context)return;
+navAudio=navAudio||new Context();
+const play=function(){
+if(navAudio.state!=="running")return;
+const t=navAudio.currentTime;
+const tone=navAudio.createOscillator();
+const gain=navAudio.createGain();
+tone.type="sine";
+tone.frequency.setValueAtTime(out?444:510,t);
+tone.frequency.exponentialRampToValueAtTime(out?354:662,t+.095);
+gain.gain.setValueAtTime(.0001,t);
+gain.gain.exponentialRampToValueAtTime(.021,t+.012);
+gain.gain.exponentialRampToValueAtTime(.0001,t+.115);
+tone.connect(gain);gain.connect(navAudio.destination);
+tone.start(t);tone.stop(t+.12);
+};
+if(navAudio.state==="suspended")navAudio.resume().then(play).catch(function(){});else play();
+}catch(error){}
+}
+
+function navMotion(page,out){
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!Element.prototype.animate)return 0;
+const list=navItems(page).filter(function(node){const r=node.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}).slice(0,8);
+if(!list.length)return 0;
+if(out)list.reverse();
+navAnim=list.map(function(node,i){
+const frames=out?[{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(-8px) scale(.985)"}]:
+[{opacity:0,transform:"translateY(15px) scale(.975)"},{opacity:1,transform:"translateY(0) scale(1)"}];
+return node.animate(frames,{delay:i*(out?19:42),duration:out?115:240,fill:out?"forwards":"backwards",easing:"cubic-bezier(.2,.75,.25,1)"});
+});
+return (out?115:240)+(list.length-1)*(out?19:42);
+}
 
 const HUB_TINT={
 study:"#e6edf7",
@@ -10513,9 +10588,7 @@ let hubKey="study";
 
 function openHub(key){
 
-hubKey=key;
-
-openPage("hub");
+openPage("hub",{hub:key});
 
 }
 
@@ -10542,7 +10615,7 @@ const tint=(HUB_TINT[hubKey]||"#eaf0e6");
 
 box.innerHTML=data.items.map(function(item){
 
-return '<button class="hblock inner" style="--inner-bg:'+tint+'" onclick="openPage(\''+item.page+'\')">'+
+return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+item.soft+'" onclick="openPage(\''+item.page+'\')">'+
 '<div class="hblock-art">'+item.ico+'</div>'+
 '<h3>'+escText(item.name)+'</h3>'+
 '<p>'+escText(item.sub)+'</p>'+
@@ -10552,7 +10625,32 @@ return '<button class="hblock inner" style="--inner-bg:'+tint+'" onclick="openPa
 
 }
 
-function openPage(page){
+function openPage(page,options){
+const opts=options||{};
+if(!document.getElementById(page))return;
+clearTimeout(navTimer);
+navAnim.forEach(function(animation){animation.cancel();});
+navAnim=[];
+const prior=navCurrent;
+const nextHub=opts.hub||(page==="hub"&&navHubReturns[prior])||hubKey;
+const same=prior===page&&(page!=="hub"||navRenderedHub===nextHub);
+if(prior&&!same)navScroll.set(prior==="hub"?"hub:"+navRenderedHub:prior,window.scrollY);
+if(prior==="hub"&&page!=="home"&&page!=="hub")navHubReturns[page]=navRenderedHub;
+else if(prior==="home"&&page!=="hub"&&!same)delete navHubReturns[page];
+const commit=function(){
+navAnim.forEach(function(animation){animation.cancel();});navAnim=[];
+if(page==="hub")hubKey=nextHub;
+navCurrent=page;
+navRenderedHub=page==="hub"?hubKey:"";
+showPageNow(page,opts,same);
+if(!same)navMotion(page,false);
+};
+const delay=prior&&!same&&!opts.instant&&performance.now()-navAudioAt<450&&navAudioAt?navMotion(prior,true):0;
+if(!same)navSound(!!delay);
+if(delay)navTimer=setTimeout(commit,Math.min(delay,220));else commit();
+}
+
+function showPageNow(page,opts,same){
 
 document
 .querySelectorAll(".page")
@@ -10786,7 +10884,7 @@ if(page==="timer"){
 timerFillCustom();
 }
 
-navPush(page);
+if(opts.history!==false)navPush(page);
 
 if(page==="homework"){
 prepareHomework();
@@ -10837,10 +10935,21 @@ updateWelcomeName();
 
 setBarActive(page);
 
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
+if(!same){
+const key=page==="hub"?"hub:"+hubKey:page;
+const y=navScroll.get(key)||0;
+window.scrollTo({top:y,behavior:"instant"});
+}
+const back=target?.querySelector('.back[onclick="openPage(\'home\')"],.back[data-nav-hub]');
+if(back&&navHubReturns[page]&&page!=="home"&&page!=="hub"){
+back.dataset.navHub=navHubReturns[page];
+back.textContent="← رجوع للقسم";
+back.onclick=function(){openPage("hub",{hub:back.dataset.navHub});};
+}else if(back&&back.hasAttribute("data-nav-hub")){
+delete back.dataset.navHub;
+back.textContent="← الرئيسية";
+back.onclick=function(){openPage("home");};
+}
 
 }
 
@@ -21449,7 +21558,7 @@ return row.id===id;
 if(!quiz||!quiz.questions.length)
 return;
 
-quizState={quiz:quiz,right:0,submitted:false,answers:{},recapRead:false,helps:{}};
+quizState={quiz:quiz,right:0,submitted:false,answers:{},recapRead:false,helps:{},scroll:0,anchor:null};
 
 try{
 const saved=quizAnsAll()[String(quiz.id)];
@@ -21457,6 +21566,9 @@ if(saved&&saved.answers){
 quizState.answers=saved.answers;
 quizState.submitted=!!saved.submitted;
 quizState.right=saved.right||0;
+quizState.recapRead=!!saved.recapRead||Object.keys(saved.answers).length>0||quizState.submitted;
+quizState.scroll=Math.max(0,Number(saved.scroll)||0);
+quizState.anchor=saved.anchor||null;
 }
 }catch(error){}
 
@@ -21467,15 +21579,38 @@ overlay.style.display="block";
 
 try{document.body.style.overflow="hidden";}catch(error){}
 
-if(quiz.recap&&quiz.recap.length){
+quizLeaveHide();
+if(quiz.recap&&quiz.recap.length&&!quizState.recapRead){
 renderQuizRecap();
 }else{
 renderQuizAll();
 }
+if(overlay){
+const anchor=quizState.anchor;
+const card=anchor&&document.getElementById("qrQ"+anchor.q);
+overlay.scrollTop=card?(overlay.scrollTop+card.getBoundingClientRect().top-anchor.top):quizState.scroll;
+}
+}
 
+function quizLeaveHide(){
+const strip=document.getElementById("quizLeave");
+if(strip)strip.hidden=true;
+}
+
+function quizGoHome(confirmed){
+const unfinished=quizState&&!quizState.submitted&&Object.values(quizState.answers).some(function(row){return row&&(typeof row.picked==="number"||String(row.text||"").trim());});
+if(unfinished&&!confirmed){
+const strip=document.getElementById("quizLeave");
+if(strip){strip.hidden=false;strip.querySelector("button")?.focus({preventScroll:true});}
+return;
+}
+closeQuizRunner();
+openPage("home");
 }
 
 function closeQuizRunner(){
+quizAnsSave();
+quizLeaveHide();
 
 const overlay=document.getElementById("quizRunner");
 
@@ -21560,7 +21695,7 @@ if(!quizState)
 return;
 
 quizState.recapRead=true;
-
+quizAnsSave();
 renderQuizAll();
 
 }
@@ -21598,61 +21733,53 @@ if(box)
 box.innerHTML='<div class="qr-hint">'+escText(hintsGet()[String(ref)]||"")+'</div>';
 }
 
+function quizQuestionGuide(question,subject,lesson){
+const raw=String(question.q||"");
+const w=gradeWords(raw);
+const mc=Array.isArray(question.options)&&question.options.length;
+const english=/^[^\u0621-\u064a]*[a-zA-Z]/.test(raw.trim());
+let goal=mc?"قارن الاختيارات بالمطلوب في السؤال.":"اكتب إجابة قصيرة ومباشرة على المطلوب.";
+if(/(?:^| )(?:ليس|عدا|ما عدا|لا ينطبق|غير صحيح|not|except|incorrect)(?: |$)/i.test(w))goal="السؤال فيه استثناء أو نفي. ركّز على الاختيار اللي ما ينطبقش، مش اللي ينطبق.";
+else if(/(?:^| )(?:احسب|اوجد|كم|calculate|find the value)(?: |$)/i.test(w))goal="حدّد القيمة اللي السؤال عايزك تحسبها. افصل المعطيات عن المطلوب وراجع الوحدات.";
+else if(/(?:علل|فسر|لماذا|ليه|why|explain)/i.test(w))goal="المطلوب توضيح السبب. اربط اللي حصل بالمبدأ اللي يفسّره بدل ما تكرر النتيجة.";
+else if(/(?:قارن|الفرق|compare|difference)/i.test(w))goal="المطلوب مقارنة. حدّد الحاجتين اللي السؤال بيقارن بينهم، واستخدم نفس معيار المقارنة للاتنين.";
+else if(/(?:اكمل|اختر|choose|complete|fill)/i.test(w))goal="شوف إيه اللي ناقص في الجملة أو المثال، واقرأ اللي قبله وبعده قبل ما تختار.";
+else if(/(?:استنتج|infer|conclude)/i.test(w))goal="المطلوب استنتاج من المعطيات. فرّق بين اللي مذكور صراحة واللي ينفع تستنتجه منه.";
+const tag=gradeWords([subject,lesson].join(" "));
+let concept="راجع تعريف المصطلح الأساسي في الدرس، وطبّقه على الحالة اللي في السؤال.";
+if(/(?:انجليزي|english)/i.test(tag)||english)concept="اقرأ الجملة كاملة. شوف وظيفة الجزء المطلوب في الجملة أو المعنى المناسب للسياق قبل مقارنة الاختيارات.";
+else if(/(?:عربي|نحو|بلاغه|ادب)/.test(tag))concept="ارجع للعبارة اللي السؤال بيتكلم عنها. حدّد وظيفة الكلمة أو أثر التعبير من السياق، مش من الكلمة لوحدها.";
+else if(/(?:كيمياء|اتزان|تفاعلات)/.test(tag))concept="حدّد المواد والظروف المذكورة. راجع العلاقة بين التغيّر في الظروف والخاصية اللي السؤال بيسأل عنها.";
+else if(/(?:فيزياء|كهربي|مغناطيس)/.test(tag))concept="اربط الكميات المذكورة بالعلاقة الفيزيائية في الدرس. راجع اتجاه كل كمية ووحدتها قبل التعويض.";
+else if(/(?:رياض|جبر|تفاضل|تكامل|هندسه|استاتيكا|ديناميكا)/.test(tag))concept="حدّد نوع المسألة واكتب الشروط والمعطيات. راجع أي قاعدة تربطهم بالمطلوب قبل الحساب.";
+else if(/(?:احياء|وراث|خليه|مناعه)/.test(tag))concept="حدّد التركيب أو العملية المذكورة، واربط الوظيفة بالمرحلة أو المكان اللي السؤال بيتكلم عنه.";
+const topics=[
+[/اوم|فرق الجهد|المقاومه الكهربيه/,"راجع العلاقة بين فرق الجهد وشدة التيار والمقاومة، وحدّد أي كميتين مذكورين وأي واحدة مطلوبة."],
+[/الحث الكهرومغناطيسي|الفيض المغناطيسي/,"حدّد إيه اللي اتغيّر في الفيض المغناطيسي وإيه الجزء اللي السؤال بيسأل عن تأثير التغيّر عليه."],
+[/الاتزان الكيميائي|لو شاتليه/,"حدّد العامل اللي اتغيّر في الاتزان وراجع الظروف قبل التغيير وبعده، من غير ما تحكم على اتجاه التفاعل من كلمة واحدة."],
+[/سرعه التفاعل/,"فرّق بين العامل اللي اتغيّر وبين سرعة التفاعل نفسها. ركّز على الظروف اللي السؤال ثبّتها."],
+[/الاحتمال|probability/,"حدّد النتايج الممكنة والحدث المطلوب، وانتبه لو فيه شرط بيقلّل مجموعة النتايج."],
+[/المشتقه|المعدل اللحظي|differentiation/,"حدّد الدالة والمتغير والنقطة المطلوبة. فرّق بين قيمة الدالة ومعدل تغيّرها عند النقطة."],
+[/مندل|الصفات الوراثيه/,"فرّق بين الصفة الظاهرة والتركيب الوراثي. حدّد المعطيات الخاصة بالأبوين والمطلوب عن النسل."],
+[/مفعول به|مفعول مطلق|فاعل/,"ابدأ بالفعل وحدّد مين قام بيه، وبعدها اسأل عن وظيفة الكلمة المطلوبة في الجملة."],
+[/passive voice|reported speech|المبني للمجهول/,"حدّد الفاعل أو المتكلم في الجملة الأصلية وانتبه للزمن والضمائر قبل التحويل."],
+[/الاستعاره|التشبيه|الكنايه/,"اقرأ الصورة في سياقها. حدّد طرفي المعنى ولاحظ إيه المذكور وإيه المتروك للقارئ."],
+];
+const topic=topics.find(function(row){return row[0].test(w+" "+tag);});
+if(topic)concept=topic[1];
+return {goal:goal,concept:concept};
+}
+
 function quizAsk(qi){
-
-if(!quizState)
-return;
-
-const question=quizState.quiz.questions[(typeof qi==="number")?qi:0];
-
-const afterSubmit=!!quizState.submitted;
-
-askForm({
-title:afterSubmit?"توضيح السؤال":"تلميح صغير",
-text:afterSubmit?"اكتب اللي عايز تفهمه في السؤال ده":"اكتب إيه اللي مش واضح، هجيبلك تلميح بس",
-fields:[{key:"ask",label:"سؤالك"}]
-},function(values){
-
-let text=String(values.ask||"").trim();
-
-if(!text)
-text=afterSubmit?"وضّحلي السؤال ده":"مش فاهم السؤال ده";
-
-const helpId="help-"+Date.now();
-
-if(!quizState.helps)
-quizState.helps={};
-
-quizState.helps[(typeof qi==="number")?qi:0]=helpId;
-
-const box=document.getElementById("qrHint"+((typeof qi==="number")?qi:0));
-
-if(box)
-box.innerHTML='<div class="qr-hint">بجهز الرد...</div>';
-
-qlogAdd({
-id:helpId,
-lesson:quizState.quiz.lesson||"",
-question:text,
-quizQuestion:question.q||"",
-answer:"",
-status:"pending",
-at:Date.now()
-});
-
-quizPostRequest({
-id:helpId,
-kind:"quiz-help",
-ref:helpId,
-mode:afterSubmit?"full":"hint",
-lesson:quizState.quiz.lesson,
-question:text,
-quizQuestion:question.q,
-at:new Date().toISOString()
-});
-
-});
-
+if(!quizState||quizState.submitted)return;
+const question=quizState.quiz.questions[qi];
+const box=document.getElementById("qrHint"+qi);
+if(!question||!box)return;
+const button=document.getElementById("qrHelp"+qi);
+if(box.childElementCount){box.replaceChildren();button?.setAttribute("aria-expanded","false");return;}
+const guide=quizQuestionGuide(question,quizState.quiz.subject,quizState.quiz.lesson);
+box.innerHTML='<div class="qr-hint" role="status"><strong>المطلوب:</strong> '+escText(guide.goal)+'<br><strong>الفكرة:</strong> '+escText(guide.concept)+'</div>';
+button?.setAttribute("aria-expanded","true");
 }
 
 function txGet(){return readList("txdraft-v1");}
@@ -21806,11 +21933,7 @@ buttons[i].classList.toggle("picked",i===oi);
 buttons[i].classList.remove("right","wrong");
 }
 
-setTimeout(function(){
-const next=document.getElementById("qrQ"+(qi+1));
-if(next&&next.scrollIntoView)
-next.scrollIntoView({behavior:"smooth",block:"center"});
-},420);
+/* Stay on this question so a choice can be changed freely before submission. */
 
 }
 
@@ -21917,8 +22040,8 @@ html+='<div class="qr-review-line">إجابتك: <b>'+escText(hisText)+'</b></di
 
 }else{
 
-html+='<div id="qrHint'+qi+'"></div>'+
-'<button class="secondary-btn" style="margin-top:8px" onclick="quizAsk('+qi+')">استفسار عن السؤال</button>';
+html+='<button type="button" id="qrHelp'+qi+'" class="secondary-btn" style="margin-top:8px" aria-expanded="false" aria-controls="qrHint'+qi+'" onclick="quizAsk('+qi+')">استفسار عن السؤال</button>'+
+'<div id="qrHint'+qi+'"></div>';
 
 }
 
@@ -22032,7 +22155,11 @@ try{
 if(!quizState||!quizState.quiz)
 return;
 const all=quizAnsAll();
-all[String(quizState.quiz.id)]={answers:quizState.answers,submitted:!!quizState.submitted,right:quizState.right||0,at:Date.now()};
+const overlay=document.getElementById("quizRunner");
+const scroll=overlay?overlay.scrollTop:0;
+const card=scroll>0&&overlay?Array.from(overlay.querySelectorAll(".qr-review-item")).find(function(row){return row.getBoundingClientRect().bottom>70;}):null;
+const anchor=card?{q:Number(card.id.replace("qrQ","")),top:card.getBoundingClientRect().top}:null;
+all[String(quizState.quiz.id)]={answers:quizState.answers,submitted:!!quizState.submitted,right:quizState.right||0,recapRead:!!quizState.recapRead,scroll:scroll,anchor:anchor,at:Date.now()};
 localStorage.setItem("quizAns-v1",JSON.stringify(all));
 }catch(error){}
 }
@@ -22045,7 +22172,8 @@ return;
 quizState.answers={};
 quizState.submitted=false;
 quizState.right=0;
-
+const overlay=document.getElementById("quizRunner");
+if(overlay)overlay.scrollTop=0;
 quizAnsSave();
 renderQuizAll();
 
