@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-14T08:03:59Z",
- "count": 3,
+ "count": 6,
  "teachers": [
   {
    "id": "UCdur25RCItdfoXA89ORWSkw",
@@ -52,6 +52,56 @@
     "ثانية ثانوي": 42,
     "أولى ثانوي": 12,
     "جامعة": 1
+   }
+  },
+  {
+   "id": "UClvucpj2qZ3OUM2not9YVpA",
+   "name": "م. خالد صقر",
+   "subject": "كيمياء",
+   "channelId": "UClvucpj2qZ3OUM2not9YVpA",
+   "handle": "@khaledsakr8181",
+   "channel": "https://www.youtube.com/channel/UClvucpj2qZ3OUM2not9YVpA",
+   "avatar": "https://yt3.googleusercontent.com/4ovCqVPmO1hgvDc-okbbMxmaG_binRMHyN3aKkf6JUhCvmY7GfbPcWdwYMrysXxGImfvTfWAcQ=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UClvucpj2qZ3OUM2not9YVpA.json",
+   "videos": 1136,
+   "grades": {
+    "ثالثة ثانوي": 264,
+    "غير معروف": 619,
+    "ثانية ثانوي": 157,
+    "أولى ثانوي": 96
+   }
+  },
+  {
+   "id": "UCTib8CEIyLvZhZZQw0u05XQ",
+   "name": "م. عبدالفتاح سلامة",
+   "subject": "كيمياء",
+   "channelId": "UCTib8CEIyLvZhZZQw0u05XQ",
+   "handle": "@Mr-3bdel-fatta7",
+   "channel": "https://www.youtube.com/channel/UCTib8CEIyLvZhZZQw0u05XQ",
+   "avatar": "https://yt3.googleusercontent.com/PGGAqoNyP1tfQOEeOr9LEK171R2IVAiRWiQZJNM2UcvDPyvA8sNnENC4UXCZEHlBFWDR7Mm0PXE=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCTib8CEIyLvZhZZQw0u05XQ.json",
+   "videos": 506,
+   "grades": {
+    "ثالثة ثانوي": 95,
+    "غير معروف": 274,
+    "ثانية ثانوي": 130,
+    "أولى ثانوي": 7
+   }
+  },
+  {
+   "id": "UCIflVe3FEsJ2XTBGf4R-wcQ",
+   "name": "أ. محمد علي حسين",
+   "subject": "كيمياء",
+   "channelId": "UCIflVe3FEsJ2XTBGf4R-wcQ",
+   "handle": "@dr.mo7amedali305",
+   "channel": "https://www.youtube.com/channel/UCIflVe3FEsJ2XTBGf4R-wcQ",
+   "avatar": "https://yt3.googleusercontent.com/b01BxuLuMWsxyuk6w1-2i1qZy8xCMDOeGEHxABhi4IXGrs-0PTHgN4tND9J06b6BSMxON8rAtg=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCIflVe3FEsJ2XTBGf4R-wcQ.json",
+   "videos": 270,
+   "grades": {
+    "ثالثة ثانوي": 226,
+    "جامعة": 1,
+    "غير معروف": 43
    }
   }
  ]
