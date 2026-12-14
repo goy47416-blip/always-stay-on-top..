@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T06:44:06.000000Z",
+ "updated": "2026-12-14T06:57:10.000000Z",
  "items": [
   {
    "id": "summary-derivrules-1797227005935",
@@ -423,6 +423,62 @@
     }
    ],
    "note": "قناة More English (مي مجدي) فيها محتوى إنجليزي لتالتة ثانوي بس أغلبها شورتس ونصايح مذاكرة مش شرح دروس، فما حطيتهاش."
+  },
+  {
+   "id": "teachers-chem-1797231116218",
+   "kind": "teachers",
+   "req": "sub-1797231116218",
+   "reqs": [
+    "sub-1797231123115"
+   ],
+   "subject": "كيمياء",
+   "list": [
+    {
+     "name": "م. خالد صقر",
+     "subject": "كيمياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UClvucpj2qZ3OUM2not9YVpA",
+     "channelId": "UClvucpj2qZ3OUM2not9YVpA"
+    },
+    {
+     "name": "م. عبدالفتاح سلامة",
+     "subject": "كيمياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCTib8CEIyLvZhZZQw0u05XQ",
+     "channelId": "UCTib8CEIyLvZhZZQw0u05XQ"
+    },
+    {
+     "name": "أ. محمد علي حسين",
+     "subject": "كيمياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCIflVe3FEsJ2XTBGf4R-wcQ",
+     "channelId": "UCIflVe3FEsJ2XTBGf4R-wcQ"
+    }
+   ],
+   "teachers": [
+    {
+     "name": "م. خالد صقر",
+     "subject": "كيمياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UClvucpj2qZ3OUM2not9YVpA",
+     "channelId": "UClvucpj2qZ3OUM2not9YVpA"
+    },
+    {
+     "name": "م. عبدالفتاح سلامة",
+     "subject": "كيمياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCTib8CEIyLvZhZZQw0u05XQ",
+     "channelId": "UCTib8CEIyLvZhZZQw0u05XQ"
+    },
+    {
+     "name": "أ. محمد علي حسين",
+     "subject": "كيمياء",
+     "platform": "youtube",
+     "url": "https://www.youtube.com/channel/UCIflVe3FEsJ2XTBGf4R-wcQ",
+     "channelId": "UCIflVe3FEsJ2XTBGf4R-wcQ"
+    }
+   ],
+   "note": "اتأكدت من فيد كل قناة إنها كيمياء تالتة ثانوي. قناة عمرو الصيفي اللي ظهرت في البحث بتنزل تانية ثانوي بس، وقناة حسام فكري ما نزلتش عنها فيد أقدر أتأكد منه، فما حطيتهمش."
   }
  ]
 }
