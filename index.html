@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1339";
+window.__BUILD_STAMP="2026-12-14T1420";
 (function(){
 try{
 var seen="";
@@ -30925,7 +30925,7 @@ html+='<div class="shelf-group"><h4>'+escText(group.name)+'</h4>';
 group.items.forEach(function(row,ri){
 html+='<button type="button" class="shelf-row'+(String(row.kind||"")==="summary"?" is-sum":"")+'" style="background:'+shelfTint(gi+ri)+'" data-file="'+escText(row.file||"")+'" data-title="'+escText(row.title||"")+'">'+
 '<b>'+escText(row.title||"")+'</b>'+
-'<small>'+escText(row.author||"")+(row.pages?(' • '+row.pages+' صفحة'):"")+(String(row.lang||"")==="en"?' <i class="shelf-lang">إنجليزي</i>':"")+'</small></button>';
+'<small>'+escText(row.author||"")+(row.pages?(' • '+row.pages+' صفحة'):"")+(String(row.language||row.lang||"")==="en"?' <i class="shelf-lang">إنجليزي</i>':"")+'</small></button>';
 });
 html+='</div>';
 });
