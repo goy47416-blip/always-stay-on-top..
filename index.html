@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2249";
+window.__BUILD_STAMP="2026-12-14T2256";
 (function(){
 try{
 var seen="";
@@ -31089,16 +31089,35 @@ var QB_MODE="q";
 var QB_SUBJECT_LIST=["عربي","إنجليزي","رياضيات","فيزياء","كيمياء","أحياء","جيولوجيا"];
 var QBQ={subject:"",lesson:"",count:30};
 
+function qbqBankKey(subject){
+const hit=BANK_SUBJECTS.filter(function(row){return row[1]===subject;})[0];
+return hit?hit[0]:"";
+}
+
+var QBQ_LESSONS={};
+var QBQ_BUSY="";
+
 function qbqLessons(subject){
-let out=[];
-try{
-qbBranches(subject).forEach(function(branch){
-qbBranchLessons(subject,branch).forEach(function(name){
-if(out.indexOf(name)<0)out.push(name);
+if(QBQ_LESSONS[subject])
+return QBQ_LESSONS[subject].slice();
+const key=qbqBankKey(subject);
+if(!key){
+QBQ_BUSY="مفيش بنك أسئلة للمادة دي لسه";
+return [];
+}
+if(!QBQ_BUSY){
+QBQ_BUSY="بجيب دروس "+subject+"...";
+bankFetch(key).then(function(data){
+const names=Object.keys(bankLessons(data)||{});
+QBQ_LESSONS[subject]=names;
+QBQ_BUSY="";
+qbqRender();
+}).catch(function(){
+QBQ_BUSY="مش قادر أجيب دروس المادة دلوقتي";
+qbqRender();
 });
-});
-}catch(error){}
-return out;
+}
+return [];
 }
 
 function qbqRender(){
@@ -31115,6 +31134,14 @@ wrap.innerHTML='<p class="hint-text">اختار المادة الأول.</p>';
 return;
 }
 const lessons=qbqLessons(QBQ.subject);
+if(QBQ_BUSY){
+wrap.innerHTML='<p class="hint-text">'+escText(QBQ_BUSY)+'</p>';
+return;
+}
+if(!lessons.length){
+wrap.innerHTML='<p class="hint-text">مفيش دروس متسجلة لـ'+escText(QBQ.subject)+' لسه.</p>';
+return;
+}
 let html='<p class="hint-text">دروس '+escText(QBQ.subject)+'</p>';
 if(lessons.length){
 html+='<div class="sum-chip-row">'+lessons.map(function(name){
@@ -31134,6 +31161,7 @@ wrap.innerHTML=html;
 function qbqPickSubject(name){
 QBQ.subject=String(name||"");
 QBQ.lesson="";
+QBQ_BUSY="";
 qbqRender();
 }
 
