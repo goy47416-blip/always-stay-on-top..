@@ -8289,7 +8289,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 اعمل لي ملخص
 </button>
 <button class="add-btn" onclick="selfQuiz()">
-اعمل لي كويز
+اعمل لي كويز على الشرح بتاعي
 </button>
 </div>
 
@@ -26146,8 +26146,13 @@ instinctFlash("اتبعت، والملخص بينزل في مكتبة الملخ
 
 function selfQuiz(){
 const text=selfExplainText();
+const lessonName=selfLessonName();
+if(!lessonName){
+instinctFlash("اكتب اسم الدرس الأول");
+return;
+}
 if(text.length<40){
-instinctFlash("اشرح الحتة الأول، بعدين أعمل لك كويز عليها");
+instinctFlash("لسه ماشرحتش حاجة. اكتب شرحك الأول، أو سجّل صوتك أو صوّر الشرح، وبعدها أعمل لك كويز عليه");
 return;
 }
 const lesson=selfLessonName()||"اللي شرحته";
