@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-14T08:03:59Z",
- "count": 6,
+ "count": 13,
  "teachers": [
   {
    "id": "UCdur25RCItdfoXA89ORWSkw",
@@ -102,6 +102,124 @@
     "ثالثة ثانوي": 226,
     "جامعة": 1,
     "غير معروف": 43
+   }
+  },
+  {
+   "id": "UCuFTsaKokXaSn3LlbvA9tdg",
+   "name": "أ. محمد عبد المعبود",
+   "subject": "فيزياء",
+   "channelId": "UCuFTsaKokXaSn3LlbvA9tdg",
+   "handle": "@mr.abdelmaaboud",
+   "channel": "https://www.youtube.com/channel/UCuFTsaKokXaSn3LlbvA9tdg",
+   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_ljVUgpcQpDaqUpWC1InEXY6ez0g7N74i4Zrym33dGWD7w=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCuFTsaKokXaSn3LlbvA9tdg.json",
+   "videos": 552,
+   "grades": {
+    "ثالثة ثانوي": 75,
+    "غير معروف": 435,
+    "ثانية ثانوي": 41,
+    "جامعة": 1
+   }
+  },
+  {
+   "id": "UCyW17NZf7bVW1w6sZ4BDbbQ",
+   "name": "م. أشرف حسام",
+   "subject": "فيزياء",
+   "channelId": "UCyW17NZf7bVW1w6sZ4BDbbQ",
+   "handle": "@ashrafhossam",
+   "channel": "https://www.youtube.com/channel/UCyW17NZf7bVW1w6sZ4BDbbQ",
+   "avatar": "https://yt3.googleusercontent.com/ZjKWW0LaKQNA9NsSHnhtXl5Q9l1dhZXcTQmA77X71PcnO64GU9BUZCGM-PMq3rjPjfJCiPdjnw=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCyW17NZf7bVW1w6sZ4BDbbQ.json",
+   "videos": 349,
+   "grades": {
+    "ثالثة ثانوي": 117,
+    "غير معروف": 170,
+    "ثانية ثانوي": 62
+   }
+  },
+  {
+   "id": "UCJoC_OegvL5sWOu8XshVEjA",
+   "name": "الفيزيائي أحمد خالد",
+   "subject": "فيزياء",
+   "channelId": "UCJoC_OegvL5sWOu8XshVEjA",
+   "handle": "@Ahmed.khalid.7",
+   "channel": "https://www.youtube.com/channel/UCJoC_OegvL5sWOu8XshVEjA",
+   "avatar": "https://yt3.googleusercontent.com/FP7mPh_XZ8vTrmIH-eKMYOuj4q4zxvF5SaSVUB42cGKFvqsYori3RVY8qKJxtKONPzi4X6cI=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCJoC_OegvL5sWOu8XshVEjA.json",
+   "videos": 163,
+   "grades": {
+    "ثالثة ثانوي": 58,
+    "غير معروف": 80,
+    "ثانية ثانوي": 24,
+    "أولى ثانوي": 1
+   }
+  },
+  {
+   "id": "UCmxZ23WANGXHLn4KxvJa1fQ",
+   "name": "عبقري فيزياء — مستر حامد الصوفاني",
+   "subject": "فيزياء",
+   "channelId": "UCmxZ23WANGXHLn4KxvJa1fQ",
+   "handle": "@engrhamedelsofany",
+   "channel": "https://www.youtube.com/channel/UCmxZ23WANGXHLn4KxvJa1fQ",
+   "avatar": "https://yt3.googleusercontent.com/kh2mZvv8UkQEkStrMSIJCdQZUyPSskqD-k5YSZbvdXkVAc5c0AmMQKwzc_66-MkdUHJ0ZaQ=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCmxZ23WANGXHLn4KxvJa1fQ.json",
+   "videos": 397,
+   "grades": {
+    "ثالثة ثانوي": 162,
+    "غير معروف": 106,
+    "ثانية ثانوي": 116,
+    "أولى ثانوي": 13
+   }
+  },
+  {
+   "id": "UCnQFCDDb3NnfagnxKqpcgBA",
+   "name": "المهندس محمد صلاح — الفيزياء",
+   "subject": "فيزياء",
+   "channelId": "UCnQFCDDb3NnfagnxKqpcgBA",
+   "handle": "@Eng_mohamedsalah",
+   "channel": "https://www.youtube.com/channel/UCnQFCDDb3NnfagnxKqpcgBA",
+   "avatar": "https://yt3.googleusercontent.com/PEIHWWhlAvKJEWytAK4wOGeoa1Eu2_Eckmqk0XZkgr6N9Avv5ygYuRXgm_ChaoPr5WQgQ8jx=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCnQFCDDb3NnfagnxKqpcgBA.json",
+   "videos": 142,
+   "grades": {
+    "ثالثة ثانوي": 60,
+    "غير معروف": 30,
+    "ثانية ثانوي": 49,
+    "أولى ثانوي": 3
+   }
+  },
+  {
+   "id": "UCG6UIr00o9_DghJmKszjW-g",
+   "name": "أ. عادل بسيوني",
+   "subject": "فيزياء",
+   "channelId": "UCG6UIr00o9_DghJmKszjW-g",
+   "handle": "@hacker_Elfizia",
+   "channel": "https://www.youtube.com/channel/UCG6UIr00o9_DghJmKszjW-g",
+   "avatar": "https://yt3.googleusercontent.com/CMsOtjtQ-Q15plu5F6P3vQO14GqoW2zbjTxq7qve32hB5ukpW367ylKsXdAL0d7wyznGRzyi_Lo=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCG6UIr00o9_DghJmKszjW-g.json",
+   "videos": 450,
+   "grades": {
+    "ثالثة ثانوي": 35,
+    "غير معروف": 94,
+    "ثانية ثانوي": 192,
+    "أولى ثانوي": 129
+   }
+  },
+  {
+   "id": "UCE6-wNNLfYJnvsOFXvF33fw",
+   "name": "أ. حسام خليل",
+   "subject": "فيزياء",
+   "channelId": "UCE6-wNNLfYJnvsOFXvF33fw",
+   "handle": "@HKhPhysics",
+   "channel": "https://www.youtube.com/channel/UCE6-wNNLfYJnvsOFXvF33fw",
+   "avatar": "https://yt3.googleusercontent.com/QNxsILgizXcNcRwdFEWoRTZJVU52_Phr5o7NGegB5SXYEs6ehZZbRUmPXo0nz8C7AL389JpHYw=s900-c-k-c0x00ffffff-no-rj",
+   "file": "teachers/UCE6-wNNLfYJnvsOFXvF33fw.json",
+   "videos": 409,
+   "grades": {
+    "ثالثة ثانوي": 95,
+    "غير معروف": 144,
+    "ثانية ثانوي": 81,
+    "أولى ثانوي": 89
    }
   }
  ]
