@@ -8059,10 +8059,10 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <div class="sum-chip-row" id="qbLevelRow"></div>
 
-<div id="qbNameWrap"></div>
+<div id="qbStep2Wrap"></div>
 
 <button class="add-btn" style="margin-top:10px" onclick="qbFlowNext()">
-بدء الأسئلة
+ابدأ
 </button>
 
 <div id="qbCountWrap" style="display:none">
@@ -24642,11 +24642,23 @@ stats.questions++;
 return stats;
 }
 
-let qbFlow={level:"درس",name:"",count:30,pending:false,pendingLesson:""};
+let qbFlow={level:"",branch:"",name:"",count:30,step:1,pending:false,pendingLesson:""};
 
 const QB_LEVELS=[["درس","درس"],["باب","باب"],["وحدة","وحدة"],["شامل","شامل"]];
 
 const QB_COUNTS=[30,35,40,45,50];
+
+const QB_BRANCHES={
+"لغة عربية":{
+"نحو":["النطق والإملاء","الأبنية","النواسخ","في إعراب الاسم","في إعراب الفعل","الأدوات","الممنوع من الصرف"],
+"أدب":["مدرسة الإحياء والبعث","الاتجاه الوجداني","مدرسة الديوان","مدرسة أبولو","مدرسة المهجر","الواقعية والشعر الجديد","المقال","الرواية","القصة القصيرة","المسرحية"],
+"بلاغة":["التجربة الشعرية","الوحدة الفنية"],
+"نصوص":["غربة وحنين","المساء","في رثاء مي","أهواك يا وطني","من أنت يا نفسي","النسور","التكافل الاجتماعي في الإسلام","الكنيسة نورت"],
+"قراءة":["إرادة التغيير","أبو الريحان البيروني","القدس مدينة عربية إسلامية","العلم في الإسلام","قيم إنسانية"],
+"تعبير":["التعبير الوظيفي","التعبير الإبداعي"],
+"قصة":["الأيام — الفصول ١–٤","الأيام — الفصول ٥–٨","الأيام — الفصول ٩–١١"]
+}
+};
 
 function qbFlowSubject(){
 const box=document.getElementById("qbSubject");
@@ -24656,6 +24668,37 @@ const list=trackSubjects();
 return list.length?String(list[0]):"";
 }
 
+function qbBranches(subject){
+const pack=QB_BRANCHES[String(subject||"")];
+if(!pack)
+return [];
+return Object.keys(pack);
+}
+
+function qbBranchLessons(subject,branch){
+const pack=QB_BRANCHES[String(subject||"")];
+if(!pack||!pack[branch])
+return [];
+return pack[branch];
+}
+
+function qbUnits(){
+return ["الباب الأول","الباب الثاني","الباب الثالث","الباب الرابع"];
+}
+
+function qbModules(){
+return ["الوحدة الأولى","الوحدة الثانية","الوحدة الثالثة","الوحدة الرابعة","الوحدة الخامسة","الوحدة السادسة","الوحدة السابعة"];
+}
+
+function qbChipRow(id,names,current,handler){
+const row=document.getElementById(id);
+if(!row)
+return;
+row.innerHTML=names.map(function(name){
+return '<button class="sum-chip'+(current===name?" on":"")+'" onclick="'+handler+'(\''+escText(name)+'\')">'+escText(name)+'</button>';
+}).join("");
+}
+
 function qbFlowRender(){
 const levelRow=document.getElementById("qbLevelRow");
 if(!levelRow)
@@ -24663,34 +24706,56 @@ return;
 levelRow.innerHTML=QB_LEVELS.map(function(pair){
 return '<button class="sum-chip'+(qbFlow.level===pair[0]?" on":"")+'" onclick="qbFlowLevel(\''+pair[0]+'\')">'+escText(pair[1])+'</button>';
 }).join("");
-const wrap=document.getElementById("qbNameWrap");
+const wrap=document.getElementById("qbStep2Wrap");
 if(!wrap)
 return;
 const subject=qbFlowSubject();
-if(qbFlow.level==="شامل"){
-wrap.innerHTML='<p class="hint-text">شامل المادة كلها: '+escText(subject)+'</p>';
-return;
-}
-let chips=[];
-if(qbFlow.level==="درس")
-chips=asksumLessons(subject);
-else
-chips=treeBranchesOf(subject);
 let html="";
-if(chips.length)
-html+='<div class="sum-chip-row">'+chips.map(function(name){
+if(qbFlow.level==="درس"){
+const branches=qbBranches(subject);
+if(!qbFlow.branch){
+html+='<div class="sum-chip-row">'+branches.map(function(name){
+return '<button class="sum-chip" onclick="qbFlowBranch(\''+escText(name)+'\')">'+escText(name)+'</button>';
+}).join("")+'</div>';
+}else{
+const lessons=qbBranchLessons(subject,qbFlow.branch);
+html+='<div class="sum-chip-row"><button class="sum-chip" onclick="qbFlowBranch(\'\')">← '+escText(qbFlow.branch)+' — غيّر الفرع</button></div>';
+html+='<div class="sum-chip-row">'+lessons.map(function(name){
 return '<button class="sum-chip'+(qbFlow.name===name?" on":"")+'" onclick="qbFlowPick(\''+escText(name)+'\')">'+escText(name)+'</button>';
 }).join("")+'</div>';
-html+='<input class="quiz-input" id="qbFlowName" placeholder="'+(qbFlow.level==="درس"?"أو اكتب اسم الدرس":"اكتب اسم "+qbFlow.level)+'" value="'+escText(qbFlow.name)+'">';
+html+='<input class="quiz-input" id="qbFlowName" placeholder="أو اكتب اسم الدرس" value="'+escText(qbFlow.name)+'">';
+}
+}else if(qbFlow.level==="باب"){
+html+='<p class="hint-text">اختار الباب</p>';
+html+='<div class="sum-chip-row">'+qbUnits().map(function(name){
+return '<button class="sum-chip'+(qbFlow.name===name?" on":"")+'" onclick="qbFlowPick(\''+escText(name)+'\')">'+escText(name)+'</button>';
+}).join("")+'</div>';
+}else if(qbFlow.level==="وحدة"){
+html+='<p class="hint-text">اختار الوحدة</p>';
+html+='<div class="sum-chip-row">'+qbModules().map(function(name){
+return '<button class="sum-chip'+(qbFlow.name===name?" on":"")+'" onclick="qbFlowPick(\''+escText(name)+'\')">'+escText(name)+'</button>';
+}).join("")+'</div>';
+}else{
+html+='<p class="hint-text">شامل المادة كلها: '+escText(subject)+'</p>';
+}
 wrap.innerHTML=html;
 }
 
 function qbFlowLevel(level){
-qbFlow.level=String(level||"درس");
+qbFlow.level=String(level||"");
+qbFlow.branch="";
 qbFlow.name="";
+qbFlow.step=1;
 const countWrap=document.getElementById("qbCountWrap");
 if(countWrap)
 countWrap.style.display="none";
+qbFlowRender();
+}
+
+function qbFlowBranch(branch){
+qbFlow.branch=String(branch||"");
+qbFlow.name="";
+qbFlow.step=2;
 qbFlowRender();
 }
 
@@ -24706,15 +24771,29 @@ function qbFlowNext(){
 const field=document.getElementById("qbFlowName");
 if(field)
 qbFlow.name=String(field.value||"").trim();
-if(qbFlow.level!=="شامل"&&!qbFlow.name){
-instinctFlash("اكتب اسم "+qbFlow.level+" الأول");
+if(!qbFlow.level){
+instinctFlash("اختار المستوى الأول");
+return;
+}
+if(qbFlow.level==="درس"){
+if(!qbFlow.branch){
+instinctFlash("اختار الفرع الأول");
+return;
+}
+if(!qbFlow.name){
+instinctFlash("اختار الدرس");
+return;
+}
+}
+if((qbFlow.level==="باب"||qbFlow.level==="وحدة")&&!qbFlow.name){
+instinctFlash("اختار "+qbFlow.level);
 return;
 }
 const countWrap=document.getElementById("qbCountWrap");
 const countRow=document.getElementById("qbCountRow");
 const hint=document.getElementById("qbCountHint");
 if(hint)
-hint.textContent="عدد الأسئلة على "+((qbFlow.level==="شامل")?"المادة كلها":qbFlow.level+" "+qbFlow.name);
+hint.textContent="عدد الأسئلة على "+((qbFlow.level==="شامل")?"المادة كلها":qbFlow.name);
 if(countRow)
 countRow.innerHTML=QB_COUNTS.map(function(count){
 return '<button class="sum-chip'+(qbFlow.count===count?" on":"")+'" onclick="qbFlowCount('+count+')">'+count+'</button>';
@@ -24735,8 +24814,12 @@ return '<button class="sum-chip'+(qbFlow.count===value?" on":"")+'" onclick="qbF
 function qbFlowStart(){
 const subject=qbFlowSubject();
 const lesson=(qbFlow.level==="شامل")?("شامل "+subject):qbFlow.name;
+if(!qbFlow.level){
+instinctFlash("اختار المستوى الأول");
+return;
+}
 if(qbFlow.level!=="شامل"&&!lesson){
-instinctFlash("اكتب اسم "+qbFlow.level+" الأول");
+instinctFlash("اختار "+qbFlow.level);
 return;
 }
 const payload={
@@ -24748,6 +24831,7 @@ count:qbFlow.count,
 type:"mixed",
 scope:(qbFlow.level==="شامل")?"shamela":"lessons",
 level:qbFlow.level,
+branch:qbFlow.branch||"",
 mode:"question-bank",
 books:helpBooksFor(subject),
 labelRule:"لكل سؤال اكتب مصدره: «من كتاب <اسم الكتاب>» لو السؤال من الكتاب نفسه، أو «مستوى <اسم الكتاب>» لو متولّد على مستواه.",
