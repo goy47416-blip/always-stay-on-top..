@@ -1627,12 +1627,8 @@ Always Stay on Top.
 دراستي • صلاتي • الجيم • حياتي
 </p>
 
-<button id="lockBtn" class="lock-btn" onclick="authLock()">
-🔒 قفل
-</button>
-
-<button id="themeBtn" class="lock-btn theme-btn" onclick="themePanelToggle()">
-🎨 الألوان
+<button id="settingsBtn" class="lock-btn" onclick="openPage('settings')">
+⚙️ الإعدادات
 </button>
 
 </header>
@@ -1649,7 +1645,7 @@ Always Stay on Top.
 
 <div class="welcome">
 
-<h2>
+<h2 id="welcomeName">
 أهلاً يا يوسف 👋
 </h2>
 
@@ -2754,6 +2750,95 @@ onchange="pdfPick(this)">
 </section>
 
 
+<section id="settings" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+⚙️ الإعدادات
+</h2>
+
+<p>
+الألوان، اسمك، والباسورد
+</p>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+🎨 ألوان المنصة
+</h3>
+
+<div class="theme-grid" id="themeGrid"></div>
+
+<p class="hint-text">
+الاختيار بيتحفظ على الموبايل.
+</p>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+👤 اسمك
+</h3>
+
+<input id="settingsUser" placeholder="الاسم الجديد">
+
+<input id="settingsPassUser" type="password" placeholder="الباسورد الحالي">
+
+<button class="add-btn" onclick="changeUsername()">
+حفظ الاسم
+</button>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+🔑 الباسورد
+</h3>
+
+<input id="settingsPassCurrent" type="password" placeholder="الباسورد الحالي">
+
+<input id="settingsPassNew" type="password" placeholder="الباسورد الجديد">
+
+<input id="settingsPassNew2" type="password" placeholder="الباسورد الجديد تاني">
+
+<button class="add-btn" onclick="changePassword()">
+حفظ الباسورد
+</button>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+🔒 قفل المنصة
+</h3>
+
+<p class="hint-text">
+يقفل المنصة دلوقتي ويسألك الباسورد لما تفتحها تاني.
+</p>
+
+<button class="secondary-btn" onclick="authLock()">
+اقفل دلوقتي
+</button>
+
+</div>
+
+</section>
+
+
 <section id="notes" class="page">
 
 <button class="back" onclick="openPage('home')">
@@ -2977,7 +3062,7 @@ placeholder="اسم الفيديو - اختياري">
 
 <div class="welcome-card">
 
-<div class="welcome-big">
+<div class="welcome-big" id="welcomeGreeting">
 نورت
 </div>
 
@@ -2995,29 +3080,6 @@ placeholder="اسم الفيديو - اختياري">
 
 
 <div id="lessonAlert"></div>
-
-
-<div id="themePanel">
-
-<div class="theme-card">
-
-<h3>
-🎨 اختار ألوان المنصة
-</h3>
-
-<div class="theme-grid" id="themeGrid"></div>
-
-<p class="hint-text">
-الاختيار بيتحفظ على الموبايل.
-</p>
-
-<button class="wb-btn theme-close" onclick="themePanelToggle()">
-إغلاق
-</button>
-
-</div>
-
-</div>
 
 
 <button id="wbFab" aria-label="السبورة">
@@ -3286,6 +3348,12 @@ showTimer();
 if(page==="home"){
 showToday();
 }
+
+if(page==="settings"){
+themeInit();
+}
+
+updateWelcomeName();
 
 setBarActive(page);
 
@@ -8688,6 +8756,152 @@ link.remove();
 }
 
 
+function changeUsername(){
+
+const data=
+authData();
+
+if(!data)
+return;
+
+const newUser=
+document.getElementById("settingsUser").value.trim();
+
+const password=
+document.getElementById("settingsPassUser").value;
+
+if(newUser.length<3){
+
+alert("الاسم لازم 3 حروف على الأقل.");
+
+return;
+
+}
+
+hashText(data.user+":"+password)
+.then(function(hash){
+
+if(hash!==data.hash){
+
+alert("الباسورد الحالي غلط.");
+
+return;
+
+}
+
+return hashText(newUser+":"+password)
+.then(function(newHash){
+
+localStorage.setItem(
+"platformAuth-v1",
+JSON.stringify({
+user:newUser,
+hash:newHash,
+lastVisit:Date.now()
+})
+);
+
+document.getElementById("settingsUser").value="";
+
+document.getElementById("settingsPassUser").value="";
+
+updateWelcomeName();
+
+alert("اتحفظ الاسم ✅");
+
+});
+
+});
+
+}
+
+function changePassword(){
+
+const data=
+authData();
+
+if(!data)
+return;
+
+const current=
+document.getElementById("settingsPassCurrent").value;
+
+const next=
+document.getElementById("settingsPassNew").value;
+
+const next2=
+document.getElementById("settingsPassNew2").value;
+
+if(next.length<4){
+
+alert("الباسورد الجديد لازم 4 حروف على الأقل.");
+
+return;
+
+}
+
+if(next!==next2){
+
+alert("الباسوردين الجداد مش زي بعض.");
+
+return;
+
+}
+
+hashText(data.user+":"+current)
+.then(function(hash){
+
+if(hash!==data.hash){
+
+alert("الباسورد الحالي غلط.");
+
+return;
+
+}
+
+return hashText(data.user+":"+next)
+.then(function(newHash){
+
+localStorage.setItem(
+"platformAuth-v1",
+JSON.stringify({
+user:data.user,
+hash:newHash,
+lastVisit:Date.now()
+})
+);
+
+document.getElementById("settingsPassCurrent").value="";
+
+document.getElementById("settingsPassNew").value="";
+
+document.getElementById("settingsPassNew2").value="";
+
+alert("اتحفظ الباسورد ✅");
+
+});
+
+});
+
+}
+
+function updateWelcomeName(){
+
+const data=
+authData();
+
+const name=
+data&&data.user?data.user:"يوسف";
+
+const heading=
+document.getElementById("welcomeName");
+
+if(heading)
+heading.textContent="أهلاً يا "+name+" 👋";
+
+}
+
+
 /* =====================================================
    الألوان
 ===================================================== */
@@ -9914,6 +10128,21 @@ return;
 
 const days=
 updateStreak();
+
+const greeting=
+document.getElementById("welcomeGreeting");
+
+if(greeting){
+
+const data=
+authData();
+
+greeting.textContent=
+data&&data.user?
+"نورت يا "+data.user:
+"نورت";
+
+}
 
 const label=
 document.getElementById("welcomeStreak");
