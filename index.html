@@ -7607,6 +7607,71 @@ box-shadow:var(--ink-shadow),var(--ink-inner) !important;
 .focus-side h3{color:#f4eeda !important;}
 .focus-side p{color:var(--ink-muted) !important;}
 .focus-side .focus-art{filter:none !important;}
+
+/* ===== البروفايل والشارات (خطوة 3) ===== */
+.prof{display:block;margin:0 0 14px;}
+.prof-card{
+display:block;margin:0 0 12px;padding:14px;
+background:linear-gradient(165deg,var(--ink-card),var(--ink-850));
+border:1px solid var(--ink-line);border-radius:var(--r-lg);
+box-shadow:var(--ink-shadow),var(--ink-inner);color:var(--ink-text);
+}
+.prof-top{display:flex;align-items:center;gap:13px;}
+.prof-avatar{
+width:58px;height:58px;flex:0 0 auto;border-radius:50%;
+display:grid;place-items:center;font-size:23px;font-weight:700;color:#1a1405;
+background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));
+box-shadow:0 0 0 2px rgba(201,162,39,.35),0 6px 16px rgba(0,0,0,.4);
+}
+.prof-info{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.prof-info strong{font-size:16px;color:#f7f2e2;}
+.prof-info small{font-size:11.5px;color:var(--gold-bright);}
+.prof-xpline{display:flex;align-items:baseline;gap:6px;}
+.prof-xpline b{font-size:19px;color:var(--gold-bright);}
+.prof-xpline span{font-size:11px;color:var(--ink-muted);}
+.prof-track{height:9px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;}
+.prof-track span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));transition:width .5s ease;}
+.prof-track-row{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10.5px;color:var(--ink-muted2);}
+.prof-sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;}
+.prof-sec-head strong{font-size:13px;color:#f2ecd9;}
+.prof-sec-head small{font-size:11px;color:var(--gold-bright);}
+.prof-dots{display:flex;gap:8px;direction:rtl;}
+.prof-dot{
+flex:1 1 0;height:26px;border-radius:9px;
+background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);
+}
+.prof-dot.on{background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));border-color:transparent;}
+.prof-dot.today{box-shadow:0 0 0 1px var(--gold-bright);}
+.prof-daily{display:flex;align-items:center;gap:12px;justify-content:space-between;}
+.prof-daily-text{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.prof-daily-text strong{font-size:13.5px;color:#f7f2e2;}
+.prof-daily-text small{font-size:11px;color:var(--ink-muted);line-height:1.4;}
+.prof-claim{
+flex:0 0 auto;border:0;border-radius:12px;padding:10px 14px;
+font-family:inherit;font-size:12.5px;font-weight:700;color:#1a1405;cursor:pointer;
+background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));
+box-shadow:0 4px 12px rgba(201,162,39,.28);
+}
+.prof-claim:disabled{background:rgba(255,255,255,.08);color:var(--ink-muted2);box-shadow:none;cursor:default;}
+.prof-badges{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.prof-badge{
+display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+padding:11px 8px;border-radius:var(--r-sm);
+background:linear-gradient(160deg,#16281f,#101d17);
+border:1px solid var(--ink-line-soft);
+}
+.prof-badge-ico{font-size:21px;line-height:1;filter:grayscale(1);opacity:.45;}
+.prof-badge strong{font-size:11.5px;color:var(--ink-muted);line-height:1.3;}
+.prof-badge small{font-size:9.5px;color:var(--ink-muted2);line-height:1.35;}
+.prof-badge.on{border-color:var(--ink-line);background:linear-gradient(160deg,#1b3327,#12241c);}
+.prof-badge.on .prof-badge-ico{filter:none;opacity:1;}
+.prof-badge.on strong{color:var(--gold-bright);}
+.prof-badge.on small{color:var(--ink-text-soft);}
+.prof-ledger-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed rgba(201,162,39,.16);font-size:11.5px;color:var(--ink-text-soft);}
+.prof-ledger-row:first-child{border-top:0;}
+.prof-ledger-row b{color:var(--gold-bright);font-size:11.5px;white-space:nowrap;}
+.prof-empty{font-size:11.5px;color:var(--ink-muted2);line-height:1.5;}
+@media(prefers-reduced-motion:reduce){.prof-track span{transition:none !important;}}
 </style>
 
 <section id="home">
@@ -10541,6 +10606,50 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 
+<div class="prof" id="xpProfile">
+
+<div class="prof-card prof-top">
+<div class="prof-avatar" id="profAvatar">🧑</div>
+<div class="prof-info">
+<strong id="profName">إنجازي</strong>
+<small id="profLevel">المستوى 1</small>
+<div class="prof-xpline"><b id="profXp">0</b><span>XP إجمالي</span></div>
+</div>
+</div>
+
+<div class="prof-card">
+<div class="prof-track"><span id="profFill"></span></div>
+<div class="prof-track-row">
+<small id="profNext">باقي 100 XP للمستوى 2</small>
+<small id="profJoined"></small>
+</div>
+</div>
+
+<div class="prof-card">
+<div class="prof-sec-head"><strong>🔥 السلسلة</strong><small id="profStreakTxt">0 يوم</small></div>
+<div class="prof-dots" id="profDots"></div>
+</div>
+
+<div class="prof-card prof-daily">
+<div class="prof-daily-text">
+<strong>🎁 مكافأة النهاردة</strong>
+<small id="profDailyHint">ذاكر حاجة النهاردة عشان تفتح المكافأة</small>
+</div>
+<button class="prof-claim" id="profClaim" onclick="xpDailyClaim()">استلم</button>
+</div>
+
+<div class="prof-card">
+<div class="prof-sec-head"><strong>🏅 الشارات</strong><small id="profBadgeCount">0 / 5</small></div>
+<div class="prof-badges" id="profBadges"></div>
+</div>
+
+<div class="prof-card">
+<div class="prof-sec-head"><strong>🧾 آخر ما كسبته</strong><small id="profLedgerCount"></small></div>
+<div class="prof-ledger" id="profLedger"></div>
+</div>
+
+</div>
+
 <div id="achievementContent"></div>
 
 </section>
@@ -11431,6 +11540,7 @@ showGoals();
 
 if(page==="achievement"){
 showAchievement();
+try{xpProfileRender();}catch(error){}
 }
 
 if(page==="pdf"&&pdfDoc){
@@ -11747,6 +11857,13 @@ studies.find(a=>a.id===id);
 
 if(x)
 x.done=!x.done;
+
+if(x&&x.done){
+try{
+xpActMark();
+xpAward(5,"مهمة","خلصت: "+String(x.task||"مهمة"),"study|"+x.id);
+}catch(error){}
+}
 
 saveStudies();
 showStudy();
@@ -13774,6 +13891,13 @@ homeworks.find(a=>a.id===id);
 if(!x)return;
 
 x.done=!x.done;
+
+if(x&&x.done){
+try{
+xpActMark();
+xpAward(5,"واجب","سلّمت: "+String(x.title||"واجب"),"hw|"+x.id);
+}catch(error){}
+}
 
 saveHomeworks();
 showHomework();
@@ -18015,7 +18139,7 @@ const xp=document.getElementById("levelXp");
 const fill=document.getElementById("levelFill");
 const crown=document.getElementById("heroCrown");
 if(name)name.textContent="المستوى "+info.level;
-if(xp)xp.textContent=info.into+" / "+info.need+" XP";
+if(xp)xp.textContent="باقي "+(info.need-info.into)+" XP للمستوى "+(info.level+1);
 if(fill)fill.style.width=Math.max(2,Math.min(100,Math.round(info.into/info.need*100)))+"%";
 if(crown)crown.title=info.level>=3?"مستواك "+info.level:"لسه بتبدأ";
 }
@@ -18039,9 +18163,62 @@ const map=xpDayMap();
 return Math.max(0,Math.floor(Number(map[todayString()])||0));
 }
 
-function xpAward(amount){
+const XP_ONCE_KEY="astot-xponce-v1";
+const XP_LEDGER_KEY="astot-xpledger-v1";
+const XP_ACT_KEY="astot-actdays-v1";
+const XP_DAILY_KEY="astot-daily-v1";
+const XP_STATS_KEY="astot-stats-v1";
+const XP_JOIN_KEY="astot-joined-v1";
+
+function xpReadObject(key){
+try{
+const raw=JSON.parse(localStorage.getItem(key)||"null");
+if(raw&&typeof raw==="object")return raw;
+}catch(error){}
+return {};
+}
+
+function xpOnceHas(key){
+const map=xpReadObject(XP_ONCE_KEY);
+return !!(key&&map[key]);
+}
+
+function xpOnceSet(key){
+if(!key)return;
+const map=xpReadObject(XP_ONCE_KEY);
+map[key]=Date.now();
+const keys=Object.keys(map);
+if(keys.length>400){
+keys.sort(function(a,b){return map[a]-map[b];});
+keys.slice(0,keys.length-400).forEach(function(k){delete map[k];});
+}
+try{localStorage.setItem(XP_ONCE_KEY,JSON.stringify(map));}catch(error){}
+}
+
+function xpLedger(){
+try{
+const list=JSON.parse(localStorage.getItem(XP_LEDGER_KEY)||"[]");
+return Array.isArray(list)?list:[];
+}catch(error){}
+return [];
+}
+
+function xpLedgerAdd(entry){
+const list=xpLedger();
+list.push(entry);
+try{localStorage.setItem(XP_LEDGER_KEY,JSON.stringify(list.slice(-40)));}catch(error){}
+}
+
+function xpActDays(){
+return xpReadObject(XP_ACT_KEY);
+}
+
+function xpAward(amount,kind,note,onceKey){
 const add=Math.max(0,Math.floor(Number(amount)||0));
 if(!add)return 0;
+const key=onceKey?String(onceKey):"";
+if(key&&xpOnceHas(key))return 0;
+if(key)xpOnceSet(key);
 const state=xpState();
 try{
 localStorage.setItem(XP_KEY,JSON.stringify({xp:Math.max(0,state.xp+add),last:Date.now()}));
@@ -18052,8 +18229,166 @@ map[today]=Math.max(0,Math.floor(Number(map[today])||0))+add;
 try{
 localStorage.setItem(XP_DAY_KEY,JSON.stringify(map));
 }catch(error){}
-try{levelRender();dashRender();}catch(error){}
+xpLedgerAdd({kind:String(kind||"نقاط"),note:String(note||""),amount:add,at:Date.now()});
+try{levelRender();dashRender();xpProfileRender();}catch(error){}
 return add;
+}
+
+function xpActMark(){
+const days=xpActDays();
+days[todayString()]=1;
+try{localStorage.setItem(XP_ACT_KEY,JSON.stringify(days));}catch(error){}
+xpAward(10,"سلسلة","يوم نشاط",("day|"+todayString()));
+}
+
+function xpStreakDays(){
+const days=xpActDays();
+let cursor=todayString();
+if(!days[cursor])cursor=addDays(cursor,-1);
+let count=0;
+while(days[cursor]&&count<400){
+count++;
+cursor=addDays(cursor,-1);
+}
+return count;
+}
+
+function xpStats(){
+const raw=xpReadObject(XP_STATS_KEY);
+return {quizzes:Math.max(0,Number(raw.quizzes)||0),questions:Math.max(0,Number(raw.questions)||0),right:Math.max(0,Number(raw.right)||0)};
+}
+
+function xpStatsSave(value){
+try{localStorage.setItem(XP_STATS_KEY,JSON.stringify(value));}catch(error){}
+}
+
+function xpDaily(){
+const raw=xpReadObject(XP_DAILY_KEY);
+return {last:String(raw.last||""),amount:Math.max(0,Number(raw.amount)||0)};
+}
+
+function xpDailyClaim(){
+const today=todayString();
+const data=xpDaily();
+if(data.last===today){
+notify("استلمت مكافأة النهاردة ✅");
+return;
+}
+if(!xpActDays()[today]){
+notify("ذاكر حاجة النهاردة الأول 💪");
+return;
+}
+const days=xpStreakDays();
+const amount=10+Math.min(10,days*2);
+const gained=xpAward(amount,"مكافأة يومية","يوم "+(days||1),("daily|"+today));
+try{localStorage.setItem(XP_DAILY_KEY,JSON.stringify({last:today,amount:amount}));}catch(error){}
+if(gained)notify("خدت "+gained+" XP 🎉");
+xpProfileRender();
+}
+
+function xpSubjectDone(){
+const list=dashReadList("studies-v3");
+const map={};
+list.forEach(function(row){
+if(!row||!row.subject)return;
+if(!map[row.subject])map[row.subject]={total:0,done:0};
+map[row.subject].total++;
+if(row.done)map[row.subject].done++;
+});
+const keys=Object.keys(map);
+for(let i=0;i<keys.length;i++){
+const row=map[keys[i]];
+if(row.total>=3&&row.done>=row.total)return keys[i];
+}
+return "";
+}
+
+function xpBadges(){
+const stats=xpStats();
+const streak=xpStreakDays();
+const subject=xpSubjectDone();
+return [
+{ico:"🧪",name:"أول كويز",need:"سلّم كويز واحد",done:stats.quizzes>=1},
+{ico:"🔥",name:"٧ أيام متواصلة",need:"٧ أيام نشاط ورا بعض",done:streak>=7},
+{ico:"🏆",name:"٣٠ يوم متواصل",need:"٣٠ يوم نشاط ورا بعض",done:streak>=30},
+{ico:"🧠",name:"١٠٠ سؤال",need:"جاوب ١٠٠ سؤال ("+stats.questions+"/100)",done:stats.questions>=100},
+{ico:"📚",name:"مادة كاملة",need:subject?("خلّصت "+subject):"خلّص كل مهام مادة واحدة",done:!!subject}
+];
+}
+
+function xpProfileRender(){
+const wrap=document.getElementById("xpProfile");
+if(!wrap)return;
+const state=xpState();
+const info=levelOf(state.xp);
+const setText=function(id,value){const el=document.getElementById(id);if(el)el.textContent=value;};
+setText("profLevel","المستوى "+info.level);
+setText("profXp",String(state.xp));
+const fill=document.getElementById("profFill");
+if(fill)fill.style.width=Math.max(2,Math.min(100,Math.round(info.into/info.need*100)))+"%";
+setText("profNext","باقي "+(info.need-info.into)+" XP للمستوى "+(info.level+1));
+let joined="";
+try{
+joined=localStorage.getItem(XP_JOIN_KEY)||"";
+if(!joined){
+joined=todayString();
+localStorage.setItem(XP_JOIN_KEY,joined);
+}
+}catch(error){}
+setText("profJoined",joined?("معانا من "+String(joined).replace(/-/g,"/")):"");
+const days=xpActDays();
+const streak=xpStreakDays();
+setText("profStreakTxt",streak+" يوم");
+const dots=document.getElementById("profDots");
+if(dots){
+let html="";
+for(let i=6;i>=0;i--){
+const day=addDays(todayString(),-i);
+html+='<span class="prof-dot'+(days[day]?" on":"")+(i===0?" today":"")+'"></span>';
+}
+dots.innerHTML=html;
+}
+const data=xpDaily();
+const claimed=data.last===todayString();
+const activeToday=!!days[todayString()];
+const claim=document.getElementById("profClaim");
+const hint=document.getElementById("profDailyHint");
+if(claim){
+claim.disabled=claimed||!activeToday;
+claim.textContent=claimed?"استلمت مكافأة النهاردة":(activeToday?"استلم المكافأة":"مقفولة");
+}
+if(hint){
+hint.textContent=claimed?("استلمت "+data.amount+" XP النهاردة"):(activeToday?"المكافأة جاهزة — اضغط استلم":"ذاكر حاجة النهاردة عشان تفتح المكافأة");
+}
+const badges=xpBadges();
+const badgeBox=document.getElementById("profBadges");
+if(badgeBox){
+badgeBox.innerHTML=badges.map(function(badge){
+return '<div class="prof-badge'+(badge.done?" on":"")+'">'+
+'<span class="prof-badge-ico">'+badge.ico+'</span>'+
+'<strong>'+escText(badge.name)+'</strong>'+
+'<small>'+escText(badge.need)+'</small></div>';
+}).join("");
+}
+setText("profBadgeCount",badges.filter(function(badge){return badge.done;}).length+" / "+badges.length);
+const ledger=xpLedger().slice(-5).reverse();
+const ledgerBox=document.getElementById("profLedger");
+if(ledgerBox){
+ledgerBox.innerHTML=ledger.length?ledger.map(function(row){
+return '<div class="prof-ledger-row"><span>'+escText(row.kind)+(row.note?" — "+escText(row.note):"")+'</span><b>+'+Number(row.amount||0)+' XP</b></div>';
+}).join(""):'<div class="prof-empty">لسه مفيش نقاط. أول جلسة مذاكرة أو كويز هيبدأ يحسب.</div>';
+}
+setText("profLedgerCount",ledger.length?("آخر "+ledger.length):"");
+const avatar=document.getElementById("profAvatar");
+if(avatar){
+let name="";
+try{
+const auth=authData();
+name=auth&&auth.user?auth.user:"";
+}catch(error){}
+const first=String(greetName(name||"")||"").trim().charAt(0);
+avatar.textContent=first||"\U0001F9D1";
+}
 }
 
 function dashMinutesDay(day){
@@ -22996,6 +23331,16 @@ quizState.right=right;
 
 quizState.submitted=true;
 
+try{
+const stats=xpStats();
+stats.quizzes=stats.quizzes+1;
+stats.questions=stats.questions+quiz.questions.length;
+stats.right=stats.right+right;
+xpStatsSave(stats);
+xpActMark();
+xpAward(Math.min(40,5+right*3),"كويز",(quiz.lesson||"كويز")+" — "+right+"/"+quiz.questions.length,"quiz|"+quiz.id);
+}catch(error){}
+
 quizAnsSave();
 
 cheer();
@@ -24449,7 +24794,9 @@ function timerRecord(minutes,subject){
 const previousBest=
 timerData.best||0;
 
+const sessionId="t"+Date.now();
 timerData.sessions.push({
+id:sessionId,
 date:todayString(),
 subject:subject,
 minutes:minutes
@@ -24462,6 +24809,11 @@ if(isRecord)
 timerData.best=minutes;
 
 saveTimerData();
+
+try{
+xpActMark();
+xpAward(Math.min(30,Math.max(2,Math.round(minutes/2))),"مذاكرة",minutes+" دقيقة مذاكرة","timer|"+sessionId);
+}catch(error){}
 
 const recordBox=
 document.getElementById("timerRecord");
