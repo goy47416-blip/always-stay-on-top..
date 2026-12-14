@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0800";
+window.__BUILD_STAMP="2026-12-15T0820";
 (function(){
 try{
 var seen="";
@@ -10123,7 +10123,7 @@ onchange="filesPick(this)">
 <div class="bg-grid" id="bgGrid"></div>
 
 <label class="quiz-label" for="bgDim" style="margin-top:14px">
-التعتيم — بيخلي النص والكروت تتقري فوق أي صورة
+إضاءة الخلفية — ترفعها فتظهر صورتك، وتنزّلها فيبقى النص أوضح فوقها
 </label>
 
 <input id="bgDim" type="range" min="5" max="92" step="1" value="45" oninput="bgDimSet(this.value)">
@@ -30411,7 +30411,7 @@ const hasPhoto=document.body.classList.contains("has-bg");
 veil.style.opacity=hasPhoto?String(dim/100):"0";
 const label=document.getElementById("bgDimLabel");
 if(label)
-label.textContent="التعتيم "+String(100-dim)+"٪ — الصورة بتخف والكروت بتوضح";
+label.textContent="وضوح الخلفية "+String(100-dim)+"٪ — كل ما تزوّدها صورتك تبان أكتر، وكل ما تقلّلها النص يوضح أكتر";
 }
 
 function bgApply(){
