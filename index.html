@@ -3168,6 +3168,154 @@ color:#e9b949;
 .feature-card .feature-text h3{
 color:#f5f1e4;
 }
+
+.quiz-wait{
+margin-top:12px;
+border:1px solid rgba(233,185,73,.35);
+background:rgba(233,185,73,.08);
+border-radius:16px;
+padding:14px;
+text-align:center;
+}
+
+.quiz-wait-title{
+font-size:14px;
+font-weight:bold;
+color:#f5f1e4;
+}
+
+.quiz-wait-line{
+font-size:13px;
+color:#e9b949;
+margin:8px 0 12px;
+min-height:20px;
+}
+
+.quiz-wait-bar{
+height:6px;
+border-radius:999px;
+background:rgba(255,255,255,.12);
+overflow:hidden;
+}
+
+.quiz-wait-fill{
+height:100%;
+width:40%;
+border-radius:999px;
+background:linear-gradient(90deg,#17876d,#e9b949);
+animation:qwSlide 1.6s ease-in-out infinite;
+}
+
+@keyframes qwSlide{
+0%{transform:translateX(-60%)}
+50%{transform:translateX(120%)}
+100%{transform:translateX(-60%)}
+}
+
+.qr-overlay{
+position:fixed;
+inset:0;
+z-index:9999;
+background:rgba(6,12,10,.86);
+display:none;
+padding:18px;
+overflow:auto;
+}
+
+.qr-card{
+position:relative;
+max-width:420px;
+margin:24px auto;
+background:#16211d;
+border:1px solid rgba(255,255,255,.1);
+border-radius:20px;
+padding:18px;
+}
+
+.qr-close{
+position:absolute;
+top:10px;
+left:10px;
+width:34px;
+height:34px;
+border-radius:50%;
+border:0;
+background:rgba(255,255,255,.1);
+color:#f5f1e4;
+font-size:18px;
+}
+
+.qr-head{
+margin-bottom:10px;
+}
+
+.qr-title{
+font-size:14px;
+font-weight:bold;
+color:#f5f1e4;
+}
+
+.qr-count{
+font-size:11.5px;
+color:#8aa093;
+margin-top:3px;
+}
+
+.qr-question{
+font-size:15px;
+line-height:1.9;
+color:#f5f1e4;
+margin:10px 0;
+}
+
+.qr-feedback{
+margin:10px 0 0;
+font-weight:bold;
+font-size:14px;
+}
+
+.qr-feedback.ok{color:#5fd6a8;}
+.qr-feedback.bad{color:#ff9aa8;}
+
+.qr-correct{
+font-size:13px;
+color:#5fd6a8;
+margin-top:6px;
+line-height:1.7;
+}
+
+.qr-why{
+font-size:12.5px;
+color:#cfd9cd;
+margin-top:6px;
+line-height:1.8;
+}
+
+.qr-score{
+font-size:26px;
+font-weight:bold;
+color:#e9b949;
+margin:14px 0;
+}
+
+.mist-mine{
+font-size:12.5px;
+color:#ffb3bd;
+margin-top:6px;
+}
+
+.mist-answer{
+font-size:12.5px;
+color:#5fd6a8;
+margin-top:4px;
+}
+
+.mist-why{
+font-size:12.5px;
+color:#cfd9cd;
+margin-top:4px;
+line-height:1.8;
+}
 </style>
 
 </head>
@@ -3440,7 +3588,7 @@ Always Stay on Top.
 </h3>
 
 <p>
-اسأل Instinct
+اسأل
 </p>
 
 </button>
@@ -4923,14 +5071,33 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </select>
 
 <button class="add-btn" onclick="quizRequest()">
-اطلب الكويز من Instinct
+اطلب كويز
 </button>
 
+<div id="quizWait" class="quiz-wait" style="display:none">
+
+<div class="quiz-wait-title">
+🧪 الكويز دلوقتي بيتحمل
+</div>
+
+<p class="quiz-wait-line" id="quizWaitLine">
+أستغفر الله العظيم وأتوب إليه
+</p>
+
+<div class="quiz-wait-bar">
+<div class="quiz-wait-fill"></div>
+</div>
+
+</div>
+
 <p class="hint-text">
-بيتبعت طلب جاهز فيه الدرس وعدد الأسئلة، وInstinct يبعتهولك تاني هنا.
+الكويز بينزل هنا لوحده أول ما يجهز.
 </p>
 
 </div>
+
+
+<div id="quizList"></div>
 
 
 <div class="home-block">
@@ -4940,7 +5107,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </h3>
 
 <p class="hint-text">
-الصق هنا الأسئلة والأجوبة اللي جاية من Instinct، أو افتح اللينك اللي بيوصلك وهي بتنزل لوحدها.
+الصق هنا أي أسئلة وأجوبة جاهزة، أو افتح اللينك اللي بيوصلك وهي بتنزل لوحدها.
 </p>
 
 <textarea id="importBox" rows="6" placeholder="الدرس: التفاضل - قواعد الاشتقاق&#10;س: المشتقة بتقيس إيه؟&#10;ج: معدل التغير&#10;&#10;س: قاعدة السلسلة بتتستخدم إمتى؟&#10;ج: لما الدالة تكون مركبة"></textarea>
@@ -5500,6 +5667,19 @@ placeholder="اسم الفيديو - اختياري">
 </div>
 
 
+<div id="quizRunner" class="qr-overlay" style="display:none">
+
+<div class="qr-card">
+
+<button class="qr-close" onclick="closeQuizRunner()">×</button>
+
+<div id="quizRunnerBody"></div>
+
+</div>
+
+</div>
+
+
 <div id="lessonAlert"></div>
 
 
@@ -5743,6 +5923,17 @@ showTeachers();
 
 if(page==="qbank"){
 showQb();
+showQuizzes();
+
+let waiting=null;
+
+try{waiting=localStorage.getItem("quizWait-v1");}catch(error){}
+
+if(waiting)
+quizWaitShow();
+
+pollInbox();
+
 }
 
 if(page==="mistakes"){
@@ -13096,7 +13287,7 @@ pwTimer=null;
 function instinctFlash(message){
 
 if(typeof showToastItem==="function"){
-showToastItem({tag:"Instinct",ico:"🤖",text:message});
+showToastItem({tag:"المنصة",ico:"✨",text:message});
 }else{
 alert(message);
 }
@@ -13106,7 +13297,7 @@ alert(message);
 function instinctCopy(text){
 
 const done=function(){
-instinctFlash("الطلب اتنسخ ✓ الصقه في Instinct");
+instinctFlash("الطلب اتنسخ ✓");
 };
 
 if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -13298,7 +13489,7 @@ list.slice().reverse().map(function(item){
 const wrong=isMistake(item.id);
 return '<div class="qb-item"><div class="qb-lesson">'+escText(item.lesson)+'</div><div class="qb-text">'+
 escText(item.text)+'</div>'+(item.answer?'<div class="qb-answer">الإجابة: '+escText(item.answer)+'</div>':'')+
-'<div class="qb-actions"><button class="instinct-btn" onclick="qbAsk('+item.id+')">اسأل Instinct</button>'+
+'<div class="qb-actions"><button class="instinct-btn" onclick="qbAsk('+item.id+')">اسأل</button>'+
 '<button class="secondary-btn'+(wrong?' is-wrong':'')+'" onclick="qbMarkWrong('+item.id+')">'+(wrong?'شيلها من أخطائي':'غلطت فيها')+'</button>'+
 '<button class="secondary-btn" onclick="qbRemove('+item.id+')">حذف</button></div></div>';
 
@@ -13316,6 +13507,9 @@ document.getElementById("quizLesson");
 const countBox=
 document.getElementById("quizCount");
 
+const subjectBox=
+document.getElementById("quizSubject");
+
 const lesson=
 (lessonBox?lessonBox.value:"").trim();
 
@@ -13327,18 +13521,33 @@ return;
 const count=
 countBox?countBox.value:"10";
 
-const subjectBox=
-document.getElementById("quizSubject");
-
 const subjectName=
 subjectBox?subjectBox.value:"";
+
+const payload={
+id:"req-"+Date.now(),
+lesson:lesson,
+subject:subjectName,
+count:count,
+at:new Date().toISOString()
+};
+
+const requests=readList("quizReq-v1");
+
+requests.push(payload);
+
+writeList("quizReq-v1",requests.slice(-50));
+
+quizWaitShow();
+
+if(quizPostRequest(payload))
+return;
 
 const message=
 "طلب كويز من منصة Always Stay on Top\n"+
 (subjectName?"المادة: "+subjectName+"\n":"")+
 "الدرس: "+lesson+"\n"+
-"عدد الأسئلة: "+count+"\n"+
-"عايز الكويز ومعاه ملخص قصير للدرس كـ PDF، وتبعتهولي تاني هنا في المنصة.";
+"عدد الأسئلة: "+count;
 
 instinctRequest(message);
 
@@ -13562,7 +13771,11 @@ box.innerHTML='<div class="home-block"><h3 class="block-title">🎯 عندك '+l
 list.slice().reverse().map(function(item){
 
 return '<div class="mist-item"><div class="mist-lesson">'+escText(item.lesson)+'</div><div class="qb-text">'+
-escText(item.text)+'</div><div class="mist-actions"><button class="instinct-btn" onclick="mistakeAsk('+item.id+')">اسأل Instinct</button>'+
+escText(item.text)+'</div>'+
+(item.mine?'<div class="mist-mine">إجابتك: '+escText(item.mine)+'</div>':"")+
+(item.answer?'<div class="mist-answer">الإجابة الصح: '+escText(item.answer)+'</div>':"")+
+(item.why?'<div class="mist-why">السبب: '+escText(item.why)+'</div>':"")+
+'<div class="mist-actions"><button class="instinct-btn" onclick="mistakeAsk('+item.id+')">اسأل</button>'+
 '<button class="secondary-btn" onclick="mistakeRemove('+item.id+')">شيلها</button></div></div>';
 
 }).join("")+'</div>';
@@ -13763,7 +13976,7 @@ wrap.innerHTML='<div class="home-block"><p class="hint-text">مفيش كروت.<
 return;
 }
 
-const back=item.answer?escText(item.answer):"الإجابة مش متسجلة. دوس «اسأل Instinct» وهاتها، أو اكتبها مع السؤال.";
+const back=item.answer?escText(item.answer):"الإجابة مش متسجلة. دوس «اسأل» وهاتها، أو اكتبها مع السؤال.";
 
 wrap.innerHTML='<div class="flash-card" onclick="this.classList.toggle(\'flipped\')">'+
 '<div class="flash-inner"><div class="flash-face flash-front">'+escText(item.text)+'</div>'+
@@ -13772,7 +13985,7 @@ wrap.innerHTML='<div class="flash-card" onclick="this.classList.toggle(\'flipped
 '<div class="flash-nav"><button class="secondary-btn" onclick="cardPrev()">اللي قبله</button>'+
 '<button class="add-btn" onclick="cardNext()">اللي بعده</button></div>'+
 '<div class="flash-nav"><button class="secondary-btn" onclick="cardShuffle()">اخلط الكروت</button>'+
-'<button class="secondary-btn" onclick="qbAsk('+item.id+')">اسأل Instinct</button></div>';
+'<button class="secondary-btn" onclick="qbAsk('+item.id+')">اسأل</button></div>';
 
 }
 
@@ -14091,6 +14304,451 @@ openPage("qbank");
 setTimeout(function(){
 try{importFromLink();}catch(error){}
 },1200);
+
+
+/* =====================================================
+   استقبال الكويزات والأجوبة أوتوماتيك
+===================================================== */
+
+const INBOX_FILE="inbox.json";
+
+const QUIZ_FORM={url:"",lesson:"",question:"",subject:"",count:""};
+
+const ISTIGHFAR=[
+"أستغفر الله العظيم وأتوب إليه",
+"أستغفر الله وأتوب إليه",
+"اللهم صلّ على محمد ﷺ",
+"سبحان الله وبحمده، سبحان الله العظيم",
+"لا إله إلا الله وحده لا شريك له",
+"أستغفر الله العظيم وأتوب إليه"
+];
+
+let quizWaitTimer=null;
+
+let quizWaitIndex=0;
+
+function inboxSeenGet(){return readList("inboxSeen-v1");}
+
+function inboxSeenSave(list){writeList("inboxSeen-v1",list.slice(-300));}
+
+function quizzesGet(){return readList("quizzes-v1");}
+
+function quizzesSave(list){writeList("quizzes-v1",list);}
+
+function quizWaitShow(){
+
+const box=document.getElementById("quizWait");
+
+if(!box)
+return;
+
+box.style.display="block";
+
+quizWaitIndex=0;
+
+const line=document.getElementById("quizWaitLine");
+
+if(line)line.textContent=ISTIGHFAR[0];
+
+if(quizWaitTimer)
+clearInterval(quizWaitTimer);
+
+quizWaitTimer=setInterval(function(){
+
+quizWaitIndex=(quizWaitIndex+1)%ISTIGHFAR.length;
+
+const target=document.getElementById("quizWaitLine");
+
+if(target)
+target.textContent=ISTIGHFAR[quizWaitIndex];
+
+},2600);
+
+try{localStorage.setItem("quizWait-v1",String(Date.now()));}catch(error){}
+
+}
+
+function quizWaitHide(){
+
+const box=document.getElementById("quizWait");
+
+if(box)
+box.style.display="none";
+
+if(quizWaitTimer){
+clearInterval(quizWaitTimer);
+quizWaitTimer=null;
+}
+
+try{localStorage.removeItem("quizWait-v1");}catch(error){}
+
+}
+
+function pollInbox(){
+
+let url=INBOX_FILE+"?t="+Date.now();
+
+try{
+fetch(url,{cache:"no-store"}).then(function(response){
+
+if(!response.ok)
+throw new Error("no inbox");
+
+return response.json();
+
+}).then(function(data){
+importInbox(data);
+}).catch(function(){});
+
+}catch(error){}
+
+}
+
+function importInbox(data){
+
+const items=(data&&Array.isArray(data.items))?data.items:[];
+
+if(!items.length)
+return;
+
+const seen=inboxSeenGet();
+
+let added=0;
+
+items.forEach(function(item){
+
+if(!item||!item.id)
+return;
+
+if(seen.indexOf(item.id)>=0)
+return;
+
+seen.push(item.id);
+
+if(item.kind==="quiz"&&Array.isArray(item.questions)&&item.questions.length){
+
+const list=quizzesGet();
+
+list.push({
+id:String(item.id),
+lesson:item.lesson||"كويز",
+subject:item.subject||"",
+summary:Array.isArray(item.summary)?item.summary:[],
+questions:item.questions.map(function(q,index){
+return {
+q:String(q.q||q.question||"").trim(),
+a:String(q.a||q.answer||"").trim(),
+why:String(q.why||q.explain||"").trim(),
+id:index
+};
+}),
+at:Date.now(),
+done:false
+});
+
+quizzesSave(list);
+
+added++;
+
+return;
+
+}
+
+if(item.kind==="answer"&&(item.question||item.q)){
+
+qbankImportRows([{
+lesson:item.lesson||"بدون درس",
+text:item.question||item.q,
+answer:item.answer||item.a||""
+}]);
+
+added++;
+
+}
+
+});
+
+inboxSeenSave(seen);
+
+if(added){
+
+quizWaitHide();
+
+showQuizzes();
+
+showQb();
+
+instinctFlash("نزل "+added+" جديد على المنصة ✓");
+
+}
+
+}
+
+function showQuizzes(){
+
+const box=document.getElementById("quizList");
+
+if(!box)
+return;
+
+const list=quizzesGet().slice().reverse();
+
+if(!list.length){
+box.innerHTML="";
+return;
+}
+
+box.innerHTML='<div class="home-block"><h3 class="block-title">🧪 كويزاتك ('+list.length+')</h3>'+
+list.map(function(quiz){
+
+const done=quiz.done?" · اتعمل":" · جديد";
+
+return '<div class="lib-item"><div class="lib-lesson">'+escText(quiz.lesson)+'</div>'+
+'<div class="lib-meta">'+(quiz.subject?escText(quiz.subject)+" · ":"")+quiz.questions.length+' سؤال'+done+'</div>'+
+'<div class="lib-actions"><button class="add-btn" onclick="startQuiz(\''+quiz.id+'\')">ابدأ الكويز</button>'+
+'<button class="secondary-btn" onclick="removeQuiz(\''+quiz.id+'\')">حذف</button></div></div>';
+
+}).join("")+"</div>";
+
+}
+
+function removeQuiz(id){
+
+quizzesSave(quizzesGet().filter(function(row){
+return row.id!==id;
+}));
+
+showQuizzes();
+
+}
+
+let quizState=null;
+
+function startQuiz(id){
+
+const quiz=quizzesGet().filter(function(row){
+return row.id===id;
+})[0];
+
+if(!quiz||!quiz.questions.length)
+return;
+
+quizState={quiz:quiz,index:0,right:0,wrong:0,checked:false};
+
+const overlay=document.getElementById("quizRunner");
+
+if(overlay)
+overlay.style.display="block";
+
+renderQuizQuestion();
+
+}
+
+function closeQuizRunner(){
+
+const overlay=document.getElementById("quizRunner");
+
+if(overlay)
+overlay.style.display="none";
+
+quizState=null;
+
+}
+
+function normArabic(text){
+
+return String(text||"")
+.replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+.replace(/[أإآٱ]/g,"ا")
+.replace(/ى/g,"ي")
+.replace(/ة/g,"ه")
+.replace(/[^\u0621-\u064A0-9a-zA-Z ]/g," ")
+.replace(/\s+/g," ")
+.trim()
+.toLowerCase();
+
+}
+
+function answerMatches(mine,correct){
+
+const a=normArabic(mine);
+
+const b=normArabic(correct);
+
+if(!a||!b)
+return false;
+
+if(a===b)
+return true;
+
+if(a.length>3&&b.length>3&&(b.indexOf(a)>=0||a.indexOf(b)>=0))
+return true;
+
+const at=a.split(" ").filter(Boolean);
+
+const bt=b.split(" ").filter(Boolean);
+
+if(!at.length||!bt.length)
+return false;
+
+let hits=0;
+
+bt.forEach(function(word){
+if(at.indexOf(word)>=0)
+hits++;
+});
+
+return hits/bt.length>=0.6;
+
+}
+
+function renderQuizQuestion(){
+
+const body=document.getElementById("quizRunnerBody");
+
+if(!body||!quizState)
+return;
+
+const quiz=quizState.quiz;
+
+const question=quiz.questions[quizState.index];
+
+quizState.checked=false;
+
+body.innerHTML='<div class="qr-head"><div class="qr-title">'+escText(quiz.lesson)+'</div>'+
+'<div class="qr-count">سؤال '+(quizState.index+1)+' من '+quiz.questions.length+'</div></div>'+
+'<div class="qr-question">'+escText(question.q)+'</div>'+
+'<textarea id="qrAnswer" rows="3" placeholder="اكتب إجابتك"></textarea>'+
+'<div id="qrFeedback"></div>'+
+'<button class="add-btn" id="qrCheck" onclick="quizCheck()">صحّح إجابتي</button>';
+
+}
+
+function quizCheck(){
+
+if(!quizState)
+return;
+
+const field=document.getElementById("qrAnswer");
+
+const mine=field?field.value.trim():"";
+
+const question=quizState.quiz.questions[quizState.index];
+
+const feedback=document.getElementById("qrFeedback");
+
+const right=answerMatches(mine,question.a);
+
+if(right){
+quizState.right++;
+}else{
+quizState.wrong++;
+const list=mistakesGet();
+list.push({
+id:Date.now(),
+qid:null,
+lesson:quizState.quiz.lesson,
+text:question.q,
+answer:question.a,
+why:question.why||"",
+mine:mine||"مكتبتش إجابة",
+at:Date.now()
+});
+writeList("mistakes-v1",list);
+}
+
+if(feedback){
+feedback.innerHTML='<div class="qr-feedback '+(right?"ok":"bad")+'">'+
+(right?"صح ✓":"غلط")+
+'</div>'+
+(question.a?'<div class="qr-correct">الإجابة الصح: '+escText(question.a)+'</div>':"")+
+(question.why?'<div class="qr-why">السبب: '+escText(question.why)+'</div>':"");
+}
+
+const button=document.getElementById("qrCheck");
+
+if(button){
+button.textContent=(quizState.index+1>=quizState.quiz.questions.length)?"خلّص الكويز":"اللي بعده";
+button.setAttribute("onclick","quizNext()");
+}
+
+quizState.checked=true;
+
+}
+
+function quizNext(){
+
+if(!quizState)
+return;
+
+if(quizState.index+1>=quizState.quiz.questions.length){
+finishQuiz();
+return;
+}
+
+quizState.index++;
+
+renderQuizQuestion();
+
+}
+
+function finishQuiz(){
+
+if(!quizState)
+return;
+
+const list=quizzesGet().map(function(row){
+if(row.id===quizState.quiz.id)
+row.done=true;
+return row;
+});
+
+quizzesSave(list);
+
+const body=document.getElementById("quizRunnerBody");
+
+if(body){
+body.innerHTML='<div class="qr-head"><div class="qr-title">خلّصت الكويز</div></div>'+
+'<div class="qr-score">'+quizState.right+' صح من '+(quizState.right+quizState.wrong)+'</div>'+
+'<p class="hint-text">الغلطات اتحفظت في «غلطاتي» مع الإجابة الصح والسبب.</p>'+
+'<button class="add-btn" onclick="closeQuizRunner()">تمام</button>'+
+'<button class="secondary-btn" style="margin-top:8px" onclick="closeQuizRunner();openPage(\'mistakes\')">راجع غلطاتي</button>';
+}
+
+showQuizzes();
+
+refreshMistakesCard();
+
+}
+
+function quizPostRequest(payload){
+
+if(!QUIZ_FORM.url)
+return false;
+
+try{
+const body=new URLSearchParams();
+
+body.append(QUIZ_FORM.lesson,payload.lesson||"");
+
+body.append(QUIZ_FORM.subject,payload.subject||"");
+
+body.append(QUIZ_FORM.question,payload.count||"");
+
+fetch(QUIZ_FORM.url,{method:"POST",mode:"no-cors",body:body}).catch(function(){});
+
+return true;
+
+}catch(error){
+return false;
+
+}
+
+}
+
+setTimeout(function(){
+try{pollInbox();setInterval(pollInbox,25000);}catch(error){}
+},1500);
 
 
 function askMe(){
