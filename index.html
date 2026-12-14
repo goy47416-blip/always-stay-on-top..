@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1328";
+window.__BUILD_STAMP="2026-12-14T1339";
 (function(){
 try{
 var seen="";
@@ -2650,6 +2650,35 @@ padding:8px 10px calc(8px + env(safe-area-inset-bottom));
 background:rgba(255,255,255,.98);
 border-top:1px solid #e2e8f0;
 box-shadow:0 -8px 20px rgba(15,23,42,.12);
+}
+
+#pdfScroll{
+display:none;
+padding:8px 0 90px;
+}
+
+body.pdf-scroll #pdfScroll{
+display:block;
+}
+
+body.pdf-scroll #pdfStage{
+display:none !important;
+}
+
+.pdf-page-wrap{
+display:flex;
+align-items:flex-start;
+justify-content:center;
+margin:0 auto 8px;
+max-width:100%;
+overflow:hidden;
+}
+
+.pdf-page-wrap canvas{
+display:block;
+border-radius:4px;
+box-shadow:0 2px 8px rgba(15,23,42,.12);
+background:#fff;
 }
 
 #pdfReaderBar,
@@ -9202,6 +9231,8 @@ onchange="filesPick(this)">
 <canvas id="pdfMarks"></canvas>
 
 </div>
+
+<div id="pdfScroll"></div>
 
 <p id="pdfNote" class="pdf-note" style="display:none"></p>
 
@@ -17135,6 +17166,11 @@ function pdfRender(){
 if(!pdfDoc)
 return;
 
+if(PDF_SCROLL.on){
+pdfScrollPaint();
+return;
+}
+
 try{libProgressSet(pdfCurrentId,pdfPage,pdfDoc.numPages);}catch(error){}
 
 const status=
@@ -17374,6 +17410,10 @@ function pdfExitReaderNow(){
 
 pdfRingOpen(false);
 
+try{
+pdfScrollClear();
+}catch(error){}
+
 document.body.classList.remove("pdf-immersive");
 
 const bar=
@@ -17428,6 +17468,11 @@ return;
 pdfZoom=Math.max(0.6,Math.min(3,pdfZoom+(delta>0?0.2:-0.2)));
 
 pdfZoomLabel();
+
+if(PDF_SCROLL.on){
+pdfScrollRezoom();
+return;
+}
 
 try{
 pdfRender();
@@ -17533,6 +17578,11 @@ function pdfJump(value){
 if(!pdfDoc)
 return;
 
+if(PDF_SCROLL.on){
+pdfScrollGoTo(value);
+return;
+}
+
 const target=
 Math.min(
 Math.max(1,Math.round(Number(value)||1)),
@@ -17603,6 +17653,256 @@ pdfNavGo(-1);
 },{passive:true});
 }
 }
+
+var PDF_SCROLL={doc:null,pages:[],on:false,aspect:1.414,pending:null};
+
+function pdfScrollClear(){
+
+const box=
+document.getElementById("pdfScroll");
+
+if(box)
+box.innerHTML="";
+
+PDF_SCROLL.pages=[];
+PDF_SCROLL.on=false;
+
+document.body.classList.remove("pdf-scroll");
+
+}
+
+function pdfScrollWidth(){
+
+const viewer=
+document.getElementById("pdfViewer");
+
+return Math.max(240,(viewer&&viewer.clientWidth?viewer.clientWidth:360)-12);
+
+}
+
+function pdfScrollBuild(doc){
+
+const box=
+document.getElementById("pdfScroll");
+
+if(!box||!doc)
+return;
+
+box.innerHTML="";
+
+PDF_SCROLL.doc=doc;
+PDF_SCROLL.pages=[];
+
+for(let i=1;i<=doc.numPages;i++){
+const wrap=
+document.createElement("div");
+
+wrap.className="pdf-page-wrap";
+wrap.setAttribute("data-page",String(i));
+wrap.style.height=Math.round(pdfScrollWidth()*PDF_SCROLL.aspect)+"px";
+box.appendChild(wrap);
+PDF_SCROLL.pages.push(wrap);
+}
+
+PDF_SCROLL.on=true;
+document.body.classList.add("pdf-scroll");
+
+doc.getPage(1).then(function(page){
+const base=page.getViewport({scale:1});
+PDF_SCROLL.aspect=base.height/base.width;
+PDF_SCROLL.pages.forEach(function(wrap){
+if(!wrap.getAttribute("data-h"))wrap.style.height=Math.round(pdfScrollWidth()*PDF_SCROLL.aspect*pdfZoom)+"px";
+});
+pdfScrollPaint();
+}).catch(function(){});
+
+}
+
+function pdfScrollRenderPage(index){
+
+const wrap=
+PDF_SCROLL.pages[index-1];
+
+if(!wrap||wrap.getAttribute("data-done")==="1"||wrap.getAttribute("data-busy")==="1")
+return;
+
+wrap.setAttribute("data-busy","1");
+
+PDF_SCROLL.doc.getPage(index).then(function(page){
+const base=page.getViewport({scale:1});
+const viewport=page.getViewport({scale:(pdfScrollWidth()/base.width)*pdfZoom});
+const dpr=window.devicePixelRatio||1;
+const canvas=document.createElement("canvas");
+canvas.width=Math.floor(viewport.width*dpr);
+canvas.height=Math.floor(viewport.height*dpr);
+canvas.style.width=viewport.width+"px";
+canvas.style.height=viewport.height+"px";
+wrap.style.height=Math.round(viewport.height)+"px";
+wrap.setAttribute("data-h","1");
+wrap.innerHTML="";
+wrap.appendChild(canvas);
+const context=canvas.getContext("2d");
+context.setTransform(dpr,0,0,dpr,0,0);
+return page.render({canvasContext:context,viewport:viewport}).promise.then(function(){
+wrap.setAttribute("data-done","1");
+wrap.setAttribute("data-busy","0");
+}).catch(function(){
+wrap.setAttribute("data-busy","0");
+});
+}).catch(function(){
+wrap.setAttribute("data-busy","0");
+});
+
+}
+
+function pdfScrollVisible(){
+const first=
+PDF_SCROLL.pages[0];
+
+if(!first)
+return {from:1,to:1};
+
+const vh=
+window.innerHeight||700;
+
+let from=1;
+let to=1;
+
+PDF_SCROLL.pages.forEach(function(wrap,index){
+const rect=
+wrap.getBoundingClientRect();
+
+if(rect.bottom>0&&rect.top<vh){
+to=index+1;
+if(rect.top<=vh*0.5&&from===1&&rect.bottom>vh*0.5)
+from=index+1;
+}
+});
+
+return {from:from,to:Math.max(from,to)};
+}
+
+function pdfScrollPaint(){
+
+if(!PDF_SCROLL.on||!PDF_SCROLL.doc)
+return;
+
+const range=
+pdfScrollVisible();
+
+for(let i=Math.max(1,range.from-1);i<=Math.min(PDF_SCROLL.doc.numPages,range.to+1);i++)
+pdfScrollRenderPage(i);
+
+}
+
+function pdfScrollSyncCounter(){
+
+if(!PDF_SCROLL.on||!PDF_SCROLL.doc)
+return;
+
+const vh=
+window.innerHeight||700;
+
+let current=1;
+let best=Infinity;
+
+PDF_SCROLL.pages.forEach(function(wrap,index){
+const rect=
+wrap.getBoundingClientRect();
+
+const distance=
+Math.abs(rect.top-60);
+
+if(distance<best){
+best=distance;
+current=index+1;
+}
+});
+
+if(current!==pdfPage){
+pdfPage=current;
+try{libProgressSet(pdfCurrentId,pdfPage,PDF_SCROLL.doc.numPages);}catch(error){}
+try{pdfBookmarkPaint();}catch(error){}
+}
+
+const info=
+document.getElementById("pdfPageInfo");
+
+if(info)
+info.textContent=pdfPage+" / "+PDF_SCROLL.doc.numPages;
+
+const box=
+document.getElementById("pdfPageInput");
+
+if(box&&document.activeElement!==box)
+box.value=String(pdfPage);
+
+const total=
+document.getElementById("pdfPageTotal");
+
+if(total)
+total.textContent="من "+PDF_SCROLL.doc.numPages;
+
+}
+
+function pdfScrollGoTo(page){
+
+if(!PDF_SCROLL.on)
+return;
+
+const target=
+Math.min(Math.max(1,Math.round(Number(page)||1)),PDF_SCROLL.doc.numPages);
+
+const wrap=
+PDF_SCROLL.pages[target-1];
+
+if(!wrap)
+return;
+
+pdfPage=target;
+
+wrap.scrollIntoView({block:"start",behavior:"smooth"});
+
+setTimeout(function(){
+pdfScrollPaint();
+pdfScrollSyncCounter();
+},380);
+
+}
+
+function pdfScrollRezoom(){
+
+if(!PDF_SCROLL.on||!PDF_SCROLL.doc)
+return;
+
+PDF_SCROLL.pages.forEach(function(wrap){
+wrap.removeAttribute("data-done");
+wrap.removeAttribute("data-h");
+wrap.style.height=Math.round(pdfScrollWidth()*PDF_SCROLL.aspect*pdfZoom)+"px";
+wrap.innerHTML="";
+});
+
+pdfScrollPaint();
+
+const wrap=
+PDF_SCROLL.pages[pdfPage-1];
+
+if(wrap)
+wrap.scrollIntoView({block:"start"});
+
+}
+
+window.addEventListener("scroll",function(){
+if(!PDF_SCROLL.on)
+return;
+if(PDF_SCROLL.pending)
+return;
+PDF_SCROLL.pending=setTimeout(function(){
+PDF_SCROLL.pending=null;
+pdfScrollPaint();
+pdfScrollSyncCounter();
+},120);
+},{passive:true});
 
 var PDF_NAV_TIMER=null;
 
@@ -17723,6 +18023,11 @@ function pdfStep(delta){
 
 if(!pdfDoc)
 return;
+
+if(PDF_SCROLL.on){
+pdfScrollGoTo(pdfPage+delta);
+return;
+}
 
 const next=
 pdfPage+delta;
@@ -30670,7 +30975,13 @@ try{pdfSwipeBind();}catch(error){}
 if(status)status.textContent=title+" — "+doc.numPages+" صفحة";
 try{pdfEnterReader();}catch(error){}
 try{window.scrollTo(0,0);}catch(error){}
-pdfRender();
+try{pdfScrollBuild(doc);}catch(error){}
+setTimeout(function(){
+try{
+pdfScrollSyncCounter();
+if(page>1)pdfScrollGoTo(page);
+}catch(error){}
+},300);
 }).catch(function(error){
 if(status)status.textContent="مش قادر أفتح الملف: "+error.message;
 });
