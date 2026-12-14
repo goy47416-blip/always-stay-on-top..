@@ -4218,6 +4218,103 @@ body[data-pg="summaries"]{--pg-bg:#0f1a19;--pg-card:#172726;--pg-soft:#1e3333;--
 body[data-pg="asksum"]{--pg-bg:#0f1a19;--pg-card:#172726;--pg-soft:#1e3333;--pg-line:rgba(94,234,212,.2);--pg-accent:#5eead4;--pg-text:#e6fbf8;--pg-muted:#93b7b2;--pg-on:#041a18;}
 body[data-pg="videos"]{--pg-bg:#1c1216;--pg-card:#281a20;--pg-soft:#33212a;--pg-line:rgba(244,114,182,.2);--pg-accent:#f472b6;--pg-text:#fdeef5;--pg-muted:#c9a0b0;--pg-on:#2a0a18;}
 body[data-pg="timer"]{--pg-bg:#12161c;--pg-card:#1a2029;--pg-soft:#222a35;--pg-line:rgba(148,163,184,.2);--pg-accent:#94a3b8;--pg-text:#eef2f7;--pg-muted:#a3aebd;--pg-on:#0b1017;}
+body[data-pg="settings"] .page .set-1{
+background:#ffffff !important;
+border:1px solid #eaf2ec !important;
+border-right:4px solid #17876d !important;
+color:#10231b !important;
+}
+
+body[data-pg="settings"] .page .set-1 .block-title,
+body[data-pg="settings"] .page .set-1 h3{
+color:#17876d !important;
+}
+
+body[data-pg="settings"] .page .set-2{
+background:#eaf4ee !important;
+border:1px solid #dcebe2 !important;
+border-right:4px solid #0f766e !important;
+color:#10231b !important;
+}
+
+body[data-pg="settings"] .page .set-2 .block-title,
+body[data-pg="settings"] .page .set-2 h3{
+color:#0f766e !important;
+}
+
+body[data-pg="settings"] .page .set-3{
+background:#f2f7ef !important;
+border:1px solid #e4ecdb !important;
+border-right:4px solid #4d7c0f !important;
+color:#10231b !important;
+}
+
+body[data-pg="settings"] .page .set-3 .block-title,
+body[data-pg="settings"] .page .set-3 h3{
+color:#4d7c0f !important;
+}
+
+body[data-pg="settings"] .page .set-4{
+background:#eef5f7 !important;
+border:1px solid #dbe8ee !important;
+border-right:4px solid #0369a1 !important;
+color:#10231b !important;
+}
+
+body[data-pg="settings"] .page .set-4 .block-title,
+body[data-pg="settings"] .page .set-4 h3{
+color:#0369a1 !important;
+}
+
+body[data-pg="settings"] .page .set-5{
+background:#fbf4e8 !important;
+border:1px solid #f0e4cd !important;
+border-right:4px solid #b45309 !important;
+color:#10231b !important;
+}
+
+body[data-pg="settings"] .page .set-5 .block-title,
+body[data-pg="settings"] .page .set-5 h3{
+color:#b45309 !important;
+}
+
+body[data-pg="settings"] .page .set-6{
+background:#f6eff6 !important;
+border:1px solid #ecdfec !important;
+border-right:4px solid #9d174d !important;
+color:#10231b !important;
+}
+
+body[data-pg="settings"] .page .set-6 .block-title,
+body[data-pg="settings"] .page .set-6 h3{
+color:#9d174d !important;
+}
+
+body[data-pg="adhkar"] .page .adhkar-item{
+background:#172723 !important;
+border:1px solid rgba(110,231,183,.22) !important;
+color:#e9fbf4 !important;
+}
+
+body[data-pg="adhkar"] .page .switch-row span{
+color:#c7e6da !important;
+}
+
+body[data-pg="adhkar"]{--pg-bg:#0f1a17;--pg-card:#172723;--pg-soft:#1e332d;--pg-line:rgba(110,231,183,.2);--pg-accent:#6ee7b7;--pg-text:#e9fbf4;--pg-muted:#93b8ab;--pg-on:#062018;}
+
+body[data-pg="settings"] .page .switch-row span,
+body[data-pg="settings"] .page .switch-row,
+body[data-pg="settings"] .page .hint-text{
+color:#3f5a4d !important;
+}
+
+body[data-pg="settings"] .page input,
+body[data-pg="settings"] .page select{
+background:#ffffff !important;
+border:1px solid #cfe0d5 !important;
+color:#10231b !important;
+}
+
 body[data-pg="settings"]{--pg-bg:#eaf2ec;--pg-card:#ffffff;--pg-soft:#f4f9f5;--pg-line:#d6e4da;--pg-accent:#17876d;--pg-text:#10231b;--pg-muted:#4f6a5c;--pg-on:#ffffff;}
 body[data-pg]:not([data-pg="home"]){
 background:var(--pg-bg) !important;
@@ -5559,6 +5656,21 @@ Always Stay on Top
 </button>
 
 
+<button class="card" style="--tone:#0f766e;--tone-soft:#e6efe6" onclick="openPage('adhkar')">
+
+<span>🕌</span>
+
+<h3>
+الأذكار
+</h3>
+
+<p>
+أذكار على الشاشة، وأنت تحدد كل قد إيه
+</p>
+
+</button>
+
+
 <button class="card" style="--tone:#c2410c;--tone-soft:#e6efe6" onclick="openPage('gym')">
 
 <span>🏋️</span>
@@ -6688,21 +6800,8 @@ onchange="filesPick(this)">
 </div>
 
 
-<div class="home-block">
 
-<h3 class="block-title">
-🎨 ألوان المنصة
-</h3>
-
-<div class="theme-grid" id="themeGrid"></div>
-
-<p class="hint-text">
-الاختيار بيتحفظ على الموبايل.
-</p>
-
-</div>
-
-<div class="home-block">
+<div class="home-block set-1">
 
 <h3 class="block-title">
 👋 كارت الترحيب
@@ -6719,7 +6818,7 @@ onchange="filesPick(this)">
 </div>
 
 
-<div class="home-block">
+<div class="home-block set-2">
 
 <h3 class="block-title">
 🔕 الإشعارات
@@ -6738,50 +6837,9 @@ onchange="filesPick(this)">
 
 </div>
 
-<div class="home-block">
-
-<h3 class="block-title">
-🔔 إشعارات الأذكار
-</h3>
-
-<label class="switch-row">
-<span>
-تظهر في أعلى الشاشة
-</span>
-<input type="checkbox" id="toastOn" onchange="toastSettingsSave()">
-</label>
-
-<label class="switch-row">
-<span>
-كل قد إيه
-</span>
-<select id="toastEvery" onchange="toastSettingsSave()">
-<option value="30">
-نص دقيقة
-</option>
-<option value="60">
-دقيقة
-</option>
-<option value="120">
-دقيقتين
-</option>
-<option value="300">
-٥ دقايق
-</option>
-<option value="600">
-١٠ دقايق
-</option>
-</select>
-</label>
-
-<p class="hint-text">
-الاختيار بيتحفظ على الموبايل.
-</p>
-
-</div>
 
 
-<div class="home-block">
+<div class="home-block set-3">
 
 <h3 class="block-title">
 🏷️ لقبك
@@ -6795,7 +6853,7 @@ onchange="filesPick(this)">
 
 </div>
 
-<div class="home-block">
+<div class="home-block set-4">
 
 <h3 class="block-title">
 🧭 مسارك
@@ -6811,7 +6869,7 @@ onchange="filesPick(this)">
 
 </div>
 
-<div class="home-block">
+<div class="home-block set-5">
 
 <h3 class="block-title">
 🖼️ خلفية المنصة
@@ -6825,7 +6883,7 @@ onchange="filesPick(this)">
 
 </div>
 
-<div class="home-block">
+<div class="home-block set-6">
 
 <h3 class="block-title">
 🎭 إنت مين
@@ -6835,7 +6893,9 @@ onchange="filesPick(this)">
 🎓 طالب
 </p>
 
-<div class="role-row">
+<p class="hint-text" id="roleLockRow" style="display:none"></p>
+
+<div class="role-row" id="roleButtonsRow">
 
 <button class="role-btn" onclick="roleSet('student')">
 🎓 طالب
@@ -6849,7 +6909,7 @@ onchange="filesPick(this)">
 
 </div>
 
-<div class="home-block">
+<div class="home-block set-7">
 
 <h3 class="block-title">
 👤 اسمك
@@ -6866,7 +6926,7 @@ onchange="filesPick(this)">
 </div>
 
 
-<div class="home-block">
+<div class="home-block set-8">
 
 <h3 class="block-title">
 🔑 الباسورد
@@ -6885,7 +6945,7 @@ onchange="filesPick(this)">
 </div>
 
 
-<div class="home-block">
+<div class="home-block set-9">
 
 <h3 class="block-title">
 🔒 قفل المنصة
@@ -7792,6 +7852,72 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </section>
 
 
+<section id="adhkar" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+🕌 الأذكار
+</h2>
+
+<p>
+أذكار بتظهرلك وانت شغال، وأنت اللي تحدد كل قد إيه
+</p>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
+🔔 إشعارات الأذكار
+</h3>
+
+<label class="switch-row">
+<span>
+تظهر في أعلى الشاشة
+</span>
+<input type="checkbox" id="toastOn" onchange="toastSettingsSave()">
+</label>
+
+<label class="quiz-label" for="toastEvery">
+كل قد إيه
+</label>
+
+<input id="toastEvery" type="range" min="30" max="3600" step="30" value="60" oninput="toastEveryUpdate()" onchange="toastSettingsSave()">
+
+<div class="sum-chip-row" style="align-items:center">
+
+<input id="toastEveryNum" type="number" inputmode="numeric" min="30" max="3600" step="5" value="60" onchange="toastEveryTyped()" style="max-width:110px">
+
+<span class="hint-text" id="toastEveryLabel" style="margin:0">
+دقيقة
+</span>
+
+</div>
+
+<p class="hint-text">
+من ٣٠ ثانية لحد ٦٠ دقيقة، أي رقم تحبه. الاختيار بيتحفظ على الموبايل.
+</p>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
+📿 الأذكار
+</h3>
+
+<div id="adhkarList" class="adhkar-list"></div>
+
+</div>
+
+</section>
+
+
 <section id="summaries" class="page">
 
 <button class="back" onclick="openPage('home')">
@@ -8469,6 +8595,8 @@ document.getElementById("bottomBar")
 
 renderAdhkar();
 
+mixCheckCleanup();
+
 loadTimerData();
 
 startLessonWatcher();
@@ -8709,6 +8837,11 @@ subjectSummaryRender();
 
 if(page==="asksum"){
 asksumRender();
+}
+
+if(page==="adhkar"){
+renderAdhkar();
+toastSettingsFill();
 }
 
 if(page==="askquiz"){
@@ -15342,6 +15475,30 @@ return MOTIVATION[day%MOTIVATION.length];
 
 }
 
+const MIXCHECK_IDS=["mixcheck-1797229226"];
+
+const MIXCHECK_TITLE="تجربة تحقق — مش كويز حقيقي";
+
+function mixCheckCleanup(){
+try{
+const list=quizzesGet();
+if(!Array.isArray(list)||!list.length)
+return;
+const kept=list.filter(function(row){
+if(!row)
+return false;
+const id=String(row.id||"");
+const title=String(row.lesson||"");
+return MIXCHECK_IDS.indexOf(id)<0&&title!==MIXCHECK_TITLE;
+});
+if(kept.length===list.length)
+return;
+localStorage.setItem("quizzes-v1",JSON.stringify(kept));
+if(typeof showQuizzes==="function")
+showQuizzes();
+}catch(error){}
+}
+
 function renderAdhkar(){
 
 const list=
@@ -16529,13 +16686,41 @@ card.style.display=teacher?"flex":"none";
 const row=document.getElementById("settingsRoleRow");
 if(row)
 row.textContent=teacher?"🧑‍🏫 مدرس":"🎓 طالب";
+const locked=roleLockGet();
+const lockRow=document.getElementById("roleLockRow");
+if(lockRow){
+lockRow.style.display=locked?"block":"none";
+lockRow.textContent=locked?("🔒 متقفل على: "+(locked==="teacher"?"مدرس":"طالب")+" — الاختيار ده نهائي ومش بيتغير من هنا. باقي الإعدادات كلها لسه تتغير عادي."):"";
+}
+const roleButtons=document.getElementById("roleButtonsRow");
+if(roleButtons)
+roleButtons.style.display=locked?"none":"flex";
+}
+
+function roleLockGet(){
+try{
+const locked=localStorage.getItem("roleLock-v1");
+if(locked==="teacher"||locked==="student")
+return locked;
+}catch(error){}
+return "";
 }
 
 function roleSet(role){
+const wanted=(role==="teacher")?"teacher":"student";
+const locked=roleLockGet();
+if(locked){
+if(locked!==wanted)
+instinctFlash("نوعك اتحدد خلاص على إنك "+(locked==="teacher"?"مدرس":"طالب")+"، ومش بيتغير.");
+roleApply();
+return;
+}
 try{
-localStorage.setItem("role-v1",role==="teacher"?"teacher":"student");
+localStorage.setItem("role-v1",wanted);
+localStorage.setItem("roleLock-v1",wanted);
 }catch(error){}
 roleApply();
+instinctFlash("اتقفلت على إنك "+(wanted==="teacher"?"مدرس":"طالب")+" — ده اختيار نهائي، مش هيتغير بعد كده. باقي الحاجات كلها (المسار، اللقب، الإشعارات) تفضل تتغير عادي.");
 }
 
 function cheer(){
@@ -18214,18 +18399,42 @@ box.innerHTML="";
 return;
 }
 
-box.innerHTML='<div class="home-block"><h3 class="block-title">🧪 كويزاتك ('+list.length+')</h3>'+
-list.map(function(quiz){
+const fresh=list.filter(function(quiz){return !quiz.done;});
 
+const old=list.filter(function(quiz){return !!quiz.done;});
+
+const rowHtml=function(quiz){
 const done=quiz.done?" · اتعمل":" · جديد";
-
 return '<div class="lib-item"><div class="lib-lesson">'+escText(quiz.lesson)+'</div>'+
 '<div class="lib-meta">'+(quiz.subject?escText(quiz.subject)+" · ":"")+quiz.questions.length+' سؤال'+done+'</div>'+
-'<div class="lib-actions"><button class="add-btn" onclick="startQuiz(\''+quiz.id+'\')">ابدأ الكويز</button>'+
+'<div class="lib-actions"><button class="add-btn" onclick="startQuiz(\''+quiz.id+'\')">'+(quiz.done?"حله تاني":"ابدأ الكويز")+'</button>'+
 '<button class="secondary-btn" onclick="removeQuiz(\''+quiz.id+'\')">حذف</button></div></div>';
+};
 
-}).join("")+"</div>";
+let html="";
 
+if(fresh.length){
+html+='<div class="home-block"><h3 class="block-title">🧪 كويزاتك الجديدة ('+fresh.length+')</h3>'+
+fresh.map(rowHtml).join("")+'</div>';
+}else{
+html+='<div class="home-block"><h3 class="block-title">🧪 كويزاتك الجديدة</h3>'+
+'<p class="hint-text">مفيش كويز جديد دلوقتي. اطلب واحد من «اطلب كويز» وهينزل هنا.</p></div>';
+}
+
+if(old.length){
+html+='<div class="home-block"><button class="secondary-btn" onclick="quizArchiveToggle()">📦 كويزات خلصتها ('+old.length+')</button>'+
+'<div id="quizArchiveBox" style="display:none;margin-top:10px">'+old.map(rowHtml).join("")+'</div></div>';
+}
+
+box.innerHTML=html;
+
+}
+
+function quizArchiveToggle(){
+const box=document.getElementById("quizArchiveBox");
+if(!box)
+return;
+box.style.display=(box.style.display==="none")?"block":"none";
 }
 
 function removeQuiz(id){
@@ -20852,12 +21061,56 @@ if(box)box.innerHTML="";
 if(on)topToastsStart();
 }
 
+function toastEveryText(seconds){
+const total=Number(seconds)||60;
+const arabic=function(number){
+return String(number).replace(/[0-9]/g,function(digit){return "٠١٢٣٤٥٦٧٨٩"[Number(digit)];});
+};
+if(total<60)
+return arabic(total)+" ثانية";
+const minutes=Math.round(total/60);
+if(minutes===60)
+return "ساعة";
+return arabic(minutes)+" دقيقة";
+}
+
+function toastEveryUpdate(){
+const range=document.getElementById("toastEvery");
+const num=document.getElementById("toastEveryNum");
+const label=document.getElementById("toastEveryLabel");
+let value=range?Number(range.value):60;
+if(!value||isNaN(value))
+value=60;
+if(value<30)value=30;
+if(value>3600)value=3600;
+if(num)num.value=String(value);
+if(label)label.textContent=toastEveryText(value);
+}
+
+function toastEveryTyped(){
+const num=document.getElementById("toastEveryNum");
+const range=document.getElementById("toastEvery");
+let value=num?Number(num.value):60;
+if(!value||isNaN(value))
+value=60;
+if(value<30)value=30;
+if(value>3600)value=3600;
+if(num)num.value=String(value);
+if(range)range.value=String(value);
+toastEveryUpdate();
+toastSettingsSave();
+}
+
 function toastSettingsFill(){
 const cfg=toastSettings();
 const onBox=document.getElementById("toastOn");
 const everyBox=document.getElementById("toastEvery");
 if(onBox)onBox.checked=cfg.on;
 if(everyBox)everyBox.value=String(cfg.every);
+const numBox=document.getElementById("toastEveryNum");
+if(numBox)numBox.value=String(cfg.every);
+const label=document.getElementById("toastEveryLabel");
+if(label)label.textContent=toastEveryText(cfg.every);
 }
 
 function topToastsStart(){
