@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0540";
+window.__BUILD_STAMP="2026-12-15T0600";
 (function(){
 try{
 var seen="";
@@ -23038,7 +23038,16 @@ seen[k]=1;
 out.push({q:q,group:q.group||entry.lesson,lesson:entry.lesson,level:q.level||entry.level,bab:entry.bab});
 });
 });
-return out;
+var buckets={"سهل":[],"متوسط":[],"صعب":[]};
+out.forEach(function(row){var key=buckets[row.level]?row.level:"متوسط";buckets[key].push(row);});
+var mixed=[];
+var guard=0;
+while((buckets["سهل"].length||buckets["متوسط"].length||buckets["صعب"].length)&&guard<20000){
+var want=QZ_LEVEL_PATTERN[guard%QZ_LEVEL_PATTERN.length];
+guard++;
+if(buckets[want].length)mixed.push(buckets[want].shift());
+}
+return mixed.length?mixed:out;
 }
 function qpAllOf(lessons,filterFn){
 var entries=[];
@@ -23051,6 +23060,18 @@ entries.push({bab:x.bab,lesson:x.lesson.name,level:k,quiz:q});
 });
 });
 return entries;
+}
+var QZ_LEVEL_PATTERN=["سهل","صعب","متوسط"];
+function qzLevelMix(count){
+var n=Math.max(1,Math.min(100,parseInt(count,10)||10));
+var out=[];
+for(var i=0;i<n;i++)out.push(QZ_LEVEL_PATTERN[i%QZ_LEVEL_PATTERN.length]);
+return out;
+}
+function qzMixNote(count){
+var list=qzLevelMix(count),easy=0,hard=0,mid=0;
+list.forEach(function(x){if(x==="سهل")easy++;else if(x==="صعب")hard++;else mid++;});
+return "مستويات متنوعة بالتبادل: "+easy+" سهل، "+hard+" صعب، "+mid+" متوسط — مش مستوى واحد.";
 }
 function qpAssemble(data,lesson,level,count){
 count=parseInt(count,10);
@@ -23443,7 +23464,9 @@ subject:subjectName,
 count:count,
 type:quizType,
 scope:scope,
-level:"medium-hard",
+level:"mixed",
+levels:qzLevelMix(count),
+mixNote:qzMixNote(count),
 seenIds:quizzesGet().reduce(function(acc,row){return acc.concat((row.questions||[]).map(function(q){return row.id+"#"+(q.no||q.id);}));},[]).slice(-800),
 seenHashes:qzSeenList().slice(-800),
 at:new Date().toISOString()
@@ -23454,7 +23477,8 @@ payload.mcqPercent=mcqPercent;
 payload.writtenPercent=writtenPercent;
 payload.mcqCount=Math.max(1,Math.round(count*mcqPercent/100));
 payload.writtenCount=Math.max(1,count-payload.mcqCount);
-payload.mcqLevel="medium-hard";
+payload.mcqLevel="mixed";
+payload.mcqLevels=qzLevelMix(payload.mcqCount);
 payload.writtenLevel="easier";
 payload.note="الاختيارات من المتوسط للصعب، والمقالي أسهل منها درجة.";
 }
@@ -25081,6 +25105,17 @@ box.textContent=line.replace("{n}",displayNameGet());
 box.setAttribute("data-set","1");
 }
 
+var ASST_NAME="مساعدك الذكي";
+var ASST_MAKER="المهندس يوسف محمد";
+var ASST_IDENTITY={
+name:ASST_NAME,
+maker:ASST_MAKER,
+whoAmI:"أنا مساعدك الذكي.",
+whoMadeMe:ASST_MAKER,
+neverSay:["Instinct","instinct"],
+rule:"لو حد سأل إنت مين: «أنا مساعدك الذكي». لو حد سأل مين عملك: «"+ASST_MAKER+"». جاوب أي سؤال يتسأل. ومتقولش أبداً إنك Instinct ولا أي اسم تاني."
+};
+
 function asstOpen(){
 const sheet=document.getElementById("asstSheet");
 if(sheet) sheet.classList.add("open");
@@ -25119,7 +25154,7 @@ const list=asstThreadGet();
 list.push({id:id,role:"me",text:text,at:Date.now()});
 asstThreadSave(list);
 box.value="";
-quizPostRequest({kind:"assistant-ask",id:id,at:Date.now(),subject:"general",question:text});
+quizPostRequest({kind:"assistant-ask",id:id,at:Date.now(),subject:"general",question:text,identity:ASST_IDENTITY});
 asstRender();
 }
 
@@ -32637,9 +32672,10 @@ mcqPercent:70,
 writtenPercent:30,
 mcqCount:14,
 writtenCount:6,
-mcqLevel:"medium-hard",
+mcqLevel:"mixed",
+mcqLevels:qzLevelMix(14),
 writtenLevel:"easier",
-note:"تدريب على الدرس من كتب المنهج، والمقالي أسهل درجة.",
+note:"تدريب على الدرس من كتب المنهج، ومستويات متنوعة بالتبادل، والمقالي أسهل درجة.",
 at:new Date().toISOString()
 };
 try{
