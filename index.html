@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0710";
+window.__BUILD_STAMP="2026-12-15T0730";
 (function(){
 try{
 var seen="";
@@ -9995,6 +9995,28 @@ onchange="filesPick(this)">
 
 
 
+<div class="home-block set-7">
+
+<h3 class="block-title">
+👨‍🏫 أنا المدرس
+</h3>
+
+<p class="hint-text" id="teacherStoreLine">
+لو انت مدرس، دوس الزرار واختار ٦ أرقام سرية. الأرقام دي مفتاحك للنشر، وبتتحفظ على جهازك بس.
+</p>
+
+<button class="add-btn" onclick="teacherClaimStart()">
+أنا المدرس
+</button>
+
+<button class="secondary-btn" onclick="teacherItemsShow()">
+اللي نزل من المدرس
+</button>
+
+<div id="teacherItemsBox"></div>
+
+</div>
+
 <div class="home-block set-0">
 
 <h3 class="block-title">
@@ -12355,7 +12377,7 @@ return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+it
 
 function openPage(page,options){
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
-if(page==="settings"){try{displayNamePaint();}catch(error){}}
+if(page==="settings"){try{displayNamePaint();}catch(error){}try{teacherStorePaint();}catch(error){}}
 if(page==="lessons"){try{planRender();}catch(error){}}
 if(page==="missions"){try{missionHubRender();}catch(error){}}},30);
 const opts=options||{};
@@ -25149,7 +25171,96 @@ box.focus();
 },260);
 }
 
-const DISPLAY_NAME_KEY="astot-display-name-v1";
+var STORE={
+url:"https://fyspxumkgthpzrfbjhux.supabase.co",
+key:"sb_publishable_y58_3ZWomMEQRcCsNjlE5Q_lgqxRT07",
+bucket:"library"
+};
+var TEACHER_PIN_KEY="astot-teacher-pin-v1";
+function teacherPinGet(){try{return localStorage.getItem(TEACHER_PIN_KEY)||"";}catch(error){return "";}}
+function teacherPinSet(value){try{localStorage.setItem(TEACHER_PIN_KEY,String(value||""));}catch(error){}}
+function storeHeaders(){
+return {apikey:STORE.key,"Content-Type":"application/json"};
+}
+function storeFetch(path,options){
+var opts=options||{};
+opts.headers=storeHeaders();
+return fetch(STORE.url+path,opts).then(function(res){
+return res.text().then(function(text){
+var data=null;
+try{data=text?JSON.parse(text):null;}catch(error){data=text;}
+return {ok:res.ok,status:res.status,data:data};
+});
+}).catch(function(error){
+return {ok:false,status:0,data:String(error)};
+});
+}
+function storeRpc(name,body){
+return storeFetch("/rest/v1/rpc/"+name,{method:"POST",body:JSON.stringify(body||{})});
+}
+function storeListItems(){
+return storeFetch("/rest/v1/items?select=id,kind,title,subject,body,file_path,file_name,teacher_name,created_at&order=created_at.desc&limit=50");
+}
+function teacherStorePaint(){
+var line=document.getElementById("teacherStoreLine");
+if(!line)return;
+var pin=teacherPinGet();
+line.textContent=pin?"انتَ مسجل كمدرس على الجهاز ده. لو نسيت الأرقام، مفيش طريقة نرجّعها — اختار غيرها من زرار التحديث.":"لو انت مدرس، دوس الزرار واختار ٦ أرقام سرية. الأرقام دي مفتاحك للنشر، وبتتحفظ على جهازك بس.";
+}
+function teacherClaimStart(){
+var existing=teacherPinGet();
+askForm({
+title:existing?"تحديث بيانات المدرس":"أنا المدرس",
+fields:[
+{key:"pin",label:"٦ أرقام سرية (مفتاحك)"},
+{key:"name",label:"اسمك"},
+{key:"subject",label:"المادة"},
+{key:"bio",label:"نبذة قصيرة (اختياري)",type:"textarea"}
+]
+},function(values){
+var pin=String(values.pin||"").replace(/\D/g,"");
+if(pin.length!==6){instinctFlash("اكتب ٦ أرقام بالظبط");return;}
+var name=String(values.name||"").trim();
+if(!name){instinctFlash("اكتب اسمك");return;}
+var call=existing?"update_profile":"claim_teacher";
+storeRpc(call,{p_pin:pin,p_name:name,p_subject:String(values.subject||"").trim(),p_bio:String(values.bio||"").trim()}).then(function(res){
+if(res&&res.ok){
+teacherPinSet(pin);
+teacherStorePaint();
+instinctFlash(existing?"اتحدثت بياناتك":"تمام، بقيت مدرس — احفظ ال٦ أرقام دي");
+}else{
+instinctFlash(existing?"مقدرناش نحدّث، جرب تاني":"الأرقام دي مستخدمة قبل كده، اختار غيرها");
+}
+});
+});
+}
+function teacherItemsShow(){
+var box=document.getElementById("teacherItemsBox");
+if(!box)return;
+box.innerHTML='<p class="hint-text">بجيب اللي نزل…</p>';
+storeListItems().then(function(res){
+if(!res||!res.ok){
+box.innerHTML='<p class="hint-text">المخزن مش رادّ دلوقتي. جرب تاني بعد شوية.</p>';
+return;
+}
+var rows=Array.isArray(res.data)?res.data:[];
+if(!rows.length){
+box.innerHTML='<p class="hint-text">لسه مفيش حاجة نزلت من أي مدرس.</p>';
+return;
+}
+box.innerHTML=rows.map(function(row){
+var title=escText(String(row.title||""));
+var teacher=escText(String(row.teacher_name||""));
+var subject=escText(String(row.subject||""));
+var kind=escText(String(row.kind||""));
+return '<div class="plan-row"><span><b>'+teacher+(subject?" — "+subject:"")+'</b>'+title+(kind?'<i class="plan-time">'+kind+'</i>':'')+'</span></div>';
+}).join("");
+}).catch(function(){
+box.innerHTML='<p class="hint-text">المخزن مش رادّ دلوقتي. جرب تاني بعد شوية.</p>';
+});
+}
+
+var DISPLAY_NAME_KEY="astot-display-name-v1";
 const DISPLAY_NAME_DEFAULT="يوسف";
 
 function displayNameGet(){
