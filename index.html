@@ -3935,6 +3935,259 @@ border-color:#ff9aa8;
 background:rgba(255,154,168,.14);
 }
 
+
+/* =========================
+   الكويز: شاشة كاملة ولوحة ألوان خاصة
+========================= */
+
+.quiz-field{
+margin-top:12px;
+}
+
+.quiz-label{
+display:block;
+font-size:12.5px;
+opacity:.85;
+margin-bottom:6px;
+}
+
+.quiz-mix{
+margin-top:12px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.14);
+border-radius:12px;
+padding:10px 12px;
+}
+
+.quiz-mix input[type=range]{
+width:100%;
+accent-color:#e9b949;
+}
+
+.quiz-mix-line{
+font-size:12.5px;
+opacity:.85;
+margin-top:6px;
+}
+
+#quizRunner{
+position:fixed!important;
+inset:0!important;
+width:100%!important;
+height:100%!important;
+max-width:none!important;
+margin:0!important;
+padding:0!important;
+background:#08131f!important;
+overflow-y:auto!important;
+overscroll-behavior:contain;
+}
+
+#quizRunner .qr-card{
+width:100%!important;
+max-width:none!important;
+min-height:100%!important;
+margin:0!important;
+border:0!important;
+border-radius:0!important;
+box-shadow:none!important;
+background:#08131f!important;
+padding:calc(14px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom))!important;
+}
+
+#quizRunner .qr-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:6px 0 12px 46px;
+border-bottom:1px solid rgba(147,197,253,.2);
+margin-bottom:14px;
+}
+
+#quizRunner .qr-title{
+color:#eaf2ff;
+font-size:16px;
+}
+
+#quizRunner .qr-count{
+color:#9fb6d1;
+font-size:12px;
+}
+
+#quizRunner .qr-close{
+background:rgba(147,197,253,.18);
+color:#eaf2ff;
+border:1px solid rgba(147,197,253,.4);
+font-size:16px;
+line-height:1;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+#quizRunner .qr-score{
+background:rgba(59,130,246,.18);
+border:1px solid rgba(96,165,250,.42);
+color:#eaf2ff;
+}
+
+#quizRunner .qr-review-item{
+background:#0e2036;
+border:1px solid rgba(147,197,253,.18);
+border-radius:16px;
+padding:14px;
+}
+
+#quizRunner .qr-review-q{
+color:#eaf2ff;
+font-size:14.5px;
+line-height:1.75;
+margin-bottom:2px;
+}
+
+#quizRunner .qr-review-line{
+color:#c3d6ec;
+}
+
+#quizRunner .qr-review-line b{
+color:#93c5fd;
+}
+
+.qr-qhead{
+display:flex;
+align-items:flex-start;
+gap:9px;
+}
+
+.qr-qnum{
+flex:0 0 24px;
+height:24px;
+border-radius:8px;
+background:rgba(59,130,246,.22);
+color:#bfdbfe;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:12.5px;
+font-weight:bold;
+margin-top:3px;
+}
+
+#quizRunner .qr-option{
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+text-align:right;
+background:#f5f9ff;
+color:#0d2135;
+border:1px solid #d9e7fb;
+border-radius:14px;
+padding:12px;
+font-size:14px;
+margin-top:9px;
+line-height:1.6;
+}
+
+#quizRunner .qr-option .qr-letter{
+flex:0 0 26px;
+height:26px;
+border-radius:8px;
+background:#dbeafe;
+color:#1d4ed8;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+font-size:13px;
+}
+
+#quizRunner .qr-option .qr-opt-text{
+flex:1;
+}
+
+#quizRunner .qr-option.picked{
+background:#dbeafe;
+border-color:#3b82f6;
+color:#0b3a70;
+}
+
+#quizRunner .qr-option.right{
+background:#dcfce7;
+border-color:#16a34a;
+color:#14532d;
+}
+
+#quizRunner .qr-option.right .qr-letter{
+background:#bbf7d0;
+color:#15803d;
+}
+
+#quizRunner .qr-option.wrong{
+background:#fee2e2;
+border-color:#dc2626;
+color:#7f1d1d;
+}
+
+#quizRunner .qr-option.wrong .qr-letter{
+background:#fecaca;
+color:#b91c1c;
+}
+
+#quizRunner .qr-text{
+background:#f5f9ff;
+color:#0d2135;
+border:1px solid #d9e7fb;
+border-radius:14px;
+padding:12px;
+}
+
+#quizRunner .qr-text::placeholder{
+color:#7b93ad;
+}
+
+#quizRunner .add-btn{
+background:#3b82f6 !important;
+color:#ffffff !important;
+}
+
+#quizRunner .secondary-btn{
+background:rgba(147,197,253,.14) !important;
+color:#dbeafe !important;
+border:1px solid rgba(147,197,253,.4) !important;
+}
+
+#quizRunner .qr-option.picked,
+#quizRunner .qr-option.right,
+#quizRunner .qr-option.wrong{
+border-width:1px;
+}
+
+#quizRunner .hint-text{
+color:#9fb6d1;
+}
+
+#quizRunner .qr-hint{
+background:#0e2036;
+border:1px dashed rgba(96,165,250,.55);
+color:#dbeafe;
+}
+
+#quizRunner .recap-panel{
+background:#0e2036;
+border:1px solid rgba(147,197,253,.18);
+color:#dbeafe;
+}
+
+#quizRunner .recap-head{
+color:#93c5fd;
+}
+
+#quizRunner .recap-line{
+color:#c3d6ec;
+}
+
 .bar-tab{
 font-size:10.5px;
 }
@@ -6772,26 +7025,39 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </option>
 </select>
 
-<select id="quizCount">
-<option value="10" selected>
-١٠ أسئلة
-</option>
-<option value="20">
-٢٠ سؤال
-</option>
-</select>
+<div class="quiz-field">
+<label class="quiz-label" for="quizCount">
+عدد الأسئلة (من ١ لـ ١٠٠)
+</label>
+<input id="quizCount" type="number" inputmode="numeric" min="1" max="100" step="1" value="10">
+</div>
 
-<select id="quizType">
+<div class="quiz-field">
+<label class="quiz-label" for="quizType">
+نوع الكويز
+</label>
+<select id="quizType" onchange="quizTypeChanged()">
 <option value="mcq" selected>
-اختيارات
+اختيارات — كل الأسئلة اختيارات
 </option>
 <option value="written">
-مقالي
+مقالي — كل الأسئلة مقالية
 </option>
 <option value="mixed">
-مشكل (٢٠ سؤال: ٨٠٪ اختيارات + ٢٠٪ مقالي)
+مشكل — أنا اللي أحدد النسبة
 </option>
 </select>
+</div>
+
+<div id="quizMixBox" class="quiz-mix" style="display:none">
+<label class="quiz-label" for="quizMixPct">
+نسبة الاختيارات: <b id="quizMixPctLabel">٧٠٪</b> — والباقي مقالي
+</label>
+<input id="quizMixPct" type="range" min="10" max="90" step="5" value="70" oninput="quizMixUpdate()">
+<div class="quiz-mix-line" id="quizMixLine">
+٧٠٪ اختيارات + ٣٠٪ مقالي
+</div>
+</div>
 
 <button class="add-btn" onclick="quizRequest()">
 اطلب كويز
@@ -16119,6 +16385,39 @@ fillQuizSubjects();
 
 }
 
+function quizTypeChanged(){
+const typeBox=document.getElementById("quizType");
+const mixBox=document.getElementById("quizMixBox");
+if(!mixBox)
+return;
+mixBox.style.display=(typeBox&&typeBox.value==="mixed")?"block":"none";
+quizMixUpdate();
+}
+
+function quizMixUpdate(){
+const pctBox=document.getElementById("quizMixPct");
+const label=document.getElementById("quizMixPctLabel");
+const line=document.getElementById("quizMixLine");
+let pct=parseInt(pctBox?pctBox.value:"70",10);
+if(!pct||isNaN(pct))
+pct=70;
+const arabic=function(number){
+return String(number).replace(/[0-9]/g,function(digit){
+return "٠١٢٣٤٥٦٧٨٩"[Number(digit)];
+});
+};
+if(label)
+label.textContent=arabic(pct)+"٪";
+const countBox=document.getElementById("quizCount");
+let count=parseInt(countBox?countBox.value:"10",10);
+if(!count||isNaN(count))
+count=10;
+const mcqCount=Math.max(1,Math.round(count*pct/100));
+const writtenCount=Math.max(1,count-mcqCount);
+if(line)
+line.textContent=arabic(pct)+"٪ اختيارات + "+arabic(100-pct)+"٪ مقالي — يعني "+arabic(mcqCount)+" اختيار و"+arabic(writtenCount)+" مقالي";
+}
+
 function quizRequest(){
 
 const lessonBox=
@@ -16147,8 +16446,19 @@ return;
 if(scope==="shamela")
 lesson=lesson||"شامل المادة";
 
-let count=
-countBox?countBox.value:"10";
+let count=parseInt(countBox?countBox.value:"10",10);
+
+if(!count||isNaN(count))
+count=10;
+
+if(count<1)
+count=1;
+
+if(count>100)
+count=100;
+
+if(countBox)
+countBox.value=String(count);
 
 const typeBox=
 document.getElementById("quizType");
@@ -16156,8 +16466,20 @@ document.getElementById("quizType");
 const quizType=
 typeBox?typeBox.value:"mcq";
 
-if(quizType==="mixed")
-count="20";
+let mcqPercent=null;
+let writtenPercent=null;
+
+if(quizType==="mixed"){
+const pctBox=document.getElementById("quizMixPct");
+mcqPercent=parseInt(pctBox?pctBox.value:"70",10);
+if(!mcqPercent||isNaN(mcqPercent))
+mcqPercent=70;
+if(mcqPercent<10)
+mcqPercent=10;
+if(mcqPercent>90)
+mcqPercent=90;
+writtenPercent=100-mcqPercent;
+}
 
 const subjectName=
 subjectBox?subjectBox.value:"";
@@ -16173,6 +16495,16 @@ scope:scope,
 level:"medium-hard",
 at:new Date().toISOString()
 };
+
+if(quizType==="mixed"){
+payload.mcqPercent=mcqPercent;
+payload.writtenPercent=writtenPercent;
+payload.mcqCount=Math.max(1,Math.round(count*mcqPercent/100));
+payload.writtenCount=Math.max(1,count-payload.mcqCount);
+payload.mcqLevel="medium-hard";
+payload.writtenLevel="easier";
+payload.note="الاختيارات من المتوسط للصعب، والمقالي أسهل منها درجة.";
+}
 
 const requests=readList("quizReq-v1");
 
@@ -17441,6 +17773,8 @@ showQuizzes();
 
 let quizState=null;
 
+const QR_LETTERS=["أ","ب","ج","د","هـ","و","ز","ح"];
+
 function startQuiz(id){
 
 const quiz=quizzesGet().filter(function(row){
@@ -17457,6 +17791,8 @@ const overlay=document.getElementById("quizRunner");
 if(overlay)
 overlay.style.display="block";
 
+try{document.body.style.overflow="hidden";}catch(error){}
+
 if(quiz.recap&&quiz.recap.length){
 renderQuizRecap();
 }else{
@@ -17471,6 +17807,8 @@ const overlay=document.getElementById("quizRunner");
 
 if(overlay)
 overlay.style.display="none";
+
+try{document.body.style.overflow="";}catch(error){}
 
 quizState=null;
 
@@ -17834,7 +18172,8 @@ const question=quiz.questions[qi];
 const mine=quizState.answers[qi]||{};
 
 html+='<div class="qr-review-item" id="qrQ'+qi+'">'+
-'<div class="qr-review-q">'+(position+1)+'. '+escText(question.q)+'</div>';
+'<div class="qr-qhead"><span class="qr-qnum">'+(position+1)+'</span>'+
+'<div class="qr-review-q">'+escText(question.q)+'</div></div>';
 
 if(question.options&&question.options.length){
 
@@ -17848,7 +18187,9 @@ cls+=" right";
 else if(mine.picked===oi)
 cls+=" wrong";
 }
-return '<button class="'+cls+'"'+(submitted?" disabled":" onclick=\"quizSelect('+qi+','+oi+')\"" )+'>'+escText(option)+'</button>';
+return '<button class="'+cls+'"'+(submitted?" disabled":" onclick=\"quizSelect('+qi+','+oi+')\"" )+'>'+
+'<span class="qr-letter">'+(QR_LETTERS[oi]||String(oi+1))+'</span>'+
+'<span class="qr-opt-text">'+escText(option)+'</span></button>';
 }).join("")+'</div>';
 
 }else{
