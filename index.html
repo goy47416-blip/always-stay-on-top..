@@ -1893,6 +1893,65 @@ cursor:pointer;
 box-shadow:0 8px 22px rgba(0,0,0,.45);
 }
 
+.dlg-wrap{
+position:fixed;
+inset:0;
+z-index:9500;
+display:none;
+align-items:center;
+justify-content:center;
+padding:16px;
+background:rgba(6,12,10,.72);
+}
+
+.dlg-wrap.show{display:flex;}
+
+.dlg-card{
+width:100%;
+max-width:360px;
+max-height:84vh;
+overflow:auto;
+background:#122019;
+border:1px solid rgba(233,185,73,.4);
+border-radius:20px;
+padding:16px;
+box-shadow:0 22px 50px rgba(0,0,0,.6);
+}
+
+.dlg-title{
+font-size:16px;
+font-weight:800;
+color:#fff;
+margin-bottom:10px;
+}
+
+.dlg-text{
+font-size:14px;
+line-height:1.7;
+color:#dfe7e3;
+margin:0 0 6px;
+}
+
+.dlg-label{
+display:block;
+font-size:12.5px;
+color:#9fb3aa;
+margin:10px 0 5px;
+}
+
+.dlg-card input,.dlg-card textarea{
+width:100%;
+box-sizing:border-box;
+}
+
+.dlg-actions{
+display:flex;
+gap:8px;
+margin-top:14px;
+}
+
+.dlg-actions button{flex:1;}
+
 .ask-wrap{
 position:fixed;
 inset:0;
@@ -6247,6 +6306,26 @@ placeholder="اسم الفيديو - اختياري">
 </div>
 
 
+<div id="dlgWrap" class="dlg-wrap">
+
+<div class="dlg-card">
+
+<div class="dlg-title" id="dlgTitle"></div>
+
+<div class="dlg-body" id="dlgBody"></div>
+
+<div class="dlg-actions">
+
+<button class="add-btn" id="dlgOk" onclick="dlgOk()">حفظ</button>
+
+<button class="secondary-btn" onclick="dlgClose()">إلغاء</button>
+
+</div>
+
+</div>
+
+</div>
+
 <div id="askWrap" class="ask-wrap">
 
 <div class="ask-card">
@@ -6810,7 +6889,7 @@ document.getElementById("studyVideo").value.trim();
 
 if(!date||!subject||!task||!time){
 
-alert(
+notify(
 "اكتب التاريخ والمادة والدرس والوقت."
 );
 
@@ -7050,53 +7129,31 @@ studies.find(a=>a.id===id);
 
 if(!x)return;
 
-let v=prompt(
-"التاريخ YYYY-MM-DD:",
-x.date
-);
+askForm({
+title:"تعديل الحصة",
+fields:[
+{key:"date",label:"التاريخ YYYY-MM-DD",value:x.date},
+{key:"subject",label:"المادة",value:x.subject},
+{key:"task",label:"الدرس",value:x.task},
+{key:"time",label:"الوقت",value:x.time},
+{key:"video",label:"رابط الفيديو (اختياري)",value:x.video}
+]
+},function(values){
 
-if(v===null)return;
+x.date=String(values.date||"").trim();
 
-x.date=v.trim();
+x.subject=String(values.subject||"").trim();
 
-v=prompt(
-"المادة:",
-x.subject
-);
+x.task=String(values.task||"").trim();
 
-if(v===null)return;
+x.time=String(values.time||"").trim();
 
-x.subject=v.trim();
-
-v=prompt(
-"الدرس:",
-x.task
-);
-
-if(v===null)return;
-
-x.task=v.trim();
-
-v=prompt(
-"الوقت:",
-x.time
-);
-
-if(v===null)return;
-
-x.time=v.trim();
-
-v=prompt(
-"رابط الفيديو - اختياري:",
-x.video
-);
-
-if(v===null)return;
-
-x.video=v.trim();
+x.video=String(values.video||"").trim();
 
 saveStudies();
 showStudy();
+
+});
 
 }
 
@@ -7453,7 +7510,7 @@ if(
 !selectedGymDays.length
 ){
 
-alert(
+notify(
 "اكتب بيانات التمرين واختار يوم واحد على الأقل."
 );
 
@@ -7550,9 +7607,7 @@ showGymWeeks();
 
 function deleteGymPlan(id){
 
-if(!confirm(
-"تحذف البرنامج الأسبوعي ده؟"
-))return;
+confirmDialog("تحذف البرنامج الأسبوعي ده؟",function(){
 
 gymPlans=
 gymPlans.filter(x=>x.id!==id);
@@ -7563,6 +7618,8 @@ JSON.stringify(gymPlans)
 );
 
 showGymWeeks();
+
+});
 
 }
 
@@ -7745,7 +7802,7 @@ document.getElementById("subjectDetails")
 
 if(!name){
 
-alert("اكتب اسم المادة.");
+notify("اكتب اسم المادة.");
 
 return;
 
@@ -7830,7 +7887,7 @@ Number(document.getElementById("schRem_"+subjectId).value)||0;
 
 if(!time){
 
-alert("اختار وقت الدرس.");
+notify("اختار وقت الدرس.");
 
 return;
 
@@ -8134,13 +8191,16 @@ subjects.find(x=>x.id===subjectId);
 
 if(!subject)return;
 
-const day=prompt(
-"اكتب رقم اليوم:\n0 الأحد\n1 الاثنين\n2 الثلاثاء\n3 الأربعاء\n4 الخميس\n5 الجمعة\n6 السبت"
-);
+askForm({
+title:"موعد جديد",
+fields:[
+{key:"day",label:"رقم اليوم (0 الأحد - 6 السبت)",value:"0"},
+{key:"time",label:"وقت الدرس",value:"17:00"},
+{key:"reminder",label:"التذكير قبل الموعد بكام دقيقة",value:"30"}
+]
+},function(values){
 
-if(day===null)return;
-
-const dayNumber=Number(day);
+const dayNumber=Number(values.day);
 
 if(
 !Number.isInteger(dayNumber)||
@@ -8148,23 +8208,15 @@ dayNumber<0||
 dayNumber>6
 ){
 
-alert("رقم اليوم لازم يكون من 0 إلى 6.");
+notify("رقم اليوم لازم يكون من 0 إلى 6.");
 
 return;
 
 }
 
-const time=prompt(
-"وقت الدرس مثال 17:00"
-);
+const time=String(values.time||"").trim();
 
-if(time===null||!time.trim())return;
-
-const reminder=prompt(
-"التذكير قبل الموعد بكام دقيقة؟ مثال 30"
-);
-
-if(reminder===null)return;
+if(!time)return;
 
 subject.schedules.push({
 
@@ -8174,15 +8226,17 @@ day:dayNumber,
 
 dayName:scheduleDays[dayNumber],
 
-time:time.trim(),
+time:time,
 
-reminder:reminder.trim()
+reminder:String(values.reminder||"").trim()
 
 });
 
 saveSubjects();
 
 showSubjects();
+
+});
 
 }
 
@@ -8199,14 +8253,16 @@ subject.schedules.find(x=>x.id===scheduleId);
 
 if(!schedule)return;
 
-let v=prompt(
-"رقم اليوم 0-6:",
-schedule.day
-);
+askForm({
+title:"تعديل الموعد",
+fields:[
+{key:"day",label:"رقم اليوم (0-6)",value:schedule.day},
+{key:"time",label:"الوقت",value:schedule.time},
+{key:"reminder",label:"التذكير بالدقائق",value:schedule.reminder}
+]
+},function(values){
 
-if(v===null)return;
-
-const day=Number(v);
+const day=Number(values.day);
 
 if(
 !Number.isInteger(day)||
@@ -8214,7 +8270,7 @@ day<0||
 day>6
 ){
 
-alert("رقم اليوم غير صحيح.");
+notify("رقم اليوم غير صحيح.");
 
 return;
 
@@ -8223,26 +8279,14 @@ return;
 schedule.day=day;
 schedule.dayName=scheduleDays[day];
 
-v=prompt(
-"الوقت:",
-schedule.time
-);
+schedule.time=String(values.time||"").trim();
 
-if(v===null)return;
-
-schedule.time=v.trim();
-
-v=prompt(
-"التذكير بالدقائق:",
-schedule.reminder
-);
-
-if(v===null)return;
-
-schedule.reminder=v.trim();
+schedule.reminder=String(values.reminder||"").trim();
 
 saveSubjects();
 showSubjects();
+
+});
 
 }
 
@@ -8276,33 +8320,31 @@ subjects.find(x=>x.id===subjectId);
 
 if(!subject)return;
 
-let name=prompt(
-"اسم الدرس:"
-);
+askForm({
+title:"درس جديد",
+fields:[
+{key:"name",label:"اسم الدرس"},
+{key:"notes",label:"ملاحظات (اختياري)",type:"textarea"},
+{key:"link",label:"رابط الفيديو (اختياري)"}
+]
+},function(values){
 
-if(name===null||!name.trim())return;
+const name=String(values.name||"").trim();
 
-let notes=prompt(
-"ملاحظات الدرس - اختياري:"
-);
-
-if(notes===null)return;
-
-let link=prompt(
-"رابط الفيديو - اختياري:"
-);
-
-if(link===null)return;
+if(!name){
+notify("اكتب اسم الدرس الأول");
+return;
+}
 
 subject.lessons.push({
 
 id:Date.now(),
 
-name:name.trim(),
+name:name,
 
-notes:notes.trim(),
+notes:String(values.notes||"").trim(),
 
-link:link.trim(),
+link:String(values.link||"").trim(),
 
 done:false
 
@@ -8311,6 +8353,8 @@ done:false
 saveSubjects();
 
 showSubjects();
+
+});
 
 }
 
@@ -8347,35 +8391,25 @@ subject.lessons.find(x=>x.id===lessonId);
 
 if(!lesson)return;
 
-let v=prompt(
-"اسم الدرس:",
-lesson.name
-);
+askForm({
+title:"تعديل الدرس",
+fields:[
+{key:"name",label:"اسم الدرس",value:lesson.name},
+{key:"notes",label:"ملاحظات",type:"textarea",value:lesson.notes},
+{key:"link",label:"رابط الفيديو",value:lesson.link}
+]
+},function(values){
 
-if(v===null)return;
+lesson.name=String(values.name||"").trim();
 
-lesson.name=v.trim();
+lesson.notes=String(values.notes||"").trim();
 
-v=prompt(
-"ملاحظات:",
-lesson.notes
-);
-
-if(v===null)return;
-
-lesson.notes=v.trim();
-
-v=prompt(
-"رابط الفيديو:",
-lesson.link
-);
-
-if(v===null)return;
-
-lesson.link=v.trim();
+lesson.link=String(values.link||"").trim();
 
 saveSubjects();
 showSubjects();
+
+});
 
 }
 
@@ -8400,15 +8434,15 @@ showSubjects();
 
 function deleteSubject(id){
 
-if(!confirm(
-"هل تحذف المادة وكل مواعيدها ودروسها؟"
-))return;
+confirmDialog("هل تحذف المادة وكل مواعيدها ودروسها؟",function(){
 
 subjects=
 subjects.filter(x=>x.id!==id);
 
 saveSubjects();
 showSubjects();
+
+});
 
 }
 
@@ -8559,7 +8593,7 @@ async function runOCR(){
 
 if(!homeworkImageData){
 
-alert("اختار صورة الأول.");
+notify("اختار صورة الأول.");
 
 return;
 
@@ -8671,7 +8705,7 @@ document.getElementById(
 
 if(!subject||!title||!date){
 
-alert(
+notify(
 "اكتب المادة واسم الواجب وموعد التسليم."
 );
 
@@ -9103,9 +9137,7 @@ showHomework();
 
 function deleteHomework(id){
 
-if(!confirm(
-"هل أنت متأكد إنك عايز تحذف الواجب؟"
-))return;
+confirmDialog("هل أنت متأكد إنك عايز تحذف الواجب؟",function(){
 
 homeworks=
 homeworks.filter(
@@ -9114,6 +9146,8 @@ x=>x.id!==id
 
 saveHomeworks();
 showHomework();
+
+});
 
 }
 
@@ -9125,53 +9159,31 @@ homeworks.find(a=>a.id===id);
 
 if(!x)return;
 
-let v=prompt(
-"المادة:",
-x.subject
-);
+askForm({
+title:"تعديل الواجب",
+fields:[
+{key:"subject",label:"المادة",value:x.subject},
+{key:"title",label:"اسم الواجب",value:x.title},
+{key:"date",label:"التاريخ YYYY-MM-DD",value:x.date},
+{key:"description",label:"تفاصيل الواجب",type:"textarea",value:x.description},
+{key:"ocrText",label:"النص المستخرج / الاختيارات",type:"textarea",value:x.ocrText}
+]
+},function(values){
 
-if(v===null)return;
+x.subject=String(values.subject||"").trim();
 
-x.subject=v.trim();
+x.title=String(values.title||"").trim();
 
-v=prompt(
-"اسم الواجب:",
-x.title
-);
+x.date=String(values.date||"").trim();
 
-if(v===null)return;
+x.description=String(values.description||"").trim();
 
-x.title=v.trim();
-
-v=prompt(
-"التاريخ YYYY-MM-DD:",
-x.date
-);
-
-if(v===null)return;
-
-x.date=v.trim();
-
-v=prompt(
-"تفاصيل الواجب:",
-x.description
-);
-
-if(v===null)return;
-
-x.description=v.trim();
-
-v=prompt(
-"النص المستخرج / الاختيارات:",
-x.ocrText
-);
-
-if(v===null)return;
-
-x.ocrText=v.trim();
+x.ocrText=String(values.ocrText||"").trim();
 
 saveHomeworks();
 showHomework();
+
+});
 
 }
 
@@ -9229,7 +9241,7 @@ document.getElementById(
 
 if(!date||!text){
 
-alert(
+notify(
 "اختار التاريخ واكتب اللي حصل في يومك."
 );
 
@@ -9454,9 +9466,7 @@ document.getElementById(
 
 function deleteDiary(id){
 
-if(!confirm(
-"هل تحذف اليوم ده؟"
-))return;
+confirmDialog("هل تحذف اليوم ده؟",function(){
 
 diaries=
 diaries.filter(
@@ -9469,6 +9479,8 @@ JSON.stringify(diaries)
 );
 
 showDiaries();
+
+});
 
 }
 
@@ -9561,7 +9573,7 @@ document.getElementById("goalPercent")
 
 if(!title){
 
-alert("اكتب اسم الهدف.");
+notify("اكتب اسم الهدف.");
 
 return;
 
@@ -9569,7 +9581,7 @@ return;
 
 if(!start || !end){
 
-alert("اختار تاريخ البداية والنهاية.");
+notify("اختار تاريخ البداية والنهاية.");
 
 return;
 
@@ -9577,7 +9589,7 @@ return;
 
 if(end < start){
 
-alert("تاريخ النهاية لازم يكون بعد البداية.");
+notify("تاريخ النهاية لازم يكون بعد البداية.");
 
 return;
 
@@ -9919,18 +9931,12 @@ x=>x.id===id
 if(!goal)return;
 
 
-const value =
-prompt(
-"اكتب نسبة الإنجاز من 0 إلى 100:",
-goal.percent
-);
+askForm({
+title:"نسبة الإنجاز",
+fields:[{key:"percent",label:"من 0 إلى 100",value:goal.percent}]
+},function(values){
 
-if(value===null)
-return;
-
-
-let percent =
-Number(value);
+const percent=Number(values.percent);
 
 if(
 Number.isNaN(percent) ||
@@ -9938,14 +9944,11 @@ percent<0 ||
 percent>100
 ){
 
-alert(
-"اكتب رقم من 0 إلى 100."
-);
+notify("اكتب رقم من 0 إلى 100.");
 
 return;
 
 }
-
 
 goal.percent=percent;
 
@@ -9955,6 +9958,8 @@ percent>=100;
 saveGoals();
 
 showGoals();
+
+});
 
 }
 
@@ -10002,42 +10007,18 @@ x=>x.id===id
 if(!goal)return;
 
 
-let value =
-prompt(
-"اسم الهدف:",
-goal.title
-);
+askForm({
+title:"تعديل الهدف",
+fields:[
+{key:"title",label:"اسم الهدف",value:goal.title},
+{key:"description",label:"وصف الهدف",type:"textarea",value:goal.description},
+{key:"percent",label:"نسبة الإنجاز 0 - 100",value:goal.percent},
+{key:"start",label:"تاريخ البداية YYYY-MM-DD",value:goal.start},
+{key:"end",label:"تاريخ النهاية YYYY-MM-DD",value:goal.end}
+]
+},function(values){
 
-if(value===null)
-return;
-
-goal.title=value.trim();
-
-
-value =
-prompt(
-"وصف الهدف:",
-goal.description
-);
-
-if(value===null)
-return;
-
-goal.description=value.trim();
-
-
-value =
-prompt(
-"نسبة الإنجاز 0 - 100:",
-goal.percent
-);
-
-if(value===null)
-return;
-
-
-let percent =
-Number(value);
+const percent=Number(values.percent);
 
 if(
 Number.isNaN(percent) ||
@@ -10045,48 +10026,30 @@ percent<0 ||
 percent>100
 ){
 
-alert(
-"النسبة لازم تكون من 0 إلى 100."
-);
+notify("النسبة لازم تكون من 0 إلى 100.");
 
 return;
 
 }
 
+goal.title=String(values.title||"").trim();
+
+goal.description=String(values.description||"").trim();
 
 goal.percent=percent;
 
 goal.done=
 percent>=100;
 
+goal.start=String(values.start||"").trim();
 
-value =
-prompt(
-"تاريخ البداية YYYY-MM-DD:",
-goal.start
-);
-
-if(value===null)
-return;
-
-goal.start=value.trim();
-
-
-value =
-prompt(
-"تاريخ النهاية YYYY-MM-DD:",
-goal.end
-);
-
-if(value===null)
-return;
-
-goal.end=value.trim();
-
+goal.end=String(values.end||"").trim();
 
 saveGoals();
 
 showGoals();
+
+});
 
 }
 
@@ -10095,10 +10058,7 @@ showGoals();
 
 function deleteGoal(id){
 
-if(!confirm(
-"هل أنت متأكد إنك عايز تحذف الهدف؟"
-))
-return;
+confirmDialog("هل أنت متأكد إنك عايز تحذف الهدف؟",function(){
 
 
 goals =
@@ -10109,6 +10069,8 @@ x=>x.id!==id
 saveGoals();
 
 showGoals();
+
+});
 
 }
 
@@ -11421,10 +11383,15 @@ drawSurfaceContext(surface);
 
 if(state.tool==="text"&&context&&drawPointer.start){
 
-const text=
-prompt("اكتب الكلام اللي عايز يظهر:");
+askForm({
+title:"كلام على السبورة",
+fields:[{key:"text",label:"الكلام اللي عايز يظهر"}]
+},function(values){
 
-if(text){
+const text=String(values.text||"").trim();
+
+if(!text)
+return;
 
 context.globalCompositeOperation="source-over";
 
@@ -11438,7 +11405,7 @@ context.textAlign="right";
 
 context.fillText(text,drawPointer.start.x,drawPointer.start.y);
 
-}
+});
 
 }
 
@@ -12267,7 +12234,7 @@ document.getElementById("authPass2").value;
 
 if(user.length<3){
 
-alert("اليوزر لازم 3 حروف على الأقل.");
+notify("اليوزر لازم 3 حروف على الأقل.");
 
 return;
 
@@ -12275,7 +12242,7 @@ return;
 
 if(pass.length<4){
 
-alert("الباسورد لازم 4 حروف على الأقل.");
+notify("الباسورد لازم 4 حروف على الأقل.");
 
 return;
 
@@ -12283,7 +12250,7 @@ return;
 
 if(pass!==pass2){
 
-alert("الباسوردين مش زي بعض.");
+notify("الباسوردين مش زي بعض.");
 
 return;
 
@@ -12332,7 +12299,7 @@ startPlatform();
 
 }else{
 
-alert("اليوزر أو الباسورد غلط.");
+notify("اليوزر أو الباسورد غلط.");
 
 }
 
@@ -12342,15 +12309,17 @@ alert("اليوزر أو الباسورد غلط.");
 
 function authReset(){
 
-if(!confirm("لو مش فاكر الباسورد، نقدر نمسح القفل وتعمل واحد جديد. البيانات لوهدها مش هتتمسح. نكمل؟"))
-return;
+confirmDialog("لو مش فاكر الباسورد، نقدر نمسح القفل وتعمل واحد جديد. البيانات لوهدها مش هتتمسح. نكمل؟",function(){
 
-if(!confirm("أكيد تاني: نمسح القفل دلوقتي؟"))
-return;
+confirmDialog("أكيد تاني: نمسح القفل دلوقتي؟",function(){
 
 localStorage.removeItem("platformAuth-v1");
 
 authInit();
+
+});
+
+});
 
 }
 
@@ -12365,7 +12334,7 @@ function askLessonNotifications(){
 
 if(!("Notification" in window)){
 
-alert("المتصفح ده مش بيدعم التنبيهات، هنبين تنبيه جوه الصفحة.");
+notify("المتصفح ده مش بيدعم التنبيهات، هنبين تنبيه جوه الصفحة.");
 
 return;
 
@@ -12374,7 +12343,7 @@ return;
 Notification.requestPermission()
 .then(function(permission){
 
-alert(
+notify(
 permission==="granted"?
 "التنبيهات اتفعلت ✅":
 "التنبيهات متقفل عليها من إعدادات المتصفح، ولسه هنبين تنبيه جوه الصفحة."
@@ -12854,7 +12823,7 @@ document.getElementById("pdfMarks");
 
 if(!base||!base.width){
 
-alert("افتح ملف PDF الأول.");
+notify("افتح ملف PDF الأول.");
 
 return;
 
@@ -12928,7 +12897,7 @@ document.getElementById("settingsPassUser").value;
 
 if(newUser.length<3){
 
-alert("الاسم لازم 3 حروف على الأقل.");
+notify("الاسم لازم 3 حروف على الأقل.");
 
 return;
 
@@ -12939,7 +12908,7 @@ hashText(data.user+":"+password)
 
 if(hash!==data.hash){
 
-alert("الباسورد الحالي غلط.");
+notify("الباسورد الحالي غلط.");
 
 return;
 
@@ -12963,7 +12932,7 @@ document.getElementById("settingsPassUser").value="";
 
 updateWelcomeName();
 
-alert("اتحفظ الاسم ✅");
+notify("اتحفظ الاسم ✅");
 
 });
 
@@ -12990,7 +12959,7 @@ document.getElementById("settingsPassNew2").value;
 
 if(next.length<4){
 
-alert("الباسورد الجديد لازم 4 حروف على الأقل.");
+notify("الباسورد الجديد لازم 4 حروف على الأقل.");
 
 return;
 
@@ -12998,7 +12967,7 @@ return;
 
 if(next!==next2){
 
-alert("الباسوردين الجداد مش زي بعض.");
+notify("الباسوردين الجداد مش زي بعض.");
 
 return;
 
@@ -13009,7 +12978,7 @@ hashText(data.user+":"+current)
 
 if(hash!==data.hash){
 
-alert("الباسورد الحالي غلط.");
+notify("الباسورد الحالي غلط.");
 
 return;
 
@@ -13033,7 +13002,7 @@ document.getElementById("settingsPassNew").value="";
 
 document.getElementById("settingsPassNew2").value="";
 
-alert("اتحفظ الباسورد ✅");
+notify("اتحفظ الباسورد ✅");
 
 });
 
@@ -13383,7 +13352,7 @@ field.value.trim();
 
 if(!text){
 
-alert("اكتب الملاحظة الأول.");
+notify("اكتب الملاحظة الأول.");
 
 return;
 
@@ -14320,12 +14289,83 @@ pwTimer=null;
 
 }
 
+function notify(message){
+
+instinctFlash(String(message));
+
+}
+
+let dlgOnOk=null;
+
+function dlgClose(){
+const wrap=document.getElementById("dlgWrap");
+if(wrap)
+wrap.classList.remove("show");
+dlgOnOk=null;
+}
+
+function dlgOk(){
+const body=document.getElementById("dlgBody");
+const values={};
+if(body){
+const nodes=body.querySelectorAll("[data-field]");
+for(let i=0;i<nodes.length;i++)
+values[nodes[i].getAttribute("data-field")]=nodes[i].value;
+}
+const cb=dlgOnOk;
+const wrap=document.getElementById("dlgWrap");
+if(wrap)
+wrap.classList.remove("show");
+dlgOnOk=null;
+if(cb)
+cb(values);
+}
+
+function dlgOpen(options,onOk){
+const opts=options||{};
+const wrap=document.getElementById("dlgWrap");
+const title=document.getElementById("dlgTitle");
+const body=document.getElementById("dlgBody");
+const okButton=document.getElementById("dlgOk");
+if(!wrap||!body)
+return;
+if(title)title.textContent=opts.title||"";
+let html="";
+if(opts.text)
+html+='<p class="dlg-text">'+escText(opts.text)+'</p>';
+(opts.fields||[]).forEach(function(field){
+const value=(field.value===undefined||field.value===null)?"":String(field.value);
+html+='<label class="dlg-label">'+escText(field.label||"")+'</label>';
+if(field.type==="textarea")
+html+='<textarea data-field="'+field.key+'" rows="3" placeholder="'+escText(field.placeholder||"")+'">'+escText(value)+'</textarea>';
+else
+html+='<input data-field="'+field.key+'" value="'+escText(value)+'" placeholder="'+escText(field.placeholder||"")+'">';
+});
+body.innerHTML=html;
+if(okButton)okButton.textContent=opts.ok||"حفظ";
+dlgOnOk=onOk||null;
+wrap.classList.add("show");
+const first=body.querySelector("input,textarea");
+if(first&&first.focus)
+setTimeout(function(){first.focus();},80);
+}
+
+function askForm(options,onOk){
+dlgOpen(options,onOk);
+}
+
+function confirmDialog(text,onYes){
+dlgOpen({title:"تأكيد",text:text,ok:"أيوه"},function(){
+if(onYes)onYes();
+});
+}
+
 function instinctFlash(message){
 
 if(typeof showToastItem==="function"){
 showToastItem({tag:"المنصة",ico:"✨",text:message});
 }else{
-alert(message);
+dlgOpen({title:"المنصة",text:message,ok:"تمام"});
 }
 
 }
@@ -15255,6 +15295,51 @@ return qbankImportRows(rows);
 
 }
 
+function sameText(a,b){
+return normArabic(a)===normArabic(b)&&normArabic(a).length>0;
+}
+
+function dedupeAnswers(){
+const notes=notesGet();
+const keepNotes=[];
+notes.forEach(function(note){
+const match=keepNotes.filter(function(row){return sameText(row.question,note.question);})[0];
+if(!match){
+keepNotes.push(note);
+return;
+}
+const matchAnswered=!!(match.answer&&match.answer.trim());
+const noteAnswered=!!(note.answer&&note.answer.trim());
+if(noteAnswered&&!matchAnswered){
+const at=keepNotes.indexOf(match);
+keepNotes[at]=note;
+}else if(noteAnswered===matchAnswered&&Number(note.at||0)>=Number(match.at||0)){
+const at=keepNotes.indexOf(match);
+keepNotes[at]=note;
+}
+});
+if(keepNotes.length!==notes.length)
+notesSave(keepNotes);
+
+const bank=qbGet();
+const keepBank=[];
+bank.forEach(function(row){
+const match=keepBank.filter(function(item){return sameText(item.text,row.text);})[0];
+if(!match){
+keepBank.push(row);
+return;
+}
+const matchAnswered=!!(match.answer&&match.answer.trim());
+const rowAnswered=!!(row.answer&&row.answer.trim());
+if(rowAnswered&&!matchAnswered){
+const at=keepBank.indexOf(match);
+keepBank[at]=row;
+}
+});
+if(keepBank.length!==bank.length)
+qbSave(keepBank);
+}
+
 function qbankImportRows(rows){
 
 const list=qbGet();
@@ -15725,6 +15810,8 @@ if(askCardRef===ref)
 askCardRender();
 }
 
+dedupeAnswers();
+
 const bank=qbGet();
 
 const row=bank.filter(function(item2){
@@ -15977,12 +16064,13 @@ const question=quizState.quiz.questions[(typeof qi==="number")?qi:0];
 
 const afterSubmit=!!quizState.submitted;
 
-let text=prompt(afterSubmit?"عايز تفهم إيه في السؤال ده؟":"اكتب إيه اللي مش واضح، هجيبلك تلميح بس");
+askForm({
+title:afterSubmit?"توضيح السؤال":"تلميح صغير",
+text:afterSubmit?"اكتب اللي عايز تفهمه في السؤال ده":"اكتب إيه اللي مش واضح، هجيبلك تلميح بس",
+fields:[{key:"ask",label:"سؤالك"}]
+},function(values){
 
-if(text===null)
-return;
-
-text=String(text).trim();
+let text=String(values.ask||"").trim();
 
 if(!text)
 text=afterSubmit?"وضّحلي السؤال ده":"مش فاهم السؤال ده";
@@ -16008,6 +16096,8 @@ lesson:quizState.quiz.lesson,
 question:text,
 quizQuestion:question.q,
 at:new Date().toISOString()
+});
+
 });
 
 }
@@ -16260,19 +16350,22 @@ try{requests=readList("quizReq-v1");}catch(error){return;}
 if(!requests.length)
 return;
 
-const last=requests[requests.length-1];
+requests.slice(-5).forEach(function(request){
 
-const age=Date.now()-Number(last.at?new Date(last.at).getTime():0);
+const age=Date.now()-Number(request.at?new Date(request.at).getTime():0);
 
 if(age<10*60*1000||age>12*3600*1000)
 return;
 
-quizPostRequest(last);
+quizPostRequest(request);
+
+});
 
 }
 
 setTimeout(function(){
-try{pollInbox();setInterval(pollInbox,25000);repostPending();}catch(error){}
+try{dedupeAnswers();}catch(error){}
+try{pollInbox();setInterval(pollInbox,10000);repostPending();}catch(error){}
 },1500);
 
 
@@ -16519,6 +16612,22 @@ question=(question||"").trim();
 if(!question){
 instinctFlash("اكتب سؤالك الأول");
 return null;
+}
+
+const pendingSame=notesGet().filter(function(row){
+return !row.answer&&sameText(row.question,question);
+})[0];
+
+if(pendingSame){
+quizPostRequest({
+id:pendingSame.id,
+kind:"question-request",
+at:new Date().toISOString(),
+lesson:pendingSame.lesson||lesson,
+question:pendingSame.question
+});
+instinctFlash("السؤال ده مبعوت خلاص، الجواب بينزل هنا لوحده");
+return pendingSame;
 }
 
 const note={
@@ -17126,7 +17235,7 @@ urlField.value.trim();
 
 if(!url){
 
-alert("حط لينك الفيديو.");
+notify("حط لينك الفيديو.");
 
 return;
 
@@ -17137,7 +17246,7 @@ youtubeId(url);
 
 if(!id){
 
-alert("اللينك مش واضح كفيديو يوتيوب.");
+notify("اللينك مش واضح كفيديو يوتيوب.");
 
 return;
 
@@ -17699,11 +17808,7 @@ throw new Error("الملف مش نسخة من المنصة.");
 
 }
 
-if(!confirm("ده هيستبدل البيانات اللي على الموبايل باللي في الملف. نكمل؟")){
-
-return;
-
-}
+confirmDialog("ده هيستبدل البيانات اللي على الموبايل باللي في الملف. نكمل؟",function(){
 
 Object.keys(payload.data).forEach(function(key){
 
@@ -17719,6 +17824,8 @@ setTimeout(function(){
 reloadApp();
 
 },600);
+
+});
 
 }catch(error){
 
