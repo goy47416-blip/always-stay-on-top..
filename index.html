@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2233";
+window.__BUILD_STAMP="2026-12-14T2242";
 (function(){
 try{
 var seen="";
@@ -4491,6 +4491,31 @@ font-size:12.5px;
 color:#cbd5e1;
 margin-top:4px;
 line-height:1.8;
+}
+
+.qb-subject-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-top:4px;
+}
+.qb-subject{
+font-family:inherit;
+font-size:13.5px;
+font-weight:700;
+padding:15px 10px;
+border-radius:14px;
+border:1px solid rgba(255,255,255,.22);
+background:rgba(255,255,255,.07);
+color:#e8eefb;
+cursor:pointer;
+transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.qb-subject:active{transform:scale(.985);}
+.qb-subject.on{
+background:var(--gold);
+border-color:var(--gold);
+color:#0b1220;
 }
 
 .qb-mode-row{
@@ -10203,12 +10228,6 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="hub-sub">اشرح لنفسك، أو اطلب ملخص درس</div>
 </button>
 
-<button class="hub-card" onclick="openPage('askquiz')">
-<div class="hub-ico">🧠</div>
-<div class="hub-name">كويزات</div>
-<div class="hub-sub">اطلب كويز، واختار العدد والنوع</div>
-</button>
-
 </div>
 
 <div id="exQuizList"></div>
@@ -10317,109 +10336,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </section>
 
 
-<section id="askquiz" class="page">
 
-<button class="back" onclick="openPage('home')">
-← الرئيسية
-</button>
-
-<div class="page-title">
-
-<h2>
-📝 اطلب كويز
-</h2>
-
-<p>
-اختار المادة والدرس، والعدد، والنوع
-</p>
-
-</div>
-
-<div id="askQuizBody">
-
-<div class="home-block quiz-block">
-
-<h3 class="block-title">
-🧪 الكويز
-</h3>
-
-<select id="quizSubject" onchange="fillQuizBranches()">
-</select>
-
-<input id="quizLesson" placeholder="الدرس أو الجزء اللي عايز كويز عليه">
-
-<div class="quiz-field">
-<label class="quiz-label" for="quizCount">
-عدد الأسئلة (من ١ لـ ١٠٠)
-</label>
-<input id="quizCount" type="number" inputmode="numeric" min="1" max="100" step="1" value="10">
-</div>
-
-<div class="quiz-field">
-<label class="quiz-label" for="quizType">
-نوع الكويز
-</label>
-<select id="quizType" onchange="quizTypeChanged()">
-<option value="mcq" selected>
-اختيارات — كل الأسئلة اختيارات
-</option>
-<option value="written">
-مقالي — كل الأسئلة مقالية
-</option>
-<option value="mixed">
-مشكل — أنا اللي أحدد النسبة
-</option>
-</select>
-</div>
-
-<div id="quizMixBox" class="quiz-mix" style="display:none">
-<label class="quiz-label" for="quizMixPct">
-نسبة الاختيارات: <b id="quizMixPctLabel">٧٠٪</b> — والباقي مقالي
-</label>
-<input id="quizMixPct" type="range" min="10" max="90" step="5" value="70" oninput="quizMixUpdate()">
-<div class="quiz-mix-line" id="quizMixLine">
-٧٠٪ اختيارات + ٣٠٪ مقالي
-</div>
-</div>
-
-<button class="add-btn big-action" onclick="quizRequestRemote()">
-اطلب كويز
-</button>
-
-<p class="hint-text">
-الأسئلة من المتوسط للصعب، مش من الأسهل.
-</p>
-
-<div id="quizWait" class="quiz-wait" style="display:none">
-
-<div class="quiz-wait-title">
-🧪 جاري تحميل الكويز
-</div>
-
-<p class="quiz-wait-line" id="quizWaitLine">
-أستغفر الله العظيم وأتوب إليه
-</p>
-
-<div class="quiz-wait-bar">
-<div class="quiz-wait-fill"></div>
-</div>
-
-</div>
-
-<p class="hint-text">
-تقدر تروح أي مكان في المنصة وهو بيجهز، وهنبهك أول ما الكويز ينزل.
-</p>
-
-<button class="mini-log-link" onclick="openPage('quizlog')">
-📋 سجل الكويزات
-</button>
-
-</div>
-
-
-</div>
-
-</section>
 
 
 <section id="sumtool" class="page">
@@ -10887,27 +10804,9 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 🎯 عايز أسئلة على إيه؟
 </h3>
 
-<div class="sum-chip-row" id="qbLevelRow"></div>
+<div class="qb-subject-grid" id="qbSubjectGrid"></div>
 
 <div id="qbStep2Wrap"></div>
-
-<button class="add-btn act-dock" style="margin-top:10px" onclick="qbFlowNext()">
-ابدأ
-</button>
-
-<div id="qbCountWrap" style="display:none">
-
-<p class="hint-text" id="qbCountHint">
-اختار عدد الأسئلة
-</p>
-
-<div class="sum-chip-row" id="qbCountRow"></div>
-
-<button class="add-btn act-dock" style="margin-top:10px" onclick="qbFlowStart()">
-ابدأ
-</button>
-
-</div>
 
 </div>
 
@@ -12305,6 +12204,7 @@ qbBookRender();
 showQb();
 showQuizzes();
 qbModeSet(QB_MODE);
+qbqRender();
 
 feedStart();
 
@@ -31178,6 +31078,107 @@ field.value=qbFlow.name;
 }
 
 var QB_MODE="q";
+
+var QB_SUBJECT_LIST=["عربي","إنجليزي","رياضيات","فيزياء","كيمياء","أحياء","جيولوجيا"];
+var QBQ={subject:"",lesson:"",count:30};
+
+function qbqLessons(subject){
+let out=[];
+try{
+qbBranches(subject).forEach(function(branch){
+qbBranchLessons(subject,branch).forEach(function(name){
+if(out.indexOf(name)<0)out.push(name);
+});
+});
+}catch(error){}
+return out;
+}
+
+function qbqRender(){
+const grid=document.getElementById("qbSubjectGrid");
+if(grid){
+grid.innerHTML=QB_SUBJECT_LIST.map(function(name){
+return '<button type="button" class="qb-subject'+(QBQ.subject===name?" on":"")+'" onclick="qbqPickSubject(\''+name+'\')">'+escText(name)+'</button>';
+}).join("");
+}
+const wrap=document.getElementById("qbStep2Wrap");
+if(!wrap)return;
+if(!QBQ.subject){
+wrap.innerHTML='<p class="hint-text">اختار المادة الأول.</p>';
+return;
+}
+const lessons=qbqLessons(QBQ.subject);
+let html='<p class="hint-text">دروس '+escText(QBQ.subject)+'</p>';
+if(lessons.length){
+html+='<div class="sum-chip-row">'+lessons.map(function(name){
+return '<button type="button" class="sum-chip'+(QBQ.lesson===name?" on":"")+'" onclick="qbqPickLesson(\''+name+'\')">'+escText(name)+'</button>';
+}).join("")+'</div>';
+}else{
+html+='<input class="quiz-input" id="qbqLessonInput" placeholder="اكتب اسم الدرس" value="'+escText(QBQ.lesson)+'">';
+}
+html+='<p class="hint-text" style="margin-top:10px">عدد الأسئلة</p>';
+html+='<div class="sum-chip-row">'+QB_COUNTS.map(function(n){
+return '<button type="button" class="sum-chip'+(Number(QBQ.count)===n?" on":"")+'" onclick="qbqPickCount('+n+')">'+n+'</button>';
+}).join("")+'</div>';
+html+='<button class="add-btn act-dock" style="margin-top:10px" onclick="qbqStart()">ابدأ</button>';
+wrap.innerHTML=html;
+}
+
+function qbqPickSubject(name){
+QBQ.subject=String(name||"");
+QBQ.lesson="";
+qbqRender();
+}
+
+function qbqPickLesson(name){
+QBQ.lesson=String(name||"");
+qbqRender();
+}
+
+function qbqPickCount(n){
+QBQ.count=Number(n)||30;
+qbqRender();
+}
+
+function qbqStart(){
+const field=document.getElementById("qbqLessonInput");
+if(field)
+QBQ.lesson=String(field.value||"").trim();
+if(!QBQ.subject){
+instinctFlash("اختار المادة الأول");
+return;
+}
+if(!QBQ.lesson){
+instinctFlash("اختار الدرس الأول");
+return;
+}
+const payload={
+id:"req-"+Date.now(),
+kind:"quiz-request",
+lesson:QBQ.lesson,
+subject:QBQ.subject,
+count:QBQ.count,
+type:"mixed",
+scope:"lessons",
+level:"درس",
+branch:"",
+mode:"question-bank",
+books:helpBooksFor(QBQ.subject),
+labelRule:"لكل سؤال اكتب مصدره: «من كتاب <اسم الكتاب>» لو السؤال من الكتاب نفسه، أو «مستوى <اسم الكتاب>» لو متولّد على مستواه.",
+mcqPercent:70,
+writtenPercent:30,
+at:new Date().toISOString()
+};
+try{
+const requests=readList("quizReq-v1");
+requests.push(payload);
+writeList("quizReq-v1",requests.slice(-50));
+}catch(error){}
+const posted=quizPostRequest(payload);
+if(posted){
+instinctFlash("الطلب اتبعت، والأسئلة بتنزل هنا أول ما تجهز");
+}
+}
 
 function qbModeSet(mode){
 QB_MODE=(mode==="exam")?"exam":"q";
