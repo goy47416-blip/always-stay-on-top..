@@ -2717,9 +2717,8 @@ font-family:inherit;
 font-size:14px;
 }
 
-body.pdf-fit-actual #pdfCanvas{
-width:auto;
-max-width:none;
+body.pdf-fit-actual #pdfStage{
+overflow-x:auto;
 }
 
 body.pdf-immersive #pdf{
@@ -4727,6 +4726,33 @@ white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
 }
+
+
+.pdf-nav{
+position:fixed;
+top:50%;
+transform:translateY(-50%);
+z-index:70;
+width:44px;
+height:74px;
+border:0;
+border-radius:14px;
+background:rgba(24,40,33,.55);
+color:#fff;
+font-size:26px;
+line-height:1;
+display:flex;
+align-items:center;
+justify-content:center;
+backdrop-filter:blur(4px);
+box-shadow:0 6px 16px rgba(0,0,0,.22);
+}
+
+.pdf-nav-prev{right:8px;}
+
+.pdf-nav-next{left:8px;}
+
+.pdf-nav:active{transform:translateY(-50%) scale(.94);}
 
 body[data-pg="settings"] .page .set-1{
 background:#ffffff !important;
@@ -7595,6 +7621,9 @@ onchange="filesPick(this)">
 <canvas id="pdfMarks"></canvas>
 
 </div>
+
+<button class="pdf-nav pdf-nav-prev" onclick="pdfStep(-1)" aria-label="السابق">›</button>
+<button class="pdf-nav pdf-nav-next" onclick="pdfStep(1)" aria-label="التالي">‹</button>
 
 </div>
 
@@ -15145,6 +15174,8 @@ syncFabVisibility();
 document.getElementById("pdfViewer")
 .style.display="block";
 
+try{pdfSwipeBind();}catch(error){}
+
 status.textContent=
 file.name+" — "+doc.numPages+" صفحة";
 
@@ -15184,6 +15215,8 @@ status.textContent=error.message;
 
 }
 
+let pdfZoom=1;
+
 function pdfRender(){
 
 if(!pdfDoc)
@@ -15199,7 +15232,7 @@ pdfDoc.getPage(pdfPage)
 .then(function(page){
 
 const width=
-Math.max(240,(viewer.clientWidth||360)-16);
+Math.max(240,(viewer.clientWidth||360)-16)*pdfZoom;
 
 const base=
 page.getViewport({scale:1});
@@ -15312,12 +15345,16 @@ function pdfFitToggle(){
 const actual=
 document.body.classList.toggle("pdf-fit-actual");
 
+pdfZoom=actual?1.7:1;
+
 const fit=
 document.getElementById("pdfFitBtn");
 
 if(fit)
 fit.textContent=
 actual?"ملء العرض":"حجم أكبر";
+
+pdfRender();
 
 }
 
@@ -15338,6 +15375,63 @@ pdfPage=target;
 
 pdfRender();
 
+}
+
+
+let pdfNavLock=0;
+
+function pdfNavReady(){
+return Date.now()>pdfNavLock;
+}
+
+function pdfNavGo(delta){
+if(!pdfNavReady())
+return;
+pdfNavLock=Date.now()+450;
+pdfStep(delta);
+}
+
+function pdfSwipeBind(){
+const stage=document.getElementById("pdfStage");
+const viewer=document.getElementById("pdfViewer");
+if(!stage||stage.getAttribute("data-swipe")==="1")
+return;
+stage.setAttribute("data-swipe","1");
+let sx=0,sy=0,st=0;
+stage.addEventListener("touchstart",function(event){
+const t=event.touches&&event.touches[0];
+if(!t)
+return;
+sx=t.clientX;sy=t.clientY;st=Date.now();
+},{passive:true});
+stage.addEventListener("touchend",function(event){
+const t=event.changedTouches&&event.changedTouches[0];
+if(!t)
+return;
+const dx=t.clientX-sx;
+const dy=t.clientY-sy;
+if(Date.now()-st>700)
+return;
+if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy))
+return;
+pdfNavGo(dx<0?1:-1);
+},{passive:true});
+if(viewer&&viewer.getAttribute("data-scrollnav")!=="1"){
+viewer.setAttribute("data-scrollnav","1");
+viewer.addEventListener("scroll",function(){
+if(!pdfDoc||!pdfNavReady())
+return;
+const max=viewer.scrollHeight-viewer.clientHeight;
+if(max<40)
+return;
+if(viewer.scrollTop>=max-6){
+pdfNavGo(1);
+viewer.scrollTop=0;
+}else if(viewer.scrollTop<=2){
+pdfNavGo(-1);
+}
+},{passive:true});
+}
 }
 
 function pdfStep(delta){
