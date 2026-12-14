@@ -7651,6 +7651,44 @@ border:1px solid var(--ink-line-soft);
 @media(prefers-reduced-motion:reduce){.prof-track span{transition:none !important;}}
 </style>
 
+<style>
+/* ===== شاشة الترحيب اليومية ===== */
+.dw{
+position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;
+padding:18px;background:#060b09;opacity:0;pointer-events:none;
+transition:opacity .28s ease;
+}
+.dw.show{opacity:1;pointer-events:auto;}
+.dw-card{
+width:100%;max-width:420px;text-align:center;
+background:linear-gradient(168deg,#0f2a20,#0b1a14 72%);
+border:1px solid rgba(201,162,39,.5);border-radius:26px;
+padding:26px 20px 20px;
+box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.dw-hi{font-size:25px;line-height:1.35;color:#e3c46a;margin:0 0 14px;}
+.dw-sub{font-size:19px;line-height:1.4;color:#f3f6f2;margin:0 0 14px;}
+.dw-line{font-size:13px;line-height:1.9;color:#9db1a5;margin:0 0 18px;}
+.dw-div{height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.75),transparent);margin:0 0 18px;}
+.dw-tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px;}
+.dw-tile{
+background:linear-gradient(170deg,#14382a,#102a20);
+border:1px solid rgba(201,162,39,.18);border-radius:16px;
+padding:15px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.dw-tile b{font-size:23px;line-height:1;color:#e3c46a;font-weight:800;}
+.dw-tile.two b{color:#8fd6a6;}
+.dw-tile small{font-size:11px;color:#9db1a5;}
+.dw-go{
+width:100%;border:0;border-radius:14px;padding:15px 12px;
+font-family:inherit;font-size:15px;font-weight:800;color:#1a1405;cursor:pointer;
+background:linear-gradient(160deg,#e3c46a,#c9a227);
+box-shadow:0 6px 18px rgba(201,162,39,.3);
+}
+@media(prefers-reduced-motion:reduce){.dw{transition:none;}}
+</style>
+
 <section id="home">
 
 <div class="welcome home-hero" id="homeHero">
@@ -10635,6 +10673,20 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </main>
 
 
+<div class="dw" id="dayWelcome" aria-hidden="true">
+<div class="dw-card">
+<h2 class="dw-hi">نورت يا <span id="dwName">يوسف</span> 👑</h2>
+<p class="dw-sub">وحشتنا! مستعد ليوم جديد؟</p>
+<p class="dw-line">رحلتك نحو القمة مستمرة.. وكل يوم فرصة لإنجاز جديد.</p>
+<div class="dw-div"></div>
+<div class="dw-tiles">
+<div class="dw-tile"><b><span id="dwLevel">1</span> ★</b><small>مستواك الحالي</small></div>
+<div class="dw-tile two"><b><span id="dwStreak">0</span> 🔥</b><small>يوم التزام</small></div>
+</div>
+<button class="dw-go" onclick="dayWelcomeClose()">← هيا نبدأ يومك</button>
+</div>
+</div>
+
 <nav id="bottomBar">
 
 <button class="bar-tab" data-tab="home" onclick="barOpen('home')">
@@ -11353,6 +11405,7 @@ if(page==="home"){
 roleApply();
 levelRender();
 try{dashRender();}catch(error){}
+try{dayWelcomeShow();}catch(error){}
 }
 
 if(page==="settings"){
@@ -18510,6 +18563,42 @@ titleBox.textContent="مفيش مهمة محددة النهاردة";
 metaBox.textContent="ضيف مهمة صغيرة وابدأ بيها";
 }
 }
+}
+
+const DW_FLAG="astot-daywelcome-v1";
+let dwShown=false;
+
+function dayWelcomeShow(){
+const box=document.getElementById("dayWelcome");
+if(!box||dwShown)return;
+try{if(sessionStorage.getItem(DW_FLAG)==="1")return;}catch(error){}
+dwShown=true;
+let name="";
+try{
+const auth=authData();
+name=auth&&auth.user?String(auth.user):"";
+}catch(error){}
+const nameBox=document.getElementById("dwName");
+if(nameBox)nameBox.textContent=greetName(name||"")||"يوسف";
+let level=1;
+try{level=levelOf(xpState().xp).level;}catch(error){}
+const levelBox=document.getElementById("dwLevel");
+if(levelBox)levelBox.textContent=String(level||1);
+let streak=0;
+try{streak=xpStreakDays()||0;}catch(error){}
+const streakBox=document.getElementById("dwStreak");
+if(streakBox)streakBox.textContent=String(Math.max(0,Math.floor(streak)));
+box.classList.add("show");
+box.setAttribute("aria-hidden","false");
+}
+
+function dayWelcomeClose(){
+const box=document.getElementById("dayWelcome");
+if(box){
+box.classList.remove("show");
+box.setAttribute("aria-hidden","true");
+}
+try{sessionStorage.setItem(DW_FLAG,"1");}catch(error){}
 }
 
 function updateWelcomeName(){
