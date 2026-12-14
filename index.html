@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0008";
+window.__BUILD_STAMP="2026-12-15T0040";
 (function(){
 try{
 var seen="";
@@ -28,6 +28,25 @@ location.replace(u.toString());
 <meta name="build" content="2026-12-14-3">
 
 <title>Always Stay on Top..</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1d2b">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stay on Top">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Always Stay on Top">
+<meta property="og:title" content="Always Stay on Top">
+<meta property="og:description" content="منصتك للمذاكرة: المنهج، بنك الأسئلة، الكويز، والملخصات.">
+<meta property="og:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Always Stay on Top">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Always Stay on Top">
+<meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/icon-512.png">
 
 <style>
 
@@ -9855,6 +9874,11 @@ onchange="filesPick(this)">
 
 
 <section id="settings" class="page">
+<div id="installAppBtn" style="display:none;margin:14px 0 0;padding:16px 18px;border-radius:18px;background:linear-gradient(160deg,#f2f9ff,#e4f1fb);color:#123247;box-shadow:0 10px 24px rgba(0,0,0,.18)">
+<div style="font-weight:800;font-size:16px;margin-bottom:4px">ثبّت التطبيق</div>
+<div style="font-size:13px;line-height:1.7;opacity:.85;margin-bottom:10px">خليه على شاشة الموبايل وافتحه من غير شريط المتصفح.</div>
+<button type="button" onclick="installApp()" style="border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;background:#123247;color:#fff">ثبّت التطبيق</button>
+</div>
 
 <button class="back" onclick="openPage('home')">
 ← الرئيسية
@@ -33648,6 +33672,20 @@ if(hint)hint.textContent="";
 box.innerHTML='<p class="hint-text">مش قادر أجيب الفهرس دلوقتي. جرّب تاني.</p>';
 });
 }
+
+/* ---- install as app ---- */
+var __instEv=null;
+function __installBtn(){return document.getElementById('installAppBtn');}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); __instEv=e; var b=__installBtn(); if(b) b.style.display='block';
+});
+function installApp(){
+  if(!__instEv){ return; }
+  try{ __instEv.prompt(); }catch(e){}
+  __instEv.userChoice.then(function(){ __instEv=null; var b=__installBtn(); if(b) b.style.display='none'; }).catch(function(){});
+}
+window.addEventListener('appinstalled',function(){ var b=__installBtn(); if(b) b.style.display='none'; });
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} }
 </script>
 <style>
 #quizRunner .qr-actions{
