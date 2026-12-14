@@ -4807,16 +4807,16 @@ Always Stay on Top
 </div>
 
 
-<button class="feature-card" onclick="openPage('exhub')">
+<button class="feature-card" onclick="openPage('help')">
 
-<div class="feature-art">🤖</div>
+<div class="feature-art">🧭</div>
 
 <div class="feature-text">
 <h3>
-مساعد المنهج
+مساعدة المنهج
 </h3>
 <p>
-اسأل في أي حاجة في المنهج
+اقتراحات مذاكرة على مقاس مسارك
 </p>
 </div>
 
@@ -4953,6 +4953,21 @@ Always Stay on Top
 
 <p>
 افتح PDF واقراه
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#0369a1;--tone-soft:#e6efe6" onclick="openPage('mockpage')">
+
+<span>⏱️</span>
+
+<h3>
+امتحان محاكاة
+</h3>
+
+<p>
+بوقت، زي اللجنة
 </p>
 
 </button>
@@ -6514,12 +6529,58 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </button>
 
 <button class="hub-card" onclick="openPage('qbank')">
-<div class="hub-ico">🧪</div>
-<div class="hub-name">الاختبارات</div>
+<div class="hub-ico">🧠</div>
+<div class="hub-name">كويزات</div>
 <div class="hub-sub">أسئلة على أي درس، دروس أو شوامل</div>
 </button>
 
 </div>
+
+</section>
+
+
+<section id="mockpage" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+⏱️ امتحان محاكاة
+</h2>
+
+<p>
+وقت محدود، من غير رجوع لسؤال فات، وبيسلّم لوحده
+</p>
+
+</div>
+
+<div id="mockBody"></div>
+
+</section>
+
+
+<section id="help" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+🧭 مساعدة المنهج
+</h2>
+
+<p>
+اقتراحات مذاكرة مبنية على مسارك وعلى اللي عندك
+</p>
+
+</div>
+
+<div id="helpBox"></div>
 
 </section>
 
@@ -21664,7 +21725,7 @@ let mockState=null;
 let mockTimer=null;
 
 function mockHost(){
-const page=document.getElementById("exhub");
+const page=document.getElementById("mockBody");
 if(!page)
 return null;
 let box=document.getElementById("mockCard");
@@ -21672,7 +21733,7 @@ if(!box){
 box=document.createElement("div");
 box.id="mockCard";
 box.className="mini-card";
-page.insertBefore(box,page.children[1]||null);
+page.appendChild(box);
 }
 return box;
 }
@@ -21899,8 +21960,10 @@ if(page==="mistakes")
 srToggleAtPage();
 if(page==="summaries")
 subjectSummaryRender();
-if(page==="exhub")
+if(page==="mockpage")
 mockRenderHome();
+if(page==="help")
+showHelp();
 }catch(error){}
 }
 
@@ -22024,6 +22087,116 @@ if(document.readyState!=="loading")
 setTimeout(startPitchRun,60);
 else
 document.addEventListener("DOMContentLoaded",function(){setTimeout(startPitchRun,60);});
+
+
+/* =====================================================
+   مساعدة المنهج
+===================================================== */
+
+const HELP_TIPS={
+"لغة عربية":"اقرا النص بصوت عالي مرة، وبعدها اكتب الأفكار من دماغك.",
+"إنجليزي":"Vocabulary كل يوم ١٠ كلمات، والترجمة بعدين.",
+"رياضة":"حل بإيدك على الورق، مش بالعين على الحل.",
+"كيمياء":"المعادلة من غير موازنة ملهاش قيمة، ذاكرها بالورقة والقلم.",
+"فيزياء":"القانون الأول، بعدها عوّض بالوحدات.",
+"أحياء":"ارسم وشخبط، الرسم بيثبت أكتر من القراءة.",
+"تاريخ":"حوّل التواريخ لحكاية بالترتيب، مش قايمة.",
+"جغرافيا":"الخرايط قبل الكلام، شوف المكان الأول.",
+"فلسفة":"اكتب رأيك في سطر بعد كل فكرة.",
+"علم نفس":"اربط كل مصطلح بمثال من حياتك."
+};
+
+function helpSubjectStats(subject){
+const stats={lessons:0,undone:0,summaries:0,mistakes:0,questions:0};
+try{
+if(typeof subjects!=="undefined"&&Array.isArray(subjects)){
+subjects.forEach(function(row){
+if(!row||String(row.name)!==String(subject))
+return;
+(row.lessons||[]).forEach(function(lesson){
+if(!lesson)
+return;
+stats.lessons++;
+if(!lesson.done)
+stats.undone++;
+});
+});
+}
+}catch(error){}
+try{
+summariesGet().forEach(function(row){
+if(String(row.subject||"")===String(subject))
+stats.summaries++;
+});
+}catch(error){}
+try{
+mistakesGet().forEach(function(row){
+if(String(row.subject||"")===String(subject))
+stats.mistakes++;
+});
+}catch(error){}
+try{
+qbGet().forEach(function(row){
+if(String(row.subject||"")===String(subject))
+stats.questions++;
+});
+}catch(error){}
+return stats;
+}
+
+function showHelp(){
+const box=document.getElementById("helpBox");
+if(!box)
+return;
+const track=trackGet();
+const list=trackSubjects();
+let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">مسارك: '+escText(track.sub)+'</div>'+
+'<div class="mini-sub">الاقتراحات دي مبنية على مسارك وعلى اللي على المنصة.</div></div>'+
+'<span class="mini-tag">'+escText(track.sub)+'</span></div>'+
+'<div class="plan-row" style="margin-top:10px"><button class="plan-btn ghost" onclick="openPage(\'settings\')">غيّر المسار</button></div></div>';
+list.forEach(function(subject){
+const stats=helpSubjectStats(subject);
+const tip=HELP_TIPS[subject]||"ابدأ بملخص صغير، بعدها أسئلة على نفس الدرس.";
+const lines=[];
+if(stats.undone)
+lines.push("فاضل "+arCount(stats.undone,"درس واحد","درسين","دروس","درس")+" مخلصتهاش.");
+else if(stats.lessons)
+lines.push("كل دروس المادة متعلّمة، وقت المراجعة بقى.");
+if(stats.summaries)
+lines.push("عندك "+arCount(stats.summaries,"ملخص واحد","ملخصين","ملخصات","ملخص")+" للمادة.");
+if(stats.questions)
+lines.push(arCount(stats.questions,"سؤال واحد","سؤالين","أسئلة","سؤال")+" في بنكك عن المادة.");
+html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">'+escText(subject)+'</div>'+
+'<div class="mini-sub">'+escText(tip)+'</div></div></div>'+
+(lines.length?'<div class="mini-sub">'+lines.map(function(line){return escText(line);}).join(" · ")+'</div>':"")+
+'<div class="plan-row" style="margin-top:10px">'+
+'<button class="plan-btn" onclick="helpSummary(\''+escText(subject)+'\')">ملخص المادة</button>'+
+'<button class="plan-btn ghost" onclick="helpPractice(\''+escText(subject)+'\')">اتمرّن عليها</button>'+
+'</div></div>';
+});
+box.innerHTML=html;
+}
+
+function helpSummary(subject){
+sumPick.subject=String(subject||"");
+sumPick.scope="book";
+sumPickSave();
+openPage("sumtool");
+sumMode("ask");
+summaryPreview();
+}
+
+function helpPractice(subject){
+openPage("qbank");
+setTimeout(function(){
+const box=document.getElementById("quizSubject");
+if(box){
+box.value=String(subject||"");
+if(box.onchange)
+try{box.onchange();}catch(error){}
+}
+},220);
+}
 
 </script>
 
