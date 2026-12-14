@@ -12,7 +12,7 @@
    "name": "Grammar",
    "lessons": [
     {
-     "name": "Tenses",
+     "name": "Tenses (الأزمنة)",
      "quizzes": {
       "سهل": [
        {
@@ -23,7 +23,7 @@
         "questions": [
          {
           "no": 1,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "She ______ to school every day.",
           "options": [
            "goes",
@@ -37,7 +37,7 @@
          },
          {
           "no": 2,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "Look! The baby ______.",
           "options": [
            "is crying",
@@ -51,7 +51,7 @@
          },
          {
           "no": 3,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "They ______ football yesterday.",
           "options": [
            "played",
@@ -65,7 +65,7 @@
          },
          {
           "no": 4,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "Water ______ at 100°C.",
           "options": [
            "boils",
@@ -79,7 +79,7 @@
          },
          {
           "no": 5,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "I ______ my keys. I can't open the door now.",
           "options": [
            "have lost",
@@ -93,7 +93,7 @@
          },
          {
           "no": 6,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "He ______ TV when the phone rang.",
           "options": [
            "was watching",
@@ -107,7 +107,7 @@
          },
          {
           "no": 7,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "We ______ to Alexandria last summer.",
           "options": [
            "went",
@@ -121,7 +121,7 @@
          },
          {
           "no": 8,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "She ______ like coffee.",
           "options": [
            "doesn't",
@@ -135,7 +135,7 @@
          },
          {
           "no": 9,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "______ you ever ______ to London?",
           "options": [
            "Have / been",
@@ -149,7 +149,7 @@
          },
          {
           "no": 10,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "Complete: My father usually ______ (drive) to work, but today he ______ (take) the bus.",
           "a": "usually drive → drives (Present Simple للعادة)، و today → is taking (Present Continuous لاستثناء في الوقت الحاضر). فالجملة: My father usually drives to work, but today he is taking the bus.",
           "why": "المطلوب هنا التمييز بين عادة واستثناء مؤقت في الجملة نفسها. الكلمة المفتاح هي usually مقابل today. الفخ: تستخدم المضارع البسيط في الشقين فتضيع فكرة الاستثناء المؤقت."
@@ -166,7 +166,7 @@
         "questions": [
          {
           "no": 1,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "I ______ in Cairo since 2019.",
           "options": [
            "have lived",
@@ -180,7 +180,7 @@
          },
          {
           "no": 2,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "She ______ her homework two hours ago.",
           "options": [
            "finished",
@@ -194,7 +194,7 @@
          },
          {
           "no": 3,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "They ______ for three hours when the lights went out.",
           "options": [
            "had been studying",
@@ -208,7 +208,7 @@
          },
          {
           "no": 4,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "This is the best film I ______ ever ______.",
           "options": [
            "have / seen",
@@ -222,7 +222,7 @@
          },
          {
           "no": 5,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "He ______ smoke when he was young, but now he doesn't.",
           "options": [
            "used to",
@@ -236,7 +236,7 @@
          },
          {
           "no": 6,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "Look at those clouds! It ______ rain.",
           "options": [
            "is going to",
@@ -250,7 +250,7 @@
          },
          {
           "no": 7,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "While I ______ dinner, my brother was doing his homework.",
           "options": [
            "was cooking",
@@ -264,7 +264,7 @@
          },
          {
           "no": 8,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "She ______ her keys yet, so we can't leave.",
           "options": [
            "hasn't found",
@@ -278,7 +278,7 @@
          },
          {
           "no": 9,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "By the time we arrived, the match ______.",
           "options": [
            "had finished",
@@ -292,7 +292,7 @@
          },
          {
           "no": 10,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "Choose the correct form: 'I have been learning English for five years' or 'I am learning English for five years'? Explain.",
           "a": "الصحيحة هي الأولى: I have been learning English for five years. السبب أن المدة الممتدة من الماضي إلى الحاضر تحتاج Present Perfect Continuous، أما am learning فتصف حدثاً يجري الآن ولا تُستخدم مع for + مدة.",
           "why": "المطلوب هنا التعليل لا الاختيار فقط. الكلمة الحاكمة هي for + مدة. الفخ: تختار المضارع المستمر لأن الفعل مستمر فعلاً، والاستمرار الممتد يحتاج perfect."
@@ -309,7 +309,7 @@
         "questions": [
          {
           "no": 1,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "He ______ for the company for ten years when he was promoted.",
           "options": [
            "had been working",
@@ -323,7 +323,7 @@
          },
          {
           "no": 2,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "By next June, we ______ this project for two years.",
           "options": [
            "will have been working on",
@@ -337,7 +337,7 @@
          },
          {
           "no": 3,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "If it ______ tomorrow, we will cancel the trip.",
           "options": [
            "rains",
@@ -351,7 +351,7 @@
          },
          {
           "no": 4,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "I ______ TV when the electricity went off, so I missed the end.",
           "options": [
            "was watching",
@@ -365,7 +365,7 @@
          },
          {
           "no": 5,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "She said she ______ the film before, so she didn't want to watch it again.",
           "options": [
            "had seen",
@@ -379,7 +379,7 @@
          },
          {
           "no": 6,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "As soon as he ______ his work, he will call you.",
           "options": [
            "finishes",
@@ -393,7 +393,7 @@
          },
          {
           "no": 7,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "This time next week, I ______ on a beach in Hurghada.",
           "options": [
            "will be lying",
@@ -407,7 +407,7 @@
          },
          {
           "no": 8,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "He ______ three cups of coffee before he started working.",
           "options": [
            "had drunk",
@@ -421,7 +421,7 @@
          },
          {
           "no": 9,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "I ______ him since we ______ school.",
           "options": [
            "haven't seen / left",
@@ -435,7 +435,7 @@
          },
          {
           "no": 10,
-          "group": "Tenses",
+          "group": "Tenses (الأزمنة)",
           "q": "Rewrite using the correct tense: 'When I arrived, he (already / leave) the office.' Explain the order of events.",
           "a": "الصيغة الصحيحة: When I arrived, he had already left the office. السبب أن المغادرة حدثت قبل الوصول، فالفعل الأسبق يأخذ Past Perfect، والحدث اللاحق Past Simple، و already تدعم معنى الأسبقية.",
           "why": "المطلوب هنا إظهار ترتيب حدثين لا اختيار زمن فقط. الفخ: تكتب left فتجعل الحدثين متزامنين وتفقد الأسبقية."
@@ -448,5 +448,5 @@
    ]
   }
  ],
- "updated": "2026-12-14T21:52:02Z"
+ "updated": "2026-12-14T21:52:16Z"
 }
