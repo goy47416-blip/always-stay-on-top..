@@ -5009,6 +5009,180 @@ font-size:16px;
 
 .mock-opt{position:relative;padding-left:32px;}
 
+
+.daybar{
+display:grid;
+grid-template-columns:1fr 118px;
+gap:10px;
+align-items:stretch;
+margin:10px 0 14px;
+background:transparent !important;
+border:0 !important;
+padding:0 !important;
+box-shadow:none !important;
+}
+
+.scr-frame{
+position:relative;
+border-radius:20px;
+padding:12px 14px 10px;
+background:linear-gradient(160deg,#1b3b31,#0f2a23 60%,#0b201b);
+border:1px solid rgba(233,185,73,.35);
+box-shadow:
+inset 0 1px 0 rgba(255,255,255,.16),
+inset 0 -10px 22px rgba(0,0,0,.35),
+0 12px 24px rgba(10,25,20,.35);
+overflow:hidden;
+}
+
+.scr-frame::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(120deg,rgba(255,255,255,.14),rgba(255,255,255,0) 42%);
+pointer-events:none;
+}
+
+.scr-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+font-size:11px;
+color:#cfe3d8;
+margin-bottom:6px;
+}
+
+.scr-streak{
+background:rgba(233,185,73,.2);
+border:1px solid rgba(233,185,73,.45);
+color:#f4d78a;
+border-radius:999px;
+padding:2px 8px;
+font-weight:800;
+}
+
+.scr-pages{
+position:relative;
+min-height:96px;
+}
+
+.screen-page{
+display:none;
+animation:scrIn .38s ease both;
+}
+
+.screen-page.active{display:block;}
+
+@keyframes scrIn{
+from{opacity:0;transform:translateX(10px);}
+to{opacity:1;transform:none;}
+}
+
+.scr-title{
+font-size:13px;
+font-weight:900;
+color:#e9b949;
+margin-bottom:6px;
+}
+
+.scr-body{
+display:flex;
+flex-direction:column;
+gap:5px;
+}
+
+.scr-item{
+font-size:12.5px;
+line-height:1.7;
+color:#eaf2ea;
+}
+
+.scr-big{
+font-size:22px;
+font-weight:900;
+color:#fff;
+}
+
+.scr-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-top:8px;
+}
+
+.scr-nav{
+border:0;
+background:rgba(255,255,255,.12);
+color:#fff;
+width:30px;
+height:30px;
+border-radius:10px;
+font-size:16px;
+line-height:1;
+}
+
+.scr-dots{
+display:flex;
+gap:6px;
+}
+
+.screen-dot{
+width:7px;
+height:7px;
+border-radius:50%;
+background:rgba(255,255,255,.28);
+display:inline-block;
+}
+
+.screen-dot.on{
+background:#e9b949;
+width:18px;
+border-radius:999px;
+}
+
+.scr-side{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.weather-chip{
+border-radius:14px;
+padding:10px 8px;
+text-align:center;
+font-size:11.5px;
+font-weight:800;
+color:#12312a;
+background:linear-gradient(180deg,#f7f4e6,#eae4cf);
+border:1px solid #ded4b8;
+box-shadow:0 6px 14px rgba(20,40,30,.14);
+}
+
+.daily-line{
+flex:1;
+border-radius:14px;
+padding:9px 8px;
+font-size:10.5px;
+line-height:1.75;
+color:#2b3a30;
+background:linear-gradient(180deg,#f4f8ee,#e6eede);
+border:1px solid #d3ddc6;
+box-shadow:0 6px 14px rgba(20,40,30,.12);
+}
+
+
+#bottomBar .bar-tab{
+font-size:9.5px;
+line-height:1.15;
+padding:6px 1px;
+gap:2px;
+}
+
+#bottomBar .bar-tab span{
+font-size:17px;
+}
+
 body[data-pg="settings"] .page .set-1{
 background:#ffffff !important;
 border:1px solid #eaf2ec !important;
@@ -9547,6 +9721,11 @@ placeholder="اسم الفيديو - اختياري">
 الرئيسية
 </button>
 
+<button class="bar-tab" data-tab="videos" onclick="barOpen('videos')">
+<span>▶️</span>
+دوّر على شرح
+</button>
+
 <button class="bar-tab" data-tab="lessons" onclick="barOpen('lessons')">
 <span>📖</span>
 المذاكرة
@@ -9815,6 +9994,16 @@ let selectedGymDays=[];
 /* =====================================================
    شاشة البداية
 ===================================================== */
+
+function todayTopMount(){
+const home=document.getElementById("home");
+const card=document.getElementById("todayCard");
+if(!home||!card)
+return;
+if(home.firstElementChild===card)
+return;
+home.insertBefore(card,home.firstElementChild);
+}
 
 function startPlatform(){
 
@@ -16940,148 +17129,167 @@ return `<div class="adhkar-item">${safe(text)}</div>`;
 
 }
 
+const DAILY_LINES=[
+"ابدأ بأصعب حاجة، والباقي يهون.",
+"ساعة مذاكرة بتركيز أحسن من ثلاث مشتتين.",
+"اللي بتكتبه بإيدك مش بيتنسي زي اللي بتقراه.",
+"خلصت النهاردة خطوة، حتى لو صغيرة.",
+"متقارنش نفسك بحد، قارن نفسك بإمبارح.",
+"لو مش فاهم، اكتب السؤال وارجع له بعد شوية.",
+"الراحة جزء من الخطة مش ضدها.",
+"مراجعة ١٠ دقايق قبل النوم بتثبت أكتر من ساعة قراءة."
+];
+
+function dailyLine(){
+const now=new Date();
+const start=new Date(now.getFullYear(),0,0);
+const day=Math.floor((now-start)/86400000);
+return DAILY_LINES[day%DAILY_LINES.length];
+}
+
+function weatherLoad(){
+const chip=document.getElementById("weatherChip");
+if(!chip)
+return;
+chip.textContent="🌤️ بنجيب الجو…";
+const url="https://api.open-meteo.com/v1/forecast?latitude=30.0444&longitude=31.2357&current=temperature_2m,weather_code&timezone=Africa%2FCairo";
+fetch(url,{cache:"no-store"}).then(function(response){
+return response.json();
+}).then(function(data){
+const temp=data&&data.current?data.current.temperature_2m:null;
+const code=data&&data.current?data.current.weather_code:null;
+if(temp===null)
+throw new Error("no temp");
+const icon=(code===0)?"☀️":(code<=3)?"🌤️":(code<=48)?"🌫️":(code<=67)?"🌧️":(code<=77)?"❄️":"⛈️";
+chip.textContent=icon+" "+Math.round(temp)+"° القاهرة";
+}).catch(function(){
+chip.textContent="🌤️ الجو مش متاح دلوقتي";
+});
+}
+
+let todayPage=0;
+
+function todayPageSet(index){
+const pages=document.querySelectorAll("#todayCard .screen-page");
+if(!pages.length)
+return;
+todayPage=(index+pages.length)%pages.length;
+for(let i=0;i<pages.length;i++)
+pages[i].classList.toggle("active",i===todayPage);
+const dots=document.querySelectorAll("#todayCard .screen-dot");
+for(let i=0;i<dots.length;i++)
+dots[i].classList.toggle("on",i===todayPage);
+}
+
+function todayPageStep(delta){
+todayPageSet(todayPage+delta);
+}
+
 function showToday(){
 
-const box=
-document.getElementById("todayCard");
+const box=document.getElementById("todayCard");
 
 if(!box)
 return;
 
-const today=
-todayString();
-
-const day=
-new Date().getDay();
-
+const today=todayString();
+const day=new Date().getDay();
 const lessons=[];
-
 subjects.forEach(function(subject){
-
 (subject.schedules||[]).forEach(function(schedule){
-
 if(scheduleDayNumber(schedule)===day&&schedule.time){
-
-lessons.push({
-subject:subject.name,
-time:schedule.time,
-note:schedule.note||""
-});
-
+lessons.push({subject:subject.name,time:schedule.time,note:schedule.note||""});
 }
-
 });
-
 });
+lessons.sort(function(a,b){return a.time.localeCompare(b.time);});
 
-lessons.sort(function(a,b){
-return a.time.localeCompare(b.time);
-});
+const tasks=studies.filter(function(item){return item.date===today&&!item.done;});
+const dueHomework=homeworks.filter(function(item){return !item.done&&item.date&&item.date<=today;});
+const prayerData=getPrayerData();
+const prayersLeft=prayerNames.filter(function(name){return prayerData[today+"-"+name]!==true;});
 
-const tasks=
-studies.filter(function(item){
-return item.date===today&&!item.done;
-});
-
-const dueHomework=
-homeworks.filter(function(item){
-return !item.done&&item.date&&item.date<=today;
-});
-
-const prayerData=
-getPrayerData();
-
-const prayersLeft=
-prayerNames.filter(function(name){
-return prayerData[today+"-"+name]!==true;
-});
-
-const nowMinutes=
-new Date().getHours()*60+new Date().getMinutes();
-
-const upcoming=
-lessons.filter(function(lesson){
-
-const parts=
-lesson.time.split(":");
-
-return Number(parts[0])*60+Number(parts[1])>=nowMinutes;
-
-})[0];
-
-let html=`
-
-<div class="today-head">
-
-<h3>
-☀️ النهاردة
-</h3>
-
-<span class="today-date">
-${safe(formatDate(today))}
-${currentStreak()?`<br><span class="streak-badge">🔥 ${Number(currentStreak()).toLocaleString("ar-EG")} يوم</span>`:""}
-</span>
-
-</div>
-
-`;
-
-if(upcoming){
-
-html+=`
-
-<div class="today-row">
-<b>اللي بعده:</b>
-درس ${safe(upcoming.subject)} الساعة ${safe(upcoming.time)}
-</div>
-
-`;
-
+const pages=[
+{
+title:"دروس النهاردة",
+icon:"📚",
+body:lessons.length?lessons.map(function(lesson){
+return '<span class="scr-item">'+safe(lesson.subject)+' · '+safe(lesson.time)+'</span>';
+}).join(""):'<span class="today-empty">مفيش دروس النهاردة</span>'
+},
+{
+title:"مهام المذاكرة",
+icon:"✅",
+body:tasks.length?tasks.map(function(task){
+return '<span class="scr-item">'+safe(task.subject)+': '+safe(task.task)+'</span>';
+}).join(""):'<span class="today-empty">مفيش مهام فاضلة</span>'
+},
+{
+title:"واجبات مستحقة",
+icon:"📝",
+body:dueHomework.length?dueHomework.map(function(item){
+return '<span class="scr-item">'+safe(item.title)+'</span>';
+}).join(""):'<span class="today-empty">مفيش واجبات متأخرة</span>'
+},
+{
+title:"صلّيت",
+icon:"🕌",
+body:'<span class="scr-big">'+(5-prayersLeft.length)+' من 5</span>'+
+(prayersLeft.length?'<span class="scr-item">فاضل: '+prayersLeft.map(safe).join(" · ")+'</span>':'<span class="scr-item">كملت النهاردة 👏</span>')
 }
+];
 
-html+=`
+let html='<div class="scr-frame">'+
+'<div class="scr-top"><span class="scr-date">'+safe(formatDate(today))+'</span>'+
+(currentStreak()?'<span class="scr-streak">🔥 '+Number(currentStreak()).toLocaleString("ar-EG")+'</span>':"")+'</div>'+
+'<div class="scr-pages">'+
+pages.map(function(page,index){
+return '<div class="screen-page'+(index===0?" active":"")+'">'+
+'<div class="scr-title">'+page.icon+' '+page.title+'</div>'+
+'<div class="scr-body">'+page.body+'</div></div>';
+}).join("")+
+'</div>'+
+'<div class="scr-bottom">'+
+'<button class="scr-nav" onclick="todayPageStep(-1)" aria-label="السابق">›</button>'+
+'<span class="scr-dots">'+pages.map(function(page,index){
+return '<i class="screen-dot'+(index===0?" on":"")+'" onclick="todayPageSet('+index+')"></i>';
+}).join("")+'</span>'+
+'<button class="scr-nav" onclick="todayPageStep(1)" aria-label="التالي">‹</button>'+
+'</div></div>';
 
-<div class="today-row">
-<b>دروس النهاردة:</b>
-${lessons.length?
-lessons.map(function(lesson){
-return safe(lesson.subject)+" "+safe(lesson.time);
-}).join(" · "):
-`<span class="today-empty">مفيش دروس النهاردة</span>`}
-</div>
-
-<div class="today-row">
-<b>مهام المذاكرة:</b>
-${tasks.length?
-tasks.map(function(task){
-return safe(task.subject)+": "+safe(task.task);
-}).join(" · "):
-`<span class="today-empty">مفيش مهام فاضلة</span>`}
-</div>
-
-<div class="today-row">
-<b>واجبات مستحقة:</b>
-${dueHomework.length?
-dueHomework.map(function(item){
-return safe(item.title);
-}).join(" · "):
-`<span class="today-empty">مفيش واجبات متأخرة</span>`}
-</div>
-
-<div class="today-row">
-<b>صلّيت:</b>
-${5-prayersLeft.length} من 5
-${prayersLeft.length?
-"· فاضل: "+prayersLeft.map(safe).join(" · "):
-"· كملت النهاردة 👏"}
-</div>
-
-`;
+html+='<div class="scr-side">'+
+'<div class="weather-chip" id="weatherChip">🌤️ بنجيب الجو…</div>'+
+'<div class="daily-line" id="dailyLine">'+safe(dailyLine())+'</div>'+
+'</div>';
 
 box.innerHTML=html;
-
+box.classList.add("daybar");
+todayPage=0;
+try{todayTopMount();}catch(error){}
+weatherLoad();
+todaySwipeBind();
 }
 
+function todaySwipeBind(){
+const box=document.getElementById("todayCard");
+if(!box||box.getAttribute("data-swipe")==="1")
+return;
+box.setAttribute("data-swipe","1");
+let sx=0;
+box.addEventListener("touchstart",function(event){
+const t=event.touches&&event.touches[0];
+if(t)sx=t.clientX;
+},{passive:true});
+box.addEventListener("touchend",function(event){
+const t=event.changedTouches&&event.changedTouches[0];
+if(!t)
+return;
+const dx=t.clientX-sx;
+if(Math.abs(dx)<45)
+return;
+todayPageStep(dx<0?1:-1);
+},{passive:true});
+}
 
 /* =====================================================
    الملاحظات
@@ -17845,61 +18053,37 @@ return "";
 }
 
 function lessonSearch(){
-
-const queryBox=
-document.getElementById("lessonQuery");
-
-const yearBox=
-document.getElementById("lessonYear");
-
-const box=
-document.getElementById("lessonResults");
-
+const queryBox=document.getElementById("lessonQuery");
+const yearBox=document.getElementById("lessonYear");
+const box=document.getElementById("lessonResults");
 if(!box)
 return;
-
-const query=
-(queryBox?queryBox.value:"").trim();
-
+const query=(queryBox?queryBox.value:"").trim();
 if(!query){
-
 box.innerHTML='<p class="hint-text">اكتب اسم الدرس الأول.</p>';
-
 return;
-
 }
-
-const year=
-yearBox?yearBox.value:"تالتة ثانوي";
-
-const followed=
-getTeachers().filter(function(item){
+const year=yearBox?yearBox.value:"تالتة ثانوي";
+const followed=getTeachers().filter(function(item){
 return item.year===year&&item.followed;
 });
-
-let html=
-'<a class="yt-search-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+
-encodeURIComponent(query)+'">🔎 بحث عام على يوتيوب عن «'+escText(query)+'»</a>';
-
-followed.forEach(function(item){
-
-const inside=
-channelSearchUrl(item.channel,query);
-
-const href=
-inside||("https://www.youtube.com/results?search_query="+encodeURIComponent(query+" "+item.name));
-
-html+='<a class="yt-search-link" target="_blank" rel="noopener" href="'+href+'">▶️ «'+
-escText(query)+'» '+(inside?"جوه قناة ":"مع ")+escText(item.name)+'</a>';
-
-});
-
+let html="";
 if(!followed.length){
-html+='<p class="hint-text">لسه مش متابع مدرسين في السنة دي. روح قسم المدرسين وتابِع اللي تحبه.</p>';
+html='<p class="hint-text">لسه مش متابع مدرسين في السنة دي. روح قسم المدرسين وتابِع اللي تحبه.</p>';
+}else{
+html='<div class="home-block"><h3 class="block-title">🎬 مدرسين شرحوا «'+escText(query)+'»</h3>'+
+followed.map(function(item){
+const safeName=escText(item.name).replace(/'/g,"");
+const initial=String(item.name).replace(/^أ\.\s*/,"").trim().charAt(0)||"م";
+const photo=chanAvatarGet(item.name);
+const av=photo?'<img class="chan-thumb" style="object-fit:cover" src="'+escText(photo)+'" alt="">'
+:'<span class="chan-thumb">'+escText(initial)+'</span>';
+return '<button class="chan-row" onclick="openChannelByName(\''+safeName+'\')">'+av+
+'<span class="chan-meta"><span class="chan-name">'+escText(item.name)+'</span>'+
+'<span class="chan-sub">'+escText(item.subject||"")+' · شوف فيديوهاته جوه المنصة</span></span></button>';
+}).join("")+'</div>';
 }
-
 box.innerHTML=html;
-
 }
 
 function globalSearch(){
