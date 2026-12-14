@@ -6191,22 +6191,6 @@ Always Stay on Top
 </div>
 
 
-<button class="feature-card" onclick="openPage('help')">
-
-<div class="feature-art">🧭</div>
-
-<div class="feature-text">
-<h3>
-مساعدة المنهج
-</h3>
-<p>
-اقتراحات مذاكرة على مقاس مسارك
-</p>
-</div>
-
-</button>
-
-
 <button class="feature-card" onclick="askMe()">
 
 <div class="feature-art">🤔</div>
@@ -8038,27 +8022,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </section>
 
 
-<section id="help" class="page">
 
-<button class="back" onclick="openPage('home')">
-← الرئيسية
-</button>
-
-<div class="page-title">
-
-<h2>
-🧭 مساعدة المنهج
-</h2>
-
-<p>
-اقتراحات مذاكرة مبنية على مسارك وعلى اللي عندك
-</p>
-
-</div>
-
-<div id="helpBox"></div>
-
-</section>
 
 
 <section id="challenge" class="page">
@@ -23048,15 +23012,22 @@ let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-ti
 return '<button class="sum-chip'+(asksumSubject===name?" on":"")+'" onclick="asksumPickSubject(\''+escText(name)+'\')">'+escText(name)+'</button>';
 }).join("")+'</div></div>';
 if(asksumSubject){
-const lessons=asksumLessons(asksumSubject);
-html+='<div class="mini-card" style="margin-top:12px"><div class="mini-head"><div><div class="mini-title">دروس '+escText(asksumSubject)+'</div>'+
-'<div class="mini-sub">'+(lessons.length?"اختار الدرس اللي عايز ملخصه.":"لسه مفيش دروس متسجلة للمادة دي، تقدر تطلب المادة كلها.")+'</div></div></div>'+
-(lessons.length?'<div class="sum-chip-row">'+lessons.map(function(name){
-return '<button class="sum-chip" onclick="asksumGo(\''+escText(name)+'\')">'+escText(name)+'</button>';
-}).join("")+'</div>':"")+
-'<div class="sum-chip-row"><button class="sum-chip" onclick="asksumGo(\'__book__\')">📚 '+escText(asksumSubject)+' كلها</button></div></div>';
+html+='<div class="mini-card" style="margin-top:12px"><div class="mini-head"><div><div class="mini-title">اكتب الدرس</div>'+
+'<div class="mini-sub">اكتب اسم الدرس اللي عايز ملخصه في '+escText(asksumSubject)+'، والملخص بييجي عليه.</div></div></div>'+
+'<input class="quiz-input" id="asksumLessonInput" placeholder="اسم الدرس">'+
+'<button class="add-btn big-action" onclick="asksumTyped()">هات الملخص</button></div>';
 }
 box.innerHTML=html;
+}
+
+function asksumTyped(){
+const box=document.getElementById("asksumLessonInput");
+const lesson=box?String(box.value||"").trim():"";
+if(!lesson){
+instinctFlash("اكتب اسم الدرس الأول");
+return;
+}
+asksumGo(lesson);
 }
 
 function asksumPickSubject(name){
@@ -26134,6 +26105,8 @@ return src?src:"مستوى الكتاب";
 }
 
 function helpReset(){
+return;
+
 helpState={view:"subjects",subject:"",scope:"lesson",waiting:""};
 showHelp();
 }
@@ -26160,11 +26133,15 @@ return '<button class="sum-chip'+(helpState.lesson===name?" on":"")+'" onclick="
 }
 
 function helpSelectLesson(name){
+return;
+
 helpState.lesson=String(name||"");
 showHelp();
 }
 
 function helpRunStart(){
+return;
+
 const field=document.getElementById("helpLessonText");
 const typed=field?String(field.value||"").trim():"";
 const lesson=typed||helpState.lesson||"";
@@ -26179,6 +26156,8 @@ helpPracticeGo(lesson);
 }
 
 function showHelp(){
+return;
+
 const box=document.getElementById("helpBox");
 if(!box)
 return;
@@ -26207,11 +26186,15 @@ showHelp();
 }
 
 function helpScopeSet(scope){
+return;
+
 helpState.scope=(scope==="chapter")?"chapter":"lesson";
 showHelp();
 }
 
 function helpRenderSummaryPick(box){
+return;
+
 const subject=helpState.subject;
 const chapter=helpState.scope==="chapter";
 const chapters=treeBranchesOf(subject);
@@ -26238,6 +26221,8 @@ box.innerHTML=html;
 }
 
 function helpSummaryTyped(){
+return;
+
 const field=document.getElementById("helpLessonText");
 const value=(field?field.value:"").trim();
 if(!value){
@@ -26285,6 +26270,8 @@ return String(row.lesson||"").trim()===String(lesson||"").trim();
 }
 
 function helpRenderSummaryView(box){
+return;
+
 const lesson=helpState.waiting;
 const saved=helpSavedSummary(lesson,helpState.subject);
 let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">📄 '+escText(lesson)+'</div>'+
@@ -26318,6 +26305,8 @@ showHelp();
 }
 
 function helpRenderPracticePick(box){
+return;
+
 const subject=helpState.subject;
 box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">✍️ اتمرن على '+escText(subject)+'</div>'+
 '<div class="mini-sub">اختار الدرس، والأسئلة بتبدأ على طول.</div></div></div>'+
@@ -26328,6 +26317,8 @@ helpLessonChips(subject)+
 }
 
 function helpPracticeTyped(){
+return;
+
 const field=document.getElementById("helpLessonText");
 const value=(field?field.value:"").trim();
 if(!value){
@@ -26437,6 +26428,8 @@ box.innerHTML=html;
 }
 
 function helpQuizArrived(item){
+return;
+
 if(helpState.view!=="practice")
 return;
 const lesson=String(item.lesson||"");
