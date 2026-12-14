@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2303";
+window.__BUILD_STAMP="2026-12-14T2310";
 (function(){
 try{
 var seen="";
@@ -10235,9 +10235,120 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="hub-sub">اشرح لنفسك، أو اطلب ملخص درس</div>
 </button>
 
+<button class="hub-card" onclick="openPage('askquiz')">
+<div class="hub-ico">🧠</div>
+<div class="hub-name">كويزات</div>
+<div class="hub-sub">اطلب كويز، واختار العدد والنوع</div>
+</button>
+
 </div>
 
 <div id="exQuizList"></div>
+
+</section>
+
+
+<section id="askquiz" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📝 اطلب كويز
+</h2>
+
+<p>
+اختار المادة والدرس، والعدد، والنوع
+</p>
+
+</div>
+
+<div id="askQuizBody">
+
+<div class="home-block quiz-block">
+
+<h3 class="block-title">
+🧪 الكويز
+</h3>
+
+<select id="quizSubject" onchange="fillQuizBranches()">
+</select>
+
+<input id="quizLesson" placeholder="الدرس أو الجزء اللي عايز كويز عليه">
+
+<div class="quiz-field">
+<label class="quiz-label" for="quizCount">
+عدد الأسئلة (من ١ لـ ١٠٠)
+</label>
+<input id="quizCount" type="number" inputmode="numeric" min="1" max="100" step="1" value="10">
+</div>
+
+<div class="quiz-field">
+<label class="quiz-label" for="quizType">
+نوع الكويز
+</label>
+<select id="quizType" onchange="quizTypeChanged()">
+<option value="mcq" selected>
+اختيارات — كل الأسئلة اختيارات
+</option>
+<option value="written">
+مقالي — كل الأسئلة مقالية
+</option>
+<option value="mixed">
+مشكل — أنا اللي أحدد النسبة
+</option>
+</select>
+</div>
+
+<div id="quizMixBox" class="quiz-mix" style="display:none">
+<label class="quiz-label" for="quizMixPct">
+نسبة الاختيارات: <b id="quizMixPctLabel">٧٠٪</b> — والباقي مقالي
+</label>
+<input id="quizMixPct" type="range" min="10" max="90" step="5" value="70" oninput="quizMixUpdate()">
+<div class="quiz-mix-line" id="quizMixLine">
+٧٠٪ اختيارات + ٣٠٪ مقالي
+</div>
+</div>
+
+<button class="add-btn big-action" onclick="quizRequestRemote()">
+اطلب كويز
+</button>
+
+<p class="hint-text">
+الأسئلة من المتوسط للصعب، مش من الأسهل.
+</p>
+
+<div id="quizWait" class="quiz-wait" style="display:none">
+
+<div class="quiz-wait-title">
+🧪 جاري تحميل الكويز
+</div>
+
+<p class="quiz-wait-line" id="quizWaitLine">
+أستغفر الله العظيم وأتوب إليه
+</p>
+
+<div class="quiz-wait-bar">
+<div class="quiz-wait-fill"></div>
+</div>
+
+</div>
+
+<p class="hint-text">
+تقدر تروح أي مكان في المنصة وهو بيجهز، وهنبهك أول ما الكويز ينزل.
+</p>
+
+<button class="mini-log-link" onclick="openPage('quizlog')">
+📋 سجل الكويزات
+</button>
+
+</div>
+
+
+</div>
 
 </section>
 
