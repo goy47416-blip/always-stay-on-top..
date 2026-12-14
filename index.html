@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1256";
+window.__BUILD_STAMP="2026-12-14T1309";
 (function(){
 try{
 var seen="";
@@ -2652,9 +2652,208 @@ border-top:1px solid #e2e8f0;
 box-shadow:0 -8px 20px rgba(15,23,42,.12);
 }
 
-body.pdf-immersive #pdfReaderBar,
-body.pdf-immersive #pdfReaderNav{
+#pdfReaderBar,
+#pdfReaderNav{
+display:none !important;
+}
+
+.pdf-fab{
+display:none;
+position:fixed;
+z-index:64;
+align-items:center;
+justify-content:center;
+border:0;
+font-family:inherit;
+line-height:1;
+}
+
+body.pdf-immersive .pdf-fab{
 display:flex;
+}
+
+.pdf-fab-tools{
+right:14px;
+bottom:calc(18px + env(safe-area-inset-bottom));
+width:58px;
+height:58px;
+border-radius:50%;
+background:#2563eb;
+color:#fff;
+font-size:24px;
+box-shadow:0 10px 24px rgba(37,99,235,.45),0 2px 6px rgba(15,23,42,.25);
+}
+
+.pdf-fab-back{
+left:14px;
+top:calc(12px + env(safe-area-inset-top));
+width:44px;
+height:44px;
+border-radius:50%;
+background:rgba(15,23,42,.88);
+color:#fff;
+font-size:20px;
+font-weight:bold;
+box-shadow:0 6px 16px rgba(15,23,42,.35);
+}
+
+.pdf-ring{
+display:none;
+position:fixed;
+right:14px;
+bottom:calc(18px + env(safe-area-inset-bottom));
+width:58px;
+height:58px;
+z-index:63;
+pointer-events:none;
+}
+
+body.pdf-immersive .pdf-ring{
+display:block;
+}
+
+.ring-btn{
+position:absolute;
+left:6px;
+top:6px;
+width:46px;
+height:46px;
+border-radius:50%;
+border:2px solid #2563eb;
+background:#1e293b;
+color:#60a5fa;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:0;
+font-family:inherit;
+opacity:0;
+pointer-events:none;
+transform:translate(0,0) scale(.25);
+transition:transform .24s cubic-bezier(.22,.9,.3,1.25),opacity .16s ease;
+box-shadow:0 6px 14px rgba(15,23,42,.32);
+}
+
+.ring-btn svg{
+width:21px;
+height:21px;
+}
+
+.ring-btn>span{
+position:absolute;
+top:48px;
+left:50%;
+transform:translateX(-50%);
+font-size:9.5px;
+font-weight:bold;
+color:#0f172a;
+background:rgba(255,255,255,.94);
+border:1px solid #e2e8f0;
+border-radius:6px;
+padding:1px 4px;
+white-space:nowrap;
+}
+
+.pdf-ring.open .ring-btn{
+opacity:1;
+pointer-events:auto;
+transform:translate(var(--tx),var(--ty)) scale(1);
+}
+
+.pdf-ring.open .ring-btn:nth-child(1){transition-delay:.00s}
+.pdf-ring.open .ring-btn:nth-child(2){transition-delay:.02s}
+.pdf-ring.open .ring-btn:nth-child(3){transition-delay:.04s}
+.pdf-ring.open .ring-btn:nth-child(4){transition-delay:.06s}
+.pdf-ring.open .ring-btn:nth-child(5){transition-delay:.08s}
+.pdf-ring.open .ring-btn:nth-child(6){transition-delay:.10s}
+.pdf-ring.open .ring-btn:nth-child(7){transition-delay:.12s}
+
+.ring-btn.is-on{
+background:#2563eb;
+border-color:#60a5fa;
+color:#fff;
+}
+
+.pdf-fab .fab-x{
+display:none;
+}
+
+.pdf-fab.open .fab-x{
+display:block;
+}
+
+.pdf-fab.open .fab-gear{
+display:none;
+}
+
+.pdf-fab svg{
+width:26px;
+height:26px;
+}
+
+.pdf-page-pop{
+display:none;
+position:fixed;
+right:12px;
+bottom:calc(84px + env(safe-area-inset-bottom));
+z-index:64;
+width:min(232px,calc(100vw - 24px));
+background:#fff;
+border:1px solid #e2e8f0;
+border-radius:16px;
+box-shadow:0 16px 34px rgba(15,23,42,.28);
+padding:11px;
+flex-direction:column;
+gap:9px;
+}
+
+.pdf-page-pop.open{
+display:flex;
+}
+
+.pp-row{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.pp-page{
+justify-content:center;
+font-size:13px;
+font-weight:bold;
+color:#0f172a;
+}
+
+.pp-page input{
+width:60px;
+padding:8px;
+text-align:center;
+font-size:15px;
+font-weight:bold;
+border:1px solid #cbd5e1;
+border-radius:10px;
+font-family:inherit;
+}
+
+.pp-foot{
+justify-content:space-between;
+}
+
+.pr-zoom{
+font-size:13px;
+font-weight:bold;
+color:#2563eb;
+}
+
+.pp-go{
+border:0;
+background:#2563eb;
+color:#fff;
+font-family:inherit;
+font-size:13px;
+font-weight:bold;
+padding:8px 18px;
+border-radius:10px;
 }
 
 body.pdf-immersive header,
@@ -8937,44 +9136,31 @@ onchange="filesPick(this)">
 <div id="pdfDrawBar" class="pdf-draw-bar"></div>
 
 
-<div id="pdfReaderBar">
+<button type="button" id="pdfFabBack" class="pdf-fab pdf-fab-back" onclick="pdfExitReader()" aria-label="رجوع للمكتبة">←</button>
 
-<button class="pr-btn" onclick="pdfExitReader()">
-← خروج
-</button>
-
-<div class="pr-mid">
-<span id="pdfReaderTitle">
-ملف PDF
-</span>
+<div id="pdfRing" class="pdf-ring" aria-hidden="true">
+<button type="button" class="ring-btn" style="--tx:0px;--ty:-96px" onclick="pdfStep(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>السابق</span></button>
+<button type="button" class="ring-btn" style="--tx:-56px;--ty:-78px" onclick="pdfStep(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span>التالي</span></button>
+<button type="button" class="ring-btn" style="--tx:-88px;--ty:-39px" onclick="pdfPagePopToggle(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg><span>صفحة</span></button>
+<button type="button" class="ring-btn" style="--tx:-95px;--ty:10px" onclick="pdfZoomStep(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M11 8.5v5M8.5 11h5M16 16l4 4"/></svg><span>تكبير</span></button>
+<button type="button" class="ring-btn" style="--tx:-78px;--ty:56px" onclick="pdfZoomStep(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M8.5 11h5M16 16l4 4"/></svg><span>تصغير</span></button>
+<button type="button" class="ring-btn" id="pdfBmBtn" style="--tx:-39px;--ty:88px" onclick="pdfBookmarkToggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span id="pdfBmLabel">احفظ مكاني</span></button>
+<button type="button" class="ring-btn" style="--tx:10px;--ty:96px" onclick="pdfRingOpen(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>إغلاق</span></button>
 </div>
 
-<button class="pr-btn" id="pdfFitBtn" onclick="pdfFitToggle()">
-ملء العرض
-</button>
+<button type="button" id="pdfFab" class="pdf-fab pdf-fab-tools" onclick="pdfFabToggle(event)" aria-label="أدوات القراءة"><svg class="fab-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg> <svg class="fab-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 
+<div id="pdfPagePop" class="pdf-page-pop">
+<div class="pp-row pp-page">
+<span>صفحة</span>
+<input id="pdfPageInput" type="number" min="1" inputmode="numeric" onchange="pdfJump(this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">
+<span id="pdfPageTotal">من 1</span>
 </div>
-
-
-<div id="pdfReaderNav">
-
-<button class="pr-nav" onclick="pdfStep(-1)">
-‹ السابق
-</button>
-
-<div class="pr-page">
-<input id="pdfPageInput" type="number" min="1" inputmode="numeric" onchange="pdfJump(this.value)">
-<span id="pdfPageTotal">
-/ 1
-</span>
+<div class="pp-row pp-foot">
+<span id="pdfZoomLabel" class="pr-zoom">100%</span>
+<button type="button" class="pp-go" onclick="pdfJump(document.getElementById('pdfPageInput').value);pdfPagePopToggle();">روح</button>
 </div>
-
-<button class="pr-nav" onclick="pdfStep(1)">
-التالي ›
-</button>
-
 </div>
-
 
 <div id="pdfViewer" style="display:none">
 
@@ -11183,6 +11369,13 @@ else history.pushState(state,"");
 }
 
 window.addEventListener("popstate",function(event){
+if(document.body.classList.contains("pdf-immersive")){
+READER_PUSHED=false;
+try{
+pdfExitReaderNow();
+}catch(error){}
+return;
+}
 if(quizState){closeQuizRunner();}
 const state=event.state;
 openPage(state?.platformPage||"home",{history:false,hub:state?.hub,instant:true});
@@ -16320,7 +16513,7 @@ const shown=
 bar.style.display&&bar.style.display!=="none";
 
 const reader=
-document.body.classList.contains("pdf-immersive")?54:0;
+document.body.classList.contains("pdf-immersive")?10:0;
 
 section.style.paddingTop=
 (reader+(shown?bar.offsetHeight:0)+6)+"px";
@@ -16978,7 +17171,13 @@ const pageTotal=
 document.getElementById("pdfPageTotal");
 
 if(pageTotal)
-pageTotal.textContent="/ "+pdfDoc.numPages;
+pageTotal.textContent="من "+pdfDoc.numPages;
+
+pdfZoomLabel();
+
+try{
+pdfBookmarkPaint();
+}catch(error){}
 
 })
 .catch(function(error){
@@ -16990,16 +17189,116 @@ status.textContent=
 
 }
 
+var PDF_ORIGIN=null;
+var READER_PUSHED=false;
+
+function pdfPagePopOpen(open){
+const pop=
+document.getElementById("pdfPagePop");
+
+if(!pop)
+return;
+
+pop.classList.toggle("open",!!open);
+
+if(open){
+const box=
+document.getElementById("pdfPageInput");
+
+if(box){
+try{
+box.value=String(pdfPage||1);
+box.focus();
+box.select();
+}catch(error){}
+}
+}
+
+}
+
+function pdfPagePopToggle(event){
+
+if(event)
+event.stopPropagation();
+
+const pop=
+document.getElementById("pdfPagePop");
+
+if(!pop)
+return;
+
+pdfPagePopOpen(!pop.classList.contains("open"));
+
+}
+
+function pdfRingOpen(open){
+
+const ring=
+document.getElementById("pdfRing");
+
+const fab=
+document.getElementById("pdfFab");
+
+if(ring){
+ring.classList.toggle("open",!!open);
+ring.setAttribute("aria-hidden",open?"false":"true");
+}
+
+if(fab)
+fab.classList.toggle("open",!!open);
+
+if(!open)
+pdfPagePopOpen(false);
+
+}
+
+function pdfFabToggle(event){
+
+if(event)
+event.stopPropagation();
+
+const ring=
+document.getElementById("pdfRing");
+
+if(!ring)
+return;
+
+pdfRingOpen(!ring.classList.contains("open"));
+
+}
+
+document.addEventListener("click",function(event){
+
+const ring=
+document.getElementById("pdfRing");
+
+if(!ring||!ring.classList.contains("open"))
+return;
+
+if(event.target.closest("#pdfRing")||event.target.closest("#pdfFab")||event.target.closest("#pdfPagePop"))
+return;
+
+pdfRingOpen(false);
+
+});
+
 function pdfEnterReader(){
+
+if(!PDF_ORIGIN)
+PDF_ORIGIN={key:null};
 
 document.body.classList.add("pdf-immersive");
 
-const fit=
-document.getElementById("pdfFitBtn");
+pdfRingOpen(false);
 
-if(fit)
-fit.textContent=
-document.body.classList.contains("pdf-fit-actual")?"حجم أكبر":"ملء العرض";
+if(!READER_PUSHED){
+try{
+history.pushState({pdfReader:1},"");
+READER_PUSHED=true;
+}catch(error){}
+}
+
+
 
 const title=
 document.getElementById("pdfReaderTitle");
@@ -17017,6 +17316,22 @@ pdfBarPad();
 
 function pdfExitReader(){
 
+if(READER_PUSHED){
+READER_PUSHED=false;
+try{
+history.back();
+return;
+}catch(error){}
+}
+
+pdfExitReaderNow();
+
+}
+
+function pdfExitReaderNow(){
+
+pdfRingOpen(false);
+
 document.body.classList.remove("pdf-immersive");
 
 const bar=
@@ -17029,7 +17344,125 @@ syncFabVisibility();
 
 pdfBarPad();
 
+if(PDF_ORIGIN){
+const backTo=PDF_ORIGIN.key;
+PDF_ORIGIN=null;
+pdfDoc=null;
+pdfCurrentId=null;
+const viewer=document.getElementById("pdfViewer");
+if(viewer)viewer.style.display="none";
+const tools=document.getElementById("pdfTools");
+if(tools)tools.style.display="none";
+const status=document.getElementById("pdfStatus");
+if(status)status.textContent="";
+openPage("pdf",{history:false});
+setTimeout(function(){
+try{
+shelfRender();
+if(backTo)shelfOpen(backTo);
+}catch(error){}
+},60);
+return;
+}
+
 openPage("home");
+
+}
+
+function pdfZoomLabel(){
+const box=
+document.getElementById("pdfZoomLabel");
+
+if(box)
+box.textContent=Math.round(pdfZoom*100)+"%";
+
+}
+
+function pdfZoomStep(delta){
+
+if(!pdfDoc)
+return;
+
+pdfZoom=Math.max(0.6,Math.min(3,pdfZoom+(delta>0?0.2:-0.2)));
+
+pdfZoomLabel();
+
+try{
+pdfRender();
+}catch(error){}
+
+}
+
+function pdfBookmarkKey(){
+return pdfCurrentId||"pdf";
+
+}
+
+function pdfBookmarkGet(){
+
+try{
+const map=JSON.parse(localStorage.getItem("pdf-bm-v1")||"{}");
+return map[pdfBookmarkKey()]||null;
+}catch(error){
+return null;
+}
+
+}
+
+function pdfBookmarkPaint(){
+
+const btn=
+document.getElementById("pdfBmBtn");
+
+const label=
+document.getElementById("pdfBmLabel");
+
+if(!btn)
+return;
+
+const mark=
+pdfBookmarkGet();
+
+if(mark&&Number(mark.page)===Number(pdfPage)){
+btn.classList.add("is-on");
+if(label)label.textContent="محفوظ "+mark.page;
+}else{
+btn.classList.remove("is-on");
+if(label)label.textContent="احفظ مكاني";
+}
+
+}
+
+function pdfBookmarkToggle(){
+
+if(!pdfDoc)
+return;
+
+let map={};
+
+try{
+map=JSON.parse(localStorage.getItem("pdf-bm-v1")||"{}");
+}catch(error){
+map={};
+}
+
+const key=
+pdfBookmarkKey();
+
+const mark=
+map[key]||null;
+
+if(mark&&Number(mark.page)===Number(pdfPage)){
+delete map[key];
+}else{
+map[key]={page:pdfPage,at:Date.now()};
+}
+
+try{
+localStorage.setItem("pdf-bm-v1",JSON.stringify(map));
+}catch(error){}
+
+pdfBookmarkPaint();
 
 }
 
@@ -17039,6 +17472,8 @@ const actual=
 document.body.classList.toggle("pdf-fit-actual");
 
 pdfZoom=actual?1.7:1;
+
+pdfZoomLabel();
 
 const fit=
 document.getElementById("pdfFitBtn");
@@ -29978,7 +30413,7 @@ var books=mine.filter(function(row){return String(row.kind||"")!=="summary";});
 var sums=mine.filter(function(row){return String(row.kind||"")==="summary";});
 out.push({key:subject,title:subject,icon:shelfIcon(subject),groups:[{name:"كتب",items:books},{name:"ملخصات",items:sums}]});
 });
-var storyCats=["روايات","قصص وعبر","قصص الأنبياء","رعب"];
+var storyCats=["روايات","قصص وعبر","قصص الأنبياء","رعب","كتب حكم"];
 var storyGroups=[];
 storyCats.forEach(function(cat){
 var mine=items.filter(function(row){return String(row.category||"")===cat;});
@@ -30026,13 +30461,18 @@ sec.groups.forEach(function(group,gi){
 if(!group.items.length)return;
 html+='<div class="shelf-group"><h4>'+escText(group.name)+'</h4>';
 group.items.forEach(function(row,ri){
-html+='<a class="shelf-row'+(String(row.kind||"")==="summary"?" is-sum":"")+'" style="background:'+shelfTint(gi+ri)+'" href="'+escText(row.file||"")+'" target="_blank" rel="noopener">'+
+html+='<button type="button" class="shelf-row'+(String(row.kind||"")==="summary"?" is-sum":"")+'" style="background:'+shelfTint(gi+ri)+'" data-file="'+escText(row.file||"")+'" data-title="'+escText(row.title||"")+'">'+
 '<b>'+escText(row.title||"")+'</b>'+
-'<small>'+escText(row.author||"")+(row.pages?(' • '+row.pages+' صفحة'):"")+'</small></a>';
+'<small>'+escText(row.author||"")+(row.pages?(' • '+row.pages+' صفحة'):"")+(String(row.lang||"")==="en"?' <i class="shelf-lang">إنجليزي</i>':"")+'</small></button>';
 });
 html+='</div>';
 });
 listBox.innerHTML=html;
+Array.prototype.forEach.call(listBox.querySelectorAll(".shelf-row"),function(btn){
+btn.addEventListener("click",function(){
+shelfOpenBook(btn.getAttribute("data-file"),btn.getAttribute("data-title"));
+});
+});
 listBox.scrollIntoView({behavior:"smooth",block:"start"});
 }).catch(function(){});
 }
@@ -30040,6 +30480,9 @@ listBox.scrollIntoView({behavior:"smooth",block:"start"});
 
 function shelfOpenBook(url,title){
 if(!url)return;
+PDF_ORIGIN={key:SHELF_GROUP};
+var nameBox=document.getElementById("pdfFileName");
+if(nameBox)nameBox.textContent=title||"ملف PDF";
 var status=document.getElementById("pdfStatus");
 if(status)status.textContent="بفتح "+title+"...";
 pdfLoadLib().then(function(){
@@ -30054,7 +30497,10 @@ pdfDoc=doc;
 pdfCurrentId="shelf:"+url;
 var saved=null;
 try{saved=libProgress("shelf:"+url);}catch(error){}
-var page=(saved&&Number(saved.page)>1)?Math.min(Number(saved.page),doc.numPages):1;
+var mark=null;
+try{mark=pdfBookmarkGet();}catch(error){}
+var wanted=(mark&&Number(mark.page)>0)?Number(mark.page):((saved&&Number(saved.page)>1)?Number(saved.page):1);
+var page=Math.min(Math.max(1,wanted),doc.numPages);
 pdfPage=page;
 try{pdfMarksInit();}catch(error){}
 var tools=document.getElementById("pdfTools");
@@ -31404,6 +31850,10 @@ box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
 </style>
 <style>
 .shelf-row.is-sum b{color:#1d4ed8!important;}
+
+.lib-lesson,.qb-lesson,.mist-lesson,.sum-card-title{color:#ef4444!important;}
+body[data-pg]:not([data-pg="home"]) .page .quiz-card .lib-lesson{color:#ef4444!important;}
+body[data-pg]:not([data-pg="home"]) .page .qb-lesson{color:#f87171!important;}
 .shelf-row.is-sum{border-inline-start:3px solid #60a5fa;}
 </style>
 <style>
@@ -31413,6 +31863,9 @@ box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
 .mh-desc{display:block!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;white-space:normal!important;}
 .mh-grid{align-items:stretch!important;}
 .mh-card{height:100%;}
+</style>
+<style>
+.shelf-lang{font-style:normal;font-size:9px;color:#1e40af;background:#dbeafe;border:1px solid #bfdbfe;border-radius:999px;padding:1px 7px;margin-inline-start:5px;display:inline-block;}
 </style>
 </body>
 
