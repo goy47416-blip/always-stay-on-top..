@@ -2537,6 +2537,83 @@
      "why": "المبني للمجهول في الماضي التام.",
      "src": "مستوى متقدم",
      "ch": "en-01-u1"
+    },
+    {
+     "type": "explain",
+     "q": "Why does the present perfect suit a report of a whole working day?",
+     "a": "Because the day is a finished period whose result still matters now: it connects what happened during the shift with the present situation of the patient.",
+     "why": "المضارع التام يربط الماضي بنتيجة حاضرة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-01-u1-l1",
+     "ch": "en-01-u1"
+    },
+    {
+     "type": "explain",
+     "q": "Why do we use the present continuous in an emergency call?",
+     "a": "Because the events are happening at the moment of speaking, and the continuous form shows an action in progress that is not finished.",
+     "why": "الحاضر المستمر للحدث الجاري.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-01-u1-l2",
+     "ch": "en-01-u1"
+    },
+    {
+     "type": "explain",
+     "q": "Why does the speaker say has been working rather than has worked?",
+     "a": "Because the action started in the past and is still continuing, so the perfect continuous stresses the length of time up to now.",
+     "why": "الفرق بين التام والتام المستمر.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-01-u1-l3",
+     "ch": "en-01-u1"
+    },
+    {
+     "type": "explain",
+     "q": "Why can an idiom not be understood from its separate words?",
+     "a": "Because its meaning is fixed as a whole and differs from the literal meaning of the words, so the context is the only guide.",
+     "why": "التعابير لا تفهم حرفياً.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-01-u1-l4",
+     "ch": "en-01-u1"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a blog post keep the same four parts?",
+     "a": "Because the reader expects a title, an opening, a body and a closing, and that order makes the post easy to follow.",
+     "why": "البنية تخدم القارئ.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-01-u1-l5",
+     "ch": "en-01-u1"
+    },
+    {
+     "type": "essay",
+     "q": "Write five lines about the qualities a good nurse needs.",
+     "a": "نقاط الإجابة: patience and calm under pressure؛ clear communication with patients and doctors؛ physical stamina for long shifts؛ accuracy in following treatment plans؛ empathy and respect.",
+     "why": "يقيس الكتابة المنظمة عن شخصية مهنية.",
+     "graded": "self",
+     "src": "مستوى متقدم",
+     "ls": null,
+     "ch": "en-01-u1"
+    },
+    {
+     "type": "inference",
+     "q": "A nurse says: I have been working since seven this morning. What does this sentence tell us?",
+     "options": [
+      "The action started at seven and is still continuing",
+      "The action finished at seven",
+      "She will start at seven",
+      "She works every day at seven only"
+     ],
+     "ci": 0,
+     "a": "The action started at seven and is still continuing",
+     "why": "التام المستمر يدل على بداية في الماضي واستمرار حتى الآن.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-01-u1-l3",
+     "ch": "en-01-u1"
     }
    ]
   },
@@ -4969,6 +5046,83 @@
      "a": "Therefore",
      "why": "Therefore تفيد النتيجة.",
      "src": "مستوى سهل",
+     "ch": "en-02-u2"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a report about machines often use the passive?",
+     "a": "Because the machine or the process is more important than the person who does it, so the object becomes the subject.",
+     "why": "المبني للمجهول يبرز المفعول.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-02-u2-l1",
+     "ch": "en-02-u2"
+    },
+    {
+     "type": "explain",
+     "q": "Why do we use polite request forms on the phone?",
+     "a": "Because the listener cannot see us, so words alone must carry courtesy and make the request easy to accept.",
+     "why": "الأدب يعوض غياب لغة الجسد.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-02-u2-l2",
+     "ch": "en-02-u2"
+    },
+    {
+     "type": "explain",
+     "q": "Why does reported speech usually move the tense one step back?",
+     "a": "Because the reporting verb is in the past, and the original words belonged to an earlier moment in time.",
+     "why": "الزمن يتراجع خطوة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-02-u2-l3",
+     "ch": "en-02-u2"
+    },
+    {
+     "type": "explain",
+     "q": "Why do compound nouns help when describing machines?",
+     "a": "Because two or three words combine into one short label that names the part or the function exactly.",
+     "why": "التركيب يختصر الوصف.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-02-u2-l4",
+     "ch": "en-02-u2"
+    },
+    {
+     "type": "explain",
+     "q": "Why does an argumentative essay answer the other side?",
+     "a": "Because answering the opposite view shows the writer has considered it and makes the argument stronger.",
+     "why": "الرد على الخصم يقوي الحجة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-02-u2-l5",
+     "ch": "en-02-u2"
+    },
+    {
+     "type": "essay",
+     "q": "Write five lines about how machines have changed daily life in Egypt.",
+     "a": "نقاط الإجابة: farming machines raised production؛ factories and assembly lines created jobs؛ transport became faster؛ home appliances saved time؛ but some traditional crafts declined.",
+     "why": "يقيس الربط بين التقنية والمجتمع.",
+     "graded": "self",
+     "src": "مستوى متقدم",
+     "ls": null,
+     "ch": "en-02-u2"
+    },
+    {
+     "type": "inference",
+     "q": "A factory line stops and the whole production halts. What do you conclude about the line?",
+     "options": [
+      "The stages of production depend on one another",
+      "Each stage is independent",
+      "The machines use no power",
+      "The workers are on holiday"
+     ],
+     "ci": 0,
+     "a": "The stages of production depend on one another",
+     "why": "توقف خط التجميع يوقف الإنتاج كله لأن المراحل مترابطة.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-02-u2-l1",
      "ch": "en-02-u2"
     }
    ]
@@ -7403,6 +7557,93 @@
      "a": "must",
      "why": "must تفيد اليقين.",
      "src": "مستوى متوسط",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "explain",
+     "q": "Why do connectors matter in a cause-and-effect text?",
+     "a": "Because they show the relation between ideas, so the reader knows what caused what instead of guessing.",
+     "why": "أدوات الربط توضح العلاقة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l1",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "explain",
+     "q": "Why do we read the questions before a listening task?",
+     "a": "Because we then know which information to listen for and can ignore the rest.",
+     "why": "الأسئلة توجه الاستماع.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l2",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "explain",
+     "q": "Why does should have express regret?",
+     "a": "Because it describes something that was advisable in the past but did not happen, so the chance is gone.",
+     "why": "should have تفيد الندم.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l3",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "explain",
+     "q": "Why do scientists use might rather than will for projections?",
+     "a": "Because the future rise is not certain, and might shows a possibility rather than a promise.",
+     "why": "might تفيد الاحتمال.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l4",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "explain",
+     "q": "Why does persuasion need evidence?",
+     "a": "Because a claim without proof is only an opinion, while evidence gives the reader a reason to agree.",
+     "why": "الدليل يقوي الإقناع.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l5",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a review unit come at the end of three units?",
+     "a": "Because it brings the vocabulary and grammar of the three units together and tests them in one paper.",
+     "why": "المراجعة تجمع المهارات.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l6",
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "essay",
+     "q": "Write five lines about what individuals can do about climate change.",
+     "a": "نقاط الإجابة: reduce electricity use؛ sort and recycle waste؛ use public transport or walk؛ plant trees؛ support clean energy and persuade others.",
+     "why": "يقيس تقديم حلول عملية.",
+     "graded": "self",
+     "src": "مستوى متقدم",
+     "ls": null,
+     "ch": "en-03-u3"
+    },
+    {
+     "type": "inference",
+     "q": "A report says: the sea might rise a metre by 2100. What does might show?",
+     "options": [
+      "A possibility, not a certainty",
+      "A promise",
+      "A past event",
+      "An order"
+     ],
+     "ci": 0,
+     "a": "A possibility, not a certainty",
+     "why": "might تفيد الاحتمال لا اليقين.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-03-u3-l4",
      "ch": "en-03-u3"
     }
    ]
@@ -9967,6 +10208,83 @@
      "why": "العدد والوحدة يأخذان شرطة في الوصف.",
      "src": "مستوى متوسط",
      "ch": "en-04-u4"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a descriptive text use adjectives of size and colour?",
+     "a": "Because they build a picture in the reader's mind that a bare noun cannot give.",
+     "why": "الصفة تصنع الصورة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-04-u4-l1",
+     "ch": "en-04-u4"
+    },
+    {
+     "type": "explain",
+     "q": "Why is a second hearing useful in a listening lesson?",
+     "a": "Because the first hearing gives the general idea and the second lets the listener catch details and check answers.",
+     "why": "السماع الثاني للتفاصيل.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-04-u4-l2",
+     "ch": "en-04-u4"
+    },
+    {
+     "type": "explain",
+     "q": "Why do we write a hyphen in a compound adjective before a noun?",
+     "a": "Because the hyphen shows that the words work as one adjective and prevents a wrong reading of the sentence.",
+     "why": "الشرطة توحد التركيب.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-04-u4-l3",
+     "ch": "en-04-u4"
+    },
+    {
+     "type": "explain",
+     "q": "Why is guessing meaning from context useful in reading?",
+     "a": "Because it keeps the reader moving without stopping for every word and it builds independence.",
+     "why": "التخمين يحفظ الانسيابية.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-04-u4-l4",
+     "ch": "en-04-u4"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a legend have three parts?",
+     "a": "Because it needs a scene to set the place, a rising conflict to hold attention, and an ending that carries a lesson.",
+     "why": "البناء الثلاثي للأسطورة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-04-u4-l5",
+     "ch": "en-04-u4"
+    },
+    {
+     "type": "essay",
+     "q": "Write five lines about why marine life needs protection.",
+     "a": "نقاط الإجابة: reefs shelter thousands of species؛ plastic enters the food chain؛ overfishing empties the sea؛ reserves allow recovery؛ healthy seas support fishing and tourism.",
+     "why": "يقيس الحجة المنظمة.",
+     "graded": "self",
+     "src": "مستوى متقدم",
+     "ls": null,
+     "ch": "en-04-u4"
+    },
+    {
+     "type": "inference",
+     "q": "A text calls whales the ocean's gentle giants. What does the writer mean?",
+     "options": [
+      "Whales are very large but not aggressive",
+      "Whales are small and fast",
+      "Whales are dangerous",
+      "Whales live on land"
+     ],
+     "ci": 0,
+     "a": "Whales are very large but not aggressive",
+     "why": "الوصف يجمع الحجم الكبير مع الطبيعة غير العدوانية.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-04-u4-l2",
+     "ch": "en-04-u4"
     }
    ]
   },
@@ -12082,6 +12400,83 @@
      "a": "made",
      "why": "make somebody do بدون to.",
      "src": "مستوى متوسط",
+     "ch": "en-05-u5"
+    },
+    {
+     "type": "explain",
+     "q": "Why does the future workplace need critical thinking?",
+     "a": "Because machines do the repetitive work, so people are valued for judging, comparing and deciding.",
+     "why": "المهارات البشرية بعد الأتمتة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-05-u5-l1",
+     "ch": "en-05-u5"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a role-play practise functional language?",
+     "a": "Because it puts the phrases into a real situation, which is how they are remembered and used.",
+     "why": "الموقف يثبت اللغة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-05-u5-l2",
+     "ch": "en-05-u5"
+    },
+    {
+     "type": "explain",
+     "q": "Why does the causative have something done matter?",
+     "a": "Because it lets the speaker say that someone else did the work, which is common in everyday life.",
+     "why": "have something done للسببية.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-05-u5-l3",
+     "ch": "en-05-u5"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a story set in 2045 use narrative tenses?",
+     "a": "Because it reports events that happened before the moment of telling, so the past forms carry the sequence.",
+     "why": "أزمنة السرد.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-05-u5-l4",
+     "ch": "en-05-u5"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a model story help before writing?",
+     "a": "Because it shows the marks of narrative writing in a finished text that the student can imitate.",
+     "why": "النموذج يوضح المعايير.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-05-u5-l5",
+     "ch": "en-05-u5"
+    },
+    {
+     "type": "essay",
+     "q": "Write five lines about the skills you will need in 2050.",
+     "a": "نقاط الإجابة: critical thinking to judge information؛ digital literacy؛ communication and teamwork؛ flexibility to learn new tools؛ creativity that machines cannot copy.",
+     "why": "يقيس الحديث عن المستقبل.",
+     "graded": "self",
+     "src": "مستوى متقدم",
+     "ls": null,
+     "ch": "en-05-u5"
+    },
+    {
+     "type": "inference",
+     "q": "An employer asks for digital literacy and critical thinking. What does this suggest about the job?",
+     "options": [
+      "It needs judgement and the use of digital tools, not only repetition",
+      "It needs only physical strength",
+      "It needs no training",
+      "It will be done by machines"
+     ],
+     "ci": 0,
+     "a": "It needs judgement and the use of digital tools, not only repetition",
+     "why": "المهارات المطلوبة تشير إلى طبيعة العمل.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-05-u5-l1",
      "ch": "en-05-u5"
     }
    ]
@@ -14295,6 +14690,93 @@
      "a": "She asked where I lived.",
      "why": "السؤال المنقول بلا فعل مساعد ولا علامة استفهام.",
      "src": "مستوى متوسط",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "explain",
+     "q": "Why do polite invitations use Would you like?",
+     "a": "Because it offers a choice instead of giving an order, so the other person can refuse politely.",
+     "why": "العرض المهذب يترك الخيار.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l1",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "explain",
+     "q": "Why does socialising affect physical health?",
+     "a": "Because time with friends lowers stress hormones and strengthens the immune system.",
+     "why": "الصداقة أثرها فسيولوجي.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l2",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "explain",
+     "q": "Why do reported questions drop the question mark?",
+     "a": "Because the question becomes part of a statement after the reporting verb, so it is no longer a direct question.",
+     "why": "السؤال المنقول خبر.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l3",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "explain",
+     "q": "Why does the passage compare quality and quantity of friends?",
+     "a": "Because many friends do not help if the friendship is shallow, while a few close friends do.",
+     "why": "النوع قبل العدد.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l4",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "explain",
+     "q": "Why does a review have four paragraphs?",
+     "a": "Because each paragraph does one job: introduce, describe, evaluate and recommend.",
+     "why": "لكل فقرة وظيفة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l5",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "explain",
+     "q": "Why do review units return to reported questions?",
+     "a": "Because they are easy to get wrong, so the unit tests them again with the vocabulary of three units.",
+     "why": "التكرار المقصود للمهارة الصعبة.",
+     "graded": "self",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l6",
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "essay",
+     "q": "Write five lines about the value of friendship.",
+     "a": "نقاط الإجابة: friends reduce stress and loneliness؛ they support us in hard times؛ close friendships matter more than many shallow ones؛ they build social skills؛ time with them improves health.",
+     "why": "يقيس التعبير عن رأي مدعوم.",
+     "graded": "self",
+     "src": "مستوى متقدم",
+     "ls": null,
+     "ch": "en-06-u6"
+    },
+    {
+     "type": "inference",
+     "q": "A student writes: She asked where I lived. Why is there no question mark?",
+     "options": [
+      "The reported question became part of a statement",
+      "The sentence is a command",
+      "The student made a mistake",
+      "Questions never take a mark"
+     ],
+     "ci": 0,
+     "a": "The reported question became part of a statement",
+     "why": "السؤال المنقول يتحول إلى جملة خبرية.",
+     "graded": "auto",
+     "src": "مستوى متوسط",
+     "ls": "en-06-u6-l3",
      "ch": "en-06-u6"
     }
    ]
