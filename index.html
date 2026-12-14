@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0335";
+window.__BUILD_STAMP="2026-12-15T0350";
 (function(){
 try{
 var seen="";
@@ -8331,6 +8331,18 @@ box-shadow:var(--ink-inner) !important;
 #homeTopRow #dashTaskMeta,#homeTopRow #homeTopLessonNext{display:none !important;}
 #homeTopRow #dashTaskTitle{white-space:normal !important;overflow:visible !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:11.5px;line-height:1.3;text-align:center;}
 #homeTopRow .home-top-tile{justify-content:center;align-content:center;}
+/* assistant: full screen */
+#asstSheet{justify-content:stretch;}
+#asstSheet .asst-panel{width:100%;height:100%;max-height:none;border-radius:0;border-top:0;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));}
+#asstSheet #asstThread{flex:1 1 auto;min-height:0;overflow-y:auto;}
+.asst-greet{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--ink-line);border-radius:16px;padding:12px 13px;}
+.asst-greet .asst-bot-ico{font-size:22px;line-height:1;}
+.asst-greet-body{display:flex;flex-direction:column;gap:3px;}
+.asst-greet-body b{font-size:14.5px;line-height:1.7;font-weight:800;}
+.asst-greet-body small{font-size:11.5px;color:var(--ink-muted);}
+.set-name-row{display:flex;gap:8px;align-items:center;}
+.set-name-row input{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.06);border:1px solid var(--ink-line);border-radius:12px;padding:10px 12px;color:var(--ink-text);font-family:inherit;font-size:14px;}
+.set-name-row input:focus{outline:2px solid var(--gold);outline-offset:1px;}
 .home-top-mission small{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
 .home-top-asst{align-items:center;justify-content:center;padding:10px 12px;font-size:20px;background:linear-gradient(160deg,#2f7fd6,#1f5fa8);border-color:rgba(150,210,255,.45);}
 @media(max-width:380px){.home-top{grid-template-columns:auto 1.5fr 1fr auto;gap:6px;}.home-top-tile{padding:8px 9px;border-radius:14px;}.home-top-tile strong{font-size:11.5px;}.home-top-tile small{font-size:9.5px;}}
@@ -8938,6 +8950,13 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <div class="asst-head">
 <b>مساعدك الذكي</b>
 <button type="button" class="asst-close" onclick="asstClose()">✕</button>
+</div>
+<div class="asst-greet">
+<span class="asst-bot-ico" aria-hidden="true">🤖</span>
+<span class="asst-greet-body">
+<b id="asstGreet">إزيك يا يوسف</b>
+<small id="asstGreetSub">اسأل في أي مادة، والرد بيوصلك هنا.</small>
+</span>
 </div>
 <p id="asstNetRow" class="asst-net" style="display:none">الاتصال بالقناة واقف دلوقتي، بنحاول نوصّل تاني. لو الكلام ده فضل كتير اتأكد من النت.</p>
 <div id="asstThread"></div>
@@ -9942,6 +9961,23 @@ onchange="filesPick(this)">
 </div>
 
 
+
+<div class="home-block set-0">
+
+<h3 class="block-title">
+🙋 اسمك
+</h3>
+
+<p class="hint-text">
+ده الاسم اللي بننادي بيه في الترحيب والمساعد. غيّره زي ما تحب.
+</p>
+
+<div class="set-name-row">
+<input id="displayNameInput" type="text" maxlength="24" placeholder="يوسف" onkeydown="if(event.key==='Enter')displayNameSave()">
+<button class="add-btn" onclick="displayNameSave()">احفظ</button>
+</div>
+
+</div>
 
 <div class="home-block set-1">
 
@@ -12276,6 +12312,7 @@ return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+it
 
 function openPage(page,options){
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
+if(page==="settings"){try{displayNamePaint();}catch(error){}}
 if(page==="missions"){try{missionHubRender();}catch(error){}}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
@@ -18964,7 +19001,7 @@ box.innerHTML=`
 <div class="auth-form">
 
 <p class="auth-note">
-أهلاً يا ${safe(data.user)}
+أهلاً يا ${safe(displayNameGet())}
 </p>
 
 <input id="authUser" value="${safe(data.user)}" autocomplete="username">
@@ -20278,7 +20315,7 @@ if(avatar){
 let name="";
 try{
 const auth=authData();
-name=auth&&auth.user?auth.user:"";
+name=displayNameGet();
 }catch(error){}
 const first=String(greetName(name||"")||"").trim().charAt(0);
 avatar.textContent=first||String.fromCodePoint(0x1F9D1);
@@ -20529,7 +20566,7 @@ dwShown=true;
 let name="";
 try{
 const auth=authData();
-name=auth&&auth.user?String(auth.user):"";
+name=displayNameGet();
 }catch(error){}
 const nameBox=document.getElementById("dwName");
 if(nameBox)nameBox.textContent=greetName(name||"")||"يوسف";
@@ -20560,7 +20597,7 @@ const data=
 authData();
 
 const name=
-data&&data.user?data.user:"";
+displayNameGet();
 
 const heading=
 document.getElementById("welcomeName");
@@ -22271,7 +22308,7 @@ function cheer(){
 if(!notifyOn())
 return;
 const data=authData();
-const name=data&&data.user?String(data.user).trim():"";
+const name=displayNameGet();
 const line=CHEERS[Math.floor(Math.random()*CHEERS.length)];
 instinctFlash((name?"عاش يا "+name+" 💪 ":"عاش 💪 ")+line);
 }
@@ -24775,9 +24812,80 @@ box.focus();
 },260);
 }
 
+const DISPLAY_NAME_KEY="astot-display-name-v1";
+const DISPLAY_NAME_DEFAULT="يوسف";
+
+function displayNameGet(){
+try{
+const v=localStorage.getItem(DISPLAY_NAME_KEY);
+if(v&&String(v).trim())return String(v).trim();
+}catch(error){}
+return DISPLAY_NAME_DEFAULT;
+}
+
+function displayNameSave(){
+const box=document.getElementById("displayNameInput");
+if(!box)return;
+const next=String(box.value||"").trim().slice(0,24);
+const value=next||DISPLAY_NAME_DEFAULT;
+try{localStorage.setItem(DISPLAY_NAME_KEY,value);}catch(error){}
+box.value=value;
+try{updateWelcomeName();}catch(error){}
+try{dayWelcomeNamePaint();}catch(error){}
+try{asstGreetingPaint(true);}catch(error){}
+instinctFlash("تمام، هبقى أناديك "+value);
+}
+
+function displayNamePaint(){
+const box=document.getElementById("displayNameInput");
+if(box&&document.activeElement!==box)box.value=displayNameGet();
+}
+
+function dayWelcomeNamePaint(){
+const nameBox=document.getElementById("dwName");
+if(nameBox)nameBox.textContent=greetName(displayNameGet());
+}
+
+const ASST_GREET_KEY="astot-asst-greet-v1";
+const ASST_GREETS=[
+"إزيك يا {n}، نبدأ بإيه النهاردة؟",
+"أهلاً يا {n}، اسأل اللي في دماغك وأنا معاك.",
+"يا هلا يا {n}، محتاج نراجع حاجة؟",
+"نورت يا {n}، إيه اللي شاغلك النهاردة؟",
+"قولي يا {n}، عايز نبدأ من فين؟",
+"أنا هنا يا {n}، اكتب سؤالك وخلاص.",
+"مرحبا يا {n}، درس صعب ولا سؤال سريع؟"
+];
+
+function asstGreetingPick(){
+let last=-1;
+try{
+const raw=localStorage.getItem(ASST_GREET_KEY);
+if(raw!==null&&raw!=="")last=Number(raw);
+}catch(error){}
+if(!isFinite(last))last=-1;
+let index=Math.floor(Math.random()*ASST_GREETS.length);
+if(last>=0&&ASST_GREETS.length>1){
+index=Math.floor(Math.random()*(ASST_GREETS.length-1));
+if(index>=last)index=index+1;
+}
+try{localStorage.setItem(ASST_GREET_KEY,String(index));}catch(error){}
+return ASST_GREETS[index];
+}
+
+function asstGreetingPaint(force){
+const box=document.getElementById("asstGreet");
+if(!box)return;
+if(!force&&box.getAttribute("data-set")==="1")return;
+const line=asstGreetingPick();
+box.textContent=line.replace("{n}",displayNameGet());
+box.setAttribute("data-set","1");
+}
+
 function asstOpen(){
 const sheet=document.getElementById("asstSheet");
 if(sheet) sheet.classList.add("open");
+try{asstGreetingPaint();}catch(error){}
 asstRender();
 setTimeout(function(){
 const box=document.getElementById("asstInput");
@@ -28638,7 +28746,7 @@ return;
 }
 const days=updateStreak();
 const data=authData();
-const name=data&&data.user?data.user:"";
+const name=displayNameGet();
 const greeting=document.getElementById("welcomeGreeting");
 if(greeting)greeting.textContent=name?("نورت يا "+greetName(name)):"نورت";
 const streakText=document.getElementById("welcomeStreakText");
