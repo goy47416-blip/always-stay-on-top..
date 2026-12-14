@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1255";
+window.__BUILD_STAMP="2026-12-14T1256";
 (function(){
 try{
 var seen="";
@@ -16529,14 +16529,14 @@ const script=
 document.createElement("script");
 
 script.src=
-"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+"assets/pdfjs/pdf.min.js";
 
 script.onload=function(){
 
 try{
 
 window.pdfjsLib.GlobalWorkerOptions.workerSrc=
-"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+"assets/pdfjs/pdf.worker.min.js";
 
 }catch(e){}
 
@@ -30098,6 +30098,10 @@ repeat:'<img class="ic3d" src="assets/icons3d/target.png" alt="">',
 grid4:'<img class="ic3d" src="assets/icons3d/medal.png" alt="">'
 ,
 crossed:'<img class="ic3d" src="assets/icons3d/crossed.png" alt="">'
+,
+key:'<img class="ic3d" src="assets/icons3d/key.png" alt="">'
+,
+medal:'<img class="ic3d" src="assets/icons3d/medal.png" alt="">'
 };
 
 function missionQuizzesToday(){
@@ -30162,7 +30166,7 @@ return doneToday?"done":"open";
 var MISSIONS=[
 {key:"main",title:"المهمة الرئيسية",desc:"أهم هدف دراسي في يومك، زي إنهاء درس أو حل مجموعة مسائل.",ico:"flag",go:"schedule"},
 {key:"side",title:"المهام الجانبية",desc:"مهام صغيرة وسريعة، زي مراجعة قانون أو حفظ كلمات.",ico:"layers",go:"schedule"},
-{key:"secret",title:"المهمة السرية",desc:"تظهر لك مفاجئة: سؤال صعب أو مراجعة درس قديم.",ico:"eye",go:"quiz"},
+{key:"secret",title:"المهمة السرية",desc:"تظهر لك مفاجئة: سؤال صعب أو مراجعة درس قديم.",ico:"key",go:"quiz"},
 {key:"boss",title:"تحدي الزعيم",desc:"اختبار أقوى من المعتاد في نهاية كل باب أو وحدة.",ico:"crossed",go:"exams"},
 {key:"knowledge",title:"مهمة المعرفة",desc:"أسئلة معلومات ومراجعة سريعة من موادك.",ico:"brain",go:"quiz"},
 {key:"speed",title:"تحدي السرعة",desc:"١٠ أسئلة في ٥ دقائق.",ico:"bolt",go:"quiz"},
@@ -31404,6 +31408,11 @@ box-shadow:0 -10px 24px rgba(0,0,0,.5);z-index:60;
 </style>
 <style>
 .ic3d{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 10px rgba(2,6,23,.5));}
+</style>
+<style>
+.mh-desc{display:block!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;white-space:normal!important;}
+.mh-grid{align-items:stretch!important;}
+.mh-card{height:100%;}
 </style>
 </body>
 
