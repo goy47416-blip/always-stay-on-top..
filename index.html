@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0205";
+window.__BUILD_STAMP="2026-12-15T0215";
 (function(){
 try{
 var seen="";
@@ -22790,51 +22790,32 @@ if(d)QP_CACHE[key]=d;
 return d;
 }).catch(function(){return null;});
 }
+function qpNorm(text){
+var s=String(text||"");
+s=s.replace(/[\u064B-\u0652\u0670\u0640]/g,"");
+s=s.replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627");
+s=s.replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647").replace(/\u0624/g,"\u0648").replace(/\u0626/g,"\u064A");
+s=s.replace(/[^\u0600-\u06FFa-zA-Z0-9 ]/g," ");
+s=s.toLowerCase();
+var words=s.split(/\s+/).filter(Boolean).map(function(w){return w.replace(/^\u0627\u0644/,"");});
+return words.join(" ").trim();
+}
+function qpHit(userNorm,name){
+if(!userNorm)return false;
+var n=qpNorm(name);
+if(!n)return false;
+if(n.indexOf(userNorm)>=0||userNorm.indexOf(n)>=0)return true;
+var uw=userNorm.split(" ").filter(Boolean);
+if(!uw.length)return false;
+return uw.every(function(w){return n.indexOf(w)>=0;});
+}
 function qpQKey(q){
 return String((q&&q.q)||"").replace(/\s+/g,"").slice(0,160);
 }
-function qpAssemble(data,lesson,level,count){
-count=parseInt(count,10);
-if(!count||isNaN(count))count=10;
-count=Math.max(1,Math.min(100,count));
-var L=String(lesson||"").trim();
-var lvl=level||"متوسط";
-var lessons=[];
-data.babs.forEach(function(b){(b.lessons||[]).forEach(function(ls){lessons.push({bab:b.name,lesson:ls});});});
-var hit=lessons.filter(function(x){
-var n=String(x.lesson.name||"");
-if(!L)return true;
-return n===L||n.indexOf(L)>=0||L.indexOf(n)>=0;
-});
-var tiers=[[],[],[],[]];
-var add=function(tier,babName,lsName,lv,q){tiers[tier].push({bab:babName,lesson:lsName,level:lv,quiz:q});};
-hit.forEach(function(x){((x.lesson.quizzes||{})[lvl]||[]).forEach(function(q){add(0,x.bab,x.lesson.name,lvl,q);});});
-hit.forEach(function(x){
-Object.keys(x.lesson.quizzes||{}).forEach(function(k){
-if(k===lvl)return;
-(x.lesson.quizzes[k]||[]).forEach(function(q){add(1,x.bab,x.lesson.name,k,q);});
-});
-});
-if(hit.length){
-var babName=hit[0].bab;
-data.babs.forEach(function(b){
-if(b.name!==babName)return;
-(b.lessons||[]).forEach(function(ls){
-Object.keys(ls.quizzes||{}).forEach(function(k){
-(ls.quizzes[k]||[]).forEach(function(q){add(2,b.name,ls.name,k,q);});
-});
-});
-});
-}
-lessons.forEach(function(x){
-Object.keys(x.lesson.quizzes||{}).forEach(function(k){
-(x.lesson.quizzes[k]||[]).forEach(function(q){add(3,x.bab,x.lesson.name,k,q);});
-});
-});
+function qpCollect(entries){
 var seen={};
 var out=[];
-tiers.forEach(function(list){
-list.sort(function(a,b){
+var list=entries.slice().sort(function(a,b){
 if(a.lesson!==b.lesson)return a.lesson<b.lesson?-1:1;
 return QP_LEVELS.indexOf(a.level)-QP_LEVELS.indexOf(b.level);
 });
@@ -22846,22 +22827,66 @@ seen[k]=1;
 out.push({q:q,group:q.group||entry.lesson,lesson:entry.lesson,level:q.level||entry.level,bab:entry.bab});
 });
 });
+return out;
+}
+function qpAllOf(lessons,filterFn){
+var entries=[];
+lessons.forEach(function(x){
+if(filterFn&&!filterFn(x))return;
+Object.keys(x.lesson.quizzes||{}).forEach(function(k){
+(x.lesson.quizzes[k]||[]).forEach(function(q){
+entries.push({bab:x.bab,lesson:x.lesson.name,level:k,quiz:q});
 });
+});
+});
+return entries;
+}
+function qpAssemble(data,lesson,level,count){
+count=parseInt(count,10);
+if(!count||isNaN(count))count=10;
+count=Math.max(1,Math.min(100,count));
+var userNorm=qpNorm(lesson);
+var lessons=[];
+data.babs.forEach(function(b){(b.lessons||[]).forEach(function(ls){lessons.push({bab:b.name,lesson:ls});});});
+var scope=null;
+var out=[];
+if(userNorm){
+var lessonHits=lessons.filter(function(x){return qpHit(userNorm,x.lesson.name);});
+if(lessonHits.length){
+scope={kind:"lesson",name:lessonHits[0].lesson.name};
+out=qpCollect(qpAllOf(lessonHits,null));
+}
+if(!out.length){
+var babHits=data.babs.filter(function(b){return qpHit(userNorm,b.name);});
+if(babHits.length){
+scope={kind:"bab",name:babHits[0].name};
+out=qpCollect(qpAllOf(lessons,function(x){return x.bab===babHits[0].name;}));
+}
+}
+}
+if(!out.length){
+scope=scope||{kind:"subject",name:data.subject||""};
+out=qpCollect(qpAllOf(lessons,null));
+}
 if(!out.length)return null;
-var key=L+"|"+lvl+"|"+count;
+var key=userNorm+"|"+count;
 var sig=function(list){return list.map(function(x){return qpQKey(x.q);}).join("|");};
 if(out.length>count&&QP_LAST[key]&&QP_LAST[key]===sig(out.slice(0,count))){
 out=out.slice(1).concat(out.slice(0,1));
 }
 var picked=out.slice(0,count);
 QP_LAST[key]=sig(picked);
-return {picked:picked,available:out.length,requested:count,subject:data.subject||""};
+return {picked:picked,available:out.length,requested:count,scope:scope,subject:data.subject||""};
 }
 function qpRecordFrom(asm){
 var first=asm.picked[0]||{};
+var title=first.lesson||"";
+if(asm.scope&&asm.scope.kind==="lesson"&&asm.scope.name)title=asm.scope.name;
+else if(asm.scope&&asm.scope.kind==="bab"&&asm.scope.name)title=asm.scope.name;
+else if(asm.subject)title=asm.subject;
 return {
 id:"pool-"+Date.now(),
-lesson:first.lesson||"",
+lesson:title,
 subject:asm.subject||"",
 bab:first.bab||"",
 level:"",
@@ -22895,7 +22920,7 @@ var list=quizzesGet().filter(function(row){return row.id!==quiz.id;});
 list.push(quiz);
 quizzesSave(list);
 try{showQuizzes();}catch(error){}
-return {quiz:quiz,available:asm.available,requested:asm.requested};
+return {quiz:quiz,available:asm.available,requested:asm.requested,scope:asm.scope};
 }).catch(function(){return null;});
 }
 
@@ -22998,9 +23023,23 @@ qpServe(subjectName,lesson,"متوسط",count).then(function(hit){
 if(hit){
 quizWaitHide();
 startQuiz(hit.quiz.id);
-if(hit.available<hit.requested){
-instinctFlash("الكويز فيه "+hit.quiz.questions.length+" سؤال من أصل "+hit.requested+" — الباقي لسه بيتجهز");
+var note="";
+var kind=hit.scope?hit.scope.kind:"";
+if(kind==="bab"){
+note="الكويز على باب "+hit.scope.name+" لأن مفيش درس بالاسم ده";
+}else if(kind==="subject"){
+note="الكويز على "+hit.scope.name+" كله لأن مفيش درس بالاسم ده";
 }
+if(hit.available<hit.requested){
+var short="الكويز فيه "+hit.quiz.questions.length+" سؤال من أصل "+hit.requested;
+note=note?note+" — "+short:short;
+if(kind==="lesson"){
+try{
+quizPostRequest({id:"req-"+Date.now(),kind:"quiz-request",lesson:hit.scope.name,subject:subjectName,count:Math.max(10,hit.requested-hit.available),type:"mcq",scope:"lesson",level:"medium-hard",at:new Date().toISOString()});
+}catch(error){}
+}
+}
+if(note)instinctFlash(note);
 return;
 }
 quizWaitShow();
