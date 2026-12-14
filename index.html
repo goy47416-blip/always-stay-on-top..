@@ -6860,6 +6860,48 @@ box-shadow:0 8px 20px rgba(40,50,40,.07);
 
 .qlog-empty .add-btn{margin-top:12px;}
 
+
+#quizRunner{
+--quiz-blue:#1d6fd8;
+--quiz-blue-soft:#e6effb;
+}
+
+#quizRunner .qr-qcard .qr-qnum{
+background:var(--quiz-blue) !important;
+color:#fff !important;
+box-shadow:0 2px 0 rgba(0,0,0,.18);
+}
+
+#quizRunner .qr-option.picked{
+background:#fffdf8 !important;
+border-color:var(--quiz-blue) !important;
+box-shadow:0 0 0 2px rgba(29,111,216,.20),0 6px 14px rgba(29,111,216,.14) !important;
+}
+
+#quizRunner .qr-option.picked .qr-letter{
+background:var(--quiz-blue) !important;
+color:#fff !important;
+}
+
+#quizRunner .qr-option.picked .qr-opt-text{
+color:#12345c !important;
+}
+
+#quizRunner .qr-mark{
+flex:0 0 22px;
+height:22px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:13px;
+font-weight:900;
+color:#fff;
+}
+
+#quizRunner .qr-mark.ok{background:#16a34a;}
+#quizRunner .qr-mark.bad{background:#dc2626;}
+
 </style>
 
 </head>
@@ -21084,6 +21126,15 @@ return;
 
 quizState={quiz:quiz,right:0,submitted:false,answers:{},recapRead:false,helps:{}};
 
+try{
+const saved=quizAnsAll()[String(quiz.id)];
+if(saved&&saved.answers){
+quizState.answers=saved.answers;
+quizState.submitted=!!saved.submitted;
+quizState.right=saved.right||0;
+}
+}catch(error){}
+
 const overlay=document.getElementById("quizRunner");
 
 if(overlay)
@@ -21416,6 +21467,8 @@ answer.picked=oi;
 
 quizState.answers[qi]=answer;
 
+quizAnsSave();
+
 const card=document.getElementById("qrQ"+qi);
 
 if(!card)
@@ -21446,6 +21499,8 @@ const answer=quizState.answers[qi]||{};
 answer.text=String(value||"");
 
 quizState.answers[qi]=answer;
+
+quizAnsSave();
 
 }
 
@@ -21506,9 +21561,16 @@ cls+=" right";
 else if(mine.picked===oi)
 cls+=" wrong";
 }
-return '<button class="'+cls+'"'+(submitted?" disabled":" onclick=\"quizSelect('+qi+','+oi+')\"" )+'>'+
+let mark="";
+if(submitted&&typeof question.ci==="number"){
+if(oi===question.ci)
+mark='<span class="qr-mark ok">✓</span>';
+else if(mine.picked===oi)
+mark='<span class="qr-mark bad">✗</span>';
+}
+return '<button class="'+cls+'"'+(submitted?' disabled':' onclick="quizSelect('+qi+','+oi+')"')+'>'+
 '<span class="qr-letter">'+(QR_LETTERS[oi]||String(oi+1))+'</span>'+
-'<span class="qr-opt-text">'+escText(option)+'</span></button>';
+'<span class="qr-opt-text">'+escText(option)+'</span>'+mark+'</button>';
 }).join("")+'</div>';
 
 }else{
@@ -21636,6 +21698,20 @@ out.push(index+1);
 return out;
 }
 
+function quizAnsAll(){
+try{return JSON.parse(localStorage.getItem("quizAns-v1")||"{}");}catch(error){return {};}
+}
+
+function quizAnsSave(){
+try{
+if(!quizState||!quizState.quiz)
+return;
+const all=quizAnsAll();
+all[String(quizState.quiz.id)]={answers:quizState.answers,submitted:!!quizState.submitted,right:quizState.right||0,at:Date.now()};
+localStorage.setItem("quizAns-v1",JSON.stringify(all));
+}catch(error){}
+}
+
 function quizReset(){
 
 if(!quizState)
@@ -21645,6 +21721,7 @@ quizState.answers={};
 quizState.submitted=false;
 quizState.right=0;
 
+quizAnsSave();
 renderQuizAll();
 
 try{
@@ -21716,6 +21793,8 @@ writeList("mistakes-v1",list);
 quizState.right=right;
 
 quizState.submitted=true;
+
+quizAnsSave();
 
 cheer();
 
