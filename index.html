@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1244";
+window.__BUILD_STAMP="2026-12-14T1245";
 (function(){
 try{
 var seen="";
@@ -18769,9 +18769,16 @@ const box=document.getElementById("studyStrip");
 if(!box)return;
 try{
 const home=document.getElementById("home");
-if(home&&box.parentNode===home&&home.children[1]!==box){
-const first=home.firstElementChild;
-if(first)home.insertBefore(box,first.nextElementSibling);
+if(home){
+const seq=["todayCard","homeHero","homeDash",null];
+let anchor=null;
+const strip=box;
+[document.getElementById("todayCard"),document.getElementById("homeHero"),document.getElementById("homeDash"),strip].forEach(function(node){
+if(!node||node.parentNode!==home)return;
+if(anchor){if(anchor.nextElementSibling!==node)home.insertBefore(node,anchor.nextElementSibling);}
+else if(home.firstElementChild!==node)home.insertBefore(node,home.firstElementChild);
+anchor=node;
+});
 }
 }catch(error){}
 const info=xpLevelInfo();
@@ -25720,26 +25727,10 @@ return data.count;
 }
 
 function currentStreak(){
-
-let data=null;
-
 try{
-
-data=JSON.parse(localStorage.getItem("streak-v1"));
-
+return Number(xpStreakDays())||0;
 }catch(error){}
-
-if(!data)
 return 0;
-
-if(data.lastDate===todayString())
-return Number(data.count)||0;
-
-if(data.lastDate===addDays(todayString(),-1))
-return Number(data.count)||0;
-
-return 0;
-
 }
 
 function playWelcomeSound(){
