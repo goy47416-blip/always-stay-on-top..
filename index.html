@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1015";
+window.__BUILD_STAMP="2026-12-15T1025";
 (function(){
 try{
 var seen="";
@@ -7809,6 +7809,11 @@ box-shadow:0 12px 26px rgba(12,30,24,.30),0 5px 0 rgba(0,0,0,.22),inset 0 1px 0 
 .hblock h3{color:#fdfaf0 !important;}
 .hblock p{color:rgba(247,242,226,.80) !important;}
 .hblock-art{filter:drop-shadow(0 3px 6px rgba(0,0,0,.28));}
+.hblock.hb-light{box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 26px rgba(15,23,42,.10);}
+.hblock.hb-light h3{color:#3b2a63 !important;}
+.hblock.hb-light p{color:#5b5570 !important;}
+.hblock.hb-light .hblock-count{background:rgba(255,255,255,.85) !important;color:#4b3a72 !important;}
+.hblock.hb-light .hblock-art{filter:drop-shadow(0 3px 6px rgba(80,60,140,.18));}
 
 .hblock-count{
 background:rgba(255,255,255,.24) !important;
@@ -8869,7 +8874,7 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 
 <div class="hblocks">
 
-<button class="hblock" style="--blk-a:#175c4b;--blk-b:#121b2e;--blk-glow:#93c5fd" onclick="openHub('study')">
+<button class="hblock hb-light" style="--blk-a:#f6efff;--blk-b:#e9d8ff;--blk-glow:#a78bfa" onclick="openHub('study')">
 
 <div class="hblock-art">📚</div>
 
@@ -8886,7 +8891,7 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 </button>
 
 
-<button class="hblock" style="--blk-a:#474f5f;--blk-b:#1f2a35;--blk-glow:#abb2bf" onclick="openHub('tests')">
+<button class="hblock hb-light" style="--blk-a:#e8fdf5;--blk-b:#ccf6e4;--blk-glow:#34d399" onclick="openHub('tests')">
 
 <div class="hblock-art">🧪</div>
 
@@ -22560,7 +22565,7 @@ function devPinAsk(){
 if(devModeGet()){devBarPaint();return;}
 var stored=teacherPinGet();
 if(!stored){
-instinctFlash("مفيش أرقام مدرس متسجلة على الجهاز ده");
+instinctFlash("لسه مفيش أرقام مدرس. افتح الإعدادات ⚙️ وانزل تحت لـ «أنا المدرس»، اكتب اسمك والمادة و٦ أرقام، وبعدها ارجع ودوس على العنوان ٧ مرات.");
 return;
 }
 askForm({
@@ -30527,7 +30532,13 @@ document.body.appendChild(veil);
 }
 const dim=bgDimGet();
 const hasPhoto=document.body.classList.contains("has-bg");
-veil.style.opacity=hasPhoto?String(dim/100):"0";
+veil.style.opacity=hasPhoto?String(dim/150):"0";
+const lay=document.getElementById("bgLayer");
+if(lay){
+const b=(1.70-(dim/100)*1.25);
+lay.style.filter="blur(1.2px) saturate("+(0.85+(100-dim)/100*0.6).toFixed(2)+") brightness("+b.toFixed(2)+")";
+lay.style.opacity=hasPhoto?String(0.55+(100-dim)/100*0.45):"0";
+}
 const label=document.getElementById("bgDimLabel");
 if(label)
 label.textContent="وضوح الخلفية "+String(100-dim)+"٪ — كل ما تزوّدها صورتك تبان أكتر، وكل ما تقلّلها النص يوضح أكتر";
