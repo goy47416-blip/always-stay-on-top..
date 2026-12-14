@@ -6727,6 +6727,21 @@ flex:1;
 margin-top:0 !important;
 }
 
+
+.cp-skip{
+display:block;
+width:100%;
+margin-top:10px;
+background:transparent;
+border:0;
+font-family:inherit;
+font-size:12px;
+color:var(--pg-muted,#5d6f60);
+text-decoration:underline;
+cursor:pointer;
+padding:6px 0 0;
+}
+
 </style>
 
 </head>
@@ -20322,6 +20337,13 @@ ytCmd("pauseVideo");
 cpShowSegment(segment);
 }
 
+function cpSkip(){
+const box=document.getElementById("cpBox");
+if(box)
+box.innerHTML="";
+ytCmd("playVideo");
+}
+
 function cpShowSegment(segment){
 const box=document.getElementById("cpBox");
 if(!box)
@@ -20342,6 +20364,7 @@ box.innerHTML='<div class="cp-card">'+
 return '<button class="cp-opt" data-i="'+optionIndex+'">'+escText(option)+'</button>';
 }).join("")+
 (questions.length>1?'<p class="cp-step">سؤال '+(index+1)+' من '+questions.length+'</p>':"")+
+'<button class="cp-skip" onclick="cpSkip()">سيبه وكمّل الفيديو</button>'+
 '</div>';
 const options=box.querySelectorAll(".cp-opt");
 options.forEach(function(button){
