@@ -21170,15 +21170,7 @@ subject:subject,
 summary:[],
 recap:[],
 questions:picked.map(function(row,index){
-return {
-q:String(row.q||""),
-src:String(row.src||""),
-a:String(row.a||""),
-why:String(row.why||""),
-options:Array.isArray(row.options)?row.options.map(function(option){return String(option);}):null,
-ci:(typeof row.ci==="number")?row.ci:null,
-id:index
-};
+return qPrep(row,(Date.now()%100000)+index*37+5);
 }),
 at:Date.now(),
 done:false
@@ -23116,7 +23108,7 @@ if(strip)strip.hidden=true;
 }
 
 function quizGoHome(confirmed){
-const unfinished=quizState&&!quizState.submitted&&Object.values(quizState.answers).some(function(row){return row&&(typeof row.picked==="number"||String(row.text||"").trim());});
+const unfinished=quizState&&!quizState.submitted&&quizState.quiz.questions.some(function(question,index){return qAnswered(question,quizState.answers[index]||{});});
 if(unfinished&&!confirmed){
 const strip=document.getElementById("quizLeave");
 if(strip){strip.hidden=false;strip.querySelector("button")?.focus({preventScroll:true});}
@@ -23515,7 +23507,49 @@ html+='<div class="qr-review-item" id="qrQ'+qi+'">'+
 '<div class="q-src">'+escText(quizSourceLine(question))+'</div>'+
 '</div>';
 
-if(question.options&&question.options.length){
+if(question.type==="match"){
+
+const pairs=Array.isArray(mine.pairs)?mine.pairs:[];
+html+='<div class="qr-match">'+(question.left||[]).map(function(left,li){
+const val=(typeof pairs[li]==="number")?pairs[li]:"";
+let opts='<option value="">اختار</option>';
+(question.shuf||[]).forEach(function(ri){
+opts+='<option value="'+ri+'"'+(String(val)===String(ri)?" selected":"")+'>'+escText((question.right||[])[ri]||"")+'</option>';
+});
+let mark="";
+if(submitted){
+const ok=(typeof val==="number")&&(question.pairs||[]).some(function(pair){return Number(pair[0])===li&&Number(pair[1])===Number(val);});
+mark='<span class="qr-mark '+(ok?"ok":"bad")+'">'+(ok?"✓":"✗")+'</span>';
+}
+return '<div class="qm-row"><span class="qm-left">'+escText(left)+'</span>'+
+'<select class="qr-select"'+(submitted?" disabled":" onchange=\"quizMatch("+qi+","+li+",this.value)\"")+'>'+opts+'</select>'+mark+'</div>';
+}).join("")+'</div>';
+
+}else if(question.type==="order"){
+
+const seq=Array.isArray(mine.order)?mine.order:[];
+const rest=(question.shuf||[]).filter(function(index){return seq.indexOf(index)<0;});
+html+='<div class="qr-order">';
+if(seq.length){
+html+='<div class="qo-seq">'+seq.map(function(index,pos){
+let cls="qo-chip";
+if(submitted)
+cls+=(Number(index)===pos)?" ok":" bad";
+return '<span class="'+cls+'">'+(pos+1)+'. '+escText((question.steps||[])[index]||"")+'</span>';
+}).join("")+'</div>';
+}else{
+html+='<p class="qo-hint">دوس على الخطوات بالترتيب الصح.</p>';
+}
+if(!submitted){
+html+='<div class="qo-rest">'+rest.map(function(index){
+return '<button type="button" class="qo-btn" onclick="quizOrder('+qi+','+index+')">'+escText((question.steps||[])[index]||"")+'</button>';
+}).join("")+'</div>';
+if(seq.length)
+html+='<button type="button" class="secondary-btn" style="margin-top:8px" onclick="quizOrderUndo('+qi+')">تراجع خطوة</button>';
+}
+html+='</div>';
+
+}else if(question.options&&question.options.length){
 
 html+='<div class="qr-opts">'+question.options.map(function(option,oi){
 let cls="qr-option";
@@ -23541,19 +23575,18 @@ return '<button class="'+cls+'"'+(submitted?' disabled':' onclick="quizSelect('+
 
 }else{
 
-html+='<textarea class="qr-text" rows="3" placeholder="اكتب إجابتك"'+
+const hintText=(question.type==="error")?"اكتب التصحيح بس":(question.type==="fill"?"كمّل الفراغ":"اكتب إجابتك");
+html+='<textarea class="qr-text" rows="3" placeholder="'+hintText+'"'+
 (submitted?" disabled":" oninput=\"quizText("+qi+",this.value)\"")+'>'+escText(mine.text||"")+'</textarea>';
 
 }
 
 if(submitted){
 
-const rightOne=(typeof question.ci==="number"&&question.options&&question.options[question.ci]!==undefined)?question.options[question.ci]:question.a;
+const gradedLine=qGrade(question,mine);
 
-const hisText=(question.options&&question.options.length)?((typeof mine.picked==="number")?question.options[mine.picked]:"مختارتش"):(mine.text||"مكتبتش");
-
-html+='<div class="qr-review-line">إجابتك: <b>'+escText(hisText)+'</b></div>'+
-(rightOne?'<div class="qr-review-line">الصح: <b>'+escText(rightOne)+'</b></div>':"")+
+html+='<div class="qr-review-line">إجابتك: <b>'+escText(gradedLine.his)+'</b></div>'+
+(gradedLine.right?'<div class="qr-review-line">الصح: <b>'+escText(gradedLine.right)+'</b></div>':"")+
 (question.why?'<div class="qr-review-line">السبب: '+escText(question.why)+'</div>':"");
 
 }else if(!quizState.exam){
@@ -23591,6 +23624,148 @@ body.innerHTML=html;
 }
 
 
+function qType(question){
+return String((question&&question.type)||"mcq");
+}
+
+function qShuffleList(n,seed){
+const out=[];
+for(let i=0;i<n;i++)out.push(i);
+let s=Math.abs(Number(seed)||1)%2147483647||7;
+for(let i=out.length-1;i>0;i--){
+s=(s*1103515245+12345)&0x7fffffff;
+const j=s%(i+1);
+const t=out[i];out[i]=out[j];out[j]=t;
+}
+return out;
+}
+
+function qPrep(q,seed){
+const row={};
+row.q=String((q&&q.q)||"");
+row.type=qType(q);
+row.src=String((q&&q.src)||"");
+row.a=String((q&&q.a)||"");
+row.why=String((q&&q.why)||"");
+row.options=Array.isArray(q&&q.options)?q.options.map(function(option){return String(option);}):[];
+row.ci=(q&&typeof q.ci==="number")?q.ci:-1;
+if(row.type==="match"){
+row.left=Array.isArray(q.left)?q.left.map(String):[];
+row.right=Array.isArray(q.right)?q.right.map(String):[];
+row.pairs=Array.isArray(q.pairs)?q.pairs.map(function(pair){return [Number(pair[0]),Number(pair[1])];}):[];
+row.shuf=qShuffleList(row.right.length,seed);
+}
+if(row.type==="order"){
+row.steps=Array.isArray(q.steps)?q.steps.map(String):[];
+row.shuf=qShuffleList(row.steps.length,seed);
+}
+if(row.type==="error"){
+row.wrong=String((q&&q.wrong)||"");
+row.correct=String((q&&q.correct)||row.a);
+}
+return row;
+}
+
+function qRightText(question){
+if(question.type==="match")
+return (question.pairs||[]).map(function(pair){return String((question.left||[])[pair[0]]||"")+" = "+String((question.right||[])[pair[1]]||"");}).join("؛ ");
+if(question.type==="order")
+return (question.steps||[]).join(" ← ");
+if(question.options&&question.options.length&&typeof question.ci==="number")
+return String(question.options[question.ci]||question.a||"");
+return String(question.a||"");
+}
+
+function qAnswered(question,mine){
+mine=mine||{};
+if(question.type==="match"){
+const need=(question.left||[]).length;
+const got=Array.isArray(mine.pairs)?mine.pairs.filter(function(value){return typeof value==="number";}).length:0;
+return need>0&&got===need;
+}
+if(question.type==="order"){
+const need=(question.steps||[]).length;
+const got=Array.isArray(mine.order)?mine.order.length:0;
+return need>0&&got===need;
+}
+if(question.options&&question.options.length)
+return typeof mine.picked==="number";
+return !!String(mine.text||"").trim();
+}
+
+function qGrade(question,mine){
+mine=mine||{};
+const answered=qAnswered(question,mine);
+let ok=false;
+let his="مختارش إجابة";
+if(question.type==="match"){
+if(answered){
+ok=(question.pairs||[]).every(function(pair){return Number(mine.pairs[pair[0]])===Number(pair[1]);});
+his=(question.left||[]).map(function(left,index){
+const picked=Number(mine.pairs[index]);
+const right=(question.right||[])[picked];
+return String(left)+" = "+(right===undefined?"—":String(right));
+}).join("؛ ");
+}else{
+his="مرتبش الأزواج";
+}
+}else if(question.type==="order"){
+if(answered){
+ok=(question.steps||[]).every(function(step,index){return Number(mine.order[index])===index;});
+his=(mine.order||[]).map(function(index){return String((question.steps||[])[index]||"");}).join(" ← ");
+}else{
+his="مرتبش الخطوات";
+}
+}else if(question.options&&question.options.length){
+const picked=(typeof mine.picked==="number")?mine.picked:null;
+if(picked!==null)
+his=String(question.options[picked]);
+ok=(picked!==null&&typeof question.ci==="number"&&picked===question.ci);
+}else{
+his=String(mine.text||"").trim()||"مكتبتش إجابة";
+ok=answered&&answerMatches(his,question.a);
+}
+return {answered:answered,ok:ok,his:his,right:qRightText(question)};
+}
+
+function quizMatch(qi,li,value){
+if(!quizState||quizState.submitted)
+return;
+const answer=quizState.answers[qi]||{};
+const pairs=Array.isArray(answer.pairs)?answer.pairs.slice():[];
+const raw=String(value||"");
+pairs[li]=(raw==="")?null:Number(raw);
+answer.pairs=pairs;
+quizState.answers[qi]=answer;
+quizAnsSave();
+}
+
+function quizOrder(qi,index){
+if(!quizState||quizState.submitted)
+return;
+const answer=quizState.answers[qi]||{};
+const seq=Array.isArray(answer.order)?answer.order.slice():[];
+if(seq.indexOf(index)>=0)
+return;
+seq.push(index);
+answer.order=seq;
+quizState.answers[qi]=answer;
+quizAnsSave();
+renderQuizAll();
+}
+
+function quizOrderUndo(qi){
+if(!quizState||quizState.submitted)
+return;
+const answer=quizState.answers[qi]||{};
+const seq=Array.isArray(answer.order)?answer.order.slice():[];
+seq.pop();
+answer.order=seq;
+quizState.answers[qi]=answer;
+quizAnsSave();
+renderQuizAll();
+}
+
 function quizWrongRows(){
 const quiz=quizState?quizState.quiz:null;
 if(!quiz)
@@ -23598,24 +23773,10 @@ return [];
 const rows=[];
 quiz.questions.forEach(function(question,index){
 const mine=quizState.answers[index]||{};
-let right=false;
-if(question.options&&question.options.length){
-if(typeof question.ci==="number")
-right=(mine.picked===question.ci);
-else if(question.a)
-right=(question.options[mine.picked]===question.a);
-}else{
-right=answerMatches(mine.text||"",question.a||"");
-}
-if(right)
+const graded=qGrade(question,mine);
+if(graded.ok)
 return;
-const his=(question.options&&question.options.length)?
-((typeof mine.picked==="number")?question.options[mine.picked]:"مختارش إجابة"):
-(String(mine.text||"").trim()||"مكتبش إجابة");
-const correct=(question.options&&question.options.length)?
-((typeof question.ci==="number")?question.options[question.ci]:(question.a||"")):
-(question.a||"");
-rows.push({index:index,question:question,his:his,correct:correct});
+rows.push({index:index,question:question,his:graded.his,correct:graded.right});
 });
 return rows;
 }
@@ -23661,13 +23822,8 @@ const quiz=quizState.quiz;
 const out=[];
 quiz.questions.forEach(function(question,index){
 const mine=quizState.answers[index]||{};
-if(question.options&&question.options.length){
-if(typeof mine.picked!=="number")
+if(!qAnswered(question,mine))
 out.push(index+1);
-}else{
-if(!String(mine.text||"").trim())
-out.push(index+1);
-}
 });
 return out;
 }
@@ -23732,25 +23888,11 @@ quiz.questions.forEach(function(question,index){
 
 const mine=quizState.answers[index]||{};
 
-let ok=false;
+const graded=qGrade(question,mine);
 
-let hisText="";
+const ok=graded.ok;
 
-if(question.options&&question.options.length){
-
-const picked=(typeof mine.picked==="number")?mine.picked:null;
-
-hisText=(picked===null)?"مختارتش":String(question.options[picked]);
-
-ok=(picked!==null&&typeof question.ci==="number"&&picked===question.ci);
-
-}else{
-
-hisText=String(mine.text||"").trim();
-
-ok=answerMatches(hisText,question.a);
-
-}
+const hisText=graded.his;
 
 if(ok){
 right++;
@@ -23761,7 +23903,7 @@ id:Date.now()+index,
 qid:null,
 lesson:quiz.lesson,
 text:question.q,
-answer:question.a,
+answer:graded.right,
 why:question.why||"",
 mine:hisText||"مكتبتش إجابة",
 at:Date.now()
@@ -30271,21 +30413,10 @@ let wrong=0;
 let blank=0;
 quiz.questions.forEach(function(question,index){
 const mine=quizState.answers[index]||{};
-let answered=false;
-let ok=false;
-if(question.options&&question.options.length){
-answered=(typeof mine.picked==="number");
-if(answered)
-ok=(typeof question.ci==="number")?(mine.picked===question.ci):(question.options[mine.picked]===question.a);
-}else{
-const txt=String(mine.text||"").trim();
-answered=!!txt;
-if(answered)
-ok=answerMatches(txt,question.a);
-}
-if(!answered)
+const graded=qGrade(question,mine);
+if(!graded.answered)
 blank++;
-else if(ok)
+else if(graded.ok)
 right++;
 else
 wrong++;
@@ -30617,8 +30748,9 @@ if(!pool.length)return;
 let want=Number(examSetup.count)||pool.length;
 let capped=false;
 if(want>pool.length){want=pool.length;capped=true;}
-const picked=examSetupShuffle(pool).slice(0,want).map(function(q){
-return {q:q.q,options:(q.options&&q.options.length)?q.options.slice():[],ci:(typeof q.ci==="number")?q.ci:-1,a:q.a||"",why:q.why||""};
+const seedBase=Date.now()%100000;
+const picked=examSetupShuffle(pool).slice(0,want).map(function(q,index){
+return qPrep(q,seedBase+index*37+11);
 });
 const subject=bankName(examSetup.key)||String(data.subject||"");
 let label="";
@@ -30684,6 +30816,20 @@ return '<div class="home-block"><h3 class="block-title">📝 امتحان أو �
 }
 
 </script>
+<style>
+.qr-match{display:grid;gap:7px;margin:0 0 10px;}
+.qm-row{display:grid;grid-template-columns:1fr;gap:5px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);position:relative;}
+.qm-left{font-size:12px;color:#f5f1e4;font-weight:600;line-height:1.55;}
+.qr-select{width:100%;min-height:38px;border-radius:10px;background:#101d17;color:#f5f1e4;border:1px solid rgba(255,255,255,.2);font-family:inherit;font-size:11.5px;padding:6px 8px;}
+.qr-order{display:grid;gap:8px;margin:0 0 10px;}
+.qo-hint{font-size:11px;color:#b9c8be;margin:0;}
+.qo-seq{display:flex;flex-wrap:wrap;gap:6px;}
+.qo-chip{font-size:11px;color:#f5f1e4;padding:6px 9px;border-radius:9px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.34);line-height:1.55;}
+.qo-chip.ok{background:rgba(79,174,116,.18);border-color:rgba(79,174,116,.55);}
+.qo-chip.bad{background:rgba(255,90,90,.16);border-color:rgba(255,90,90,.5);}
+.qo-rest{display:flex;flex-wrap:wrap;gap:6px;}
+.qo-btn{flex:1 1 100%;text-align:start;font-family:inherit;font-size:11.5px;color:#e7eee7;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 10px;cursor:pointer;line-height:1.55;}
+</style>
 </body>
 
 </html>  
