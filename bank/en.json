@@ -1,0 +1,2088 @@
+{
+ "subject": "إنجليزي",
+ "lessons": {
+  "Unit 1: Inside the World of Care": {
+   "branch": "إنجليزي",
+   "bab": "الوحدة الأولى",
+   "questions": [
+    {
+     "q": "What does the word \"care\" mean in \"the world of care\"؟",
+     "options": [
+      "الرعاية",
+      "السفر",
+      "التجارة",
+      "الرياضة"
+     ],
+     "ci": 0,
+     "a": "الرعاية",
+     "why": "care = رعاية واهتمام.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The word \"patient\" means...",
+     "options": [
+      "مريض",
+      "صبور فقط",
+      "طبيب",
+      "ممرض"
+     ],
+     "ci": 0,
+     "a": "مريض",
+     "why": "في سياق الرعاية الصحية patient = مريض.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"nurse\" works in...",
+     "options": [
+      "a hospital",
+      "a garage",
+      "a bank",
+      "a factory"
+     ],
+     "ci": 0,
+     "a": "a hospital",
+     "why": "الممرض يعمل في المستشفى.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The opposite of \"healthy\" is...",
+     "options": [
+      "unhealthy",
+      "healthful",
+      "health",
+      "heal"
+     ],
+     "ci": 0,
+     "a": "unhealthy",
+     "why": "unhealthy عكس healthy.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: She ... a doctor since 2020.",
+     "options": [
+      "has been",
+      "is",
+      "was being",
+      "be"
+     ],
+     "ci": 0,
+     "a": "has been",
+     "why": "المضارع التام مع since.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: He ... his homework yesterday.",
+     "options": [
+      "did",
+      "does",
+      "has done",
+      "is doing"
+     ],
+     "ci": 0,
+     "a": "did",
+     "why": "الماضي البسيط مع yesterday.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The word \"treatment\" means...",
+     "options": [
+      "علاج",
+      "تمرين",
+      "تحضير",
+      "تقدير"
+     ],
+     "ci": 0,
+     "a": "علاج",
+     "why": "treatment = علاج.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Symptom\" means...",
+     "options": [
+      "عَرَض مرضي",
+      "دواء",
+      "عملية",
+      "تحليل"
+     ],
+     "ci": 0,
+     "a": "عَرَض مرضي",
+     "why": "symptom عَرَض من أعراض المرض.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "A \"surgeon\" is a doctor who...",
+     "options": [
+      "performs operations",
+      "writes books",
+      "drives cars",
+      "teaches English"
+     ],
+     "ci": 0,
+     "a": "performs operations",
+     "why": "الجراح يقوم بالعمليات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: She is good ... caring for children.",
+     "options": [
+      "at",
+      "in",
+      "on",
+      "for"
+     ],
+     "ci": 0,
+     "a": "at",
+     "why": "good at + v-ing.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Emergency\" means...",
+     "options": [
+      "حالة طارئة",
+      "موعد",
+      "إجازة",
+      "فاتورة"
+     ],
+     "ci": 0,
+     "a": "حالة طارئة",
+     "why": "emergency = طارئ.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The doctor ... the patient's blood pressure.",
+     "options": [
+      "measured",
+      "counted",
+      "played",
+      "cooked"
+     ],
+     "ci": 0,
+     "a": "measured",
+     "why": "قياس ضغط الدم measured.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The noun from the verb \"recover\" is...",
+     "options": [
+      "recovery",
+      "recovered",
+      "recovering",
+      "recoverable"
+     ],
+     "ci": 0,
+     "a": "recovery",
+     "why": "recovery اسم من recover.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: If you ... a doctor, you would help people.",
+     "options": [
+      "were",
+      "are",
+      "will be",
+      "be"
+     ],
+     "ci": 0,
+     "a": "were",
+     "why": "الشرط الثاني: If + past simple, would + inf.",
+     "src": "مستوى متقدم"
+    },
+    {
+     "q": "\"Vaccine\" means...",
+     "options": [
+      "لقاح",
+      "فيتامين",
+      "مضاد حيوي",
+      "مسكن"
+     ],
+     "ci": 0,
+     "a": "لقاح",
+     "why": "vaccine = لقاح.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct passive: The patient ... by a specialist.",
+     "options": [
+      "was examined",
+      "examined",
+      "examines",
+      "is examining"
+     ],
+     "ci": 0,
+     "a": "was examined",
+     "why": "المبني للمجهول: was + p.p.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"clinic\"?",
+     "options": [
+      "عيادة",
+      "مختبر",
+      "صيدلية",
+      "مشرحة"
+     ],
+     "ci": 0,
+     "a": "عيادة",
+     "why": "clinic = عيادة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: Doctors should ... their patients with respect.",
+     "options": [
+      "treat",
+      "trick",
+      "taste",
+      "trace"
+     ],
+     "ci": 0,
+     "a": "treat",
+     "why": "treat = يعامل ويعالج.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"bandage\" means...",
+     "options": [
+      "رباط",
+      "مقص",
+      "حقنة",
+      "سرير"
+     ],
+     "ci": 0,
+     "a": "رباط",
+     "why": "bandage = رباط.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"treat\".",
+     "a": "treatment",
+     "why": "treatment = العلاج/المعاملة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence using \"because\" to give a reason for visiting a doctor.",
+     "a": "I visited the doctor because I had a high fever.",
+     "why": "because تربط السبب.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Complete: A person who takes care of sick people in a hospital is a ...",
+     "a": "nurse",
+     "why": "الممرض هو من يرعى المرضى.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Make a question: She works in a hospital.",
+     "a": "Where does she work?",
+     "why": "السؤال عن المكان بـ Where + does.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What does a pharmacist do?",
+     "a": "A pharmacist prepares and dispenses medicines and explains how to take them safely.",
+     "why": "وظيفة الصيدلي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"should\" in a sentence about healthy eating.",
+     "a": "You should eat vegetables and fruit every day.",
+     "why": "should للنصيحة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the past simple of \"feel\".",
+     "a": "felt",
+     "why": "felt هو الماضي البسيط.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "What is the difference between \"ill\" and \"injured\"?",
+     "a": "ill means having a disease, injured means hurt by an accident.",
+     "why": "المرض مقابل الإصابة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Complete: The doctor gave me a ... for antibiotics.",
+     "a": "prescription",
+     "why": "الوصفة الطبية prescription.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"look after\" in a sentence.",
+     "a": "My mother looks after my grandfather.",
+     "why": "look after = يعتني بـ.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write two jobs you can find in a hospital.",
+     "a": "a nurse and a surgeon.",
+     "why": "من فرص العمل في المستشفى.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: A ... treats people's teeth.",
+     "options": [
+      "dentist",
+      "nurse",
+      "driver",
+      "farmer"
+     ],
+     "ci": 0,
+     "a": "dentist",
+     "why": "طبيب الأسنان dentist.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: The ... gave the patient an injection.",
+     "options": [
+      "nurse",
+      "waiter",
+      "pilot",
+      "clerk"
+     ],
+     "ci": 0,
+     "a": "nurse",
+     "why": "الممرض يعطي الحقن.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Cure\" means...",
+     "options": [
+      "يشفي",
+      "يكسر",
+      "يطبخ",
+      "يبيع"
+     ],
+     "ci": 0,
+     "a": "يشفي",
+     "why": "cure = شفاء.",
+     "src": "مستوى متوسط"
+    }
+   ]
+  },
+  "Unit 2: The Power of Machines": {
+   "branch": "إنجليزي",
+   "bab": "الوحدة الثانية",
+   "questions": [
+    {
+     "q": "\"Machine\" means...",
+     "options": [
+      "آلة",
+      "مادة",
+      "مهنة",
+      "مشروع"
+     ],
+     "ci": 0,
+     "a": "آلة",
+     "why": "machine = آلة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Engine\" means...",
+     "options": [
+      "محرك",
+      "مصباح",
+      "مسمار",
+      "مفتاح"
+     ],
+     "ci": 0,
+     "a": "محرك",
+     "why": "engine = محرك.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The word \"invention\" means...",
+     "options": [
+      "اختراع",
+      "اكتشاف",
+      "استخدام",
+      "تصنيع"
+     ],
+     "ci": 0,
+     "a": "اختراع",
+     "why": "invention = اختراع.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: Machines ... our lives easier.",
+     "options": [
+      "make",
+      "makes",
+      "making",
+      "made of"
+     ],
+     "ci": 0,
+     "a": "make",
+     "why": "جمع Machines يأخذ make.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Fuel\" means...",
+     "options": [
+      "وقود",
+      "كهرباء",
+      "هواء",
+      "ماء"
+     ],
+     "ci": 0,
+     "a": "وقود",
+     "why": "fuel = وقود.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The opposite of \"efficient\" is...",
+     "options": [
+      "inefficient",
+      "efficiently",
+      "efficiency",
+      "effect"
+     ],
+     "ci": 0,
+     "a": "inefficient",
+     "why": "in- بادئة نفي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct passive: The car ... in 1886.",
+     "options": [
+      "was invented",
+      "invented",
+      "invents",
+      "is inventing"
+     ],
+     "ci": 0,
+     "a": "was invented",
+     "why": "المبني للمجهول في الماضي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Device\" means...",
+     "options": [
+      "جهاز",
+      "مصنع",
+      "عامل",
+      "منتج"
+     ],
+     "ci": 0,
+     "a": "جهاز",
+     "why": "device = جهاز.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct preposition: This machine works ... electricity.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "of"
+     ],
+     "ci": 0,
+     "a": "on",
+     "why": "work on electricity = يعمل بالكهرباء.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Repair\" means...",
+     "options": [
+      "يُصلح",
+      "يبيع",
+      "يشتري",
+      "يصمم"
+     ],
+     "ci": 0,
+     "a": "يُصلح",
+     "why": "repair = يصلح.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The person who designs machines is an...",
+     "options": [
+      "engineer",
+      "engine",
+      "engineering",
+      "engined"
+     ],
+     "ci": 0,
+     "a": "engineer",
+     "why": "engineer = مهندس.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: If machines disappeared, life ... harder.",
+     "options": [
+      "would be",
+      "will be",
+      "is",
+      "be"
+     ],
+     "ci": 0,
+     "a": "would be",
+     "why": "الشرط الثاني.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Automatic\" means...",
+     "options": [
+      "أوتوماتيكي يعمل دون تدخل بشري",
+      "يدوي",
+      "بطيء",
+      "غالي"
+     ],
+     "ci": 0,
+     "a": "أوتوماتيكي يعمل دون تدخل بشري",
+     "why": "automatic = تلقائي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The factory ... 500 cars a day.",
+     "options": [
+      "produces",
+      "produces up",
+      "producing",
+      "production"
+     ],
+     "ci": 0,
+     "a": "produces",
+     "why": "produce = ينتج.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The noun from \"invent\" is...",
+     "options": [
+      "invention",
+      "inventive",
+      "invented",
+      "inventing"
+     ],
+     "ci": 0,
+     "a": "invention",
+     "why": "invention = الاختراع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Robots\" are used to...",
+     "options": [
+      "do repetitive work",
+      "teach grammar only",
+      "cook only",
+      "fly only"
+     ],
+     "ci": 0,
+     "a": "do repetitive work",
+     "why": "الروبوتات للأعمال المتكررة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct comparative: This machine is ... than the old one.",
+     "options": [
+      "faster",
+      "fastest",
+      "fast",
+      "more fast"
+     ],
+     "ci": 0,
+     "a": "faster",
+     "why": "المقارنة بـ than تحتاج faster.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the past participle of \"build\".",
+     "a": "built",
+     "why": "build - built - built.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "What does \"energy-saving\" mean?",
+     "options": [
+      "موفر للطاقة",
+      "مستهلك للطاقة",
+      "غالي الثمن",
+      "بطيء الحركة"
+     ],
+     "ci": 0,
+     "a": "موفر للطاقة",
+     "why": "energy-saving = يقلل استهلاك الطاقة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: We must ... machines regularly.",
+     "options": [
+      "maintain",
+      "obtain",
+      "contain",
+      "explain"
+     ],
+     "ci": 0,
+     "a": "maintain",
+     "why": "maintain = يصون.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"produce\".",
+     "a": "production",
+     "why": "production = الإنتاج.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"used to\" in a sentence about the past.",
+     "a": "People used to wash clothes by hand.",
+     "why": "used to للماضي المتكرر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Complete: A machine that lifts heavy things is a ...",
+     "a": "crane",
+     "why": "crane = ونش.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is one advantage of machines?",
+     "a": "They save time and effort and do work faster and more accurately.",
+     "why": "مزايا الآلات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is one disadvantage of machines?",
+     "a": "They may cause pollution and can reduce the number of jobs for people.",
+     "why": "عيوب الآلات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence with \"because of\" explaining a machine breakdown.",
+     "a": "The factory stopped because of a breakdown in the main engine.",
+     "why": "because of + اسم.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Make a question: The engine needs oil.",
+     "a": "What does the engine need?",
+     "why": "السؤال عن المفعول.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"breakdown\"?",
+     "options": [
+      "تعطل",
+      "اختراع",
+      "سرعة",
+      "تصميم"
+     ],
+     "ci": 0,
+     "a": "تعطل",
+     "why": "breakdown = تعطل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence using \"can\" to talk about ability.",
+     "a": "This robot can carry heavy boxes.",
+     "why": "can للقدرة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Why are machines important in factories?",
+     "a": "Because they increase production speed, reduce costs and produce goods with high accuracy.",
+     "why": "دور الآلات في الإنتاج.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: A ... is a tool that cuts wood.",
+     "options": [
+      "saw",
+      "soap",
+      "soup",
+      "sew"
+     ],
+     "ci": 0,
+     "a": "saw",
+     "why": "saw = منشار.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Wheel\" means...",
+     "options": [
+      "عجلة",
+      "عتلة",
+      "مسمار",
+      "سلك"
+     ],
+     "ci": 0,
+     "a": "عجلة",
+     "why": "wheel = عجلة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: The machine ... too much noise.",
+     "options": [
+      "makes",
+      "does",
+      "takes",
+      "gives"
+     ],
+     "ci": 0,
+     "a": "makes",
+     "why": "make noise = يصدر ضجيجاً.",
+     "src": "مستوى متوسط"
+    }
+   ]
+  },
+  "Unit 3: Protect Nature, Protect Future": {
+   "branch": "إنجليزي",
+   "bab": "الوحدة الثالثة",
+   "questions": [
+    {
+     "q": "\"Environment\" means...",
+     "options": [
+      "البيئة",
+      "الاقتصاد",
+      "التعليم",
+      "الصناعة"
+     ],
+     "ci": 0,
+     "a": "البيئة",
+     "why": "environment = البيئة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Pollution\" means...",
+     "options": [
+      "تلوث",
+      "تنظيف",
+      "زراعة",
+      "تصنيع"
+     ],
+     "ci": 0,
+     "a": "تلوث",
+     "why": "pollution = التلوث.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The opposite of \"protect\" is...",
+     "options": [
+      "destroy",
+      "preserve",
+      "save",
+      "guard"
+     ],
+     "ci": 0,
+     "a": "destroy",
+     "why": "destroy عكس protect.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Recycle\" means...",
+     "options": [
+      "يُعيد التصنيع",
+      "يرمي",
+      "يحرق",
+      "يبيع"
+     ],
+     "ci": 0,
+     "a": "يُعيد التصنيع",
+     "why": "recycle = إعادة التصنيع.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: We must ... our forests.",
+     "options": [
+      "protect",
+      "protects",
+      "protecting",
+      "protected by"
+     ],
+     "ci": 0,
+     "a": "protect",
+     "why": "must + مصدر.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Global warming\" means...",
+     "options": [
+      "الاحتباس الحراري",
+      "البرودة الشديدة",
+      "الأمطار الغزيرة",
+      "الزلازل"
+     ],
+     "ci": 0,
+     "a": "الاحتباس الحراري",
+     "why": "global warming = ارتفاع حرارة الأرض.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Plastic bags ... a lot of damage to the sea.",
+     "options": [
+      "cause",
+      "make",
+      "do up",
+      "take"
+     ],
+     "ci": 0,
+     "a": "cause",
+     "why": "cause damage = يسبب ضرراً.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Renewable energy\" means energy from...",
+     "options": [
+      "the sun, wind and water",
+      "coal only",
+      "oil only",
+      "plastic"
+     ],
+     "ci": 0,
+     "a": "the sun, wind and water",
+     "why": "الطاقة المتجددة من مصادر تتجدد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct passive: Trees ... every year.",
+     "options": [
+      "are cut down",
+      "cut down",
+      "cutting down",
+      "is cut"
+     ],
+     "ci": 0,
+     "a": "are cut down",
+     "why": "المبني للمجهول مع جمع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Waste\" means...",
+     "options": [
+      "مخلفات",
+      "مياه",
+      "خشب",
+      "هواء"
+     ],
+     "ci": 0,
+     "a": "مخلفات",
+     "why": "waste = نفايات.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct preposition: We should reduce the use ... plastic.",
+     "options": [
+      "of",
+      "in",
+      "at",
+      "to"
+     ],
+     "ci": 0,
+     "a": "of",
+     "why": "the use of = استخدام.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Species\" means...",
+     "options": [
+      "نوع من الكائنات",
+      "مكان",
+      "طعام",
+      "مناخ"
+     ],
+     "ci": 0,
+     "a": "نوع من الكائنات",
+     "why": "species = نوع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: If we ... rubbish, the streets will be cleaner.",
+     "options": [
+      "reduce",
+      "reduced",
+      "will reduce",
+      "reducing"
+     ],
+     "ci": 0,
+     "a": "reduce",
+     "why": "الشرط الأول: if + مضارع، will + مصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Deforestation\" means...",
+     "options": [
+      "إزالة الغابات",
+      "زراعة الأشجار",
+      "حرق النفايات",
+      "تنقية المياه"
+     ],
+     "ci": 0,
+     "a": "إزالة الغابات",
+     "why": "deforestation = قطع الغابات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The noun from \"pollute\" is...",
+     "options": [
+      "pollution",
+      "polluted",
+      "polluting",
+      "polluter"
+     ],
+     "ci": 0,
+     "a": "pollution",
+     "why": "pollution = التلوث.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: We should ... water instead of wasting it.",
+     "options": [
+      "save",
+      "spend",
+      "sell",
+      "send"
+     ],
+     "ci": 0,
+     "a": "save",
+     "why": "save water = يوفر الماء.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Endangered\" animals are...",
+     "options": [
+      "in danger of extinction",
+      "very common",
+      "already dead",
+      "domestic"
+     ],
+     "ci": 0,
+     "a": "in danger of extinction",
+     "why": "endangered = مهدد بالانقراض.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"protect\".",
+     "a": "protection",
+     "why": "protection = الحماية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write two ways to protect the environment.",
+     "a": "We can recycle rubbish and use renewable energy.",
+     "why": "إجراءات حماية البيئة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Complete: Energy from the sun is called ... energy.",
+     "a": "solar",
+     "why": "solar = شمسية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"climate change\"?",
+     "options": [
+      "تغير المناخ",
+      "تغير المكان",
+      "تغير السعر",
+      "تغير اللغة"
+     ],
+     "ci": 0,
+     "a": "تغير المناخ",
+     "why": "climate change = تغير المناخ.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"should\" in a sentence about saving water.",
+     "a": "We should turn off the tap while brushing our teeth.",
+     "why": "should للنصيحة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Why is recycling important?",
+     "a": "It reduces waste, saves raw materials and reduces pollution.",
+     "why": "فوائد إعادة التصنيع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Make a question: Pollution harms animals.",
+     "a": "What does pollution harm?",
+     "why": "السؤال عن المفعول بـ What.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence using \"instead of\".",
+     "a": "We can use cloth bags instead of plastic bags.",
+     "why": "instead of = بدلاً من.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What causes air pollution?",
+     "a": "Car exhaust, factory smoke and burning rubbish are the main causes.",
+     "why": "أسباب تلوث الهواء.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the comparative of \"clean\".",
+     "a": "cleaner",
+     "why": "cleaner = أنظف.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Why are trees important for the air?",
+     "a": "They take in carbon dioxide and release oxygen, which cleans the air.",
+     "why": "دور الأشجار في التوازن.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"must not\" in a sentence about litter.",
+     "a": "We must not throw litter in the street.",
+     "why": "must not للتحريم.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What does \"sustainable\" mean?",
+     "options": [
+      "مستدام يحفظ الموارد للأجيال القادمة",
+      "سريع",
+      "غالي",
+      "قديم"
+     ],
+     "ci": 0,
+     "a": "مستدام يحفظ الموارد للأجيال القادمة",
+     "why": "sustainable = مستدام.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: We should ... energy at home.",
+     "options": [
+      "save",
+      "spend",
+      "sell",
+      "sew"
+     ],
+     "ci": 0,
+     "a": "save",
+     "why": "save energy = يوفر الطاقة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Litter\" means...",
+     "options": [
+      "قمامة ملقاة",
+      "شجرة",
+      "سيارة",
+      "نهر"
+     ],
+     "ci": 0,
+     "a": "قمامة ملقاة",
+     "why": "litter = قمامة في الطريق.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Factories ... harmful gases into the air.",
+     "options": [
+      "release",
+      "receive",
+      "reduce",
+      "refuse"
+     ],
+     "ci": 0,
+     "a": "release",
+     "why": "release = يطلق.",
+     "src": "مستوى متوسط"
+    }
+   ]
+  },
+  "Unit 4: Marine Life": {
+   "branch": "إنجليزي",
+   "bab": "الوحدة الرابعة",
+   "questions": [
+    {
+     "q": "\"Marine\" means related to...",
+     "options": [
+      "the sea",
+      "the desert",
+      "the sky",
+      "the forest"
+     ],
+     "ci": 0,
+     "a": "the sea",
+     "why": "marine = بحري.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Coral reef\" means...",
+     "options": [
+      "شعاب مرجانية",
+      "صخور بركانية",
+      "رمل الشاطئ",
+      "أعشاب بحرية"
+     ],
+     "ci": 0,
+     "a": "شعاب مرجانية",
+     "why": "coral reef = شعاب مرجانية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Species\" in marine life means...",
+     "options": [
+      "نوع من الكائنات البحرية",
+      "معدات الصيد",
+      "نوع القارب",
+      "نوع الماء"
+     ],
+     "ci": 0,
+     "a": "نوع من الكائنات البحرية",
+     "why": "species = نوع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The opposite of \"shallow\" is...",
+     "options": [
+      "deep",
+      "narrow",
+      "wide",
+      "low"
+     ],
+     "ci": 0,
+     "a": "deep",
+     "why": "deep عكس shallow.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Fish ... oxygen from water through their gills.",
+     "options": [
+      "take in",
+      "take off",
+      "take up",
+      "take out"
+     ],
+     "ci": 0,
+     "a": "take in",
+     "why": "take in = يمتص.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Overfishing\" means...",
+     "options": [
+      "الصيد الجائر",
+      "الصيد الرياضي",
+      "تنظيف البحر",
+      "زراعة الأسماك"
+     ],
+     "ci": 0,
+     "a": "الصيد الجائر",
+     "why": "overfishing = صيد مفرط.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct passive: Many fish ... every year.",
+     "options": [
+      "are caught",
+      "catch",
+      "catching",
+      "is caught"
+     ],
+     "ci": 0,
+     "a": "are caught",
+     "why": "المبني للمجهول مع جمع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Plankton\" are...",
+     "options": [
+      "كائنات دقيقة تطفو في الماء",
+      "أسماك كبيرة",
+      "طحالب صخرية",
+      "أصداف"
+     ],
+     "ci": 0,
+     "a": "كائنات دقيقة تطفو في الماء",
+     "why": "plankton = عوالق.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: Many animals depend ... the sea for food.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "of"
+     ],
+     "ci": 0,
+     "a": "on",
+     "why": "depend on = يعتمد على.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Extinction\" means...",
+     "options": [
+      "الانقراض",
+      "التكاثر",
+      "الهجرة",
+      "النمو"
+     ],
+     "ci": 0,
+     "a": "الانقراض",
+     "why": "extinction = انقراض.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Plastic waste ... marine animals.",
+     "options": [
+      "threatens",
+      "thinks",
+      "thanks",
+      "thickens"
+     ],
+     "ci": 0,
+     "a": "threatens",
+     "why": "threaten = يهدد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Current\" in the sea means...",
+     "options": [
+      "تيار مائي",
+      "كهرباء",
+      "موجة صوت",
+      "ريح"
+     ],
+     "ci": 0,
+     "a": "تيار مائي",
+     "why": "current = تيار.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: If we protect the reefs, fish ... more.",
+     "options": [
+      "will survive",
+      "survived",
+      "surviving",
+      "would survive"
+     ],
+     "ci": 0,
+     "a": "will survive",
+     "why": "الشرط الأول.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The noun from \"pollute\" is...",
+     "options": [
+      "pollution",
+      "polluted",
+      "polluting",
+      "polluter"
+     ],
+     "ci": 0,
+     "a": "pollution",
+     "why": "pollution = تلوث.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Biodiversity\" means...",
+     "options": [
+      "التنوع البيولوجي",
+      "قلة الأنواع",
+      "عدد البحار",
+      "نوع الصخور"
+     ],
+     "ci": 0,
+     "a": "التنوع البيولوجي",
+     "why": "biodiversity = تنوع الكائنات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct comparative: The whale is ... than the dolphin.",
+     "options": [
+      "larger",
+      "largest",
+      "large",
+      "more large"
+     ],
+     "ci": 0,
+     "a": "larger",
+     "why": "المقارنة بـ than.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the plural of \"fish\" when talking about different kinds.",
+     "a": "fishes",
+     "why": "fishes لأنواع مختلفة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one way to protect marine life.",
+     "a": "We should reduce plastic waste and stop overfishing.",
+     "why": "إجراءات الحماية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Complete: Animals that live on the sea floor are called ... animals.",
+     "a": "benthic",
+     "why": "benthic = قاعية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What does a coral reef provide for fish?",
+     "a": "Food, shelter and a place to breed.",
+     "why": "الشعاب موطن غني.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"because of\" in a sentence about dying fish.",
+     "a": "Many fish died because of water pollution.",
+     "why": "because of + اسم.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Make a question: Sharks live in warm seas.",
+     "a": "Where do sharks live?",
+     "why": "السؤال عن المكان.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"habitat\"?",
+     "options": [
+      "الموطن الطبيعي",
+      "الغذاء",
+      "اللون",
+      "الحجم"
+     ],
+     "ci": 0,
+     "a": "الموطن الطبيعي",
+     "why": "habitat = الموطن.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the past simple of \"catch\".",
+     "a": "caught",
+     "why": "catch - caught.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Why is overfishing dangerous?",
+     "a": "Because it reduces fish numbers faster than they can reproduce, which can lead to extinction.",
+     "why": "خطر الصيد الجائر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"should\" in a sentence about the sea.",
+     "a": "We should keep beaches clean and not throw rubbish into the sea.",
+     "why": "should للنصيحة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"threaten\".",
+     "a": "threat",
+     "why": "threat = تهديد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"tide\"?",
+     "options": [
+      "المد والجزر",
+      "الريح",
+      "الملح",
+      "العمق"
+     ],
+     "ci": 0,
+     "a": "المد والجزر",
+     "why": "tide = المد والجزر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Why are plankton important?",
+     "a": "They are the base of the marine food chain and produce much of the oxygen.",
+     "why": "العوالق أساس السلسلة الغذائية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence using \"in danger of\".",
+     "a": "Sea turtles are in danger of extinction.",
+     "why": "in danger of + v-ing/اسم.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The sea ... is a rich home for fish.",
+     "options": [
+      "floor",
+      "wall",
+      "roof",
+      "door"
+     ],
+     "ci": 0,
+     "a": "floor",
+     "why": "sea floor = قاع البحر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Gills\" help fish to...",
+     "options": [
+      "breathe in water",
+      "swim faster",
+      "see in the dark",
+      "eat rocks"
+     ],
+     "ci": 0,
+     "a": "breathe in water",
+     "why": "الخياشيم للتنفس في الماء.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: Sea water is ...",
+     "options": [
+      "salty",
+      "sweet",
+      "bitter",
+      "sour"
+     ],
+     "ci": 0,
+     "a": "salty",
+     "why": "ماء البحر مالح.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Waves\" means...",
+     "options": [
+      "أمواج",
+      "صخور",
+      "أسماك",
+      "شباك"
+     ],
+     "ci": 0,
+     "a": "أمواج",
+     "why": "waves = أمواج.",
+     "src": "مستوى سهل"
+    }
+   ]
+  },
+  "Unit 5: From Muscles to Mindset": {
+   "branch": "إنجليزي",
+   "bab": "الوحدة الخامسة",
+   "questions": [
+    {
+     "q": "\"Muscle\" means...",
+     "options": [
+      "عضلة",
+      "عظم",
+      "جلد",
+      "عصب"
+     ],
+     "ci": 0,
+     "a": "عضلة",
+     "why": "muscle = عضلة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Mindset\" means...",
+     "options": [
+      "طريقة التفكير",
+      "قوة العضلات",
+      "الغذاء",
+      "النوم"
+     ],
+     "ci": 0,
+     "a": "طريقة التفكير",
+     "why": "mindset = العقلية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Regular exercise ... your muscles strong.",
+     "options": [
+      "makes",
+      "make",
+      "making",
+      "made of"
+     ],
+     "ci": 0,
+     "a": "makes",
+     "why": "exercise مفرد يأخذ makes.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Discipline\" means...",
+     "options": [
+      "الانتظام والالتزام",
+      "الراحة",
+      "الغذاء",
+      "المرض"
+     ],
+     "ci": 0,
+     "a": "الانتظام والالتزام",
+     "why": "discipline = انضباط.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: He is interested ... sports.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "of"
+     ],
+     "ci": 0,
+     "a": "in",
+     "why": "interested in.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The opposite of \"weak\" is...",
+     "options": [
+      "strong",
+      "strength",
+      "strongly",
+      "weaken"
+     ],
+     "ci": 0,
+     "a": "strong",
+     "why": "strong عكس weak.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Trainer\" means...",
+     "options": [
+      "مدرب",
+      "متدرب",
+      "قطار",
+      "تمرين"
+     ],
+     "ci": 0,
+     "a": "مدرب",
+     "why": "trainer = مدرب.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: You ... exercise every day to stay fit.",
+     "options": [
+      "should",
+      "should to",
+      "must to",
+      "can to"
+     ],
+     "ci": 0,
+     "a": "should",
+     "why": "should + مصدر بدون to.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Stamina\" means...",
+     "options": [
+      "قدرة على التحمل",
+      "سرعة",
+      "مرونة",
+      "قوة العضلات فقط"
+     ],
+     "ci": 0,
+     "a": "قدرة على التحمل",
+     "why": "stamina = تحمل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct passive: The match ... by thousands of people.",
+     "options": [
+      "was watched",
+      "watched",
+      "watching",
+      "is watch"
+     ],
+     "ci": 0,
+     "a": "was watched",
+     "why": "المبني للمجهول في الماضي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Goal\" in sport means...",
+     "options": [
+      "هدف",
+      "ملعب",
+      "حكم",
+      "كرة"
+     ],
+     "ci": 0,
+     "a": "هدف",
+     "why": "goal = هدف.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: He ... a new record last year.",
+     "options": [
+      "set",
+      "sits",
+      "sitting",
+      "sets"
+     ],
+     "ci": 0,
+     "a": "set",
+     "why": "set a record في الماضي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Positive thinking\" means...",
+     "options": [
+      "التفكير الإيجابي",
+      "التفكير السلبي",
+      "التفكير السريع",
+      "التفكير البطيء"
+     ],
+     "ci": 0,
+     "a": "التفكير الإيجابي",
+     "why": "positive = إيجابي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Losing a match should not ... you.",
+     "options": [
+      "discourage",
+      "encourage",
+      "enlarge",
+      "engage"
+     ],
+     "ci": 0,
+     "a": "discourage",
+     "why": "discourage = يثبط.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The noun from \"fit\" is...",
+     "options": [
+      "fitness",
+      "fitting",
+      "fitted",
+      "fitly"
+     ],
+     "ci": 0,
+     "a": "fitness",
+     "why": "fitness = لياقة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Warm up\" before exercise means...",
+     "options": [
+      "الإحماء",
+      "التبريد",
+      "التوقف",
+      "النوم"
+     ],
+     "ci": 0,
+     "a": "الإحماء",
+     "why": "warm up = إحماء.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"train\".",
+     "a": "training",
+     "why": "training = تدريب.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write two benefits of regular exercise.",
+     "a": "It builds strong muscles and improves heart health.",
+     "why": "فوائد الرياضة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Complete: A person who never gives up is ...",
+     "a": "determined",
+     "why": "determined = مصمم.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"in order to\" in a sentence about training.",
+     "a": "Athletes train every day in order to win.",
+     "why": "in order to + مصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Make a question: She trains for two hours.",
+     "a": "How long does she train?",
+     "why": "السؤال عن المدة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"endurance\"?",
+     "options": [
+      "تحمل",
+      "سرعة",
+      "قوة",
+      "مرونة"
+     ],
+     "ci": 0,
+     "a": "تحمل",
+     "why": "endurance = تحمل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Why is a positive mindset important in sport?",
+     "a": "Because it helps players keep trying after failure and handle pressure better.",
+     "why": "أثر العقلية الإيجابية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence using \"used to\" about an old habit.",
+     "a": "I used to play football every Friday.",
+     "why": "used to للماضي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the comparative of \"strong\".",
+     "a": "stronger",
+     "why": "stronger = أقوى.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "What does \"recovery\" mean after exercise?",
+     "options": [
+      "استشفاء",
+      "تدريب",
+      "إصابة",
+      "تغذية"
+     ],
+     "ci": 0,
+     "a": "استشفاء",
+     "why": "recovery = تعافٍ.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"because\" to explain why warming up matters.",
+     "a": "Warming up matters because it prevents injuries.",
+     "why": "because للسبب.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence about teamwork.",
+     "a": "Teamwork helps players support each other on the field.",
+     "why": "العمل الجماعي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"injury\"?",
+     "options": [
+      "إصابة",
+      "تمرين",
+      "مباراة",
+      "هدف"
+     ],
+     "ci": 0,
+     "a": "إصابة",
+     "why": "injury = إصابة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Why do athletes need rest?",
+     "a": "Because rest allows muscles to recover and prevents injuries.",
+     "why": "الراحة جزء من التدريب.",
+     "src": "مستوى متوسط"
+    }
+   ]
+  },
+  "Unit 6: Communication and Technology": {
+   "branch": "إنجليزي",
+   "bab": "الوحدة السادسة",
+   "questions": [
+    {
+     "q": "\"Communication\" means...",
+     "options": [
+      "تواصل",
+      "انتقال",
+      "تكوين",
+      "تقويم"
+     ],
+     "ci": 0,
+     "a": "تواصل",
+     "why": "communication = تواصل.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Device\" means...",
+     "options": [
+      "جهاز",
+      "دواء",
+      "رسالة",
+      "شبكة"
+     ],
+     "ci": 0,
+     "a": "جهاز",
+     "why": "device = جهاز.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: The internet ... people around the world.",
+     "options": [
+      "connects",
+      "collects",
+      "corrects",
+      "contains"
+     ],
+     "ci": 0,
+     "a": "connects",
+     "why": "connect = يربط.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Social media\" means...",
+     "options": [
+      "وسائل التواصل الاجتماعي",
+      "الصحف الورقية",
+      "البريد الرسمي",
+      "التلفاز فقط"
+     ],
+     "ci": 0,
+     "a": "وسائل التواصل الاجتماعي",
+     "why": "social media = وسائل التواصل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct passive: Messages ... every second.",
+     "options": [
+      "are sent",
+      "send",
+      "sending",
+      "is sent"
+     ],
+     "ci": 0,
+     "a": "are sent",
+     "why": "المبني للمجهول مع جمع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The opposite of \"public\" is...",
+     "options": [
+      "private",
+      "privately",
+      "publicly",
+      "privacy"
+     ],
+     "ci": 0,
+     "a": "private",
+     "why": "private عكس public.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Password\" means...",
+     "options": [
+      "كلمة مرور",
+      "اسم مستخدم",
+      "بريد",
+      "رقم هاتف"
+     ],
+     "ci": 0,
+     "a": "كلمة مرور",
+     "why": "password = كلمة المرور.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct preposition: You should keep your data ... danger.",
+     "options": [
+      "out of",
+      "in",
+      "on",
+      "at"
+     ],
+     "ci": 0,
+     "a": "out of",
+     "why": "keep out of danger = يبعد عن الخطر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Cyberbullying\" means...",
+     "options": [
+      "التنمر الإلكتروني",
+      "التسوق الإلكتروني",
+      "التعليم الإلكتروني",
+      "الدفع الإلكتروني"
+     ],
+     "ci": 0,
+     "a": "التنمر الإلكتروني",
+     "why": "cyberbullying = تنمر عبر الإنترنت.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: If you share your password, you ... your account.",
+     "options": [
+      "will lose",
+      "lost",
+      "losing",
+      "would lose"
+     ],
+     "ci": 0,
+     "a": "will lose",
+     "why": "الشرط الأول.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Reliable\" means...",
+     "options": [
+      "موثوق",
+      "سريع",
+      "غالي",
+      "قديم"
+     ],
+     "ci": 0,
+     "a": "موثوق",
+     "why": "reliable = موثوق.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Fake news can ... quickly online.",
+     "options": [
+      "spread",
+      "spend",
+      "speak",
+      "speed"
+     ],
+     "ci": 0,
+     "a": "spread",
+     "why": "spread = ينتشر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The noun from \"communicate\" is...",
+     "options": [
+      "communication",
+      "communicative",
+      "communicated",
+      "communicating"
+     ],
+     "ci": 0,
+     "a": "communication",
+     "why": "communication = تواصل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Screen time\" means...",
+     "options": [
+      "وقت استخدام الشاشات",
+      "وقت النوم",
+      "وقت الطعام",
+      "وقت القراءة"
+     ],
+     "ci": 0,
+     "a": "وقت استخدام الشاشات",
+     "why": "screen time = وقت الشاشة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: You must ... your account with a strong password.",
+     "options": [
+      "protect",
+      "protest",
+      "project",
+      "produce"
+     ],
+     "ci": 0,
+     "a": "protect",
+     "why": "protect = يحمي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the noun form of \"inform\".",
+     "a": "information",
+     "why": "information = معلومات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one rule for safe internet use.",
+     "a": "Never share your password with anyone.",
+     "why": "قاعدة أمان.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Complete: A person who uses the internet to harm others is a ...",
+     "a": "cyberbully",
+     "why": "المتنمر الإلكتروني.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"update\"?",
+     "options": [
+      "تحديث",
+      "تحميل",
+      "حذف",
+      "نسخ"
+     ],
+     "ci": 0,
+     "a": "تحديث",
+     "why": "update = تحديث.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"should\" in a sentence about screen time.",
+     "a": "You should limit your screen time before bed.",
+     "why": "should للنصيحة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Make a question: He uses his phone for studying.",
+     "a": "What does he use his phone for?",
+     "why": "السؤال عن الغرض.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Why is face-to-face communication important?",
+     "a": "Because it shows body language and tone, which make understanding clearer.",
+     "why": "مزايا التواصل المباشر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one disadvantage of social media.",
+     "a": "It can spread false information and waste time.",
+     "why": "عيوب وسائل التواصل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the past simple of \"send\".",
+     "a": "sent",
+     "why": "send - sent.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "What does \"online safety\" mean?",
+     "options": [
+      "الأمان على الإنترنت",
+      "سرعة الإنترنت",
+      "سعر الإنترنت",
+      "اسم الموقع"
+     ],
+     "ci": 0,
+     "a": "الأمان على الإنترنت",
+     "why": "online safety = الأمان الرقمي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"although\" in a sentence about technology.",
+     "a": "Although technology saves time, it can be distracting.",
+     "why": "although للتناقض.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"application\"?",
+     "options": [
+      "تطبيق",
+      "طلب وظيفة فقط",
+      "جهاز",
+      "شبكة"
+     ],
+     "ci": 0,
+     "a": "تطبيق",
+     "why": "application = تطبيق.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Why should students check information before sharing it?",
+     "a": "Because false information spreads fast and can mislead people.",
+     "why": "التحقق من المعلومات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence using \"in addition\".",
+     "a": "In addition, students can study online with free courses.",
+     "why": "in addition = بالإضافة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Technology has ... the way we learn.",
+     "options": [
+      "changed",
+      "changing",
+      "change to",
+      "changes to"
+     ],
+     "ci": 0,
+     "a": "changed",
+     "why": "المضارع التام: has + p.p.",
+     "src": "مستوى متوسط"
+    }
+   ]
+  }
+ }
+}
