@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1550";
+window.__BUILD_STAMP="2026-12-14T1558";
 (function(){
 try{
 var seen="";
@@ -2663,6 +2663,87 @@ display:block;
 
 body.pdf-scroll #pdfStage{
 display:none !important;
+}
+
+.lib-tabs{
+display:flex;
+gap:8px;
+margin:12px 0 14px;
+}
+
+.lib-tab{
+flex:1;
+border:1px solid var(--ink-line-soft);
+background:rgba(255,255,255,.05);
+color:var(--ink-text-soft);
+border-radius:12px;
+padding:10px 6px;
+font-family:inherit;
+font-size:13px;
+font-weight:800;
+}
+
+.lib-tab.active{
+background:var(--gold);
+color:#0b1220;
+border-color:var(--gold);
+}
+
+.lib-rows{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.lib-row{
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+text-align:right;
+border:1px solid var(--ink-line-soft);
+background:var(--ink-card);
+border-radius:14px;
+padding:11px 12px;
+font-family:inherit;
+}
+
+.lib-row-ico{
+flex:0 0 30px;
+height:30px;
+border-radius:9px;
+background:rgba(255,255,255,.08);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:15px;
+}
+
+.lib-row-body{
+flex:1;
+min-width:0;
+display:flex;
+flex-direction:column;
+gap:3px;
+}
+
+.lib-row-body b{
+font-size:14px;
+font-weight:800;
+color:var(--ink-text);
+line-height:1.5;
+word-break:break-word;
+}
+
+.lib-row-body small{
+font-size:11.5px;
+color:var(--ink-muted);
+}
+
+.lib-upload-bar{
+display:block;
+margin:14px auto 6px;
+text-align:center;
 }
 
 .pdf-scroll-chip{
@@ -9261,23 +9342,20 @@ onchange="showGoals()">
 </button>
 
 <div class="lib-head">
-
 <div class="page-title">
-
 <h2>
-مكتبتك
+المكتبة
 </h2>
-
 <p>
-ملفاتك وملخصاتك في مكان واحد، وكل ملف بنسبة قراءة حقيقية.
+مصادر معرفية .. في متناول يدك
 </p>
-
+</div>
 </div>
 
-<label class="lib-add" for="filesInput">
-➕ ضيف PDF
-</label>
-
+<div class="lib-tabs">
+<button type="button" class="lib-tab active" data-libtab="books" onclick="libTab('books')">كتب وملازم</button>
+<button type="button" class="lib-tab" data-libtab="pdfs" onclick="libTab('pdfs')">ملفات PDF</button>
+<button type="button" class="lib-tab" data-libtab="notes" onclick="libTab('notes')">ملاحظاتك</button>
 </div>
 
 <input
@@ -9288,6 +9366,7 @@ accept="application/pdf,application/x-pdf"
 multiple
 onchange="filesPick(this)">
 
+<div id="libPaneBooks">
 <div id="shelfGrid"></div>
 <div id="libChips" class="lib-chips"></div>
 
@@ -9296,6 +9375,18 @@ onchange="filesPick(this)">
 <p id="filesNote" class="files-note"></p>
 
 <div id="filesList" style="display:none"></div>
+</div>
+
+<div id="libPanePdfs" style="display:none">
+<div id="libPdfRows"></div>
+</div>
+
+<div id="libPaneNotes" style="display:none">
+<div id="libNoteRows"></div>
+</div>
+
+<label class="lib-add lib-upload-bar" for="filesInput">➕ رفع ملف +</label>
+
 
 
 <p id="pdfStatus" class="empty"></p>
@@ -23702,6 +23793,61 @@ try{
 const row=document.getElementById("paletteRow");
 if(row) row.textContent=(paletteGet()==="green")?"أخضر وذهبي":"أزرق";
 }catch(error){}
+}
+
+function libTab(name){
+const want=(name==="pdfs"||name==="notes")?name:"books";
+["books","pdfs","notes"].forEach(function(key){
+const pane=document.getElementById("libPane"+(key==="books"?"Books":(key==="pdfs"?"Pdfs":"Notes")));
+if(pane) pane.style.display=(key===want)?"block":"none";
+});
+Array.prototype.forEach.call(document.querySelectorAll(".lib-tab"),function(button){
+button.classList.toggle("active",button.getAttribute("data-libtab")===want);
+});
+try{
+if(want==="pdfs") libPdfRows();
+if(want==="notes") libNoteRows();
+}catch(error){}
+}
+
+function libPdfRows(){
+const box=document.getElementById("libPdfRows");
+if(!box) return;
+box.innerHTML='<p class="hint-text">بجيب الملفات...</p>';
+shelfLoad().then(function(data){
+const items=(data&&data.items)||[];
+const rows=items.filter(function(row){ return /\.pdf$/i.test(String(row.file||"")); });
+if(!rows.length){
+box.innerHTML='<div class="home-block"><p class="hint-text">مفيش ملفات PDF لسه.</p></div>';
+return;
+}
+box.innerHTML='<div class="lib-rows">'+rows.map(function(row){
+const lang=(String(row.language||row.lang||"")==="en")?'<i class="shelf-lang">إنجليزي</i>':"";
+const pages=row.pages?(' • '+row.pages+' صفحة'):"";
+return '<button type="button" class="lib-row" data-file="'+escText(row.file)+'" data-title="'+escText(row.title)+'" onclick="shelfOpenBook(this.getAttribute(\'data-file\'),this.getAttribute(\'data-title\'))">'+
+'<span class="lib-row-ico">📄</span>'+
+'<span class="lib-row-body"><b>'+escText(row.title)+'</b><small>'+escText(row.subject||row.category||"")+pages+lang+'</small></span>'+
+'</button>';
+}).join("")+'</div>';
+}).catch(function(){
+box.innerHTML='<div class="home-block"><p class="hint-text">مش قادر أجيب قائمة الملفات دلوقتي.</p></div>';
+});
+}
+
+function libNoteRows(){
+const box=document.getElementById("libNoteRows");
+if(!box) return;
+const list=(typeof notesGet==="function")?notesGet().slice().reverse():[];
+if(!list.length){
+box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش ملاحظات. اكتب أول سؤال من صفحة الملاحظات.</p></div>';
+return;
+}
+box.innerHTML='<div class="lib-rows">'+list.map(function(note){
+return '<div class="lib-row lib-row-note">'+
+'<span class="lib-row-ico">📝</span>'+
+'<span class="lib-row-body"><b>'+escText(note.lesson||"ملاحظة")+'</b><small>'+escText(note.question||"")+'</small></span>'+
+'</div>';
+}).join("")+'</div>';
 }
 
 function saveFeedKey(){
