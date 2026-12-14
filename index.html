@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T2256";
+window.__BUILD_STAMP="2026-12-14T2303";
 (function(){
 try{
 var seen="";
@@ -2800,6 +2800,25 @@ font-size:16px;
 .home-ask{
 margin:12px 0 4px;
 }
+#asstFab{
+position:fixed;
+top:calc(10px + env(safe-area-inset-top));
+right:12px;
+z-index:960;
+width:46px;
+height:46px;
+border-radius:50%;
+display:grid;
+place-items:center;
+border:1px solid rgba(var(--gold-rgb),.55);
+background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(226,236,255,.92));
+color:#0b1220;
+box-shadow:0 8px 20px rgba(0,0,0,.35);
+font-size:21px;
+line-height:1;
+cursor:pointer;
+}
+#asstFab:active{transform:scale(.96);}
 #homeAskThread{
 display:flex;
 flex-direction:column;
@@ -8304,6 +8323,10 @@ Always Stay on Top
 
 <div id="platform" class="hidden">
 
+<button type="button" id="asstFab" onclick="asstOpen()" aria-label="مساعدك الذكي">
+<span aria-hidden="true">🤖</span>
+</button>
+
 <header>
 
 <h1 dir="ltr">Always Stay on Top.</h1>
@@ -8552,22 +8575,6 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 دائماً في القمة ✨
 </p>
 
-</div>
-
-</div>
-
-
-<div class="home-block home-ask" id="homeAsk">
-
-<h3 class="block-title">
-💬 اسألني
-</h3>
-
-<div id="homeAskThread"></div>
-
-<div class="asst-input-row" style="margin-top:10px">
-<input id="homeAskInput" placeholder="اكتب سؤالك... والجواب بينزل هنا" onkeydown="if(event.key==='Enter')homeAskSend()">
-<button type="button" class="add-btn" onclick="homeAskSend()">ابعت</button>
 </div>
 
 </div>
