@@ -719,11 +719,147 @@
          }
         ]
        }
+      ],
+      "صعب": [
+       {
+        "id": "en-3sec-reported-hard-01",
+        "level": "صعب",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He said, \"If I had known, I would have told you.\" → He said that if he ______ known, he ______ told me.",
+          "options": [
+           "had / would have",
+           "has / will have",
+           "had / had",
+           "would have / had"
+          ],
+          "ci": 0,
+          "a": "had / would have",
+          "why": "المطلوب هنا نقل شرط من النوع الثالث. الماضي التام في جملة الشرط يبقى كما هو لأنه أسبق من فعل القول، و would have يبقى أيضاً. الفخ: ترجع had إلى have، والماضي التام لا يحتاج إرجاعاً."
+         },
+         {
+          "no": 2,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "She asked, \"Why didn't you come early?\" → She asked why ______ early.",
+          "options": [
+           "I hadn't come",
+           "didn't I come",
+           "I didn't come",
+           "hadn't I come"
+          ],
+          "ci": 0,
+          "a": "I hadn't come",
+          "why": "المطلوب هنا نقل سؤال منفي بأداة استفهام. did didn't come تصبح hadn't come بترتيب خبري، والماضي يرجع خطوة. الفخ: تترك didn't come فتفقد الإرجاع، أو تحافظ على ترتيب السؤال."
+         },
+         {
+          "no": 3,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "The manager said, \"I will be working when you arrive.\" → The manager said he ______ working when I ______.",
+          "options": [
+           "would be / arrived",
+           "will be / arrive",
+           "would be / would arrive",
+           "was / arrived"
+          ],
+          "ci": 0,
+          "a": "would be / arrived",
+          "why": "المطلوب هنا نقل المستقبل المستمر مع جملة زمن. will be تصبح would be، وجملة when تعود إلى الماضي arrive → arrived. الفخ: تصحح الفعل الأول وتترك الثاني في المضارع."
+         },
+         {
+          "no": 4,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He said, \"This is the house where I was born.\" → He said that ______ was the house where he ______ born.",
+          "options": [
+           "that / had been",
+           "this / was",
+           "that / was",
+           "it / had been"
+          ],
+          "ci": 0,
+          "a": "that / had been",
+          "why": "المطلوب هنا تغيير this وإرجاع الفعلين. this تصبح that، و was born تصبح had been born لأنها أسبق. الفخ: تبقي this لأن الإشارة لم تتغير في الواقع."
+         },
+         {
+          "no": 5,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "They said, \"We had already left when the fire started.\" → They said they ______ already left when the fire ______.",
+          "options": [
+           "had / started",
+           "have / had started",
+           "had / had started",
+           "would have / started"
+          ],
+          "ci": 0,
+          "a": "had / started",
+          "why": "المطلوب هنا إرجاع الماضي البسيط فقط. had already left ماضٍ تام يبقى، و started تصبح had started لأنها أسبق من فعل القول. الفخ: ترجع الماضي التام إلى ماضٍ بسيط فتفقد الأسبقية."
+         },
+         {
+          "no": 6,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "She said to me, \"You should see a doctor.\" → She advised me ______ a doctor.",
+          "options": [
+           "to see",
+           "seeing",
+           "that I see",
+           "should see"
+          ],
+          "ci": 0,
+          "a": "to see",
+          "why": "المطلوب هنا نقل النصيحة بفعل مناسب. should see تُنقل عادة بـ advised + to + مصدر. الفخ: تحتفظ بـ should داخل الجملة المنقولة، والنقل الطبيعي يغير البناء."
+         },
+         {
+          "no": 7,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He asked, \"Where are you staying tonight?\" → He asked where I ______ staying ______.",
+          "options": [
+           "was / that night",
+           "am / tonight",
+           "was / tonight",
+           "were / that night"
+          ],
+          "ci": 0,
+          "a": "was / that night",
+          "why": "المطلوب هنا سؤال مستمر مع ظرف زمن. are تصبح was (مع I)، و tonight تصبح that night. الفخ: تصحح الفعل وتترك الظرف."
+         },
+         {
+          "no": 8,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "Which is correct after 'He said'?",
+          "options": [
+           "He said that he had seen the film two days before",
+           "He said that he saw the film two days ago",
+           "He said that he has seen the film two days ago",
+           "He said that he had seen the film two days ago"
+          ],
+          "ci": 0,
+          "a": "He said that he had seen the film two days before",
+          "why": "المطلوب هنا تحويل ago في الكلام غير المباشر. ago تصبح before مع إرجاع الفعل إلى الماضي التام. الفخ: تختار الخيار الذي يبقي ago مع الماضي التام، والتركيب غير متسق."
+         },
+         {
+          "no": 9,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "Turn into reported speech: \"Don't worry, I'll finish the work by tomorrow,\" she told him.",
+          "a": "She told him not to worry and (that) she would finish the work by the next day. النهي don't worry يُنقل بـ not to worry، و I'll تصبح she would، و tomorrow تصبح the next day.",
+          "why": "المطلوب هنا جملتان في نقل واحد: نهي ووعد. الفخ: تنقل الأولى فقط وتنسى الثانية، أو تترك tomorrow كما هي."
+         },
+         {
+          "no": 10,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "Explain when we do NOT change the tense in reported speech, with two examples.",
+          "a": "لا نغير الزمن في ثلاث حالات: إذا كان فعل القول في المضارع (He says that he is busy)، وإذا كانت الجملة حقيقة علمية أو دينية أو مثلاً ثابتاً (He said that water boils at 100°C)، وإذا كان الفعل في الماضي التام أو في شرط مستحيل أصلاً أسبق من القول (He said he had finished before I arrived).",
+          "why": "المطلوب هنا الحالات مع أمثلة لا القاعدة وحدها. الفخ: تذكر حالة واحدة وتعممها، والحالات ثلاث ولكل منها سببها."
+         }
+        ]
+       }
       ]
      }
     }
    ]
   }
  ],
- "updated": "2026-12-14T21:56:59Z"
+ "updated": "2026-12-14T21:57:01Z"
 }
