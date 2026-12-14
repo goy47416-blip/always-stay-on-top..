@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0145";
+window.__BUILD_STAMP="2026-12-15T0155";
 (function(){
 try{
 var seen="";
@@ -22772,7 +22772,7 @@ if(!slug)return Promise.resolve(null);
 var ys=yearSlug||"3sec";
 var key=slug+"|"+ys;
 if(QP_CACHE[key])return Promise.resolve(QP_CACHE[key]);
-return fetch("quiz-pool/"+slug+"-"+ys+".json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+return fetch("quiz-pool/"+slug+"-"+ys+".json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
 if(d)QP_CACHE[key]=d;
 return d;
 }).catch(function(){return null;});
