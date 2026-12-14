@@ -2888,13 +2888,15 @@ margin-top:4px;
 
 .summary-actions{
 display:flex;
+flex-wrap:wrap;
 gap:8px;
 margin-top:10px;
 }
 
 .summary-actions .add-btn,
 .summary-actions .secondary-btn{
-flex:1;
+flex:1 1 46%;
+min-width:46%;
 width:auto;
 }
 
@@ -2902,6 +2904,121 @@ width:auto;
 background:#232847 !important;
 color:#e6e8ff !important;
 border:1px solid rgba(255,255,255,.18) !important;
+}
+
+.qb-answer{
+font-size:12.5px;
+color:#9ee6c4;
+line-height:1.7;
+margin-top:6px;
+}
+
+.secondary-btn.is-wrong{
+background:#5a1f2b !important;
+color:#ffd7de !important;
+border:1px solid rgba(255,120,140,.35) !important;
+}
+
+.lib-item,.mist-item{
+border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.04);
+border-radius:14px;
+padding:12px;
+margin-top:10px;
+}
+
+.lib-lesson,.mist-lesson{
+font-size:13.5px;
+font-weight:bold;
+color:#f2f3ff;
+}
+
+.lib-meta,.mist-meta{
+font-size:11.5px;
+color:#8f95c4;
+margin-top:3px;
+}
+
+.lib-point{
+font-size:12.5px;
+color:#cfd2f7;
+line-height:1.7;
+margin-top:5px;
+}
+
+.lib-actions,.mist-actions{
+display:flex;
+gap:8px;
+margin-top:10px;
+}
+
+.lib-actions button,.mist-actions button{
+flex:1;
+}
+
+.flash-card{
+margin:14px auto 0;
+max-width:320px;
+height:200px;
+perspective:900px;
+cursor:pointer;
+}
+
+.flash-inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform .45s;
+transform-style:preserve-3d;
+}
+
+.flash-card.flipped .flash-inner{
+transform:rotateY(180deg);
+}
+
+.flash-face{
+position:absolute;
+inset:0;
+backface-visibility:hidden;
+border-radius:18px;
+padding:16px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-size:14px;
+line-height:1.8;
+overflow:auto;
+}
+
+.flash-front{
+background:linear-gradient(135deg,#3b2fa8,#1d1b45);
+color:#f2f3ff;
+border:1px solid rgba(255,255,255,.14);
+}
+
+.flash-back{
+background:linear-gradient(135deg,#0f766e,#0b3b38);
+color:#e9fffb;
+border:1px solid rgba(255,255,255,.14);
+transform:rotateY(180deg);
+}
+
+.flash-nav{
+display:flex;
+gap:8px;
+margin-top:14px;
+}
+
+.flash-nav button{
+flex:1;
+}
+
+.flash-count{
+text-align:center;
+font-size:12px;
+color:#8f95c4;
+margin-top:10px;
 }
 </style>
 
@@ -3078,7 +3195,7 @@ Always Stay on Top.
 </p>
 </div>
 
-<button class="mistakes-start" onclick="openPage('qbank')">
+<button class="mistakes-start" onclick="openPage('mistakes')">
 ابدأ
 </button>
 
@@ -3274,6 +3391,51 @@ Always Stay on Top.
 
 <p>
 لوحة تقدمك
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#4338ca;--tone-soft:#eceafb" onclick="openPage('summaries')">
+
+<span>📄</span>
+
+<h3>
+مكتبة الملخصات
+</h3>
+
+<p>
+كل ملخص حفظته في مكان واحد
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#b91c1c;--tone-soft:#fdeaea" onclick="openPage('mistakes')">
+
+<span>🎯</span>
+
+<h3>
+أخطائي
+</h3>
+
+<p>
+الأسئلة اللي غلطت فيها
+</p>
+
+</button>
+
+
+<button class="card" style="--tone:#0f766e;--tone-soft:#e6f4f2" onclick="openPage('cards')">
+
+<span>🃏</span>
+
+<h3>
+فلاش كاردز
+</h3>
+
+<p>
+راجع بسرعة من أسئلتك
 </p>
 
 </button>
@@ -4526,6 +4688,10 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 حفظه PDF
 </button>
 
+<button class="secondary-btn" style="background:#1f5c4d;color:#ffffff" onclick="summarySaveToLibrary()">
+احفظها في المكتبة
+</button>
+
 </div>
 
 </div>
@@ -4536,6 +4702,12 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <h3 class="block-title">
 🧪 الكويز
 </h3>
+
+<select id="quizSubject" onchange="fillQuizBranches()">
+</select>
+
+<select id="quizBranch" onchange="quizBranchPicked()">
+</select>
 
 <input id="quizLesson" placeholder="الدرس أو الجزء اللي عايز كويز عليه">
 
@@ -4572,6 +4744,8 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <textarea id="qbText" rows="3" placeholder="اكتب السؤال"></textarea>
 
+<textarea id="qbAnswer" rows="2" placeholder="الإجابة - اختياري، بس هتفيدك في الفلاش كاردز"></textarea>
+
 <button class="add-btn" onclick="qbAdd()">
 ضيف السؤال
 </button>
@@ -4580,6 +4754,75 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 
 <div id="qbList"></div>
+
+</section>
+
+
+<section id="mistakes" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+🎯 أخطائي
+</h2>
+
+<p>
+الأسئلة اللي غلطت فيها، متجمعة عشان تراجعها
+</p>
+
+</div>
+
+<div id="mistakesList"></div>
+
+</section>
+
+
+<section id="summaries" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📄 مكتبة الملخصات
+</h2>
+
+<p>
+كل ملخص حفظته، وترجعله في أي وقت
+</p>
+
+</div>
+
+<div id="summariesList"></div>
+
+</section>
+
+
+<section id="cards" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+🃏 فلاش كاردز
+</h2>
+
+<p>
+دوس على الكارت تشوف الإجابة
+</p>
+
+</div>
+
+<div id="cardsWrap"></div>
 
 </section>
 
@@ -5194,6 +5437,18 @@ if(page==="qbank"){
 showQb();
 }
 
+if(page==="mistakes"){
+showMistakes();
+}
+
+if(page==="summaries"){
+showSummaries();
+}
+
+if(page==="cards"){
+showCards();
+}
+
 if(page==="home"){
 renderHomeTeachers();
 }
@@ -5262,6 +5517,7 @@ showTimer();
 
 if(page==="home"){
 showToday();
+refreshMistakesCard();
 }
 
 if(page==="settings"){
@@ -12391,7 +12647,10 @@ const pages=[
 {key:"video",page:"videos",label:"يوتيوب"},
 {key:"teacher",page:"teachers",label:"المدرسين"},
 {key:"schedule",page:"schedule",label:"جدول المذاكرة"},
-{key:"subject",page:"lessons",label:"المواد"}
+{key:"subject",page:"lessons",label:"المواد"},
+{key:"mistake",page:"mistakes",label:"أخطائي"},
+{key:"summar",page:"summaries",label:"مكتبة الملخصات"},
+{key:"qbank",page:"qbank",label:"بنك الأسئلة"}
 ];
 
 const hits=[];
@@ -12645,15 +12904,27 @@ return;
 const list=
 qbGet();
 
+const answerBox=
+document.getElementById("qbAnswer");
+
+const answer=
+(answerBox?answerBox.value:"").trim();
+
 list.push({
 id:Date.now(),
 lesson:lesson||"بدون درس",
-text:text
+text:text,
+answer:answer
 });
 
 qbSave(list);
 
 if(textBox)textBox.value="";
+
+const answerField=
+document.getElementById("qbAnswer");
+
+if(answerField)answerField.value="";
 
 showQb();
 
@@ -12714,10 +12985,16 @@ box.innerHTML=
 '<div class="home-block"><h3 class="block-title">📚 أسئلتي ('+list.length+')</h3>'+
 list.slice().reverse().map(function(item){
 
+const wrong=isMistake(item.id);
 return '<div class="qb-item"><div class="qb-lesson">'+escText(item.lesson)+'</div><div class="qb-text">'+
-escText(item.text)+'</div><div class="qb-actions"><button class="instinct-btn" onclick="qbAsk('+item.id+')">اسأل Instinct</button><button class="secondary-btn" onclick="qbRemove('+item.id+')">حذف</button></div></div>';
+escText(item.text)+'</div>'+(item.answer?'<div class="qb-answer">الإجابة: '+escText(item.answer)+'</div>':'')+
+'<div class="qb-actions"><button class="instinct-btn" onclick="qbAsk('+item.id+')">اسأل Instinct</button>'+
+'<button class="secondary-btn'+(wrong?' is-wrong':'')+'" onclick="qbMarkWrong('+item.id+')">'+(wrong?'شيلها من أخطائي':'غلطت فيها')+'</button>'+
+'<button class="secondary-btn" onclick="qbRemove('+item.id+')">حذف</button></div></div>';
 
 }).join("")+'</div>';
+
+fillQuizSubjects();
 
 }
 
@@ -12740,8 +13017,15 @@ return;
 const count=
 countBox?countBox.value:"10";
 
+const subjectBox=
+document.getElementById("quizSubject");
+
+const subjectName=
+subjectBox?subjectBox.value:"";
+
 const message=
 "طلب كويز من منصة Always Stay on Top\n"+
+(subjectName?"المادة: "+subjectName+"\n":"")+
 "الدرس: "+lesson+"\n"+
 "عدد الأسئلة: "+count+"\n"+
 "عايز الكويز ومعاه ملخص قصير للدرس كـ PDF، وتبعتهولي تاني هنا في المنصة.";
@@ -12844,6 +13128,452 @@ area.innerHTML=html;
 setTimeout(function(){
 try{window.print();}catch(error){}
 },150);
+
+}
+
+
+/* =====================================================
+   أخطائي + مكتبة الملخصات + الفلاش كاردز
+===================================================== */
+
+function readList(key){
+
+try{
+const saved=JSON.parse(localStorage.getItem(key));
+return Array.isArray(saved)?saved:[];
+}catch(error){
+return [];
+}
+
+}
+
+function writeList(key,list){
+
+try{
+localStorage.setItem(key,JSON.stringify(list));
+}catch(error){}
+
+}
+
+function mistakesGet(){return readList("mistakes-v1");}
+
+function isMistake(qid){
+
+return mistakesGet().some(function(row){
+return row.qid===qid;
+});
+
+}
+
+function qbMarkWrong(qid){
+
+const list=mistakesGet();
+
+const found=list.filter(function(row){
+return row.qid===qid;
+});
+
+if(found.length){
+
+writeList("mistakes-v1",list.filter(function(row){
+return row.qid!==qid;
+}));
+
+showQb();
+return;
+
+}
+
+const item=qbGet().filter(function(row){
+return row.id===qid;
+})[0];
+
+if(!item)
+return;
+
+list.push({
+id:Date.now(),
+qid:qid,
+lesson:item.lesson,
+text:item.text,
+answer:item.answer||"",
+at:Date.now()
+});
+
+writeList("mistakes-v1",list);
+
+instinctFlash("اتحفظت في أخطائي ✓");
+
+showQb();
+
+}
+
+function mistakeRemove(id){
+
+writeList("mistakes-v1",mistakesGet().filter(function(row){
+return row.id!==id;
+}));
+
+showMistakes();
+
+}
+
+function mistakeAsk(id){
+
+const item=mistakesGet().filter(function(row){
+return row.id===id;
+})[0];
+
+if(!item)
+return;
+
+instinctRequest("سؤال غلطت فيه في منصة Always Stay on Top\nالدرس: "+item.lesson+"\nالسؤال: "+item.text+"\nعايز الشرح الصح وخطوات الحل، وكويز قصير على نفس الفكرة.");
+
+}
+
+function showMistakes(){
+
+const box=document.getElementById("mistakesList");
+
+if(!box)
+return;
+
+const list=mistakesGet();
+
+if(!list.length){
+
+box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش أخطاء مسجلة. من بنك الأسئلة دوس «غلطت فيها» على أي سؤال.</p></div>';
+
+return;
+
+}
+
+box.innerHTML='<div class="home-block"><h3 class="block-title">🎯 عندك '+list.length+' سؤال محتاج مراجعة</h3>'+
+list.slice().reverse().map(function(item){
+
+return '<div class="mist-item"><div class="mist-lesson">'+escText(item.lesson)+'</div><div class="qb-text">'+
+escText(item.text)+'</div><div class="mist-actions"><button class="instinct-btn" onclick="mistakeAsk('+item.id+')">اسأل Instinct</button>'+
+'<button class="secondary-btn" onclick="mistakeRemove('+item.id+')">شيلها</button></div></div>';
+
+}).join("")+'</div>';
+
+}
+
+function refreshMistakesCard(){
+
+const title=document.getElementById("mistakesTitle");
+
+const sub=document.getElementById("mistakesSub");
+
+const list=mistakesGet();
+
+const today=new Date();
+
+const start=new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime();
+
+const todayCount=list.filter(function(row){
+return row.at>=start;
+}).length;
+
+if(title)
+title.textContent=todayCount?("غلطات النهارده ("+todayCount+")"):"غلطات النهارده";
+
+if(sub)
+sub.textContent=list.length?("عندك "+list.length+" سؤال في أخطائي، راجعهم في دقيقتين"):"راجعها في دقيقتين وخلّي سلسلتك مكمّلة";
+
+}
+
+function summariesGet(){return readList("summaries-v1");}
+
+function summarySaveToLibrary(){
+
+const lessonBox=document.getElementById("summaryLesson");
+
+const lesson=(lessonBox?lessonBox.value:"").trim();
+
+if(!lesson){
+instinctFlash("اكتب اسم الدرس الأول");
+return;
+}
+
+const items=summaryItems(lesson);
+
+if(!items.length){
+instinctFlash("مفيش أسئلة محفوظة للدرس ده");
+return;
+}
+
+const subjectBox=document.getElementById("quizSubject");
+
+const subject=subjectBox?subjectBox.value:"";
+
+const list=summariesGet();
+
+const points=items.map(function(item){
+return item.text;
+});
+
+const existing=list.filter(function(row){
+return row.lesson===lesson;
+})[0];
+
+if(existing){
+
+existing.points=points;
+existing.subject=subject;
+existing.at=Date.now();
+
+}else{
+
+list.push({
+id:Date.now(),
+lesson:lesson,
+subject:subject,
+points:points,
+at:Date.now()
+});
+
+}
+
+writeList("summaries-v1",list);
+
+instinctFlash("اتحفظ في مكتبة الملخصات ✓");
+
+}
+
+function summaryRemove(id){
+
+writeList("summaries-v1",summariesGet().filter(function(row){
+return row.id!==id;
+}));
+
+showSummaries();
+
+}
+
+function summaryOpenItem(id){
+
+const item=summariesGet().filter(function(row){
+return row.id===id;
+})[0];
+
+if(!item)
+return;
+
+const field=document.getElementById("summaryLesson");
+
+if(field)
+field.value=item.lesson;
+
+openPage("qbank");
+
+setTimeout(function(){
+summaryPreview();
+},200);
+
+}
+
+function showSummaries(){
+
+const box=document.getElementById("summariesList");
+
+if(!box)
+return;
+
+const list=summariesGet();
+
+if(!list.length){
+
+box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش ملخصات محفوظة. من بنك الأسئلة اعمل ملخص ودوس «احفظها في المكتبة».</p></div>';
+
+return;
+
+}
+
+box.innerHTML='<div class="home-block"><h3 class="block-title">📄 ملخصاتك ('+list.length+')</h3>'+
+list.slice().sort(function(a,b){
+return b.at-a.at;
+}).map(function(item){
+
+const day=new Date(item.at).toLocaleDateString("ar-EG");
+
+return '<div class="lib-item"><div class="lib-lesson">'+escText(item.lesson)+'</div>'+
+'<div class="lib-meta">'+escText(item.subject||"من غير مادة")+' · '+day+' · '+item.points.length+' نقطة</div>'+
+item.points.slice(0,3).map(function(point){
+return '<div class="lib-point">• '+escText(point)+'</div>';
+}).join("")+
+'<div class="lib-actions"><button class="add-btn" onclick="summaryOpenItem('+item.id+')">افتحه</button>'+
+'<button class="secondary-btn" onclick="summaryRemove('+item.id+')">حذف</button></div></div>';
+
+}).join("")+'</div>';
+
+}
+
+let flashDeck=[];
+
+let flashIndex=0;
+
+function showCards(){
+
+const wrap=document.getElementById("cardsWrap");
+
+if(!wrap)
+return;
+
+const pool=qbGet();
+
+if(!pool.length){
+
+wrap.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش أسئلة في بنك الأسئلة. ضيف أسئلة الأول وهتلاقيها كروت هنا.</p></div>';
+
+return;
+
+}
+
+flashDeck=pool.slice();
+
+flashIndex=0;
+
+renderCard(wrap);
+
+}
+
+function renderCard(wrap){
+
+if(!wrap)
+wrap=document.getElementById("cardsWrap");
+
+if(!wrap)
+return;
+
+const item=flashDeck[flashIndex];
+
+if(!item){
+wrap.innerHTML='<div class="home-block"><p class="hint-text">مفيش كروت.</p></div>';
+return;
+}
+
+const back=item.answer?escText(item.answer):"الإجابة مش متسجلة. دوس «اسأل Instinct» وهاتها، أو اكتبها مع السؤال.";
+
+wrap.innerHTML='<div class="flash-card" onclick="this.classList.toggle(\'flipped\')">'+
+'<div class="flash-inner"><div class="flash-face flash-front">'+escText(item.text)+'</div>'+
+'<div class="flash-face flash-back">'+back+'</div></div></div>'+
+'<div class="flash-count">'+(flashIndex+1)+' / '+flashDeck.length+' · '+escText(item.lesson)+'</div>'+
+'<div class="flash-nav"><button class="secondary-btn" onclick="cardPrev()">اللي قبله</button>'+
+'<button class="add-btn" onclick="cardNext()">اللي بعده</button></div>'+
+'<div class="flash-nav"><button class="secondary-btn" onclick="cardShuffle()">اخلط الكروت</button>'+
+'<button class="secondary-btn" onclick="qbAsk('+item.id+')">اسأل Instinct</button></div>';
+
+}
+
+function cardNext(){
+
+if(!flashDeck.length)
+return;
+
+flashIndex=(flashIndex+1)%flashDeck.length;
+
+renderCard();
+
+}
+
+function cardPrev(){
+
+if(!flashDeck.length)
+return;
+
+flashIndex=(flashIndex-1+flashDeck.length)%flashDeck.length;
+
+renderCard();
+
+}
+
+function cardShuffle(){
+
+if(!flashDeck.length)
+return;
+
+for(let i=flashDeck.length-1;i>0;i--){
+
+const j=Math.floor(Math.random()*(i+1));
+
+const temp=flashDeck[i];
+
+flashDeck[i]=flashDeck[j];
+
+flashDeck[j]=temp;
+
+}
+
+flashIndex=0;
+
+renderCard();
+
+}
+
+function fillQuizSubjects(){
+
+const box=document.getElementById("quizSubject");
+
+if(!box)
+return;
+
+const current=box.value;
+
+let html='<option value="">كل المواد</option>';
+
+subjects.forEach(function(subject){
+html+='<option value="'+escText(subject.name)+'">'+escText(subject.name)+'</option>';
+});
+
+box.innerHTML=html;
+
+if(current)
+box.value=current;
+
+fillQuizBranches();
+
+}
+
+function fillQuizBranches(){
+
+const subjectBox=document.getElementById("quizSubject");
+
+const branchBox=document.getElementById("quizBranch");
+
+if(!branchBox)
+return;
+
+const subjectName=subjectBox?subjectBox.value:"";
+
+let names=[];
+
+subjects.forEach(function(subject){
+
+if(subjectName&&subject.name!==subjectName)
+return;
+
+(subject.lessons||[]).forEach(function(lesson){
+if(names.indexOf(lesson.name)<0)
+names.push(lesson.name);
+});
+
+});
+
+branchBox.innerHTML='<option value="">كل الدروس</option>'+names.map(function(name){
+return '<option value="'+escText(name)+'">'+escText(name)+'</option>';
+}).join("");
+
+}
+
+function quizBranchPicked(){
+
+const branchBox=document.getElementById("quizBranch");
+
+const field=document.getElementById("quizLesson");
+
+if(branchBox&&field&&branchBox.value)
+field.value=branchBox.value;
 
 }
 
