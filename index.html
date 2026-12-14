@@ -3321,6 +3321,91 @@ color:#cfd9cd;
 margin-top:4px;
 line-height:1.8;
 }
+
+.qbank-divider{
+height:1px;
+background:linear-gradient(90deg,rgba(233,185,73,.45),rgba(255,255,255,.06));
+margin:22px 4px 6px;
+}
+
+.quiz-block{
+border:1px solid rgba(23,135,109,.35);
+}
+
+.note-item{
+border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.04);
+border-radius:14px;
+padding:12px;
+margin-top:10px;
+}
+
+.note-lesson{
+font-size:11.5px;
+color:#e9b949;
+}
+
+.note-q{
+font-size:13.5px;
+font-weight:bold;
+color:#f5f1e4;
+margin-top:4px;
+line-height:1.8;
+}
+
+.note-a{
+font-size:12.5px;
+color:#cfd9cd;
+margin-top:6px;
+line-height:1.9;
+}
+
+.note-a.pending{
+color:#8aa093;
+}
+
+.note-actions{
+display:flex;
+gap:8px;
+margin-top:10px;
+}
+
+.note-actions button{
+flex:1;
+}
+
+.qr-option{
+display:block;
+width:100%;
+text-align:right;
+border:1px solid rgba(255,255,255,.16);
+background:rgba(255,255,255,.04);
+color:#f5f1e4;
+border-radius:12px;
+padding:11px;
+font-family:inherit;
+font-size:13.5px;
+margin-top:8px;
+}
+
+.qr-option.picked{
+border-color:#e9b949;
+background:rgba(233,185,73,.14);
+}
+
+.qr-option.right{
+border-color:#5fd6a8;
+background:rgba(95,214,168,.16);
+}
+
+.qr-option.wrong{
+border-color:#ff9aa8;
+background:rgba(255,154,168,.14);
+}
+
+.bar-tab{
+font-size:10.5px;
+}
 </style>
 
 </head>
@@ -5020,6 +5105,22 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 ده ملخص على السريع يا جميل عشان تفتكر
 </p>
 
+<div id="summaryWait" class="quiz-wait" style="display:none">
+
+<div class="quiz-wait-title">
+📄 الملخص بيتجهز دلوقتي
+</div>
+
+<p class="quiz-wait-line" id="summaryWaitLine">
+أستغفر الله العظيم وأتوب إليه
+</p>
+
+<div class="quiz-wait-bar">
+<div class="quiz-wait-fill"></div>
+</div>
+
+</div>
+
 <div id="summaryBox" class="summary-box">
 
 <p class="hint-text">
@@ -5032,8 +5133,8 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <div class="summary-actions">
 
-<button class="add-btn" onclick="summaryPreview()">
-هات الملخص
+<button class="add-btn" onclick="summaryRequest()">
+هات ملخص
 </button>
 
 <button class="secondary-btn" style="background:#1e3a30;color:#ffffff" onclick="summaryPrint()">
@@ -5049,7 +5150,9 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 
-<div class="home-block">
+<div class="qbank-divider"></div>
+
+<div class="home-block quiz-block">
 
 <h3 class="block-title">
 🧪 الكويز
@@ -5073,6 +5176,21 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <option value="15">
 ١٥ سؤال
 </option>
+<option value="20">
+٢٠ سؤال
+</option>
+</select>
+
+<select id="quizType">
+<option value="mcq" selected>
+اختيارات
+</option>
+<option value="written">
+مقالي
+</option>
+<option value="mixed">
+مشكل (٢٠ سؤال: ٨٠٪ اختيارات + ٢٠٪ مقالي)
+</option>
 </select>
 
 <button class="add-btn" onclick="quizRequest()">
@@ -5082,7 +5200,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div id="quizWait" class="quiz-wait" style="display:none">
 
 <div class="quiz-wait-title">
-🧪 الكويز دلوقتي بيتحمل
+🧪 جاري تحميل الكويز
 </div>
 
 <p class="quiz-wait-line" id="quizWaitLine">
@@ -5138,16 +5256,61 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <textarea id="qbText" rows="3" placeholder="اكتب السؤال"></textarea>
 
-<textarea id="qbAnswer" rows="2" placeholder="الإجابة - اختياري، بس هتفيدك في الفلاش كاردز"></textarea>
-
 <button class="add-btn" onclick="qbAdd()">
 ضيف السؤال
 </button>
+
+<p class="hint-text">
+اكتب السؤال بس، والإجابة بترجع لوحدها وتنزل تحته.
+</p>
 
 </div>
 
 
 <div id="qbList"></div>
+
+</section>
+
+
+<section id="mynotes" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📝 ملاحظاتي
+</h2>
+
+<p>
+كل سؤال سألته، وجوابه جنبه
+</p>
+
+</div>
+
+<div class="home-block">
+
+<h3 class="block-title">
+➕ ملاحظة جديدة
+</h3>
+
+<input id="noteLesson" placeholder="اسم الدرس">
+
+<textarea id="noteQuestion" rows="3" placeholder="اكتب سؤالك"></textarea>
+
+<button class="add-btn" onclick="noteAsk()">
+ابعته
+</button>
+
+<p class="hint-text">
+بمجرد ما الجواب يوصل، بينزل تحت السؤال هنا وفي بنك الأسئلة.
+</p>
+
+</div>
+
+<div id="notesPageList"></div>
 
 </section>
 
@@ -5536,6 +5699,11 @@ placeholder="اسم الفيديو - اختياري">
 <button class="bar-tab" data-tab="pdf" onclick="barOpen('pdf')">
 <span>📚</span>
 المكتبة
+</button>
+
+<button class="bar-tab" data-tab="mynotes" onclick="barOpen('mynotes')">
+<span>📝</span>
+ملاحظاتي
 </button>
 
 <button class="bar-tab" data-tab="qbank" onclick="barOpen('qbank')">
@@ -5939,6 +6107,10 @@ quizWaitShow();
 
 pollInbox();
 
+}
+
+if(page==="mynotes"){
+showNotesPage();
 }
 
 if(page==="mistakes"){
@@ -13250,6 +13422,7 @@ const pages=[
 {key:"schedule",page:"schedule",label:"جدول المذاكرة"},
 {key:"subject",page:"lessons",label:"المواد"},
 {key:"mistake",page:"mistakes",label:"أخطائي"},
+{key:"note-v1",page:"mynotes",label:"ملاحظاتي"},
 {key:"summar",page:"summaries",label:"مكتبة الملخصات"},
 {key:"qbank",page:"qbank",label:"بنك الأسئلة"},
 {key:"exam",page:"exams",label:"عداد الامتحان"}
@@ -13506,27 +13679,42 @@ return;
 const list=
 qbGet();
 
-const answerBox=
-document.getElementById("qbAnswer");
-
-const answer=
-(answerBox?answerBox.value:"").trim();
+const noteId="q-"+Date.now();
 
 list.push({
 id:Date.now(),
 lesson:lesson||"بدون درس",
 text:text,
-answer:answer
+answer:"",
+noteId:noteId
 });
 
 qbSave(list);
 
 if(textBox)textBox.value="";
 
-const answerField=
-document.getElementById("qbAnswer");
+const notes=notesGet();
 
-if(answerField)answerField.value="";
+notes.push({
+id:noteId,
+lesson:lesson||"بدون درس",
+question:text,
+answer:"",
+at:Date.now(),
+status:"pending"
+});
+
+notesSave(notes);
+
+quizPostRequest({
+id:noteId,
+kind:"question-request",
+at:new Date().toISOString(),
+lesson:lesson||"بدون درس",
+question:text
+});
+
+instinctFlash("السؤال اتبعت، والجواب بينزل لوحده");
 
 showQb();
 
@@ -13619,17 +13807,28 @@ instinctFlash("اكتب اسم الدرس الأول");
 return;
 }
 
-const count=
+let count=
 countBox?countBox.value:"10";
+
+const typeBox=
+document.getElementById("quizType");
+
+const quizType=
+typeBox?typeBox.value:"mcq";
+
+if(quizType==="mixed")
+count="20";
 
 const subjectName=
 subjectBox?subjectBox.value:"";
 
 const payload={
 id:"req-"+Date.now(),
+kind:"quiz-request",
 lesson:lesson,
 subject:subjectName,
 count:count,
+type:quizType,
 at:new Date().toISOString()
 };
 
@@ -14531,6 +14730,10 @@ return {
 q:String(q.q||q.question||"").trim(),
 a:String(q.a||q.answer||"").trim(),
 why:String(q.why||q.explain||"").trim(),
+options:Array.isArray(q.options)?q.options.map(function(option){
+return String(option);
+}):null,
+ci:(typeof q.ci==="number")?q.ci:null,
 id:index
 };
 }),
@@ -14546,13 +14749,114 @@ return;
 
 }
 
-if(item.kind==="answer"&&(item.question||item.q)){
+if(item.kind==="summary"){
+
+const points=Array.isArray(item.points)?item.points.map(function(point){
+return String(point);
+}):[];
+
+if(points.length){
+
+const list=summariesGet();
+
+const lesson=item.lesson||"ملخص";
+
+const existing=list.filter(function(row){
+return row.lesson===lesson;
+})[0];
+
+if(existing){
+
+existing.points=points;
+existing.subject=item.subject||existing.subject||"";
+existing.at=Date.now();
+
+}else{
+
+list.push({
+id:Date.now(),
+lesson:lesson,
+subject:item.subject||"",
+points:points,
+at:Date.now()
+});
+
+}
+
+writeList("summaries-v1",list);
+
+const field=document.getElementById("summaryLesson");
+
+if(field&&(!field.value||field.value.trim()===lesson)){
+field.value=lesson;
+renderSummary(lesson,points,item.subject||"");
+}
+
+summaryWaitHide();
+
+added++;
+
+}
+
+}
+
+if(item.kind==="answer"&&(item.question||item.q||item.ref)){
+
+const answerText=String(item.answer||item.a||"").trim();
+
+const ref=item.ref?String(item.ref):"";
+
+const questionText=String(item.question||item.q||"").trim();
+
+const lessonText=item.lesson||"بدون درس";
+
+if(ref){
+
+const notes=notesGet();
+
+const note=notes.filter(function(row){
+return row.id===ref;
+})[0];
+
+if(note){
+note.answer=answerText;
+note.status="answered";
+note.at=Date.now();
+notesSave(notes);
+}
+
+const bank=qbGet();
+
+const row=bank.filter(function(item2){
+return item2.noteId===ref;
+})[0];
+
+if(row){
+row.answer=answerText;
+qbSave(bank);
+}
+
+}else{
 
 qbankImportRows([{
-lesson:item.lesson||"بدون درس",
-text:item.question||item.q,
-answer:item.answer||item.a||""
+lesson:lessonText,
+text:questionText,
+answer:answerText
 }]);
+
+const notes=notesGet();
+
+const pending=notes.filter(function(item2){
+return item2.question===questionText&&!item2.answer;
+})[0];
+
+if(pending){
+pending.answer=answerText;
+pending.status="answered";
+notesSave(notes);
+}
+
+}
 
 added++;
 
@@ -14569,6 +14873,8 @@ quizWaitHide();
 showQuizzes();
 
 showQb();
+
+showNotesPage();
 
 instinctFlash("نزل "+added+" جديد على المنصة ✓");
 
@@ -14707,12 +15013,44 @@ const question=quiz.questions[quizState.index];
 
 quizState.checked=false;
 
+let inputHtml='<textarea id="qrAnswer" rows="3" placeholder="اكتب إجابتك"></textarea>';
+
+if(question.options&&question.options.length){
+
+inputHtml=question.options.map(function(option,index){
+return '<button class="qr-option" id="qrOpt'+index+'" onclick="quizPick('+index+')">'+escText(option)+'</button>';
+}).join("");
+
+quizState.picked=null;
+
+}
+
 body.innerHTML='<div class="qr-head"><div class="qr-title">'+escText(quiz.lesson)+'</div>'+
 '<div class="qr-count">سؤال '+(quizState.index+1)+' من '+quiz.questions.length+'</div></div>'+
 '<div class="qr-question">'+escText(question.q)+'</div>'+
-'<textarea id="qrAnswer" rows="3" placeholder="اكتب إجابتك"></textarea>'+
+inputHtml+
 '<div id="qrFeedback"></div>'+
 '<button class="add-btn" id="qrCheck" onclick="quizCheck()">صحّح إجابتي</button>';
+
+}
+
+function quizPick(index){
+
+if(!quizState)
+return;
+
+quizState.picked=index;
+
+const question=quizState.quiz.questions[quizState.index];
+
+(question.options||[]).forEach(function(option,i){
+
+const button=document.getElementById("qrOpt"+i);
+
+if(button)
+button.classList.toggle("picked",i===index);
+
+});
 
 }
 
@@ -14723,13 +15061,48 @@ return;
 
 const field=document.getElementById("qrAnswer");
 
-const mine=field?field.value.trim():"";
-
 const question=quizState.quiz.questions[quizState.index];
 
-const feedback=document.getElementById("qrFeedback");
+let mine=field?field.value.trim():"";
 
-const right=answerMatches(mine,question.a);
+let right=false;
+
+if(question.options&&question.options.length){
+
+const picked=(typeof quizState.picked==="number")?quizState.picked:null;
+
+mine=(picked===null)?"مختارتش إجابة":String(question.options[picked]);
+
+right=(picked!==null&&typeof question.ci==="number"&&picked===question.ci);
+
+if(question.options&&question.options.length){
+
+question.options.forEach(function(option,i){
+
+const button=document.getElementById("qrOpt"+i);
+
+if(!button)
+return;
+
+button.classList.remove("picked");
+
+if(typeof question.ci==="number"&&i===question.ci)
+button.classList.add("right");
+
+else if(i===picked)
+button.classList.add("wrong");
+
+});
+
+}
+
+}else{
+
+right=answerMatches(mine,question.a);
+
+}
+
+const feedback=document.getElementById("qrFeedback");
 
 if(right){
 quizState.right++;
@@ -14828,6 +15201,8 @@ at:payload.at,
 lesson:payload.lesson,
 subject:payload.subject,
 count:payload.count,
+type:payload.type||"",
+question:payload.question||"",
 src:QUIZ_FEED.token
 });
 
@@ -14867,6 +15242,223 @@ try{pollInbox();setInterval(pollInbox,25000);repostPending();}catch(error){}
 },1500);
 
 
+/* =====================================================
+   الملخصات والملاحظات وطلبات الأسئلة
+===================================================== */
+
+let summaryWaitTimer=null;
+
+let summaryWaitIndex=0;
+
+function notesGet(){return readList("notes-v1");}
+
+function notesSave(list){writeList("notes-v1",list);}
+
+function adhkarRotate(targetId,startNow){
+
+const target=document.getElementById(targetId);
+
+if(target)
+target.textContent=ISTIGHFAR[0];
+
+if(startNow===false)
+return null;
+
+let index=0;
+
+return setInterval(function(){
+
+index=(index+1)%ISTIGHFAR.length;
+
+const box=document.getElementById(targetId);
+
+if(box)
+box.textContent=ISTIGHFAR[index];
+
+},2600);
+
+}
+
+function summaryWaitShow(){
+
+const box=document.getElementById("summaryWait");
+
+if(box)
+box.style.display="block";
+
+if(summaryWaitTimer)
+clearInterval(summaryWaitTimer);
+
+summaryWaitTimer=adhkarRotate("summaryWaitLine",true);
+
+}
+
+function summaryWaitHide(){
+
+const box=document.getElementById("summaryWait");
+
+if(box)
+box.style.display="none";
+
+if(summaryWaitTimer){
+clearInterval(summaryWaitTimer);
+summaryWaitTimer=null;
+}
+
+}
+
+function summaryRequest(){
+
+const lessonBox=document.getElementById("summaryLesson");
+
+const subjectBox=document.getElementById("quizSubject");
+
+const lesson=(lessonBox?lessonBox.value:"").trim();
+
+if(!lesson){
+instinctFlash("اكتب اسم الدرس الأول");
+return;
+}
+
+const subject=subjectBox?subjectBox.value:"";
+
+const payload={
+id:"sum-"+Date.now(),
+kind:"summary-request",
+at:new Date().toISOString(),
+lesson:lesson,
+subject:subject
+};
+
+const requests=readList("summaryReq-v1");
+
+requests.push(payload);
+
+writeList("summaryReq-v1",requests.slice(-30));
+
+summaryPreview();
+
+summaryWaitShow();
+
+quizPostRequest(payload);
+
+}
+
+function renderSummary(lesson,points,subject){
+
+const box=document.getElementById("summaryBox");
+
+if(!box)
+return;
+
+if(!points||!points.length){
+box.innerHTML='<p class="hint-text">مفيش نقاط في الملخص ده.</p>';
+return;
+}
+
+box.innerHTML='<div class="summary-head">ملخص: '+escText(lesson)+(subject?' · '+escText(subject):'')+'</div>'+
+points.map(function(point,index){
+return '<div class="summary-point"><b>'+(index+1)+'.</b> '+escText(point)+'</div>';
+}).join("");
+
+}
+
+function noteSend(lesson,question){
+
+lesson=(lesson||"").trim()||"بدون درس";
+
+question=(question||"").trim();
+
+if(!question){
+instinctFlash("اكتب سؤالك الأول");
+return null;
+}
+
+const note={
+id:"q-"+Date.now(),
+lesson:lesson,
+question:question,
+answer:"",
+at:Date.now(),
+status:"pending"
+};
+
+const list=notesGet();
+
+list.push(note);
+
+notesSave(list);
+
+quizPostRequest({
+id:note.id,
+kind:"question-request",
+at:new Date().toISOString(),
+lesson:lesson,
+question:question
+});
+
+instinctFlash("السؤال اتبعت، والجواب بينزل هنا لوحده");
+
+return note;
+
+}
+
+function noteAsk(){
+
+const lessonBox=document.getElementById("noteLesson");
+
+const questionBox=document.getElementById("noteQuestion");
+
+const note=noteSend(lessonBox?lessonBox.value:"",questionBox?questionBox.value:"");
+
+if(!note)
+return;
+
+if(questionBox)questionBox.value="";
+
+showNotesPage();
+
+}
+
+function noteRemove(id){
+
+notesSave(notesGet().filter(function(row){
+return row.id!==id;
+}));
+
+showNotesPage();
+
+}
+
+function showNotesPage(){
+
+const box=document.getElementById("notesPageList");
+
+if(!box)
+return;
+
+const list=notesGet().slice().reverse();
+
+if(!list.length){
+
+box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش ملاحظات. اكتب أول سؤال من فوق.</p></div>';
+
+return;
+
+}
+
+box.innerHTML='<div class="home-block"><h3 class="block-title">📝 ملاحظاتك ('+list.length+')</h3>'+
+list.map(function(note){
+
+return '<div class="note-item"><div class="note-lesson">'+escText(note.lesson)+'</div>'+
+'<div class="note-q">'+escText(note.question)+'</div>'+
+(note.answer?'<div class="note-a">'+escText(note.answer)+'</div>':'<div class="note-a pending">الجواب لسه بيجهز...</div>')+
+'<div class="note-actions"><button class="secondary-btn" onclick="noteRemove(\''+note.id+'\')">حذف</button></div></div>';
+
+}).join("")+'</div>';
+
+}
+
 function askMe(){
 
 let question=prompt("اكتب سؤالك:");
@@ -14881,7 +15473,10 @@ instinctFlash("اكتب السؤال الأول");
 return;
 }
 
-instinctRequest("سؤال من منصة Always Stay on Top\n"+question+"\nعايز إجابة واضحة ومختصرة، ولو ينفع مثال محلول.");
+if(!noteSend("بدون درس",question))
+return;
+
+openPage("mynotes");
 
 }
 
