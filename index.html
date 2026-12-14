@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0930";
+window.__BUILD_STAMP="2026-12-15T0945";
 (function(){
 try{
 var seen="";
@@ -10424,37 +10424,22 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="page-title">
 
 <h2>
-🧪 الاختبارات
+🧠 اختبرني
 </h2>
 
 <p>
-الملخص لوحده، والاختبارات لوحدها
+خمسة اختبارات، كل واحد لهدف مختلف
 </p>
 
 </div>
 
-<div class="qz-line" id="qzLineHub">
-<span id="qzLineHubText">بكتبلك الكويز — من ٥ لـ ٧ دقايق</span>
-<button type="button" class="add-btn" id="qzLineHubOpen" style="display:none" onclick="qzLineOpenTap()">افتحه</button>
-</div>
+<div id="exHubGrid" class="mh-grid"></div>
 
-<div class="hub-grid">
-
-<button class="hub-card" onclick="openPage('sumtool')">
+<button class="hub-card" onclick="openPage('sumtool')" style="margin-top:14px">
 <div class="hub-ico">📄</div>
 <div class="hub-name">الملخص</div>
 <div class="hub-sub">اشرح لنفسك، أو اطلب ملخص درس</div>
 </button>
-
-<button class="hub-card" onclick="openPage('askquiz')">
-<div class="hub-ico">🧠</div>
-<div class="hub-name">كويزات</div>
-<div class="hub-sub">اطلب كويز، واختار العدد والنوع</div>
-</button>
-
-</div>
-
-<div id="exQuizList"></div>
 
 </section>
 
@@ -12398,7 +12383,7 @@ function openPage(page,options){
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
 if(page==="settings"){try{displayNamePaint();}catch(error){}try{teacherStorePaint();}catch(error){}}
 if(page==="lessons"){try{planRender();}catch(error){}}
-if(page==="missions"){try{missionHubRender();}catch(error){}}},30);
+if(page==="missions"){try{missionHubRender();}catch(error){}}try{if(page==="exhub"){exHubRender();}}catch(error){}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
 clearTimeout(navTimer);
@@ -12454,7 +12439,7 @@ if(bar)
 bar.classList.add("show");
 const quizFab=document.getElementById("quizFab");
 if(quizFab)
-quizFab.style.display=(page==="askquiz"||page==="exhub")?"block":"none";
+quizFab.style.display=(page==="askquiz")?"block":"none";
 const myqFab=document.getElementById("myqFab");
 if(myqFab)
 myqFab.style.display="none";
@@ -33129,7 +33114,7 @@ function helpRenderReady(box){
 box.innerHTML='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">✍️ '+escText(helpState.waiting)+'</div>'+
 '<div class="mini-sub">الأسئلة جاهزة ونزلت في الاختبارات.</div></div></div>'+
 '<div class="plan-row" style="margin-top:12px">'+
-'<button class="plan-btn" onclick="openPage(\'exhub\');setTimeout(function(){try{showQuizzes();}catch(error){}},120)">روح للاختبارات</button>'+
+'<button class="plan-btn" onclick="openPage(\'exhub\')">روح للاختبارات</button>'+
 '<button class="plan-btn ghost" onclick="helpPracticeStart(\''+escText(helpState.subject)+'\')">درس تاني</button>'+
 '<button class="plan-btn ghost" onclick="helpReset()">رجوع للمواد</button></div></div>';
 }
@@ -33696,6 +33681,28 @@ var MISSIONS=[
 
 var M_STATUS_TEXT={open:"متاحة",done:"مكتملة",locked:"مقفلة"};
 
+var EX_KEYS=["knowledge","speed","wit","memory","streak"];
+var EX_TITLES={knowledge:"مهمة المعرفة",speed:"تحدي السرعة",wit:"اختبار ذكائك",memory:"اختبر ذاكرتك",streak:"تحدي الاستمرارية"};
+
+function exHubRender(){
+var box=document.getElementById("exHubGrid");
+if(!box)return;
+var html="";
+EX_KEYS.forEach(function(key){
+var row=MISSIONS.filter(function(item){return item.key===key;})[0];
+if(!row)return;
+var status=missionStatus(key);
+html+='<button type="button" class="mh-card'+(status==="locked"?" is-locked":"")+'" onclick="missionGo(\''+key+'\')">'+
+'<span class="mh-ico">'+M_ICONS[row.ico]+'</span>'+
+'<span class="mh-title">'+escText(EX_TITLES[key]||row.title)+'</span>'+
+'<span class="mh-desc">'+escText(row.desc)+'</span>'+
+'<span class="mh-meta"><i class="mh-chip '+status+'">'+M_STATUS_TEXT[status]+'</i><em>+'+((MISSION_XP[key]||0))+' نقطة خبرة</em></span>'+
+'</button>';
+});
+html+='</div><p id="exHubNote" class="mh-note" style="display:none"></p>';
+box.innerHTML=html;
+}
+
 function missionRoute(key){
 try{
 if(key==="save"){var n=missionOverdue();alert?0:0;return missionRouteSave();}
@@ -33744,7 +33751,7 @@ html+='<button type="button" class="mh-short" onclick="missionShortcut(\''+item.
 });
 html+='</div></div>';
 html+='<div class="mh-grid">';
-MISSIONS.forEach(function(row){
+MISSIONS.filter(function(row){return EX_KEYS.indexOf(row.key)<0;}).forEach(function(row){
 var status=missionStatus(row.key);
 var xp=MISSION_XP[row.key]||0;
 html+='<button type="button" class="mh-card'+(status==="locked"?" is-locked":"")+'" onclick="missionGo(\''+row.key+'\')">'+
