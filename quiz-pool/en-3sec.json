@@ -1270,9 +1270,150 @@
        }
       ]
      }
+    },
+    {
+     "name": "Passive Voice (المبني للمجهول)",
+     "quizzes": {
+      "سهل": [
+       {
+        "id": "en-3sec-passive-easy-01",
+        "level": "سهل",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The letter ______ yesterday.",
+          "options": [
+           "was written",
+           "wrote",
+           "is written",
+           "was wrote"
+          ],
+          "ci": 0,
+          "a": "was written",
+          "why": "المطلوب هنا المبني للمجهول في الماضي. التركيب was + التصريف الثالث، و yesterday تحدد الماضي. الفخ: تختار was wrote، والتصريف الثالث للفعل write هو written."
+         },
+         {
+          "no": 2,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "English ______ all over the world.",
+          "options": [
+           "is spoken",
+           "speaks",
+           "is speaking",
+           "was spoken"
+          ],
+          "ci": 0,
+          "a": "is spoken",
+          "why": "المطلوب هنا المبني للمجهول في المضارع لحقيقة عامة. is + التصريف الثالث spoken. الفخ: تختار speaks فتجعل الفعل مبنياً للمعلوم بلا فاعل."
+         },
+         {
+          "no": 3,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "What is the passive form of 'They build houses'?",
+          "options": [
+           "Houses are built",
+           "Houses are building",
+           "Houses built",
+           "Houses were built"
+          ],
+          "ci": 0,
+          "a": "Houses are built",
+          "why": "المطلوب هنا تحويل المفعول إلى مبتدأ. houses جمع فيأخذ are + built، والزمن يبقى حاضراً. الفخ: تختار were built فتغير الزمن دون سبب."
+         },
+         {
+          "no": 4,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The window ______ by the boys.",
+          "options": [
+           "was broken",
+           "broke",
+           "was broke",
+           "has broke"
+          ],
+          "ci": 0,
+          "a": "was broken",
+          "why": "المطلوب هنا المبني للمجهول مع ذكر الفاعل بـ by. الفعل break تصريفه الثالث broken. الفخ: تختار was broke، والتصريف الثالث لا ينتهي بـ e في هذا الفعل."
+         },
+         {
+          "no": 5,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Which verb has NO passive form?",
+          "options": [
+           "sleep",
+           "build",
+           "write",
+           "arrest"
+          ],
+          "ci": 0,
+          "a": "sleep",
+          "why": "المطلوب هنا شرط وجود مفعول. الأفعال اللازمة بلا مفعول لا تُبنى للمجهول لأنها لا تنقل مفعولاً ليصبح مبتدأ. الفخ: تحوّل كل فعل إلى مجهول دون النظر إلى وجود مفعول."
+         },
+         {
+          "no": 6,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The room ______ every day.",
+          "options": [
+           "is cleaned",
+           "cleans",
+           "is cleaning",
+           "cleaned"
+          ],
+          "ci": 0,
+          "a": "is cleaned",
+          "why": "المطلوب هنا مجهول مضارع مع ظرف تكرار. every day مع حاضر بسيط، فالمطلوب is cleaned. الفخ: تختار cleans فتبقي الجملة معلومة بلا فاعل."
+         },
+         {
+          "no": 7,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "This song ______ by a famous singer.",
+          "options": [
+           "was sung",
+           "sang",
+           "was sang",
+           "is singing"
+          ],
+          "ci": 0,
+          "a": "was sung",
+          "why": "المطلوب هنا التصريف الثالث للفعل sing. التصريف الثالث sung وليس sang. الفخ: تختار was sang لأن sang تبدو مألوفة، وهي تصريف ثانٍ لا ثالث."
+         },
+         {
+          "no": 8,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "The homework ______ before the lesson.",
+          "options": [
+           "must be done",
+           "must do",
+           "must done",
+           "must be did"
+          ],
+          "ci": 0,
+          "a": "must be done",
+          "why": "المطلوب هنا المبني للمجهول مع الأفعال الناقصة. التركيب modal + be + التصريف الثالث. الفخ: تختار must do فتبقي المعلوم، أو must done بلا be."
+         },
+         {
+          "no": 9,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Change to passive: 'The chef cooked a delicious meal.'",
+          "a": "A delicious meal was cooked by the chef. والمفعول a delicious meal أصبح مبتدأ، والفعل became was cooked، والفاعل الأصلي أُضيف بـ by.",
+          "why": "المطلوب هنا ثلاث خطوات: نقل المفعول وتصريف be وإضافة by. الفخ: تنسى تغيير ترتيب الجملة فتبقي الفاعل في أوله."
+         },
+         {
+          "no": 10,
+          "group": "Passive Voice (المبني للمجهول)",
+          "q": "Explain why we say 'The accident happened last night' and not 'The accident was happened'.",
+          "a": "لأن الفعل happen لازم لا يأخذ مفعولاً به، فلا يوجد مفعول يمكن تحويله إلى مبتدأ، ولهذا لا يُبنى للمجهول. والأفعال اللازمة مثل happen و arrive و appear و die لا تُستخدم في المبني للمجهول.",
+          "why": "المطلوب هنا التعليل بغياب المفعول. الفخ: تعلل بأن الجملة في الماضي، والقاعدة لا علاقة لها بالزمن."
+         }
+        ]
+       }
+      ]
+     }
     }
    ]
   }
  ],
- "updated": "2026-12-14T22:02:05Z"
+ "updated": "2026-12-14T22:07:02Z"
 }
