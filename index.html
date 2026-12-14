@@ -3226,10 +3226,15 @@ overflow:auto;
 position:relative;
 max-width:420px;
 margin:24px auto;
-background:#16211d;
-border:1px solid rgba(255,255,255,.1);
+background:#141f1b !important;
+border:1px solid rgba(255,255,255,.12);
 border-radius:20px;
 padding:18px;
+box-shadow:0 18px 40px rgba(0,0,0,.55);
+}
+
+.qr-overlay{
+background:rgba(6,12,10,.97);
 }
 
 .qr-close{
@@ -13540,16 +13545,7 @@ writeList("quizReq-v1",requests.slice(-50));
 
 quizWaitShow();
 
-if(quizPostRequest(payload))
-return;
-
-const message=
-"طلب كويز من منصة Always Stay on Top\n"+
-(subjectName?"المادة: "+subjectName+"\n":"")+
-"الدرس: "+lesson+"\n"+
-"عدد الأسئلة: "+count;
-
-instinctRequest(message);
+quizPostRequest(payload);
 
 }
 
@@ -14312,7 +14308,7 @@ try{importFromLink();}catch(error){}
 
 const INBOX_FILE="inbox.json";
 
-const QUIZ_FORM={url:"",lesson:"",question:"",subject:"",count:""};
+const QUIZ_FEED={url:"https://ntfy.sh/astot-w2zu9m047rig69pbag",token:"astot"};
 
 const ISTIGHFAR=[
 "أستغفر الله العظيم وأتوب إليه",
@@ -14723,19 +14719,23 @@ refreshMistakesCard();
 
 function quizPostRequest(payload){
 
-if(!QUIZ_FORM.url)
+if(!QUIZ_FEED.url)
 return false;
 
 try{
-const body=new URLSearchParams();
 
-body.append(QUIZ_FORM.lesson,payload.lesson||"");
+const body=JSON.stringify({
+v:1,
+kind:"quiz-request",
+id:payload.id,
+at:payload.at,
+lesson:payload.lesson,
+subject:payload.subject,
+count:payload.count,
+src:QUIZ_FEED.token
+});
 
-body.append(QUIZ_FORM.subject,payload.subject||"");
-
-body.append(QUIZ_FORM.question,payload.count||"");
-
-fetch(QUIZ_FORM.url,{method:"POST",mode:"no-cors",body:body}).catch(function(){});
+fetch(QUIZ_FEED.url,{method:"POST",body:body,headers:{"Content-Type":"text/plain"}}).catch(function(){});
 
 return true;
 
@@ -14746,8 +14746,28 @@ return false;
 
 }
 
+function repostPending(){
+
+let requests=[];
+
+try{requests=readList("quizReq-v1");}catch(error){return;}
+
+if(!requests.length)
+return;
+
+const last=requests[requests.length-1];
+
+const age=Date.now()-Number(last.at?new Date(last.at).getTime():0);
+
+if(age<10*60*1000||age>12*3600*1000)
+return;
+
+quizPostRequest(last);
+
+}
+
 setTimeout(function(){
-try{pollInbox();setInterval(pollInbox,25000);}catch(error){}
+try{pollInbox();setInterval(pollInbox,25000);repostPending();}catch(error){}
 },1500);
 
 
