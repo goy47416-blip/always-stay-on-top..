@@ -356,6 +356,141 @@
      "a": "يشفي",
      "why": "cure = شفاء.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: A ... is a place where medicines are sold.",
+     "options": [
+      "pharmacy",
+      "library",
+      "bakery",
+      "factory"
+     ],
+     "ci": 0,
+     "a": "pharmacy",
+     "why": "pharmacy = صيدلية.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct form: They ... in a hospital for ten years.",
+     "options": [
+      "have worked",
+      "has worked",
+      "works",
+      "working"
+     ],
+     "ci": 0,
+     "a": "have worked",
+     "why": "المضارع التام مع for.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"First aid\" means...",
+     "options": [
+      "الإسعافات الأولية",
+      "العلاج الكامل",
+      "العملية الجراحية",
+      "الأشعة"
+     ],
+     "ci": 0,
+     "a": "الإسعافات الأولية",
+     "why": "first aid = إسعاف أولي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: He suffers ... a bad cold.",
+     "options": [
+      "from",
+      "of",
+      "at",
+      "in"
+     ],
+     "ci": 0,
+     "a": "from",
+     "why": "suffer from = يعاني من.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"appointment\" means...",
+     "options": [
+      "موعد",
+      "علاج",
+      "ألم",
+      "دواء"
+     ],
+     "ci": 0,
+     "a": "موعد",
+     "why": "appointment = موعد.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: The nurse ... the wound carefully.",
+     "options": [
+      "cleaned",
+      "cleans up to",
+      "cleaning",
+      "clean"
+     ],
+     "ci": 0,
+     "a": "cleaned",
+     "why": "الماضي البسيط للسرد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Wheelchair\" means...",
+     "options": [
+      "كرسي متحرك",
+      "سرير مستشفى",
+      "عكاز",
+      "جهاز تنفس"
+     ],
+     "ci": 0,
+     "a": "كرسي متحرك",
+     "why": "wheelchair = كرسي متحرك.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Choose the correct word: Doctors ... patients with kindness.",
+     "options": [
+      "treat",
+      "beat",
+      "heat",
+      "repeat"
+     ],
+     "ci": 0,
+     "a": "treat",
+     "why": "treat = يعامل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence using \"must\" about a hospital rule.",
+     "a": "Visitors must keep quiet in the hospital.",
+     "why": "must للالتزام.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"operation\"?",
+     "options": [
+      "عملية جراحية",
+      "وصفة",
+      "عيادة",
+      "تحليل"
+     ],
+     "ci": 0,
+     "a": "عملية جراحية",
+     "why": "operation = عملية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"while\" in a sentence about two actions at the same time.",
+     "a": "The doctor was talking while the nurse prepared the injection.",
+     "why": "while تربط حدثين متزامنين.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the plural of \"person\" in a formal medical text.",
+     "a": "persons (وأيضاً people في الاستخدام العام)",
+     "why": "persons تستخدم رسمياً.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -721,6 +856,141 @@
      "a": "makes",
      "why": "make noise = يصدر ضجيجاً.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: A ... is a machine that produces electricity.",
+     "options": [
+      "generator",
+      "grinder",
+      "garden",
+      "guide"
+     ],
+     "ci": 0,
+     "a": "generator",
+     "why": "generator = مولد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Spare parts\" means...",
+     "options": [
+      "قطع غيار",
+      "أدوات جديدة",
+      "قطع زائدة",
+      "مواد خام"
+     ],
+     "ci": 0,
+     "a": "قطع غيار",
+     "why": "spare parts = قطع غيار.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: The engine ... before we arrived.",
+     "options": [
+      "had stopped",
+      "has stopped",
+      "stops",
+      "stopping"
+     ],
+     "ci": 0,
+     "a": "had stopped",
+     "why": "الماضي التام لأسبقية حدث.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Safe\" is the adjective, and the noun is...",
+     "options": [
+      "safety",
+      "safely",
+      "safer",
+      "safest"
+     ],
+     "ci": 0,
+     "a": "safety",
+     "why": "safety = الأمان.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: The machine is made ... steel.",
+     "options": [
+      "of",
+      "from to",
+      "in",
+      "at"
+     ],
+     "ci": 0,
+     "a": "of",
+     "why": "made of لمادة ظاهرة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Operate\" means...",
+     "options": [
+      "يشغل",
+      "يبيع",
+      "يصنع",
+      "يكسر"
+     ],
+     "ci": 0,
+     "a": "يشغل",
+     "why": "operate = يشغل جهازاً.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: We should use machines ... to save energy.",
+     "options": [
+      "carefully",
+      "careless",
+      "care",
+      "caring"
+     ],
+     "ci": 0,
+     "a": "carefully",
+     "why": "الظرف يصف الاستخدام.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the passive form: Someone repaired the engine.",
+     "a": "The engine was repaired.",
+     "why": "المبني للمجهول يحول المفعول لفاعل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What does \"labour-saving\" mean?",
+     "options": [
+      "موفر للجهد البشري",
+      "يزيد العمل",
+      "يقلل السرعة",
+      "يزيد التكلفة"
+     ],
+     "ci": 0,
+     "a": "موفر للجهد البشري",
+     "why": "labour-saving = يوفر الجهد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"unless\" in a sentence about machine maintenance.",
+     "a": "The machine will break down unless we maintain it.",
+     "why": "unless = إلا إذا.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence comparing two machines using \"more ... than\".",
+     "a": "This machine is more efficient than the old one.",
+     "why": "المقارنة بالصفات الطويلة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"manual\"?",
+     "options": [
+      "يدوي",
+      "أوتوماتيكي",
+      "كهربائي",
+      "سريع"
+     ],
+     "ci": 0,
+     "a": "يدوي",
+     "why": "manual = يدوي.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -1078,6 +1348,141 @@
      "ci": 0,
      "a": "release",
      "why": "release = يطلق.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Drought\" means...",
+     "options": [
+      "جفاف",
+      "فيضان",
+      "زلزال",
+      "عاصفة"
+     ],
+     "ci": 0,
+     "a": "جفاف",
+     "why": "drought = جفاف.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Flood\" means...",
+     "options": [
+      "فيضان",
+      "جفاف",
+      "تلوث",
+      "احتباس حراري"
+     ],
+     "ci": 0,
+     "a": "فيضان",
+     "why": "flood = فيضان.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct form: The government ... new laws to protect forests last year.",
+     "options": [
+      "passed",
+      "pass",
+      "has passed",
+      "passing"
+     ],
+     "ci": 0,
+     "a": "passed",
+     "why": "الماضي البسيط مع last year.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Fossil fuels\" means...",
+     "options": [
+      "وقود أحفوري",
+      "طاقة شمسية",
+      "طاقة رياح",
+      "مياه"
+     ],
+     "ci": 0,
+     "a": "وقود أحفوري",
+     "why": "fossil fuels = فحم وغاز وبترول.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct preposition: We must protect wildlife ... danger.",
+     "options": [
+      "from",
+      "in to",
+      "at",
+      "of"
+     ],
+     "ci": 0,
+     "a": "from",
+     "why": "protect from = يحمي من.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"emissions\" means...",
+     "options": [
+      "انبعاثات",
+      "أمطار",
+      "تربة",
+      "أشجار"
+     ],
+     "ci": 0,
+     "a": "انبعاثات",
+     "why": "emissions = انبعاثات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: Air pollution can ... people's health.",
+     "options": [
+      "affect",
+      "effect",
+      "effort",
+      "afford"
+     ],
+     "ci": 0,
+     "a": "affect",
+     "why": "affect فعل = يؤثر في.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Solar panels\" means...",
+     "options": [
+      "ألواح شمسية",
+      "مولدات ديزل",
+      "مراوح",
+      "أنابيب ماء"
+     ],
+     "ci": 0,
+     "a": "ألواح شمسية",
+     "why": "solar panels = ألواح شمسية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write the passive: People throw too much plastic in the sea.",
+     "a": "Too much plastic is thrown in the sea.",
+     "why": "المبني للمجهول في المضارع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "What is the meaning of \"conservation\"?",
+     "options": [
+      "الحفاظ على الطبيعة",
+      "الاستهلاك الزائد",
+      "البناء",
+      "الحرق"
+     ],
+     "ci": 0,
+     "a": "الحفاظ على الطبيعة",
+     "why": "conservation = حفظ وصيانة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"so that\" in a sentence about saving energy.",
+     "a": "We turn off the lights so that we save energy.",
+     "why": "so that + جملة للغرض.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write one sentence with \"if\" about recycling.",
+     "a": "If we recycle paper, we save many trees.",
+     "why": "الشرط الأول.",
      "src": "مستوى متوسط"
     }
    ]
