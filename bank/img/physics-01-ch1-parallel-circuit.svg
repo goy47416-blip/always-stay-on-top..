@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="400" viewBox="0 0 620 400" font-family="Arial, sans-serif">
+  <rect width="620" height="400" fill="#ffffff"/>
+  <text x="300" y="34" font-size="20" text-anchor="middle" fill="#111">دائرة على التوازي</text>
+  <line x1="100" y1="90" x2="520" y2="90" stroke="#111" stroke-width="3"/>
+  <line x1="100" y1="90" x2="100" y2="170" stroke="#111" stroke-width="3"/>
+  <line x1="100" y1="210" x2="100" y2="300" stroke="#111" stroke-width="3"/>
+  <line x1="76" y1="170" x2="124" y2="170" stroke="#111" stroke-width="3"/>
+  <line x1="86" y1="210" x2="114" y2="210" stroke="#111" stroke-width="4"/>
+  <text x="132" y="196" font-size="17" fill="#111">12 V</text>
+  <line x1="100" y1="300" x2="520" y2="300" stroke="#111" stroke-width="3"/>
+  <line x1="520" y1="90" x2="520" y2="300" stroke="#111" stroke-width="3"/>
+  <line x1="300" y1="90" x2="300" y2="140" stroke="#111" stroke-width="3"/>
+  <line x1="300" y1="168" x2="300" y2="300" stroke="#111" stroke-width="3"/>
+  <rect x="265" y="140" width="70" height="28" fill="#ffffff" stroke="#111" stroke-width="3"/>
+  <text x="352" y="160" font-size="17" fill="#111">R1 = 4 Ω</text>
+  <line x1="430" y1="90" x2="430" y2="300" stroke="#111" stroke-width="3"/>
+  <rect x="395" y="176" width="70" height="28" fill="#ffffff" stroke="#111" stroke-width="3"/>
+  <text x="478" y="196" font-size="17" fill="#111">R2 = 6 Ω</text>
+  <circle cx="200" cy="300" r="24" fill="#ffffff" stroke="#111" stroke-width="3"/>
+  <text x="200" y="307" font-size="18" text-anchor="middle" fill="#111">A</text>
+  <text x="70" y="360" font-size="15" fill="#444">المصدر 12 فولت، والمقاومتان على التوازي، والأميتر في الخط الرئيسي.</text>
+</svg>
