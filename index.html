@@ -1315,6 +1315,262 @@ letter-spacing:.3px;
 padding:18px 10px 96px;
 }
 
+
+#platform{padding-bottom:84px;}
+
+#bottomBar{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+z-index:65;
+display:none;
+background:#fff;
+border-top:1px solid #e6ebf2;
+box-shadow:0 -6px 18px rgba(15,23,42,.06);
+padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+
+#bottomBar.show{display:flex;}
+
+.bar-tab{
+flex:1;
+border:0;
+background:transparent;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:3px;
+font-family:inherit;
+font-size:11px;
+color:#64748b;
+padding:6px 2px;
+font-weight:bold;
+}
+
+.bar-tab span{font-size:19px;line-height:1;}
+
+.bar-tab.active{color:var(--theme-accent);}
+
+.today-card{
+background:#fff;
+border:1px solid #edf1f7;
+border-radius:16px;
+box-shadow:0 6px 18px rgba(15,23,42,.05);
+padding:16px;
+margin-bottom:18px;
+}
+
+.today-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+margin-bottom:8px;
+}
+
+.today-head h3{color:var(--theme-primary);}
+
+.today-date{font-size:12px;color:#64748b;}
+
+.today-row{
+display:flex;
+gap:8px;
+padding:7px 0;
+border-top:1px dashed #eef2f7;
+font-size:14px;
+}
+
+.today-row b{color:var(--theme-primary);}
+
+.today-empty{color:#94a3b8;font-size:13px;}
+
+.home-block{
+background:#fff;
+border:1px solid #edf1f7;
+border-radius:16px;
+box-shadow:0 6px 18px rgba(15,23,42,.05);
+padding:16px;
+margin-top:16px;
+}
+
+.block-title{
+font-size:15px;
+color:var(--theme-primary);
+margin-bottom:10px;
+}
+
+.motivation-line{
+background:var(--theme-soft);
+color:var(--theme-primary);
+border-radius:12px;
+padding:10px 12px;
+font-weight:bold;
+font-size:14px;
+margin-bottom:12px;
+}
+
+.adhkar-list{display:flex;flex-direction:column;gap:8px;}
+
+.adhkar-item{
+background:#f8fafc;
+border-radius:12px;
+padding:10px 12px;
+font-size:14px;
+line-height:1.8;
+}
+
+.file-label{
+display:block;
+text-align:center;
+background:#e2e8f0;
+border-radius:10px;
+padding:12px;
+font-weight:bold;
+margin-top:10px;
+cursor:pointer;
+}
+
+.file-label input{display:none;}
+
+.note-item{
+background:#fff;
+border:1px solid #edf1f7;
+border-radius:14px;
+padding:14px;
+margin-bottom:12px;
+box-shadow:0 6px 18px rgba(15,23,42,.05);
+}
+
+.note-item p{white-space:pre-wrap;}
+
+.note-date{font-size:12px;color:#94a3b8;margin-bottom:6px;}
+
+.video-item{
+background:#fff;
+border:1px solid #edf1f7;
+border-radius:14px;
+padding:12px;
+margin-bottom:12px;
+}
+
+.video-frame{
+position:relative;
+padding-top:56.25%;
+border-radius:12px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.video-frame iframe{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+border:0;
+}
+
+.timer-display{
+font-size:52px;
+font-weight:bold;
+text-align:center;
+color:var(--theme-primary);
+letter-spacing:2px;
+margin:10px 0;
+}
+
+.timer-sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:14px;}
+
+.timer-buttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+
+.record-card{
+background:var(--theme-soft);
+border-radius:14px;
+padding:14px;
+margin-bottom:14px;
+text-align:center;
+}
+
+.record-card b{display:block;font-size:18px;color:var(--theme-primary);margin-bottom:6px;}
+
+
+#welcomeOverlay{
+position:fixed;
+inset:0;
+z-index:95;
+display:none;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,var(--theme-primary),var(--theme-accent));
+color:#fff;
+opacity:0;
+transition:opacity .25s;
+}
+
+#welcomeOverlay.show{
+display:flex;
+opacity:1;
+}
+
+.welcome-card{text-align:center;padding:20px;}
+
+.welcome-big{
+font-size:40px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+.welcome-streak{
+margin-top:12px;
+font-size:22px;
+font-weight:bold;
+background:rgba(255,255,255,.16);
+display:inline-block;
+padding:8px 18px;
+border-radius:14px;
+}
+
+.welcome-sub{
+margin-top:14px;
+font-size:14px;
+opacity:.85;
+}
+
+.page-in{animation:pageIn .3s ease-out;}
+
+@keyframes pageIn{
+from{opacity:0;transform:translateY(12px);}
+to{opacity:1;transform:none;}
+}
+
+.streak-badge{
+background:var(--theme-soft);
+color:var(--theme-primary);
+border-radius:10px;
+padding:4px 9px;
+font-size:12px;
+font-weight:bold;
+}
+
+
+.start-adhkar{
+display:flex;
+flex-direction:column;
+gap:6px;
+margin:4px 0 20px;
+color:#e2e8f0;
+font-size:17px;
+line-height:1.7;
+}
+
+.start-adhkar p{margin:0;}
+
+.start-tasbih{
+margin-top:12px !important;
+font-size:15px;
+opacity:.9;
+}
+
 </style>
 
 </head>
@@ -1402,6 +1658,9 @@ Always Stay on Top.
 </p>
 
 </div>
+
+
+<div id="todayCard" class="today-card"></div>
 
 
 <div class="dashboard">
@@ -1552,6 +1811,43 @@ Always Stay on Top.
 
 </button>
 
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+🕌 أذكار وعبارات
+</h3>
+
+<p id="motivationLine" class="motivation-line"></p>
+
+<div id="adhkarList" class="adhkar-list"></div>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
+💾 نسخة احتياطية
+</h3>
+
+<p class="hint-text">
+نزّل ملف فيه كل بياناتك، وارجعه في أي وقت.
+</p>
+
+<button class="add-btn" onclick="exportBackup()">
+⬇️ نزّل نسخة من بياناتي
+</button>
+
+<label class="file-label">
+⬆️ رجّع من ملف
+<input type="file" accept="application/json,.json" onchange="importBackup(this)">
+</label>
+
+<p id="backupStatus" class="hint-text"></p>
 
 </div>
 
@@ -2458,6 +2754,163 @@ onchange="pdfPick(this)">
 </section>
 
 
+<section id="notes" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+📝 ملاحظاتي
+</h2>
+
+<p>
+اكتب أي حاجة على السريع وارجع لها بعدين
+</p>
+
+</div>
+
+
+<div class="form-box">
+
+<textarea id="noteText"
+placeholder="اكتب ملاحظتك هنا..."></textarea>
+
+<button class="add-btn" onclick="addNote()">
++ إضافة ملاحظة
+</button>
+
+</div>
+
+
+<div id="notesList"></div>
+
+</section>
+
+
+<section id="videos" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+▶️ يوتيوب
+</h2>
+
+<p>
+حط لينك فيديو وشغّله جوه المنصة
+</p>
+
+</div>
+
+
+<div class="form-box">
+
+<input id="videoUrl"
+type="url"
+placeholder="الصق لينك الفيديو">
+
+<input id="videoTitle"
+placeholder="اسم الفيديو - اختياري">
+
+<button class="add-btn" onclick="addVideo()">
++ إضافة فيديو
+</button>
+
+</div>
+
+
+<div id="videosList"></div>
+
+</section>
+
+
+<section id="timer" class="page">
+
+<button class="back" onclick="openPage('home')">
+← الرئيسية
+</button>
+
+<div class="page-title">
+
+<h2>
+⏱️ المؤقت
+</h2>
+
+<p>
+٢٥ دقيقة مذاكرة و٥ راحة، والعدّاد بيحسب لكل مادة
+</p>
+
+</div>
+
+
+<div class="form-box">
+
+<label>
+بتذاكر إيه؟
+</label>
+
+<select id="timerSubject">
+
+<option value="عام">
+عام
+</option>
+
+</select>
+
+<div id="timerDisplay" class="timer-display">
+25:00
+</div>
+
+<p id="timerStatus" class="timer-sub">
+جاهز لما تدوس ابدأ
+</p>
+
+<div class="timer-buttons">
+
+<button class="add-btn" onclick="timerStart(25)">
+مذاكرة ٢٥
+</button>
+
+<button class="secondary-btn" onclick="timerStart(5)">
+راحة ٥
+</button>
+
+<button class="secondary-btn" onclick="timerStop()">
+إيقاف
+</button>
+
+</div>
+
+</div>
+
+
+<div id="timerRecord"></div>
+
+<div class="progress">
+
+<h3>
+📊 إنجاز المؤقت
+</h3>
+
+<strong id="timerTotal">
+0
+</strong>
+
+<p id="timerStats"></p>
+
+</div>
+
+<div id="timerBreakdown"></div>
+
+</section>
+
+
 <section id="achievement" class="page">
 
 <button class="back" onclick="openPage('home')">
@@ -2485,9 +2938,60 @@ onchange="pdfPick(this)">
 </main>
 
 
+<nav id="bottomBar">
+
+<button class="bar-tab" data-tab="whiteboard" onclick="barOpen('whiteboard')">
+<span>✎</span>
+السبورة
+</button>
+
+<button class="bar-tab" data-tab="notes" onclick="barOpen('notes')">
+<span>📝</span>
+ملاحظات
+</button>
+
+<button class="bar-tab" data-tab="videos" onclick="barOpen('videos')">
+<span>▶️</span>
+يوتيوب
+</button>
+
+<button class="bar-tab" data-tab="home" onclick="barOpen('home')">
+<span>☑️</span>
+المهام
+</button>
+
+<button class="bar-tab" data-tab="timer" onclick="barOpen('timer')">
+<span>⏱️</span>
+المؤقت
+</button>
+
+</nav>
+
+
 <footer class="site-footer">
 المطور eng elgoo
 </footer>
+
+
+<div id="welcomeOverlay">
+
+<div class="welcome-card">
+
+<div class="welcome-big">
+نورت
+</div>
+
+<div class="welcome-streak" id="welcomeStreak">
+١ يوم
+</div>
+
+<p class="welcome-sub">
+يلا نكمل
+</p>
+
+</div>
+
+</div>
 
 
 <div id="lessonAlert"></div>
@@ -2599,9 +3103,18 @@ wbFabInit();
 document.getElementById("platform")
 .classList.remove("hidden");
 
+document.getElementById("bottomBar")
+.classList.add("show");
+
+renderAdhkar();
+
+loadTimerData();
+
 startLessonWatcher();
 
 openPage("home");
+
+showWelcome();
 
 }
 
@@ -2706,7 +3219,15 @@ document.getElementById("home").style.display="none";
 const target=document.getElementById(page);
 
 if(target){
+
 target.style.display="block";
+
+target.classList.remove("page-in");
+
+void target.offsetWidth;
+
+target.classList.add("page-in");
+
 }
 
 if(page==="schedule"){
@@ -2749,6 +3270,24 @@ if(page==="pdf"&&pdfDoc){
 pdfSaveMarks();
 pdfRender();
 }
+
+if(page==="notes"){
+showNotes();
+}
+
+if(page==="videos"){
+showVideos();
+}
+
+if(page==="timer"){
+showTimer();
+}
+
+if(page==="home"){
+showToday();
+}
+
+setBarActive(page);
 
 window.scrollTo({
 top:0,
@@ -7267,6 +7806,44 @@ location.reload();
 
 }
 
+function showStartGate(){
+
+const box=
+document.getElementById("authArea");
+
+if(!box)
+return;
+
+box.innerHTML=`
+
+<div class="start-adhkar">
+
+<p>
+أستغفر الله
+</p>
+
+<p>
+أستغفر الله
+</p>
+
+<p>
+أستغفر الله
+</p>
+
+<p class="start-tasbih">
+سبحان الله وبحمده، سبحان الله العظيم
+</p>
+
+</div>
+
+<button class="start-btn" onclick="startPlatform()">
+ابدأ
+</button>
+
+`;
+
+}
+
 function authInit(){
 
 const box=
@@ -7282,7 +7859,7 @@ if(data&&authSessionValid(data)){
 
 authTouch();
 
-startPlatform();
+showStartGate();
 
 return;
 
@@ -8188,6 +8765,1179 @@ if(!panel)
 return;
 
 panel.classList.toggle("open");
+
+}
+
+
+/* =====================================================
+   النهاردة
+===================================================== */
+
+const ADHKAR=[
+"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.",
+"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",
+"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي.",
+"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ. (ثلاث مرات)",
+"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ. (مئة مرة)",
+"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ. (سبع مرات)"
+];
+
+const MOTIVATION=[
+"النجاح مش صدفة، هو تكرار صغير كل يوم.",
+"مش لازم تكون الأفضل النهاردة، لازم تكون أحسن من إمبارح.",
+"ساعة مذاكرة بتركيز أحسن من أربع ساعات مشتتة.",
+"اللي بتعمله كل يوم هو اللي بيصنع نتيجتك.",
+"ابدأ صغير، بس ما تقفش.",
+"التعب النهاردة راحة بكرة.",
+"كل صفحة بتخلصها بتقربك خطوة.",
+"مفيش حد بيذاكر لك، ومفيش حد بينجح لك."
+];
+
+function motivationForToday(){
+
+const day=
+Math.floor(Date.now()/86400000);
+
+return MOTIVATION[day%MOTIVATION.length];
+
+}
+
+function renderAdhkar(){
+
+const list=
+document.getElementById("adhkarList");
+
+const line=
+document.getElementById("motivationLine");
+
+if(line)
+line.textContent=
+"\u2728 "+motivationForToday();
+
+if(!list)
+return;
+
+list.innerHTML=
+ADHKAR.map(function(text){
+
+return `<div class="adhkar-item">${safe(text)}</div>`;
+
+}).join("");
+
+}
+
+function showToday(){
+
+const box=
+document.getElementById("todayCard");
+
+if(!box)
+return;
+
+const today=
+todayString();
+
+const day=
+new Date().getDay();
+
+const lessons=[];
+
+subjects.forEach(function(subject){
+
+(subject.schedules||[]).forEach(function(schedule){
+
+if(scheduleDayNumber(schedule)===day&&schedule.time){
+
+lessons.push({
+subject:subject.name,
+time:schedule.time,
+note:schedule.note||""
+});
+
+}
+
+});
+
+});
+
+lessons.sort(function(a,b){
+return a.time.localeCompare(b.time);
+});
+
+const tasks=
+studies.filter(function(item){
+return item.date===today&&!item.done;
+});
+
+const dueHomework=
+homeworks.filter(function(item){
+return !item.done&&item.date&&item.date<=today;
+});
+
+const prayerData=
+getPrayerData();
+
+const prayersLeft=
+prayerNames.filter(function(name){
+return prayerData[today+"-"+name]!==true;
+});
+
+const nowMinutes=
+new Date().getHours()*60+new Date().getMinutes();
+
+const upcoming=
+lessons.filter(function(lesson){
+
+const parts=
+lesson.time.split(":");
+
+return Number(parts[0])*60+Number(parts[1])>=nowMinutes;
+
+})[0];
+
+let html=`
+
+<div class="today-head">
+
+<h3>
+☀️ النهاردة
+</h3>
+
+<span class="today-date">
+${safe(formatDate(today))}
+${currentStreak()?`<br><span class="streak-badge">🔥 ${Number(currentStreak()).toLocaleString("ar-EG")} يوم</span>`:""}
+</span>
+
+</div>
+
+`;
+
+if(upcoming){
+
+html+=`
+
+<div class="today-row">
+<b>اللي بعده:</b>
+درس ${safe(upcoming.subject)} الساعة ${safe(upcoming.time)}
+</div>
+
+`;
+
+}
+
+html+=`
+
+<div class="today-row">
+<b>دروس النهاردة:</b>
+${lessons.length?
+lessons.map(function(lesson){
+return safe(lesson.subject)+" "+safe(lesson.time);
+}).join(" · "):
+`<span class="today-empty">مفيش دروس النهاردة</span>`}
+</div>
+
+<div class="today-row">
+<b>مهام المذاكرة:</b>
+${tasks.length?
+tasks.map(function(task){
+return safe(task.subject)+": "+safe(task.task);
+}).join(" · "):
+`<span class="today-empty">مفيش مهام فاضلة</span>`}
+</div>
+
+<div class="today-row">
+<b>واجبات مستحقة:</b>
+${dueHomework.length?
+dueHomework.map(function(item){
+return safe(item.title);
+}).join(" · "):
+`<span class="today-empty">مفيش واجبات متأخرة</span>`}
+</div>
+
+<div class="today-row">
+<b>صلّيت:</b>
+${5-prayersLeft.length} من 5
+${prayersLeft.length?
+"· فاضل: "+prayersLeft.map(safe).join(" · "):
+"· كملت النهاردة 👏"}
+</div>
+
+`;
+
+box.innerHTML=html;
+
+}
+
+
+/* =====================================================
+   الملاحظات
+===================================================== */
+
+function getNotes(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem("notes-v1")
+)||[];
+
+}catch(error){
+
+return [];
+
+}
+
+}
+
+function saveNotes(list){
+
+try{
+
+localStorage.setItem(
+"notes-v1",
+JSON.stringify(list)
+);
+
+}catch(error){}
+
+}
+
+function addNote(){
+
+const field=
+document.getElementById("noteText");
+
+const text=
+field.value.trim();
+
+if(!text){
+
+alert("اكتب الملاحظة الأول.");
+
+return;
+
+}
+
+const list=
+getNotes();
+
+list.push({
+id:Date.now(),
+text:text,
+created:Date.now()
+});
+
+saveNotes(list);
+
+field.value="";
+
+showNotes();
+
+}
+
+function deleteNote(id){
+
+const list=
+getNotes().filter(function(note){
+return note.id!==id;
+});
+
+saveNotes(list);
+
+showNotes();
+
+}
+
+function showNotes(){
+
+const box=
+document.getElementById("notesList");
+
+if(!box)
+return;
+
+const list=
+getNotes().sort(function(a,b){
+return b.created-a.created;
+});
+
+if(!list.length){
+
+box.innerHTML=
+`<div class="note-item"><p class="today-empty">لسه مفيش ملاحظات.</p></div>`;
+
+return;
+
+}
+
+box.innerHTML=
+list.map(function(note){
+
+return `<div class="note-item">
+
+<p class="note-date">${safe(formatDate(dateToString(new Date(note.created))))}</p>
+
+<p>${safe(note.text)}</p>
+
+<button class="small-btn delete-btn" onclick="deleteNote(${note.id})">
+🗑️ حذف
+</button>
+
+</div>`;
+
+}).join("");
+
+}
+
+
+/* =====================================================
+   يوتيوب
+===================================================== */
+
+function getVideos(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem("videos-v1")
+)||[];
+
+}catch(error){
+
+return [];
+
+}
+
+}
+
+function saveVideos(list){
+
+try{
+
+localStorage.setItem(
+"videos-v1",
+JSON.stringify(list)
+);
+
+}catch(error){}
+
+}
+
+function youtubeId(url){
+
+const patterns=[
+/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/
+];
+
+for(let i=0;i<patterns.length;i++){
+
+const match=
+url.match(patterns[i]);
+
+if(match)
+return match[1];
+
+}
+
+return "";
+
+}
+
+function addVideo(){
+
+const urlField=
+document.getElementById("videoUrl");
+
+const titleField=
+document.getElementById("videoTitle");
+
+const url=
+urlField.value.trim();
+
+if(!url){
+
+alert("حط لينك الفيديو.");
+
+return;
+
+}
+
+const id=
+youtubeId(url);
+
+if(!id){
+
+alert("اللينك مش واضح كفيديو يوتيوب.");
+
+return;
+
+}
+
+const list=
+getVideos();
+
+list.push({
+id:Date.now(),
+videoId:id,
+title:titleField.value.trim()||"فيديو يوتيوب",
+created:Date.now()
+});
+
+saveVideos(list);
+
+urlField.value="";
+
+titleField.value="";
+
+showVideos();
+
+}
+
+function deleteVideo(id){
+
+saveVideos(
+getVideos().filter(function(video){
+return video.id!==id;
+})
+);
+
+showVideos();
+
+}
+
+function playVideo(id){
+
+const item=
+document.getElementById("videoFrame_"+id);
+
+if(!item)
+return;
+
+const list=
+getVideos();
+
+const video=
+list.filter(function(v){
+return v.id===id;
+})[0];
+
+if(!video)
+return;
+
+item.innerHTML=
+`<div class="video-frame"><iframe src="https://www.youtube.com/embed/${video.videoId}" allowfullscreen loading="lazy"></iframe></div>`;
+
+}
+
+function showVideos(){
+
+const box=
+document.getElementById("videosList");
+
+if(!box)
+return;
+
+const list=
+getVideos().sort(function(a,b){
+return b.created-a.created;
+});
+
+if(!list.length){
+
+box.innerHTML=
+`<div class="video-item"><p class="today-empty">لسه مفيش فيديوهات مضافة.</p></div>`;
+
+return;
+
+}
+
+box.innerHTML=
+list.map(function(video){
+
+return `<div class="video-item">
+
+<h3>▶️ ${safe(video.title)}</h3>
+
+<button class="small-btn video-btn" onclick="playVideo(${video.id})">
+شغّل جوه المنصة
+</button>
+
+<button class="small-btn delete-btn" onclick="deleteVideo(${video.id})">
+🗑️ حذف
+</button>
+
+<div id="videoFrame_${video.id}"></div>
+
+</div>`;
+
+}).join("");
+
+}
+
+
+/* =====================================================
+   المؤقت
+===================================================== */
+
+var timerData={sessions:[],best:0};
+
+var timerRun={active:false,endsAt:0,minutes:25,subject:"عام",interval:null};
+
+function loadTimerData(){
+
+try{
+
+const saved=
+JSON.parse(localStorage.getItem("timer-v1"));
+
+if(saved&&saved.sessions){
+
+timerData=saved;
+
+}
+
+}catch(error){}
+
+if(!timerData.sessions)
+timerData.sessions=[];
+
+if(!timerData.best)
+timerData.best=0;
+
+}
+
+function saveTimerData(){
+
+try{
+
+localStorage.setItem(
+"timer-v1",
+JSON.stringify(timerData)
+);
+
+}catch(error){}
+
+}
+
+function timerFillSubjects(){
+
+const select=
+document.getElementById("timerSubject");
+
+if(!select)
+return;
+
+const current=
+select.value;
+
+let html=
+`<option value="عام">عام</option>`;
+
+subjects.forEach(function(subject){
+
+html+=`<option value="${safe(subject.name)}">${safe(subject.name)}</option>`;
+
+});
+
+select.innerHTML=html;
+
+if(current)
+select.value=current;
+
+}
+
+function timerStart(minutes){
+
+if(timerRun.active){
+
+timerStop(true);
+
+}
+
+timerRun.active=true;
+
+timerRun.minutes=minutes;
+
+timerRun.endsAt=Date.now()+minutes*60000;
+
+const select=
+document.getElementById("timerSubject");
+
+timerRun.subject=
+select&&select.value?select.value:"عام";
+
+clearInterval(timerRun.interval);
+
+timerRun.interval=
+setInterval(timerTick,1000);
+
+timerTick();
+
+}
+
+function timerTick(){
+
+const display=
+document.getElementById("timerDisplay");
+
+const status=
+document.getElementById("timerStatus");
+
+const left=
+Math.max(0,Math.round((timerRun.endsAt-Date.now())/1000));
+
+const minutes=
+Math.floor(left/60);
+
+const seconds=
+left%60;
+
+if(display){
+
+display.textContent=
+String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+
+}
+
+if(status&&timerRun.active){
+
+status.textContent=
+"شغال على: "+timerRun.subject;
+
+}
+
+const tab=
+document.querySelector('.bar-tab[data-tab="timer"] span');
+
+if(tab){
+
+tab.textContent=
+timerRun.active?
+String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0"):
+"⏱️";
+
+}
+
+if(timerRun.active&&left<=0){
+
+timerFinish();
+
+}
+
+}
+
+function timerFinish(){
+
+const minutes=
+timerRun.minutes;
+
+const subject=
+timerRun.subject;
+
+clearInterval(timerRun.interval);
+
+timerRun.active=false;
+
+timerRecord(minutes,subject);
+
+}
+
+function timerStop(silent){
+
+if(!timerRun.active)
+return;
+
+const elapsed=
+Math.max(
+0,
+Math.round((Date.now()-(timerRun.endsAt-timerRun.minutes*60000))/60000)
+);
+
+const subject=
+timerRun.subject;
+
+clearInterval(timerRun.interval);
+
+timerRun.active=false;
+
+const status=
+document.getElementById("timerStatus");
+
+if(status)
+status.textContent="متوقف";
+
+if(elapsed>=1&&!silent){
+
+timerRecord(elapsed,subject);
+
+}else{
+
+showTimer();
+
+}
+
+}
+
+function timerRecord(minutes,subject){
+
+const previousBest=
+timerData.best||0;
+
+timerData.sessions.push({
+date:todayString(),
+subject:subject,
+minutes:minutes
+});
+
+const isRecord=
+minutes>previousBest;
+
+if(isRecord)
+timerData.best=minutes;
+
+saveTimerData();
+
+const recordBox=
+document.getElementById("timerRecord");
+
+if(recordBox){
+
+if(isRecord){
+
+recordBox.innerHTML=
+previousBest>0?
+`<div class="record-card">
+
+<b>🏆 رقم قياسي جديد</b>
+
+كان أحسن حاجة عندك ${safe(previousBest)} دقيقة،
+وعملت ${safe(minutes)} دقيقة،
+زيادة ${safe(minutes-previousBest)} دقيقة.
+
+</div>`:
+`<div class="record-card">
+
+<b>🏆 أول جلسة ليك</b>
+
+${safe(minutes)} دقيقة من أول مرة، ودي بداية الرقم القياسي.
+
+</div>`;
+
+}else{
+
+recordBox.innerHTML="";
+
+}
+
+}
+
+showTimer();
+
+}
+
+function showTimer(){
+
+loadTimerData();
+
+timerFillSubjects();
+
+const display=
+document.getElementById("timerDisplay");
+
+if(display&&!timerRun.active){
+
+display.textContent="25:00";
+
+}
+
+const status=
+document.getElementById("timerStatus");
+
+if(status&&!timerRun.active){
+status.textContent="جاهز لما تدوس ابدأ";
+}
+
+const total=
+timerData.sessions.reduce(function(sum,session){
+return sum+Number(session.minutes||0);
+},0);
+
+const totalBox=
+document.getElementById("timerTotal");
+
+if(totalBox)
+totalBox.textContent=total+" د";
+
+const stats=
+document.getElementById("timerStats");
+
+if(stats)
+stats.textContent=
+"أحسن جلسة: "+timerData.best+" دقيقة · عدد الجلسات: "+timerData.sessions.length;
+
+const breakdown=
+document.getElementById("timerBreakdown");
+
+if(breakdown){
+
+const bySubject={};
+
+timerData.sessions.forEach(function(session){
+
+const key=
+session.subject||"عام";
+
+bySubject[key]=
+(bySubject[key]||0)+Number(session.minutes||0);
+
+});
+
+const rows=
+Object.keys(bySubject).map(function(key){
+
+return `<div class="today-row"><b>${safe(key)}</b> ${safe(bySubject[key])} دقيقة</div>`;
+
+}).join("");
+
+breakdown.innerHTML=
+rows?
+`<div class="home-block"><h3 class="block-title">⏱️ لكل مادة</h3>${rows}</div>`:
+"";
+
+}
+
+}
+
+
+/* =====================================================
+   النسخ الاحتياطي
+===================================================== */
+
+function reloadApp(){
+
+try{
+
+location.reload();
+
+}catch(error){}
+
+}
+
+function exportBackup(){
+
+const data={};
+
+Object.keys(localStorage).forEach(function(key){
+
+data[key]=localStorage.getItem(key);
+
+});
+
+const payload={
+app:"always-stay-on-top",
+version:1,
+exportedAt:new Date().toISOString(),
+data:data
+};
+
+const blob=
+new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+
+const url=
+URL.createObjectURL(blob);
+
+const link=
+document.createElement("a");
+
+link.href=url;
+
+link.download="always-stay-on-top-"+todayString()+".json";
+
+document.body.appendChild(link);
+
+link.click();
+
+setTimeout(function(){
+
+URL.revokeObjectURL(url);
+
+link.remove();
+
+},3000);
+
+const status=
+document.getElementById("backupStatus");
+
+if(status)
+status.textContent="اتنزلت نسخة على جهازك ✅";
+
+}
+
+function importBackup(input){
+
+const file=
+input.files&&input.files[0];
+
+if(!file)
+return;
+
+const status=
+document.getElementById("backupStatus");
+
+const reader=
+new FileReader();
+
+reader.onerror=function(){
+
+if(status)
+status.textContent="مش قادر أقرا الملف.";
+
+};
+
+reader.onload=function(){
+
+try{
+
+const payload=
+JSON.parse(reader.result);
+
+if(!payload||!payload.data){
+
+throw new Error("الملف مش نسخة من المنصة.");
+
+}
+
+if(!confirm("ده هيستبدل البيانات اللي على الموبايل باللي في الملف. نكمل؟")){
+
+return;
+
+}
+
+Object.keys(payload.data).forEach(function(key){
+
+localStorage.setItem(key,payload.data[key]);
+
+});
+
+if(status)
+status.textContent="رجعت البيانات ✅ هستنى تحميل الصفحة...";
+
+setTimeout(function(){
+
+reloadApp();
+
+},600);
+
+}catch(error){
+
+if(status)
+status.textContent="الملف مش صالح: "+error.message;
+
+}
+
+};
+
+reader.readAsText(file);
+
+}
+
+
+/* =====================================================
+   الشريط السفلي
+===================================================== */
+
+function setBarActive(tab){
+
+document.querySelectorAll(".bar-tab").forEach(function(button){
+
+button.classList.toggle(
+"active",
+button.getAttribute("data-tab")===tab
+);
+
+});
+
+}
+
+function barOpen(tab){
+
+if(tab==="whiteboard"){
+
+wbToggle();
+
+return;
+
+}
+
+openPage(tab);
+
+}
+
+
+/* =====================================================
+   الترحيب والسلسلة
+===================================================== */
+
+function updateStreak(){
+
+const today=
+todayString();
+
+let data={
+lastDate:"",
+count:0
+};
+
+try{
+
+const saved=
+JSON.parse(localStorage.getItem("streak-v1"));
+
+if(saved)
+data=saved;
+
+}catch(error){}
+
+if(data.lastDate===today)
+return Number(data.count)||1;
+
+const yesterday=
+addDays(today,-1);
+
+data.count=
+data.lastDate===yesterday?
+(Number(data.count)||0)+1:
+1;
+
+data.lastDate=today;
+
+try{
+
+localStorage.setItem(
+"streak-v1",
+JSON.stringify(data)
+);
+
+}catch(error){}
+
+return data.count;
+
+}
+
+function currentStreak(){
+
+let data=null;
+
+try{
+
+data=JSON.parse(localStorage.getItem("streak-v1"));
+
+}catch(error){}
+
+if(!data)
+return 0;
+
+if(data.lastDate===todayString())
+return Number(data.count)||0;
+
+if(data.lastDate===addDays(todayString(),-1))
+return Number(data.count)||0;
+
+return 0;
+
+}
+
+function playWelcomeSound(){
+
+try{
+
+const AudioContextClass=
+window.AudioContext||window.webkitAudioContext;
+
+if(!AudioContextClass)
+return;
+
+const context=
+new AudioContextClass();
+
+const now=
+context.currentTime;
+
+[523.25,659.25,783.99].forEach(function(frequency,index){
+
+const oscillator=
+context.createOscillator();
+
+const gain=
+context.createGain();
+
+oscillator.type="sine";
+
+oscillator.frequency.value=frequency;
+
+const start=
+now+index*0.09;
+
+gain.gain.setValueAtTime(0,start);
+
+gain.gain.linearRampToValueAtTime(0.1,start+0.02);
+
+gain.gain.exponentialRampToValueAtTime(0.001,start+0.36);
+
+oscillator.connect(gain);
+
+gain.connect(context.destination);
+
+oscillator.start(start);
+
+oscillator.stop(start+0.4);
+
+});
+
+setTimeout(function(){
+
+try{context.close();}catch(error){}
+
+},1200);
+
+}catch(error){}
+
+}
+
+function showWelcome(){
+
+const overlay=
+document.getElementById("welcomeOverlay");
+
+if(!overlay)
+return;
+
+const days=
+updateStreak();
+
+const label=
+document.getElementById("welcomeStreak");
+
+if(label){
+
+label.textContent=
+(days===1?"١ يوم":Number(days).toLocaleString("ar-EG")+" يوم");
+
+}
+
+overlay.classList.add("show");
+
+playWelcomeSound();
+
+const hide=function(){
+
+overlay.classList.remove("show");
+
+};
+
+setTimeout(hide,1900);
+
+overlay.onclick=hide;
 
 }
 
