@@ -908,10 +908,11 @@ color:#fff;
 
 #wbFab{
 position:fixed;
-right:14px;
-bottom:90px;
-width:56px;
-height:56px;
+right:12px;
+bottom:88px;
+width:50px;
+height:50px;
+opacity:.94;
 z-index:60;
 display:none;
 border:0;
@@ -2886,6 +2887,8 @@ body > *{display:none !important;}
 display:block !important;
 padding:10px;
 font-family:inherit;
+background:#ffffff !important;
+color:#111111 !important;
 }
 
 #printArea h1{font-size:20px;margin-bottom:6px;}
@@ -3905,6 +3908,273 @@ background:rgba(255,154,168,.14);
 .bar-tab{
 font-size:10.5px;
 }
+
+/* =========================
+   ورقة الملخص
+========================= */
+
+.sum-chip-row{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:10px 0 4px;
+}
+
+.sum-chip{
+background:#122019;
+border:1px solid rgba(255,255,255,.14);
+color:#dfe7e3;
+border-radius:999px;
+padding:9px 15px;
+font-family:inherit;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+}
+
+.sum-chip.on{
+background:#17876d;
+border-color:#17876d;
+color:#fff;
+}
+
+.sum-step{
+font-size:13px;
+font-weight:800;
+color:#9fb3aa;
+margin:16px 0 0;
+}
+
+.sumdoc{
+position:relative;
+background:#0f1a16;
+border:1px solid rgba(255,255,255,.09);
+border-radius:20px;
+padding:14px 12px 12px;
+}
+
+.sumdoc.inking{
+outline:2px dashed #e9b949;
+outline-offset:3px;
+}
+
+.sumdoc-cover{
+border-radius:16px;
+padding:14px 14px 13px;
+background:linear-gradient(140deg,var(--sc,#17876d),#0d241d 88%);
+}
+
+.sumdoc-kicker{
+font-size:11.5px;
+font-weight:800;
+color:rgba(255,255,255,.85);
+letter-spacing:.2px;
+}
+
+.sumdoc-title{
+font-size:21px;
+font-weight:900;
+color:#ffffff;
+margin:6px 0 5px;
+line-height:1.35;
+}
+
+.sumdoc-meta{
+font-size:12px;
+color:rgba(255,255,255,.8);
+}
+
+.sumdoc-sec{
+margin-top:12px;
+border-radius:16px;
+padding:12px 12px 10px;
+background:#122019;
+border:1px solid rgba(255,255,255,.07);
+border-right:4px solid var(--sc,#17876d);
+}
+
+.sumdoc-sec h4{
+margin:0 0 9px;
+font-size:15px;
+font-weight:900;
+color:#f2f3e4;
+display:flex;
+align-items:center;
+gap:7px;
+}
+
+.sumdoc-sec h4 i{
+font-style:normal;
+font-size:13px;
+font-weight:700;
+color:#9fb3aa;
+}
+
+.sumdoc-line{
+font-size:14px;
+line-height:1.95;
+color:#e6ece9;
+margin:0 0 7px;
+padding-right:20px;
+position:relative;
+outline:none;
+}
+
+.sumdoc-line:last-child{margin-bottom:0;}
+
+.sumdoc-line::before{
+content:"";
+position:absolute;
+right:5px;
+top:11px;
+width:7px;
+height:7px;
+border-radius:50%;
+background:var(--sc,#17876d);
+}
+
+.sumdoc-quick .sumdoc-line::before{
+border-radius:2px;
+background:#e9b949;
+}
+
+.sumdoc-pass .sumdoc-line::before{
+background:rgba(255,255,255,.35);
+height:2px;
+width:9px;
+top:14px;
+border-radius:2px;
+}
+
+.sumdoc-q{
+background:#0d1713;
+border:1px solid rgba(255,255,255,.08);
+border-radius:14px;
+padding:11px 12px;
+margin-bottom:9px;
+}
+
+.sumdoc-q:last-child{margin-bottom:0;}
+
+.sumdoc-q .q{
+font-size:14px;
+font-weight:800;
+color:#f2f3e4;
+line-height:1.85;
+outline:none;
+}
+
+.sumdoc-q .a{
+display:none;
+margin-top:9px;
+padding-top:9px;
+border-top:1px dashed rgba(255,255,255,.16);
+font-size:13.5px;
+line-height:1.95;
+color:#bfe6d8;
+outline:none;
+}
+
+.sumdoc-q.open .a{display:block;}
+
+.sumdoc-q .sum-reveal{
+margin-top:9px;
+border:0;
+background:rgba(233,185,73,.16);
+color:#e9b949;
+font-family:inherit;
+font-size:12.5px;
+font-weight:800;
+border-radius:10px;
+padding:7px 12px;
+cursor:pointer;
+}
+
+.sumdoc-q.open .sum-reveal{display:none;}
+
+.sumdoc-tools{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:13px;
+}
+
+.sumdoc-tools button{
+border:0;
+border-radius:12px;
+padding:10px 13px;
+font-family:inherit;
+font-size:13px;
+font-weight:800;
+cursor:pointer;
+background:#1c2f27;
+color:#e6ece9;
+}
+
+.sumdoc-tools button.on{
+background:#e9b949;
+color:#20180a;
+}
+
+.sumdoc-tools button.pdf{
+background:#17876d;
+color:#fff;
+}
+
+#sumInk{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+z-index:4;
+touch-action:none;
+pointer-events:none;
+}
+
+.sumdoc.inking #sumInk{
+pointer-events:auto;
+cursor:crosshair;
+}
+
+@media print{
+
+#printArea .sum-print-cover{
+border:2px solid #17876d;
+border-radius:10px;
+padding:10px 12px;
+margin-bottom:12px;
+}
+
+#printArea .sum-print-sec{margin:14px 0 0;}
+
+#printArea .sum-print-sec h3{
+font-size:15px;
+margin:0 0 6px;
+color:#0f3a30;
+}
+
+#printArea .sum-print-sec p{
+font-size:13px;
+line-height:1.9;
+margin:3px 0;
+}
+
+#printArea .sum-print-q{
+font-size:13px;
+line-height:1.85;
+margin:6px 0 2px;
+font-weight:bold;
+}
+
+#printArea .sum-print-a{
+font-size:12.5px;
+line-height:1.85;
+margin:0 0 8px;
+color:#2b5b4d;
+}
+
+}
+
 </style>
 
 </head>
@@ -5785,12 +6055,52 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="home-block summary-top">
 
 <h3 class="block-title">
-📄 الملخص
+📄 هات ملخص
 </h3>
 
-<p class="summary-line">
-ده ملخص على السريع يا جميل عشان تفتكر
+<p class="hint-text">
+اختار السنة، بعدين المادة، بعدين الكتاب كله ولا درس معين.
 </p>
+
+<p class="sum-step">
+١. السنة
+</p>
+
+<div class="sum-chip-row" id="sumYearRow"></div>
+
+<p class="sum-step">
+٢. المادة
+</p>
+
+<div class="sum-chip-row" id="sumSubjectRow"></div>
+
+<p class="sum-step">
+٣. الكتاب كله ولا درس؟
+</p>
+
+<div class="mode-row">
+
+<button class="mode-btn active" id="sumScopeBookBtn" onclick="sumScope('book')">
+📕 الكتاب كله
+</button>
+
+<button class="mode-btn" id="sumScopeLessonBtn" onclick="sumScope('lesson')">
+📄 درس معين
+</button>
+
+</div>
+
+<div id="sumLessonWrap">
+
+<input id="summaryLesson" list="sumLessonHints" placeholder="اسم الدرس أو رقمه" oninput="summaryPreview()">
+
+<datalist id="sumLessonHints"></datalist>
+
+<p class="hint-text" id="sumLessonHint">
+اكتب أول حروف الدرس وهتلاقي اللي عندك، أو اكتب رقمه.
+</p>
+
+</div>
 
 <div id="summaryWait" class="quiz-wait" style="display:none">
 
@@ -5807,16 +6117,6 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 </div>
-
-<div id="summaryBox" class="summary-box">
-
-<p class="hint-text">
-اكتب اسم الدرس تحت، وهات ملخصه هنا.
-</p>
-
-</div>
-
-<input id="summaryLesson" placeholder="اسم الدرس اللي عايز ملخصه" oninput="summaryPreview()">
 
 <div class="summary-actions">
 
@@ -5835,6 +6135,12 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 </div>
+
+<div id="summaryBox" class="summary-box">
+
+<p class="hint-text">
+اختار الكتاب أو اكتب اسم الدرس فوق، والملخص هينزل هنا.
+</p>
 
 </div>
 
@@ -11736,7 +12042,7 @@ const busy=
 (bar&&bar.style.display&&bar.style.display!=="none");
 
 const allowed=
-currentPage==="pdf";
+["pdf","exhub","qbank","mynotes","notes","lessons","sumtool"].indexOf(currentPage)>=0;
 
 fab.style.display=
 (allowed&&!busy)?"block":"none";
@@ -15058,6 +15364,8 @@ items.forEach(function(item,index){
 html+='<h2>سؤال '+(index+1)+'</h2><p>'+escText(item.text)+'</p>';
 });
 }
+
+printAreaLift();
 
 area.innerHTML=html;
 
@@ -18921,6 +19229,744 @@ event.error || event.message
 /* =====================================================
    نهاية JavaScript
 ===================================================== */
+
+
+/* =====================================================
+   الملخص: الورقة الكاملة
+===================================================== */
+
+let sumShown=null;
+
+let sumPick={
+year:"تالتة ثانوي",
+subject:"",
+scope:"lesson"
+};
+
+try{
+const savedPick=JSON.parse(localStorage.getItem("sumPick-v1"));
+if(savedPick&&typeof savedPick==="object"){
+if(savedPick.year)sumPick.year=String(savedPick.year);
+if(savedPick.subject)sumPick.subject=String(savedPick.subject);
+if(savedPick.scope)sumPick.scope=String(savedPick.scope);
+}
+}catch(error){}
+
+function sumPickSave(){
+try{
+localStorage.setItem("sumPick-v1",JSON.stringify(sumPick));
+}catch(error){}
+}
+
+function sumSubjects(){
+const out=[];
+const push=function(name){
+const clean=String(name==null?"":name).trim();
+if(clean&&out.indexOf(clean)<0)
+out.push(clean);
+};
+try{
+if(typeof subjects!=="undefined"&&Array.isArray(subjects)){
+subjects.forEach(function(row){
+if(row)push(row.name);
+});
+}
+}catch(error){}
+try{
+qbGet().forEach(function(row){push(row.subject);});
+}catch(error){}
+try{
+quizzesGet().forEach(function(row){push(row.subject);});
+}catch(error){}
+try{
+summariesGet().forEach(function(row){push(row.subject);});
+}catch(error){}
+if(!out.length){
+["لغة عربية","إنجليزي","رياضة","فيزياء","كيمياء","أحياء","تاريخ","جغرافيا","فلسفة"].forEach(push);
+}
+return out;
+}
+
+function sumLessons(){
+const out=[];
+const push=function(name){
+const clean=String(name==null?"":name).trim();
+if(clean&&out.indexOf(clean)<0)
+out.push(clean);
+};
+try{
+if(typeof subjects!=="undefined"&&Array.isArray(subjects)){
+subjects.forEach(function(row){
+if(!row||!Array.isArray(row.lessons))
+return;
+row.lessons.forEach(function(lesson){
+if(lesson)push(lesson.name);
+});
+});
+}
+}catch(error){}
+try{
+qbGet().forEach(function(row){push(row.lesson);});
+}catch(error){}
+try{
+quizzesGet().forEach(function(row){push(row.lesson);});
+}catch(error){}
+try{
+summariesGet().forEach(function(row){push(row.lesson);});
+}catch(error){}
+try{
+selfGet().forEach(function(row){push(row.lesson);});
+}catch(error){}
+return out;
+}
+
+function sumLessonValue(){
+const box=document.getElementById("summaryLesson");
+const raw=box?box.value.trim():"";
+if(!raw)
+return "";
+if(/^[0-9]+$/.test(raw)){
+const list=sumLessons();
+const index=Number(raw)-1;
+if(list[index])
+return list[index];
+}
+return raw;
+}
+
+function sumFormRender(){
+const yearRow=document.getElementById("sumYearRow");
+if(yearRow){
+yearRow.innerHTML=STUDY_YEARS.map(function(year){
+return '<button class="sum-chip'+(sumPick.year===year?" on":"")+'" data-y="'+escText(year)+'" onclick="sumPickYear(this.dataset.y)">'+escText(year)+'</button>';
+}).join("");
+}
+const subjectRow=document.getElementById("sumSubjectRow");
+if(subjectRow){
+subjectRow.innerHTML=sumSubjects().map(function(name){
+return '<button class="sum-chip'+(sumPick.subject===name?" on":"")+'" data-s="'+escText(name)+'" onclick="sumPickSubject(this.dataset.s)">'+escText(name)+'</button>';
+}).join("");
+}
+const hints=document.getElementById("sumLessonHints");
+if(hints){
+hints.innerHTML=sumLessons().map(function(name){
+return '<option value="'+escText(name)+'"></option>';
+}).join("");
+}
+const wrap=document.getElementById("sumLessonWrap");
+if(wrap)
+wrap.style.display=sumPick.scope==="lesson"?"block":"none";
+const bookBtn=document.getElementById("sumScopeBookBtn");
+const lessonBtn=document.getElementById("sumScopeLessonBtn");
+if(bookBtn)bookBtn.classList.toggle("active",sumPick.scope==="book");
+if(lessonBtn)lessonBtn.classList.toggle("active",sumPick.scope!=="book");
+const hint=document.getElementById("sumLessonHint");
+if(hint){
+const raw=(document.getElementById("summaryLesson")||{}).value||"";
+if(/^[0-9]+$/.test(raw.trim())){
+const list=sumLessons();
+const picked=list[Number(raw.trim())-1];
+hint.textContent=picked?"الدرس رقم "+raw.trim()+": "+picked:"مفيش درس بالرقم ده، جرّب رقم تاني.";
+}else if(sumPick.scope==="book"){
+hint.textContent=sumPick.subject?"هتلاقي ملخص "+sumPick.subject+" كله":"اختار المادة الأول فوق.";
+}else{
+hint.textContent="اكتب أول حروف الدرس وهتلاقي اللي عندك، أو اكتب رقمه.";
+}
+}
+}
+
+function sumPickYear(year){
+sumPick.year=String(year||"تالتة ثانوي");
+sumPickSave();
+sumFormRender();
+}
+
+function sumPickSubject(name){
+sumPick.subject=String(name||"");
+sumPickSave();
+sumFormRender();
+summaryPreview();
+}
+
+function sumScope(scope){
+sumPick.scope=(scope==="book")?"book":"lesson";
+sumPickSave();
+sumFormRender();
+summaryPreview();
+}
+
+function sumSubjectColor(subject){
+const name=String(subject||"");
+if(/فيزياء/.test(name))return "#3f8ef7";
+if(/كيمياء/.test(name))return "#17b98a";
+if(/أحياء|احياء/.test(name))return "#7bc043";
+if(/رياض|حساب|ماث/.test(name))return "#e9b949";
+if(/عربي|عربية/.test(name))return "#d97757";
+if(/إنجليزي|انجليزي|english/i.test(name))return "#5f9ff0";
+if(/تاريخ/.test(name))return "#c89b6a";
+if(/جغراف/.test(name))return "#38a9a0";
+if(/فلسف|نفس/.test(name))return "#b06a9c";
+if(/دين|إسلام/.test(name))return "#9ec96b";
+return "#17876d";
+}
+
+function sumDocFromPoints(lesson,points,subject,year){
+return {
+lesson:String(lesson||"ملخص"),
+subject:String(subject||""),
+year:String(year||sumPick.year||""),
+at:Date.now(),
+sections:{
+explain:(points||[]).map(function(point){return String(point);}),
+recap:[],
+pass2:[],
+questions:[]
+}
+};
+}
+
+function sumFromStored(item){
+const sections=item&&item.sections&&typeof item.sections==="object"?item.sections:{};
+return {
+lesson:String((item&&item.lesson)||"ملخص"),
+subject:String((item&&item.subject)||""),
+year:String((item&&item.year)||""),
+at:Number((item&&item.at)||Date.now()),
+sections:{
+explain:Array.isArray(sections.explain)?sections.explain.map(String):(Array.isArray(item&&item.points)?item.points.map(String):[]),
+recap:Array.isArray(sections.recap)?sections.recap.map(String):[],
+pass2:Array.isArray(sections.pass2)?sections.pass2.map(String):[],
+questions:Array.isArray(sections.questions)?sections.questions.map(function(row){
+if(row&&typeof row==="object")
+return {q:String(row.q||row.question||""),a:String(row.a||row.answer||"")};
+return {q:String(row||""),a:""};
+}):[]
+}
+};
+}
+
+function sumFindSaved(lesson){
+const name=String(lesson||"").trim();
+if(!name)
+return null;
+const list=summariesGet();
+return list.filter(function(row){
+return String(row.lesson||"").trim()===name;
+})[0]||null;
+}
+
+function arCount(count,one,two,few,many){
+const number=Number(count)||0;
+const shown=number.toLocaleString("ar-EG");
+if(number===1)return one;
+if(number===2)return two;
+if(number>=3&&number<=10)return shown+" "+few;
+return shown+" "+many;
+}
+
+function sumIdeasText(doc){
+return arCount(sumIdeaCount(doc),"فكرة واحدة","فكرتين","أفكار","فكرة");
+}
+
+function sumQuestionsText(doc){
+return arCount(sumQuestionCount(doc),"سؤال واحد","سؤالين","أسئلة","سؤال");
+}
+
+function printAreaLift(){
+const area=document.getElementById("printArea");
+if(area&&area.parentElement!==document.body)
+document.body.appendChild(area);
+}
+
+function sumQuestionCount(doc){
+return doc&&doc.sections&&doc.sections.questions?doc.sections.questions.length:0;
+}
+
+function sumIdeaCount(doc){
+if(!doc||!doc.sections)
+return 0;
+return doc.sections.explain.length+doc.sections.recap.length+doc.sections.pass2.length;
+}
+
+function sumRenderDoc(){
+const box=document.getElementById("summaryBox");
+if(!box)
+return;
+const doc=sumShown;
+if(!doc){
+box.innerHTML='<p class="hint-text">اختار الكتاب أو اكتب اسم الدرس فوق، والملخص هينزل هنا.</p>';
+return;
+}
+const sections=doc.sections||{};
+const color=sumSubjectColor(doc.subject);
+let html='<div class="sumdoc" id="sumDoc" style="--sc:'+color+'">';
+
+html+='<div class="sumdoc-cover">'+
+'<div class="sumdoc-kicker">'+escText([doc.subject||"ملخص",doc.year||""].filter(Boolean).join(" · "))+'</div>'+
+'<div class="sumdoc-title">'+escText(doc.lesson)+'</div>'+
+'<div class="sumdoc-meta">'+sumIdeasText(doc)+' · '+sumQuestionsText(doc)+' · '+new Date(doc.at||Date.now()).toLocaleDateString("ar-EG")+'</div>'+
+'</div>';
+
+if(sections.explain&&sections.explain.length){
+html+='<div class="sumdoc-sec"><h4>١. الشرح <i>ببساطة</i></h4>'+
+sections.explain.map(function(line,index){
+return '<div class="sumdoc-line" contenteditable="true" data-sec="explain" data-i="'+index+'" onblur="sumEdit(this)">'+escText(line)+'</div>';
+}).join("")+'</div>';
+}
+
+if(sections.recap&&sections.recap.length){
+html+='<div class="sumdoc-sec sumdoc-quick"><h4>٢. تلخيص سريع <i>قبل ما تنسى</i></h4>'+
+sections.recap.map(function(line,index){
+return '<div class="sumdoc-line" contenteditable="true" data-sec="recap" data-i="'+index+'" onblur="sumEdit(this)">'+escText(line)+'</div>';
+}).join("")+'</div>';
+}
+
+if(sections.pass2&&sections.pass2.length){
+html+='<div class="sumdoc-sec sumdoc-pass"><h4>٣. تمريرة تانية <i>تثبيت</i></h4>'+
+sections.pass2.map(function(line,index){
+return '<div class="sumdoc-line" contenteditable="true" data-sec="pass2" data-i="'+index+'" onblur="sumEdit(this)">'+escText(line)+'</div>';
+}).join("")+'</div>';
+}
+
+if(sections.questions&&sections.questions.length){
+html+='<div class="sumdoc-sec"><h4>٤. أسئلة عالية المستوى <i>على الأفكار</i></h4>'+
+sections.questions.map(function(row,index){
+return '<div class="sumdoc-q"><div class="q" contenteditable="true" data-sec="questions" data-i="'+index+'" data-part="q" onblur="sumEdit(this)">'+escText(row.q||"")+'</div>'+
+(row.a?'<button class="sum-reveal" onclick="this.parentElement.classList.add(\'open\')">شوف الإجابة</button>'+
+'<div class="a" contenteditable="true" data-sec="questions" data-i="'+index+'" data-part="a" onblur="sumEdit(this)">'+escText(row.a)+'</div>':'')+
+'</div>';
+}).join("")+'</div>';
+}
+
+html+='<div class="sumdoc-tools">'+
+'<button id="sumInkBtn" onclick="sumInkToggle()">✍️ اكتب عليه</button>'+
+'<button onclick="sumInkClear()">🧽 امسح الشخبطة</button>'+
+'<button onclick="wbToggle()">🖊️ السبورة</button>'+
+'<button class="pdf" onclick="summaryPrint()">📄 حفظه PDF</button>'+
+'</div>';
+
+html+='<canvas id="sumInk"></canvas>';
+
+html+='</div>';
+
+box.innerHTML=html;
+sumInkAttach();
+setTimeout(sumInkDraw,80);
+}
+
+function sumShow(doc){
+sumShown=doc;
+sumInkOn=false;
+sumRenderDoc();
+}
+
+function sumPersist(){
+if(!sumShown)
+return;
+const list=summariesGet();
+const lesson=String(sumShown.lesson||"").trim();
+if(!lesson)
+return;
+const record={
+lesson:lesson,
+subject:sumShown.subject||"",
+year:sumShown.year||"",
+points:(sumShown.sections.explain||[]).slice(),
+sections:sumShown.sections,
+at:Date.now()
+};
+const existing=list.filter(function(row){
+return String(row.lesson||"").trim()===lesson;
+})[0];
+if(existing){
+existing.subject=record.subject;
+existing.year=record.year;
+existing.points=record.points;
+existing.sections=record.sections;
+existing.at=record.at;
+}else{
+record.id=Date.now();
+list.push(record);
+}
+writeList("summaries-v1",list);
+}
+
+function sumEdit(element){
+if(!sumShown||!element)
+return;
+const section=element.getAttribute("data-sec");
+const index=Number(element.getAttribute("data-i"));
+const part=element.getAttribute("data-part");
+const text=element.innerText.replace(/\u00a0/g," ").trim();
+if(!section||isNaN(index))
+return;
+if(!sumShown.sections[section])
+sumShown.sections[section]=[];
+if(section==="questions"){
+const row=sumShown.sections.questions[index]||{q:"",a:""};
+if(part==="a")
+row.a=text;
+else
+row.q=text;
+sumShown.sections.questions[index]=row;
+}else{
+sumShown.sections[section][index]=text;
+}
+sumPersist();
+}
+
+/* ---- الشخبطة على الملخص ---- */
+
+let sumInkOn=false;
+let sumInkStrokes=[];
+let sumInkDrawing=false;
+let sumInkAttached=false;
+let sumInkCtx=null;
+let sumInkCanvas=null;
+let sumInkColor="#f6d76b";
+
+function sumInkKey(){
+if(!sumShown)
+return "none";
+return String(sumShown.subject||"")+"|"+String(sumShown.lesson||"");
+}
+
+function sumInkAll(){
+try{
+const raw=JSON.parse(localStorage.getItem("sumink-v1"));
+return Array.isArray(raw)?raw:[];
+}catch(error){
+return [];
+}
+}
+
+function sumInkSaveAll(list){
+try{
+localStorage.setItem("sumink-v1",JSON.stringify(list.slice(-60)));
+}catch(error){}
+}
+
+function sumInkPersist(){
+const key=sumInkKey();
+const all=sumInkAll().filter(function(row){
+return row&&row.key!==key;
+});
+if(sumInkStrokes.length)
+all.push({key:key,color:sumInkColor,strokes:sumInkStrokes});
+sumInkSaveAll(all);
+}
+
+function sumInkLoad(){
+sumInkStrokes=[];
+const found=sumInkAll().filter(function(row){
+return row&&row.key===sumInkKey();
+})[0];
+if(found){
+sumInkStrokes=Array.isArray(found.strokes)?found.strokes:[];
+if(found.color)
+sumInkColor=String(found.color);
+}
+sumInkDraw();
+}
+
+function sumInkDraw(){
+const canvas=document.getElementById("sumInk");
+const doc=document.getElementById("sumDoc");
+if(!canvas||!doc)
+return;
+const width=doc.clientWidth;
+const height=doc.clientHeight;
+if(!width||!height)
+return;
+const ratio=Math.min(window.devicePixelRatio||1,2);
+canvas.width=Math.round(width*ratio);
+canvas.height=Math.round(height*ratio);
+const ctx=canvas.getContext("2d");
+ctx.setTransform(ratio,0,0,ratio,0,0);
+ctx.clearRect(0,0,width,height);
+ctx.lineJoin="round";
+ctx.lineCap="round";
+ctx.lineWidth=2.4;
+ctx.strokeStyle=sumInkColor;
+sumInkStrokes.forEach(function(stroke){
+if(!stroke||stroke.length<4)
+return;
+ctx.beginPath();
+ctx.moveTo(stroke[0]*width,stroke[1]*height);
+for(let i=2;i<stroke.length;i+=2)
+ctx.lineTo(stroke[i]*width,stroke[i+1]*height);
+ctx.stroke();
+});
+sumInkCanvas=canvas;
+sumInkCtx=ctx;
+}
+
+function sumInkAttach(){
+const canvas=document.getElementById("sumInk");
+if(!canvas||sumInkAttached)
+return;
+sumInkAttached=true;
+const pointOf=function(event){
+const rect=canvas.getBoundingClientRect();
+return {
+x:(event.clientX-rect.left)/Math.max(rect.width,1),
+y:(event.clientY-rect.top)/Math.max(rect.height,1)
+};
+};
+canvas.addEventListener("pointerdown",function(event){
+if(!sumInkOn)
+return;
+event.preventDefault();
+sumInkDrawing=true;
+try{canvas.setPointerCapture(event.pointerId);}catch(error){}
+const point=pointOf(event);
+sumInkStrokes.push([point.x,point.y]);
+});
+canvas.addEventListener("pointermove",function(event){
+if(!sumInkOn||!sumInkDrawing)
+return;
+event.preventDefault();
+const point=pointOf(event);
+const stroke=sumInkStrokes[sumInkStrokes.length-1];
+if(!stroke)
+return;
+stroke.push(point.x,point.y);
+const ctx=sumInkCtx;
+if(!ctx)
+return;
+const width=canvas.clientWidth;
+const height=canvas.clientHeight;
+ctx.beginPath();
+ctx.moveTo(stroke[stroke.length-4]*width,stroke[stroke.length-3]*height);
+ctx.lineTo(point.x*width,point.y*height);
+ctx.stroke();
+});
+const finish=function(){
+if(!sumInkDrawing)
+return;
+sumInkDrawing=false;
+sumInkPersist();
+};
+canvas.addEventListener("pointerup",finish);
+canvas.addEventListener("pointercancel",finish);
+canvas.addEventListener("pointerleave",finish);
+}
+
+function sumInkToggle(){
+const doc=document.getElementById("sumDoc");
+sumInkOn=!sumInkOn;
+if(doc)
+doc.classList.toggle("inking",sumInkOn);
+const btn=document.getElementById("sumInkBtn");
+if(btn){
+btn.classList.toggle("on",sumInkOn);
+btn.textContent=sumInkOn?"✍️ خلاص، وقّف الكتابة":"✍️ اكتب عليه";
+}
+if(sumInkOn){
+sumInkDraw();
+sumInkLoad();
+}
+}
+
+function sumInkClear(){
+sumInkStrokes=[];
+sumInkPersist();
+sumInkDraw();
+instinctFlash("اتمسحت الشخبطة");
+}
+
+/* ---- شاشة الملخص ---- */
+
+function summaryItems(lesson){
+const term=String(lesson||"").trim();
+if(!term)
+return [];
+return qbGet().filter(function(item){
+return String(item.lesson||"").indexOf(term)>=0;
+});
+}
+
+function summaryPreview(){
+const box=document.getElementById("summaryBox");
+if(!box)
+return;
+if(sumPick.scope==="book"){
+const saved=summariesGet().filter(function(row){
+return sumPick.subject&&String(row.subject||"")===sumPick.subject;
+})[0];
+if(saved){
+sumShow(sumFromStored(saved));
+}else{
+box.innerHTML='<p class="hint-text">ملخص '+escText(sumPick.subject||"الكتاب")+' كله مش موجود لسه. دوس «هات ملخص» وهينزل هنا لوحده.</p>';
+sumShown=null;
+}
+return;
+}
+const value=sumLessonValue();
+if(!value){
+box.innerHTML='<p class="hint-text">اكتب اسم الدرس أو رقمه، والملخص هينزل هنا.</p>';
+sumShown=null;
+return;
+}
+const saved=sumFindSaved(value);
+if(saved){
+sumShow(sumFromStored(saved));
+return;
+}
+const items=summaryItems(value);
+if(!items.length){
+box.innerHTML='<p class="hint-text">مفيش ملخص محفوظ للدرس ده لسه. دوس «هات ملخص» وهينزل هنا لوحده.</p>';
+sumShown=null;
+return;
+}
+sumShow(sumDocFromPoints(value,items.map(function(item){return item.text;}),sumPick.subject));
+}
+
+function summaryRequest(){
+const lesson=sumPick.scope==="book"?(sumPick.subject||""):sumLessonValue();
+if(!lesson){
+instinctFlash(sumPick.scope==="book"?"اختار المادة الأول":"اكتب اسم الدرس أو رقمه");
+return;
+}
+const payload={
+id:"sum-"+Date.now(),
+kind:"summary-request",
+at:new Date().toISOString(),
+year:sumPick.year,
+subject:sumPick.subject,
+scope:sumPick.scope,
+lesson:lesson
+};
+const requests=readList("summaryReq-v1");
+requests.push(payload);
+writeList("summaryReq-v1",requests.slice(-30));
+summaryPreview();
+summaryWaitShow();
+quizPostRequest(payload);
+}
+
+function summarySaveToLibrary(){
+if(!sumShown){
+instinctFlash("مفيش ملخص معروض");
+return;
+}
+sumPersist();
+instinctFlash("اتحفظ في مكتبة الملخصات ✓");
+}
+
+function summaryOpenItem(id){
+const item=summariesGet().filter(function(row){
+return String(row.id)===String(id);
+})[0];
+if(!item)
+return;
+openPage("sumtool");
+sumMode("ask");
+sumShow(sumFromStored(item));
+}
+
+function renderSummary(lesson,points,subject){
+const doc=sumDocFromPoints(lesson,points,subject);
+const saved=sumFindSaved(lesson);
+if(saved){
+const stored=sumFromStored(saved);
+stored.at=Date.now();
+if(points&&points.length&&!stored.sections.explain.length)
+stored.sections.explain=points.map(String);
+sumShow(stored);
+}else{
+sumShow(doc);
+}
+}
+
+function summaryPrint(){
+if(!sumShown){
+summaryPreview();
+}
+if(!sumShown){
+instinctFlash("مفيش ملخص تعمله PDF لسه");
+return;
+}
+const doc=sumShown;
+const area=document.getElementById("printArea");
+if(!area)
+return;
+printAreaLift();
+const sections=doc.sections||{};
+let html='<div class="sum-print-cover"><h1>'+escText(doc.lesson)+'</h1>'+
+'<p>'+escText([doc.subject||"",doc.year||""].filter(Boolean).join(" · "))+'</p></div>';
+if(sections.explain&&sections.explain.length){
+html+='<div class="sum-print-sec"><h3>١. الشرح</h3>'+
+sections.explain.map(function(line){return '<p>'+escText(line)+'</p>';}).join("")+'</div>';
+}
+if(sections.recap&&sections.recap.length){
+html+='<div class="sum-print-sec"><h3>٢. تلخيص سريع</h3>'+
+sections.recap.map(function(line){return '<p>• '+escText(line)+'</p>';}).join("")+'</div>';
+}
+if(sections.pass2&&sections.pass2.length){
+html+='<div class="sum-print-sec"><h3>٣. تمريرة تانية</h3>'+
+sections.pass2.map(function(line){return '<p>• '+escText(line)+'</p>';}).join("")+'</div>';
+}
+if(sections.questions&&sections.questions.length){
+html+='<div class="sum-print-sec"><h3>٤. أسئلة عالية المستوى</h3>'+
+sections.questions.map(function(row,index){
+return '<p class="sum-print-q">'+(index+1)+'. '+escText(row.q||"")+'</p>'+
+(row.a?'<p class="sum-print-a">'+escText(row.a)+'</p>':'');
+}).join("")+'</div>';
+}
+area.innerHTML=html;
+setTimeout(function(){
+try{window.print();}catch(error){}
+},150);
+}
+
+function showSummaries(){
+const box=document.getElementById("summariesList");
+if(!box)
+return;
+const list=summariesGet();
+if(!list.length){
+box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش ملخصات محفوظة. من «هات ملخص» اعمل ملخص ودوس «احفظها في المكتبة».</p></div>';
+return;
+}
+box.innerHTML='<div class="home-block"><h3 class="block-title">📄 ملخصاتك ('+list.length+')</h3>'+
+list.slice().sort(function(a,b){
+return b.at-a.at;
+}).map(function(item){
+const doc=sumFromStored(item);
+const day=new Date(item.at||Date.now()).toLocaleDateString("ar-EG");
+return '<div class="lib-item"><div class="lib-lesson">'+escText(item.lesson)+'</div>'+
+'<div class="lib-meta">'+escText(item.subject||"من غير مادة")+' · '+day+' · '+sumIdeasText(doc)+' · '+sumQuestionsText(doc)+'</div>'+
+(doc.sections.explain.slice(0,3).map(function(point){
+return '<div class="lib-point">• '+escText(point)+'</div>';
+}).join(""))+
+'<div class="lib-actions"><button class="add-btn" onclick="summaryOpenItem('+item.id+')">افتحه</button>'+
+'<button class="secondary-btn" onclick="summaryRemove('+item.id+')">حذف</button></div></div>';
+}).join("")+'</div>';
+}
+
+function sumMode(mode){
+const selfBox=document.getElementById("sumSelfBox");
+const askBox=document.getElementById("sumAskBox");
+const selfBtn=document.getElementById("sumModeSelfBtn");
+const askBtn=document.getElementById("sumModeAskBtn");
+const self=mode!=="ask";
+if(selfBox)selfBox.style.display=self?"block":"none";
+if(askBox)askBox.style.display=self?"none":"block";
+if(selfBtn)selfBtn.classList.toggle("active",self);
+if(askBtn)askBtn.classList.toggle("active",!self);
+if(self){
+showSelf();
+}else{
+sumFormRender();
+summaryPreview();
+}
+}
+
+window.addEventListener("resize",function(){
+if(sumShown)
+setTimeout(sumInkDraw,120);
+});
 
 </script>
 
