@@ -10464,6 +10464,19 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <div class="home-block">
 
 <h3 class="block-title">
+🧑‍🏫 المدرسين
+</h3>
+
+<div id="teachList"></div>
+
+<div id="teachVideos"></div>
+
+</div>
+
+
+<div class="home-block">
+
+<h3 class="block-title">
 🔎 دوّر على فيديو
 </h3>
 
@@ -11435,6 +11448,7 @@ if(q)showFindResults(q);
 if(page==="videos"){
 gradeSync();
 vidRecentRender();
+try{teachRender();}catch(error){}
 const waiting=vidSearchPendingGet();
 if(waiting&&waiting.query&&waiting.grade===gradeGet()&&Date.now()-waiting.at<90000){
 const input=document.getElementById("lessonQuery");
@@ -29870,6 +29884,104 @@ border:1px dashed rgba(201,162,39,.5);color:#e3c46a;
 direction:ltr;unicode-bidi:isolate;user-select:all;-webkit-user-select:all;
 }
 </style>
+<style>
+.teach-sub{margin:0 0 14px;}
+.teach-sub h4{font-size:12px;color:#e3c46a;margin:0 0 8px;font-weight:700;}
+.teach-row{
+display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+min-height:48px;padding:11px 13px;margin:0 0 7px;border-radius:13px;cursor:pointer;
+font-family:inherit;text-align:start;
+background:linear-gradient(168deg,#132a20,#0e1d17);
+border:1px solid rgba(201,162,39,.18);color:#e7eee7;
+}
+.teach-row .teach-name{font-size:12.5px;font-weight:600;line-height:1.4;}
+.teach-row small{font-size:10.5px;color:#9db1a5;white-space:nowrap;}
+.teach-vrow{
+display:block;width:100%;padding:11px 13px;margin:0 0 7px;border-radius:13px;
+background:linear-gradient(168deg,#132a20,#0e1d17);border:1px solid rgba(255,255,255,.06);
+text-align:start;font-family:inherit;
+}
+.teach-vrow b{display:block;font-size:12px;color:#e7eee7;font-weight:600;line-height:1.45;}
+.teach-vrow span{display:block;font-size:10.5px;color:#9db1a5;margin-top:4px;}
+</style>
+<script>
+let teachIndex=null;
+let teachCurrent=null;
+
+function teachLoad(){
+if(teachIndex)return Promise.resolve(teachIndex);
+return fetch("teachers/index.json",{cache:"no-store"})
+.then(function(res){if(!res.ok)throw new Error("http");return res.json();})
+.then(function(data){teachIndex=data;return data;});
+}
+
+function teachRender(){
+const box=document.getElementById("teachList");
+if(!box)return;
+box.innerHTML='<p class="hint-text">بجيب قائمة المدرسين...</p>';
+teachLoad().then(function(data){
+const list=(data&&data.teachers)||[];
+if(!list.length){box.innerHTML='<p class="hint-text">مش متاح دلوقتي.</p>';return;}
+const groups={};
+list.forEach(function(row){
+const key=row&&row.subject?String(row.subject):"غير معروف";
+if(!groups[key])groups[key]=[];
+groups[key].push(row);
+});
+let html="";
+Object.keys(groups).forEach(function(subject){
+html+='<div class="teach-sub"><h4>'+escText(subject)+'</h4>';
+groups[subject].forEach(function(row){
+const id=String(row.id||"");
+const name=escText(row.name||"");
+const count=Number(row.videos)||0;
+html+='<button class="teach-row" onclick="teachOpen(\''+id+'\')"><span class="teach-name">'+name+'</span><small>'+count+' فيديو</small></button>';
+});
+html+='</div>';
+});
+box.innerHTML=html;
+}).catch(function(){
+box.innerHTML='<p class="hint-text">مش متاح دلوقتي.</p>';
+});
+}
+
+function teachClose(){
+teachCurrent=null;
+const box=document.getElementById("teachVideos");
+if(box)box.innerHTML="";
+}
+
+function teachOpen(id){
+const box=document.getElementById("teachVideos");
+if(!box)return;
+teachCurrent=id;
+box.innerHTML='<p class="hint-text">بفتح المدرس...</p>';
+const file="teachers/"+id+".json";
+fetch(file,{cache:"no-store"})
+.then(function(res){if(!res.ok)throw new Error("http");return res.json();})
+.then(function(data){
+const name=escText(data&&data.name?data.name:"");
+const videos=(data&&data.videos)||[];
+if(!videos.length){
+box.innerHTML='<div class="teach-sub"><h4>'+name+'</h4><p class="hint-text">مش متاح دلوقتي.</p>'+
+'<button class="secondary-btn" onclick="teachClose()">رجوع</button></div>';
+return;
+}
+let html='<div class="teach-sub"><h4>'+name+' — '+videos.length+' فيديو</h4>';
+videos.slice(0,120).forEach(function(row){
+const title=escText(row&&row.title?row.title:"");
+const duration=escText(row&&row.duration?row.duration:"");
+const grade=escText(row&&row.grade?row.grade:"غير معروف");
+html+='<div class="teach-vrow"><b>'+title+'</b><span>'+duration+' • '+grade+'</span></div>';
+});
+html+='<button class="secondary-btn" onclick="teachClose()">رجوع</button></div>';
+box.innerHTML=html;
+}).catch(function(){
+box.innerHTML='<div class="teach-sub"><h4>مش متاح دلوقتي</h4>'+
+'<button class="secondary-btn" onclick="teachClose()">رجوع</button></div>';
+});
+}
+</script>
 </body>
 
 </html>  
