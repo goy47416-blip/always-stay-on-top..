@@ -1762,6 +1762,32 @@
      "a": "Because rest allows muscles to recover and prevents injuries.",
      "why": "الراحة جزء من التدريب.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Stretch\" before exercise means...",
+     "options": [
+      "الإطالة",
+      "الجري",
+      "القفز",
+      "الراحة"
+     ],
+     "ci": 0,
+     "a": "الإطالة",
+     "why": "stretch = إطالة العضلات.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: He ... his personal best in the race.",
+     "options": [
+      "broke",
+      "breaked",
+      "broken",
+      "breaks"
+     ],
+     "ci": 0,
+     "a": "broke",
+     "why": "break a record في الماضي = broke.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -2080,6 +2106,32 @@
      "ci": 0,
      "a": "changed",
      "why": "المضارع التام: has + p.p.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "\"Download\" means...",
+     "options": [
+      "يُنزّل ملفاً",
+      "يُرسل ملفاً",
+      "يحذف ملفاً",
+      "يطبع ملفاً"
+     ],
+     "ci": 0,
+     "a": "يُنزّل ملفاً",
+     "why": "download = تنزيل.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Choose the correct word: The website ... users to create an account.",
+     "options": [
+      "allows",
+      "allowing",
+      "allow to",
+      "allows to"
+     ],
+     "ci": 0,
+     "a": "allows",
+     "why": "allow + مفعول + to + مصدر.",
      "src": "مستوى متوسط"
     }
    ]
