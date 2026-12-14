@@ -583,11 +583,147 @@
          }
         ]
        }
+      ],
+      "متوسط": [
+       {
+        "id": "en-3sec-reported-mid-01",
+        "level": "متوسط",
+        "count": 10,
+        "minutes": 15,
+        "questions": [
+         {
+          "no": 1,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He asked, \"Do you like tea?\" → He asked ______ I liked tea.",
+          "options": [
+           "if",
+           "that",
+           "what",
+           "whether or"
+          ],
+          "ci": 0,
+          "a": "if",
+          "why": "المطلوب هنا نقل السؤال المغلق. أسئلة نعم/لا تُنقل بـ if أو whether، ويأخذ الفعل ترتيب الجملة الخبرية. الفخ: تستخدم that كما في الخبر، والسؤال يحتاج if."
+         },
+         {
+          "no": 2,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "She asked, \"Where do you live?\" → She asked me where ______.",
+          "options": [
+           "I lived",
+           "did I live",
+           "I live",
+           "do I live"
+          ],
+          "ci": 0,
+          "a": "I lived",
+          "why": "المطلوب هنا ترتيب الكلمات في السؤال المنقول. بعد أداة الاستفهام يعود الترتيب خبراً: فاعل ثم فعل، بلا do. الفخ: تحافظ على ترتيب السؤال فتكتب did I live."
+         },
+         {
+          "no": 3,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "The teacher said to us, \"Open your books.\" → The teacher told us ______ our books.",
+          "options": [
+           "to open",
+           "open",
+           "opening",
+           "that we open"
+          ],
+          "ci": 0,
+          "a": "to open",
+          "why": "المطلوب هنا نقل الأمر. الأمر يُنقل بـ told + مفعول + to + مصدر. الفخ: تنقله بـ that، والأمر لا يُنقل كخبر."
+         },
+         {
+          "no": 4,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He said, \"I will visit you tomorrow.\" → He said he would visit me ______.",
+          "options": [
+           "the next day",
+           "tomorrow",
+           "yesterday",
+           "that day"
+          ],
+          "ci": 0,
+          "a": "the next day",
+          "why": "المطلوب هنا تحويل tomorrow. tomorrow تصبح the next day أو the following day. الفخ: تختار that day وهي مقابل today لا tomorrow."
+         },
+         {
+          "no": 5,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "She said, \"I must finish the report today.\" → She said she ______ finish the report ______.",
+          "options": [
+           "had to / that day",
+           "must / today",
+           "has to / today",
+           "would must / that day"
+          ],
+          "ci": 0,
+          "a": "had to / that day",
+          "why": "المطلوب هنا تحويل must و today معاً. must تصبح had to في الماضي، و today تصبح that day. الفخ: تبقي must لأنها لا تتغير في كل السياقات، والإرجاع هنا مطلوب."
+         },
+         {
+          "no": 6,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "He asked me, \"Have you finished your homework?\" → He asked me ______ I had finished my homework.",
+          "options": [
+           "whether",
+           "that",
+           "what",
+           "if not"
+          ],
+          "ci": 0,
+          "a": "whether",
+          "why": "المطلوب هنا نقل سؤال مغلق بالفعل المساعد. have you finished تصبح whether/if I had finished، و whether و if كلتاهما صحيحة. الفخ: تختار that فتحول السؤال إلى خبر."
+         },
+         {
+          "no": 7,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "She said, \"Don't touch the wire.\" → She warned me ______ the wire.",
+          "options": [
+           "not to touch",
+           "to not touch",
+           "don't touch",
+           "not touching"
+          ],
+          "ci": 0,
+          "a": "not to touch",
+          "why": "المطلوب هنا نقل النهي. النهي يُنقل بـ told/warned + not to + مصدر. الفخ: تضع not بعد to، والترتيب الصحيح not to."
+         },
+         {
+          "no": 8,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "They said, \"We are going to travel next week.\" → They said they ______ travel ______.",
+          "options": [
+           "were going to / the following week",
+           "are going to / next week",
+           "were going to / next week",
+           "went to / the following week"
+          ],
+          "ci": 0,
+          "a": "were going to / the following week",
+          "why": "المطلوب هنا إرجاع are going to وظرف الزمن. are تصبح were، و next week تصبح the following week. الفخ: تصحح الفعل وحده وتترك الظرف."
+         },
+         {
+          "no": 9,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "Turn into reported speech: \"Can you help me with this exercise?\" the student asked the teacher.",
+          "a": "The student asked the teacher if she could help him with that exercise. والتغييرات: can تصبح could، و you تصبح she، و me تصبح him، و this تصبح that.",
+          "why": "المطلوب هنا سؤال مغلق مع أربعة تغييرات. الفخ: تنسى تحويل can أو تترك ترتيب السؤال كما هو."
+         },
+         {
+          "no": 10,
+          "group": "Reported Speech (الكلام غير المباشر)",
+          "q": "Explain why the tense does not change in: \"He said that the earth goes round the sun.\"",
+          "a": "لأن الجملة المنقولة حقيقة علمية ثابتة لا تتغير بتغير زمن القول، فتبقى في المضارع البسيط goes ولا ترجع إلى went. وهذه إحدى الحالات التي يُستثنى فيها الإرجاع، ومثلها الأمثال الجارية والحقائق الدينية.",
+          "why": "المطلوب هنا تعليل الاستثناء لا الحفظ. الفخ: ترجع الفعل إلى went تطبيقاً للقاعدة العامة، والحقيقة الثابتة مستثناة."
+         }
+        ]
+       }
       ]
      }
     }
    ]
   }
  ],
- "updated": "2026-12-14T21:56:58Z"
+ "updated": "2026-12-14T21:56:59Z"
 }
