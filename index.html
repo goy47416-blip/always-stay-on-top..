@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0040";
+window.__BUILD_STAMP="2026-12-15T0055";
 (function(){
 try{
 var seen="";
@@ -31,6 +31,7 @@ location.replace(u.toString());
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a1d2b">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/app/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/app/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -40,13 +41,13 @@ location.replace(u.toString());
 <meta property="og:site_name" content="Always Stay on Top">
 <meta property="og:title" content="Always Stay on Top">
 <meta property="og:description" content="منصتك للمذاكرة: المنهج، بنك الأسئلة، الكويز، والملخصات.">
-<meta property="og:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Always Stay on Top">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Always Stay on Top">
-<meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/icon-512.png">
+<meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
 <style>
 
@@ -8603,6 +8604,12 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <section id="home">
 
 
+<div id="installNudge" style="display:none;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:16px;background:linear-gradient(160deg,#102a3d,#0d2130);border:1px solid rgba(120,190,255,.28);box-shadow:0 8px 20px rgba(0,0,0,.35)">
+<img src="assets/app/icon-192.png" alt="" width="38" height="38" style="border-radius:10px;flex:0 0 auto">
+<div style="flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.55;color:#dbeeff">خلي المنصة على شاشتك زي أي تطبيق، من غير شريط المتصفح.</div>
+<button type="button" onclick="installApp()" style="border:0;border-radius:11px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:800;background:#2f7fd6;color:#fff;flex:0 0 auto">تثبيت</button>
+<button type="button" onclick="installNudgeClose()" aria-label="إغلاق" style="border:0;background:transparent;color:#9fb8cc;font-size:16px;line-height:1;padding:4px 2px;flex:0 0 auto">✕</button>
+</div>
 <div class="welcome home-hero" id="homeHero">
 
 <div class="hero-avatar" id="heroAvatar">🧑<span class="hero-crown" id="heroCrown" aria-hidden="true">👑</span></div>
@@ -9874,10 +9881,15 @@ onchange="filesPick(this)">
 
 
 <section id="settings" class="page">
-<div id="installAppBtn" style="display:none;margin:14px 0 0;padding:16px 18px;border-radius:18px;background:linear-gradient(160deg,#f2f9ff,#e4f1fb);color:#123247;box-shadow:0 10px 24px rgba(0,0,0,.18)">
-<div style="font-weight:800;font-size:16px;margin-bottom:4px">ثبّت التطبيق</div>
-<div style="font-size:13px;line-height:1.7;opacity:.85;margin-bottom:10px">خليه على شاشة الموبايل وافتحه من غير شريط المتصفح.</div>
-<button type="button" onclick="installApp()" style="border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;background:#123247;color:#fff">ثبّت التطبيق</button>
+<div id="installAppBtn" style="margin:14px 0 0;padding:16px 18px;border-radius:18px;background:linear-gradient(160deg,#f2f9ff,#e4f1fb);color:#123247;box-shadow:0 10px 24px rgba(0,0,0,.18)">
+<div style="display:flex;gap:12px;align-items:center">
+<img src="assets/app/icon-192.png" alt="" width="52" height="52" style="border-radius:13px;flex:0 0 auto;box-shadow:0 4px 12px rgba(18,50,71,.35)">
+<div style="flex:1 1 auto;min-width:0">
+<div style="font-weight:800;font-size:16px;margin-bottom:3px">التطبيق على شاشتك</div>
+<div id="installState" style="font-size:12.5px;line-height:1.7;opacity:.85">افتحه من غير شريط المتصفح، وبنفس شكله.</div>
+</div>
+</div>
+<button type="button" id="installBtnAction" onclick="installApp()" style="margin-top:12px;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;background:#123247;color:#fff">ثبّت التطبيق</button>
 </div>
 
 <button class="back" onclick="openPage('home')">
@@ -33675,16 +33687,85 @@ box.innerHTML='<p class="hint-text">مش قادر أجيب الفهرس دلوق
 
 /* ---- install as app ---- */
 var __instEv=null;
-function __installBtn(){return document.getElementById('installAppBtn');}
-window.addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault(); __instEv=e; var b=__installBtn(); if(b) b.style.display='block';
-});
-function installApp(){
-  if(!__instEv){ return; }
-  try{ __instEv.prompt(); }catch(e){}
-  __instEv.userChoice.then(function(){ __instEv=null; var b=__installBtn(); if(b) b.style.display='none'; }).catch(function(){});
+var __INST_SEEN='astot-install-seen', __INST_OFF='astot-install-off', __INST_DAYS=14;
+function __isInstalled(){
+  try{ if(window.matchMedia && matchMedia('(display-mode: standalone)').matches) return true; }catch(e){}
+  try{ if(window.navigator.standalone) return true; }catch(e){}
+  return false;
 }
-window.addEventListener('appinstalled',function(){ var b=__installBtn(); if(b) b.style.display='none'; });
+function __instPaint(){
+  var st=document.getElementById('installState'), act=document.getElementById('installBtnAction');
+  if(!st) return;
+  if(__isInstalled()){
+    st.textContent='متثبت على الجهاز دلوقتي — افتحه من الأيقونة على شاشتك.';
+    if(act) act.style.display='none';
+  }else{
+    st.textContent='خليه على شاشة الموبايل وافتحه من غير شريط المتصفح.';
+    if(act){ act.style.display=''; act.textContent='ثبّت التطبيق'; }
+  }
+}
+function __nudgeEl(){ return document.getElementById('installNudge'); }
+function installNudgeClose(){
+  var n=__nudgeEl(); if(n) n.style.display='none';
+  try{ localStorage.setItem(__INST_OFF,String(Date.now())); }catch(e){}
+}
+function __nudgeMaybe(){
+  if(__isInstalled()) return;
+  var n=__nudgeEl(); if(!n) return;
+  try{ if(sessionStorage.getItem(__INST_SEEN)) return; }catch(e){}
+  try{
+    var off=parseInt(localStorage.getItem(__INST_OFF)||'0',10);
+    if(off && (Date.now()-off) < __INST_DAYS*86400000) return;
+  }catch(e){}
+  n.style.display='flex';
+  try{ sessionStorage.setItem(__INST_SEEN,'1'); }catch(e){}
+}
+function __installHelp(){
+  var old=document.getElementById('installHelp');
+  if(old){ old.style.display='flex'; return; }
+  var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var steps=ios
+    ? ['افتح الصفحة في سفاري','اضغط زر المشاركة تحت (المربع اللي فوقه سهم)','اختار «إضافة إلى الشاشة الرئيسية» وبعدين «إضافة»']
+    : ['افتح قائمة المتصفح (⋮) فوق على اليمين','اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»','أكّد «تثبيت»'];
+  var d=document.createElement('div');
+  d.id='installHelp';
+  d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(4,10,20,.74);display:flex;align-items:flex-end;justify-content:center;padding:16px';
+  var box=document.createElement('div');
+  box.dir='rtl';
+  box.style.cssText='background:#0e2033;color:#eaf4ff;border-radius:20px;padding:18px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.5)';
+  var h=document.createElement('div');
+  h.textContent='تثبيت التطبيق';
+  h.style.cssText='font-weight:800;font-size:16px;margin-bottom:10px';
+  box.appendChild(h);
+  var ol=document.createElement('ol');
+  ol.style.cssText='margin:0 18px 14px 0;padding:0;font-size:13.5px;line-height:2';
+  steps.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ol.appendChild(li); });
+  box.appendChild(ol);
+  var btn=document.createElement('button');
+  btn.type='button'; btn.textContent='تمام';
+  btn.style.cssText='width:100%;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;background:#2f7fd6;color:#fff';
+  box.appendChild(btn);
+  d.appendChild(box);
+  document.body.appendChild(d);
+  d.addEventListener('click',function(ev){ if(ev.target===d || ev.target===btn) d.style.display='none'; });
+}
+function installApp(){
+  if(__instEv){
+    try{ __instEv.prompt(); }catch(e){}
+    __instEv.userChoice.then(function(){ __instEv=null; __instPaint(); }).catch(function(){});
+    return;
+  }
+  __installHelp();
+}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); __instEv=e; __instPaint();
+});
+window.addEventListener('appinstalled',function(){
+  __instEv=null; __instPaint();
+  var n=__nudgeEl(); if(n) n.style.display='none';
+});
+document.addEventListener('DOMContentLoaded',function(){ __instPaint(); setTimeout(__nudgeMaybe,1200); });
+setTimeout(function(){ __instPaint(); __nudgeMaybe(); },2500);
 if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} }
 </script>
 <style>
