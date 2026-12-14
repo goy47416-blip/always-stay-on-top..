@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1317";
+window.__BUILD_STAMP="2026-12-14T1318";
 (function(){
 try{
 var seen="";
@@ -4989,20 +4989,27 @@ text-overflow:ellipsis;
 position:fixed;
 top:50%;
 transform:translateY(-50%);
-z-index:70;
-width:44px;
-height:74px;
+z-index:60;
+width:34px;
+height:34px;
 border:0;
-border-radius:14px;
-background:rgba(24,40,33,.55);
+border-radius:50%;
+background:rgba(15,23,42,.30);
 color:#fff;
-font-size:26px;
+font-size:15px;
 line-height:1;
 display:flex;
 align-items:center;
 justify-content:center;
-backdrop-filter:blur(4px);
-box-shadow:0 6px 16px rgba(0,0,0,.22);
+backdrop-filter:blur(2px);
+box-shadow:none;
+opacity:.6;
+transition:opacity .35s ease;
+}
+
+.pdf-nav.fade{
+opacity:0;
+pointer-events:none;
 }
 
 .pdf-nav-prev{right:8px;}
@@ -5033,6 +5040,18 @@ min-width:14px;
 text-align:center;
 }
 
+
+.pdf-retry{
+margin-top:8px;
+border:0;
+background:#2563eb;
+color:#fff;
+font-family:inherit;
+font-size:13px;
+font-weight:bold;
+padding:9px 18px;
+border-radius:10px;
+}
 
 .pdf-note{
 margin:8px 2px 0;
@@ -17169,6 +17188,17 @@ viewport:viewport
 
 pdfNoteCheck();
 
+try{
+pdfGuardClear();
+var ink=pdfPageInk();
+if(ink===0)
+pdfGuardFail();
+}catch(error){}
+
+try{
+pdfNavWake();
+}catch(error){}
+
 document.getElementById("pdfPageInfo")
 .textContent=
 pdfPage+" / "+pdfDoc.numPages;
@@ -17572,6 +17602,121 @@ pdfNavGo(-1);
 }
 },{passive:true});
 }
+}
+
+var PDF_NAV_TIMER=null;
+
+function pdfNavWake(){
+
+const prev=
+document.querySelector(".pdf-nav-prev");
+
+const next=
+document.querySelector(".pdf-nav-next");
+
+[prev,next].forEach(function(btn){
+if(btn)btn.classList.remove("fade");
+});
+
+if(PDF_NAV_TIMER)
+clearTimeout(PDF_NAV_TIMER);
+
+PDF_NAV_TIMER=setTimeout(function(){
+[prev,next].forEach(function(btn){
+if(btn)btn.classList.add("fade");
+});
+},2600);
+
+}
+
+document.addEventListener("touchstart",function(){
+if(document.body.classList.contains("pdf-immersive"))
+pdfNavWake();
+},{passive:true});
+
+document.addEventListener("scroll",function(){
+if(document.body.classList.contains("pdf-immersive"))
+pdfNavWake();
+},{passive:true});
+
+function pdfPageInk(){
+
+const canvas=
+document.getElementById("pdfCanvas");
+
+if(!canvas)
+return -1;
+
+try{
+const context=
+canvas.getContext("2d");
+
+const width=
+canvas.width;
+
+const height=
+canvas.height;
+
+if(!width||!height)
+return 0;
+
+const data=
+context.getImageData(0,0,width,height).data;
+
+const step=
+Math.max(4,Math.floor((width*height)/30000))*4;
+
+let ink=0;
+
+for(let i=0;i<data.length;i+=step){
+if(data[i]<232||data[i+1]<232||data[i+2]<232)
+ink++;
+}
+
+return ink;
+}catch(error){
+return -1;
+}
+
+}
+
+function pdfGuardFail(){
+
+const note=
+document.getElementById("pdfNote");
+
+if(!note)
+return;
+
+note.style.display="block";
+
+note.innerHTML='<b>الصفحة دي مش ظاهرة صح.</b><br>الملف مش بيترسم كويس، أو الصفحة فاضية. جرّب تحميلها تاني.'+
+'<br><button type="button" class="pdf-retry" onclick="pdfRetryPage()">جرّب تاني</button>';
+
+}
+
+function pdfRetryPage(){
+
+const note=
+document.getElementById("pdfNote");
+
+if(note)
+note.style.display="none";
+
+try{
+pdfRender();
+}catch(error){}
+
+}
+
+function pdfGuardClear(){
+
+const note=
+document.getElementById("pdfNote");
+
+if(note&&note.innerHTML.indexOf("مش ظاهرة")>=0)
+note.style.display="none";
+
 }
 
 function pdfStep(delta){
