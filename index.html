@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0445";
+window.__BUILD_STAMP="2026-12-15T0505";
 (function(){
 try{
 var seen="";
@@ -10367,6 +10367,11 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 الملخص لوحده، والاختبارات لوحدها
 </p>
 
+</div>
+
+<div class="qz-line" id="qzLineHub">
+<span id="qzLineHubText">بكتبلك الكويز — من ٥ لـ ٧ دقايق</span>
+<button type="button" class="add-btn" id="qzLineHubOpen" style="display:none" onclick="qzLineOpenTap()">افتحه</button>
 </div>
 
 <div class="hub-grid">
@@ -23120,10 +23125,12 @@ if(tab){
 if(writing||ready)tab.classList.add("qz-badge");
 else tab.classList.remove("qz-badge");
 }
-var line=document.getElementById("qzLine");
-var text=document.getElementById("qzLineText");
-var open=document.getElementById("qzLineOpen");
+var pairs=[["qzLine","qzLineText","qzLineOpen"],["qzLineHub","qzLineHubText","qzLineHubOpen"]];
+pairs.forEach(function(ids){
+var line=document.getElementById(ids[0]);
 if(!line)return;
+var text=document.getElementById(ids[1]);
+var open=document.getElementById(ids[2]);
 if(!writing&&!ready){line.classList.remove("show");return;}
 line.classList.add("show");
 if(ready){
@@ -23133,6 +23140,7 @@ if(open)open.style.display="";
 if(text)text.textContent="بكتبلك الكويز — من ٥ لـ ٧ دقايق";
 if(open)open.style.display="none";
 }
+});
 }
 function qzReqReady(quizId,note){
 var req=qzReqGet()||{};
@@ -24409,10 +24417,10 @@ if(!box)
 return;
 closeQuizNotice();
 box.insertAdjacentHTML("beforeend",'<div class="live-card" id="quizReadyCard">'+
-'<div class="live-head"><span>🧪</span><span>الكويز جاهز</span></div>'+
+'<div class="live-head"><span>🧪</span><span>الكويز بتاعك جاهز</span></div>'+
 '<div class="live-name">'+escText(lesson||"كويز")+'</div>'+
 '<div class="live-actions">'+
-'<button class="live-open" onclick="openQuizFromNotice(\''+String(id).replace(/[^0-9A-Za-z_-]/g,"")+'\')">روح للاختبارات</button>'+
+'<button class="live-open" onclick="openQuizFromNotice(\''+String(id).replace(/[^0-9A-Za-z_-]/g,"")+'\')">افتح الكويز</button>'+
 '<button class="live-close" onclick="closeQuizNotice()">بعدين</button>'+
 '</div></div>');
 setTimeout(function(){
