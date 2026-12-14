@@ -47,13 +47,13 @@
   }
  ],
  "counts": {
-  "total": 326,
+  "total": 327,
   "ملخصات": 306,
   "كتب خارجية": 7,
   "روايات": 5,
   "قصص وعبر": 3,
   "قصص الأنبياء": 2,
-  "كتب حكم": 1,
+  "كتب حكم": 2,
   "رعب": 2
  },
  "items": [
@@ -6009,6 +6009,23 @@
    "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
    "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
    "bytes": 1115600
+  },
+  {
+   "id": "riyad-al-salihin",
+   "title": "رياض الصالحين",
+   "author": "يحيى بن شرف النووي",
+   "category": "كتب حكم",
+   "subject": null,
+   "file": "books/books/riyad-al-salihin.pdf",
+   "pages": 233,
+   "source_url": "https://ar.wikisource.org/wiki/رياض_الصالحين",
+   "lesson": null,
+   "kind": "book",
+   "description": "أحاديث وآثار مرتبة على أبواب: الإخلاص، والصبر، والصدق، وحسن الخلق، وبر الوالدين. باب قصير كل يوم.",
+   "language": "ar",
+   "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
+   "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
+   "bytes": 983834
   },
   {
    "id": "sayd-al-khatir",

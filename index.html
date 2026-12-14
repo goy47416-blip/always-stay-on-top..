@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-14T1430";
+window.__BUILD_STAMP="2026-12-14T1505";
 (function(){
 try{
 var seen="";
@@ -30893,7 +30893,8 @@ var SHELF_ICONS={
 };
 
 function shelfIcon(subject){
-return SHELF_ICONS[subject]||SHELF_ICONS["قصص"];
+var alias={ "رياضيات":"رياضة" };
+return SHELF_ICONS[subject]||SHELF_ICONS[alias[subject]||""]||SHELF_ICONS["قصص"];
 }
 
 function shelfTint(i){
@@ -30909,24 +30910,47 @@ return data;
 });
 }
 
+function shelfSubjectOf(row){
+var s=String(row.subject||"").trim();
+if(s==="رياضة")return "رياضيات";
+return s;
+}
+
 function shelfSections(data){
 var items=(data&&data.items)||[];
-var order=["لغة عربية","كيمياء","فيزياء","رياضة","أحياء","إنجليزي"];
+var order=["لغة عربية","كيمياء","فيزياء","رياضيات","أحياء","إنجليزي"];
+var storyCats=["روايات","قصص وعبر","قصص الأنبياء","رعب","كتب حكم"];
+var used={};
 var out=[];
-order.forEach(function(subject){
-var mine=items.filter(function(row){return String(row.subject||"")===subject;});
+function keyOf(row){return String(row.id||row.file||"");}
+function push(subject,title){
+var mine=items.filter(function(row){return shelfSubjectOf(row)===subject&&!used[keyOf(row)];});
 if(!mine.length)return;
+mine.forEach(function(row){used[keyOf(row)]=1;});
 var books=mine.filter(function(row){return String(row.kind||"")!=="summary";});
 var sums=mine.filter(function(row){return String(row.kind||"")==="summary";});
-out.push({key:subject,title:subject,icon:shelfIcon(subject),groups:[{name:"كتب",items:books},{name:"ملخصات",items:sums}]});
+out.push({key:subject,title:title||subject,icon:shelfIcon(subject),groups:[{name:"كتب",items:books},{name:"ملخصات",items:sums}]});
+}
+order.forEach(function(subject){push(subject);});
+var extra=[];
+items.forEach(function(row){
+var subject=shelfSubjectOf(row);
+if(!subject||order.indexOf(subject)>=0)return;
+if(storyCats.indexOf(String(row.category||""))>=0)return;
+if(extra.indexOf(subject)<0)extra.push(subject);
 });
-var storyCats=["روايات","قصص وعبر","قصص الأنبياء","رعب","كتب حكم"];
+extra.forEach(function(subject){push(subject);});
 var storyGroups=[];
 storyCats.forEach(function(cat){
-var mine=items.filter(function(row){return String(row.category||"")===cat;});
-if(mine.length)storyGroups.push({name:cat,items:mine});
+var mine=items.filter(function(row){return String(row.category||"")===cat&&!used[keyOf(row)];});
+if(mine.length){
+mine.forEach(function(row){used[keyOf(row)]=1;});
+storyGroups.push({name:cat,items:mine});
+}
 });
 if(storyGroups.length)out.push({key:"قصص",title:"روايات وقصص",icon:shelfIcon("قصص"),groups:storyGroups});
+var rest=items.filter(function(row){return !used[keyOf(row)];});
+if(rest.length)out.push({key:"متنوعة",title:"متنوعة",icon:shelfIcon("قصص"),groups:[{name:"عناصر",items:rest}]});
 return out;
 }
 
