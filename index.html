@@ -4477,6 +4477,27 @@ background:var(--pg-accent) !important;
 color:var(--pg-on) !important;
 }
 
+body.has-bg{
+background-size:cover !important;
+background-position:center !important;
+background-repeat:no-repeat !important;
+background-attachment:fixed !important;
+}
+
+body.has-bg #platform,
+body.has-bg header,
+body.has-bg #bottomBar{
+position:relative;
+z-index:1;
+}
+
+#bgVeil{
+position:fixed;
+inset:0;
+z-index:0;
+pointer-events:none;
+}
+
 .files-block{
 margin-top:14px;
 }
@@ -6953,10 +6974,28 @@ onchange="filesPick(this)">
 </h3>
 
 <p class="hint-text">
-اختار اللي يريحك، وبيتحفظ على الموبايل.
+اختار خلفية، أو حط صورتك من الموبايل.
 </p>
 
+<label class="file-label" for="bgFile">
+📷 حط صورتك خلفية
+</label>
+
+<input id="bgFile" class="file-hidden" type="file" accept="image/*" onchange="bgPickFile(this)">
+
+<p class="hint-text" id="bgNote"></p>
+
 <div class="bg-grid" id="bgGrid"></div>
+
+<label class="quiz-label" for="bgDim" style="margin-top:14px">
+التعتيم — بيخلي النص والكروت تتقري فوق أي صورة
+</label>
+
+<input id="bgDim" type="range" min="5" max="92" step="1" value="45" oninput="bgDimSet(this.value)">
+
+<p class="hint-text" id="bgDimLabel">
+إضاءة ٥٥٪
+</p>
 
 </div>
 
@@ -8959,6 +8998,11 @@ roleApply();
 }
 
 if(page==="settings"){
+try{
+const dimBox=document.getElementById("bgDim");
+if(dimBox)dimBox.value=String(bgDimGet());
+bgDimApply();
+}catch(error){}
 toastSettingsFill();
 notifyFill();
 bgApply();
@@ -22528,31 +22572,76 @@ name:"الافتراضي",
 css:""
 },
 {
-id:"trees",
-name:"شجر",
-css:"linear-gradient(rgba(12,20,17,.86),rgba(12,20,17,.94)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%23102018'/><g fill='%231b4436'><path d='M40 300 L60 170 L80 300 Z'/><path d='M90 300 L115 140 L140 300 Z'/><path d='M150 300 L172 190 L194 300 Z'/><path d='M205 300 L232 120 L259 300 Z'/><path d='M270 300 L292 175 L314 300 Z'/><path d='M325 300 L350 150 L375 300 Z'/></g><g fill='%23265c47'><path d='M60 300 L78 205 L96 300 Z'/><path d='M232 300 L252 175 L272 300 Z'/><path d='M350 300 L368 205 L386 300 Z'/></g></svg>\")"
-},
-{
 id:"sea",
 name:"بحر",
-css:"linear-gradient(rgba(12,20,17,.86),rgba(12,20,17,.94)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%230e2a2e'/><path d='M0 210 Q50 190 100 210 T200 210 T300 210 T400 210 V300 H0 Z' fill='%23124b52'/><path d='M0 240 Q50 220 100 240 T200 240 T300 240 T400 240 V300 H0 Z' fill='%2317656b'/><path d='M0 270 Q50 255 100 270 T200 270 T300 270 T400 270 V300 H0 Z' fill='%231c7f7a'/></svg>\")"
+css:"url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='760' viewBox='0 0 420 760'><defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23a8dcf0'/><stop offset='0.55' stop-color='%23d9f0f7'/><stop offset='1' stop-color='%23f7e9c8'/></linearGradient><linearGradient id='sea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%231a7f96'/><stop offset='0.5' stop-color='%230f5f78'/><stop offset='1' stop-color='%23083f57'/></linearGradient></defs><rect width='420' height='760' fill='url(%23sky)'/><circle cx='330' cy='150' r='46' fill='%23f7d97a'/><circle cx='330' cy='150' r='70' fill='%23f7d97a' opacity='0.28'/><rect y='400' width='420' height='360' fill='url(%23sea)'/><path d='M0 420 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 v18 H0 Z' fill='%23ffffff' opacity='0.35'/><path d='M0 470 q35 -16 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 v16 H0 Z' fill='%23ffffff' opacity='0.22'/><path d='M0 540 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 v14 H0 Z' fill='%23ffffff' opacity='0.14'/></svg>\")"
+},
+{
+id:"trees",
+name:"شجر",
+css:"url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='760' viewBox='0 0 420 760'><defs><linearGradient id='sg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23e8f2d9'/><stop offset='1' stop-color='%23cfe3b8'/></linearGradient></defs><rect width='420' height='760' fill='url(%23sg)'/><circle cx='80' cy='110' r='40' fill='%23f9e6a8' opacity='0.85'/><g><rect x='40' y='420' width='14' height='200' fill='%235a4026'/><circle cx='47' cy='390' r='78' fill='%232f6b3a'/><circle cx='10' cy='420' r='52' fill='%233d7f45'/><circle cx='86' cy='425' r='56' fill='%233d7f45'/></g><g><rect x='180' y='470' width='12' height='180' fill='%235a4026'/><circle cx='186' cy='440' r='62' fill='%232a5f33'/><circle cx='150' cy='470' r='44' fill='%2336703c'/></g><g><rect x='300' y='400' width='16' height='230' fill='%235a4026'/><circle cx='308' cy='368' r='88' fill='%23245a2f'/><circle cx='262' cy='405' r='58' fill='%23306b39'/><circle cx='356' cy='405' r='62' fill='%23306b39'/></g><rect y='640' width='420' height='120' fill='%23457a3f'/></svg>\")"
 },
 {
 id:"sky",
 name:"سما",
-css:"linear-gradient(rgba(12,20,17,.86),rgba(12,20,17,.94)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%230d2230'/><circle cx='80' cy='60' r='1.6' fill='%23dfe9e3'/><circle cx='160' cy='40' r='1.2' fill='%23dfe9e3'/><circle cx='240' cy='80' r='1.8' fill='%23dfe9e3'/><circle cx='320' cy='50' r='1.3' fill='%23dfe9e3'/><circle cx='370' cy='110' r='1.1' fill='%23dfe9e3'/><circle cx='60' cy='130' r='1.2' fill='%23dfe9e3'/><circle cx='200' cy='150' r='1' fill='%23dfe9e3'/><circle cx='300' cy='170' r='1.4' fill='%23dfe9e3'/></svg>\")"
+css:"url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='760' viewBox='0 0 420 760'><defs><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%235aa7dd'/><stop offset='0.6' stop-color='%2392cbec'/><stop offset='1' stop-color='%23dff1fa'/></linearGradient></defs><rect width='420' height='760' fill='url(%23sk)'/><circle cx='90' cy='120' r='38' fill='%23fff6d8' opacity='0.9'/><g fill='%23ffffff' opacity='0.9'><ellipse cx='140' cy='300' rx='70' ry='30'/><ellipse cx='190' cy='288' rx='48' ry='24'/><ellipse cx='300' cy='430' rx='86' ry='34'/><ellipse cx='250' cy='418' rx='52' ry='26'/><ellipse cx='90' cy='560' rx='64' ry='26'/></g><g fill='%23ffffff' opacity='0.55'><ellipse cx='330' cy='200' rx='52' ry='20'/><ellipse cx='160' cy='660' rx='70' ry='24'/></g></svg>\")"
 },
 {
 id:"mountains",
 name:"جبال",
-css:"linear-gradient(rgba(12,20,17,.86),rgba(12,20,17,.94)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%23131f26'/><path d='M0 300 L90 130 L170 300 Z' fill='%231c3a35'/><path d='M120 300 L220 90 L320 300 Z' fill='%23224a42'/><path d='M260 300 L350 160 L400 300 Z' fill='%231c3a35'/></svg>\")"
+css:"url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='760' viewBox='0 0 420 760'><defs><linearGradient id='ms' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23dfe8f2'/><stop offset='1' stop-color='%23b9c9db'/></linearGradient></defs><rect width='420' height='760' fill='url(%23ms)'/><path d='M0 760 L120 320 L240 760 Z' fill='%235c6b7d'/><path d='M120 320 L165 460 L75 460 Z' fill='%23ffffff'/><path d='M160 760 L290 240 L420 760 Z' fill='%234a5a6b'/><path d='M290 240 L340 400 L240 400 Z' fill='%23ffffff'/><path d='M-40 760 L60 470 L160 760 Z' fill='%236b7a8c'/></svg>\")"
 },
 {
-id:"paper",
-name:"ورق",
-css:"linear-gradient(rgba(12,20,17,.9),rgba(12,20,17,.95)),url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><rect width='60' height='60' fill='%230f1a16'/><path d='M0 30 H60' stroke='%231d322a' stroke-width='1'/><path d='M30 0 V60' stroke='%231d322a' stroke-width='1'/></svg>\")"
+id:"desert",
+name:"صحراء",
+css:"url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='760' viewBox='0 0 420 760'><defs><linearGradient id='ds' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23f6dfae'/><stop offset='1' stop-color='%23e0b877'/></linearGradient></defs><rect width='420' height='760' fill='url(%23ds)'/><circle cx='300' cy='160' r='52' fill='%23f2b45e' opacity='0.85'/><path d='M0 520 q110 -70 220 0 t220 0 v240 H0 Z' fill='%23d9a765'/><path d='M0 610 q120 -60 240 0 t240 0 v150 H0 Z' fill='%23c4914f'/></svg>\")"
+},
+{
+id:"night",
+name:"ليل",
+css:"url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='760' viewBox='0 0 420 760'><defs><linearGradient id='ng' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%230b1a33'/><stop offset='1' stop-color='%23223a5e'/></linearGradient></defs><rect width='420' height='760' fill='url(%23ng)'/><circle cx='320' cy='120' r='44' fill='%23f3eccb'/><circle cx='305' cy='110' r='44' fill='%230b1a33' opacity='0.9'/><g fill='%23ffffff'><circle cx='60' cy='90' r='2.4'/><circle cx='140' cy='180' r='1.8'/><circle cx='210' cy='70' r='2.2'/><circle cx='270' cy='230' r='1.6'/><circle cx='90' cy='300' r='2'/><circle cx='350' cy='300' r='1.7'/><circle cx='180' cy='380' r='1.9'/><circle cx='40' cy='430' r='1.6'/></g><path d='M0 620 q120 -60 240 0 t240 0 v140 H0 Z' fill='%230f2440'/></svg>\")"
 }
 ];
+
+function bgCustomGet(){
+try{
+return localStorage.getItem("bgCustom-v1")||"";
+}catch(error){
+return "";
+}
+}
+
+function bgDimGet(){
+try{
+const raw=Number(localStorage.getItem("bgDim-v1"));
+if(!isNaN(raw)&&raw>=0&&raw<=100)
+return raw;
+}catch(error){}
+return 45;
+}
+
+function bgDimApply(){
+const dim=bgDimGet();
+const alpha=Math.min(0.92,Math.max(0.05,dim/100));
+let veil=document.getElementById("bgVeil");
+if(!veil){
+veil=document.createElement("div");
+veil.id="bgVeil";
+document.body.insertBefore(veil,document.body.firstChild);
+}
+veil.style.background="rgba(0,0,0,"+alpha.toFixed(2)+")";
+const label=document.getElementById("bgDimLabel");
+if(label)
+label.textContent="إضاءة "+Math.round(100-dim)+"٪";
+}
+
+function bgDimSet(value){
+const dim=Math.min(92,Math.max(5,Number(value)||45));
+try{
+localStorage.setItem("bgDim-v1",String(dim));
+}catch(error){}
+bgDimApply();
+}
 
 function bgChoiceGet(){
 try{
@@ -22565,16 +22654,67 @@ return "none";
 
 function bgApply(){
 const id=bgChoiceGet();
-const set=BG_SETS.filter(function(row){return row.id===id;})[0]||BG_SETS[0];
 const body=document.body;
-if(!set||!set.css){
+let image="";
+if(id==="custom")
+image=bgCustomGet();
+else{
+const set=BG_SETS.filter(function(row){return row.id===id;})[0]||BG_SETS[0];
+image=(set&&set.css)?set.css:"";
+}
+if(!image){
 body.style.backgroundImage="";
 body.classList.remove("has-bg");
 }else{
-body.style.backgroundImage=set.css;
+body.style.backgroundImage=image;
 body.classList.add("has-bg");
 }
+bgDimApply();
 bgRender();
+}
+
+function bgPickFile(input){
+const file=(input&&input.files)?input.files[0]:null;
+if(!file)
+return;
+const note=document.getElementById("bgNote");
+if(note)note.textContent="بجهز الصورة...";
+const reader=new FileReader();
+reader.onload=function(){
+const image=new Image();
+image.onload=function(){
+try{
+const maxWidth=1600;
+const scale=Math.min(1,maxWidth/image.width);
+const canvas=document.createElement("canvas");
+canvas.width=Math.round(image.width*scale);
+canvas.height=Math.round(image.height*scale);
+const context=canvas.getContext("2d");
+context.drawImage(image,0,0,canvas.width,canvas.height);
+const dataUrl=canvas.toDataURL("image/jpeg",0.82);
+if(dataUrl.length>2600000){
+if(note)note.textContent="الصورة كبيرة أوي حتى بعد الضغط. جرّب صورة أصغر.";
+return;
+}
+localStorage.setItem("bgCustom-v1",dataUrl);
+localStorage.setItem("bgChoice-v1","custom");
+if(input)input.value="";
+bgApply();
+if(note)note.textContent="صورتك بقت خلفية المنصة ✓ لو النص مش واضح، زوّد التعتيم من السلايدر تحت.";
+instinctFlash("الخلفية بقت صورتك ✓");
+}catch(error){
+if(note)note.textContent="مقدرتش أستخدم الصورة دي. جرّب صورة تانية من معرضك.";
+}
+};
+image.onerror=function(){
+if(note)note.textContent="الملف ده مش صورة مقروءة. جرّب صورة تانية.";
+};
+image.src=String(reader.result||"");
+};
+reader.onerror=function(){
+if(note)note.textContent="مقدرتش أقرا الملف.";
+};
+reader.readAsDataURL(file);
 }
 
 function bgRender(){
@@ -22582,7 +22722,10 @@ const grid=document.getElementById("bgGrid");
 if(!grid)
 return;
 const current=bgChoiceGet();
-grid.innerHTML=BG_SETS.map(function(row){
+const custom=bgCustomGet();
+grid.innerHTML=(custom?'<button class="bg-swatch'+(current==="custom"?" on":"")+'" data-bg="custom" onclick="bgSet(this.dataset.bg)">'+
+'<span style="background-image:url(\''+custom+'\');background-size:cover;background-position:center"></span><b>صورتك</b></button>':"")+
+BG_SETS.map(function(row){
 return '<button class="bg-swatch'+(row.id===current?" on":"")+'" data-bg="'+row.id+'" onclick="bgSet(this.dataset.bg)">'+
 '<span style="background-image:'+(row.css?row.css.replace(/"/g,"&quot;"):"none")+';background:'+(row.css?"":"#16261e")+'"></span>'+
 '<b>'+escText(row.name)+'</b></button>';
