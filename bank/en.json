@@ -1881,6 +1881,102 @@
      "a": "A good doctor listens carefully to patients. He also explains the treatment clearly.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"prescription\" is written by...",
+     "options": [
+      "الطبيب",
+      "الممرض",
+      "الصيدلي",
+      "المريض"
+     ],
+     "ci": 0,
+     "a": "الطبيب",
+     "why": "الطبيب يكتب الروشتة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "If you feel ill, you ____ see a doctor.",
+     "options": [
+      "should",
+      "should to",
+      "shoulds",
+      "shoulding"
+     ],
+     "ci": 0,
+     "a": "should",
+     "why": "should + مصدر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The nurse has ____ the patient's temperature.",
+     "options": [
+      "taken",
+      "took",
+      "take",
+      "taking"
+     ],
+     "ci": 0,
+     "a": "taken",
+     "why": "المضارع التام.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence about a check-up you had.",
+     "a": "I had a check-up last month and the doctor said I was healthy.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"so that\" in a sentence about medicine.",
+     "a": "I set an alarm so that I do not forget my medicine.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"heal\" is closest in meaning to...",
+     "options": [
+      "recover",
+      "harm",
+      "hurt",
+      "break"
+     ],
+     "ci": 0,
+     "a": "recover",
+     "why": "heal = يشفي.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"side effect\" is...",
+     "options": [
+      "عَرَض جانبي للدواء",
+      "نتيجة إيجابية",
+      "جرعة زائدة",
+      "فحص إضافي"
+     ],
+     "ci": 0,
+     "a": "عَرَض جانبي للدواء",
+     "why": "side effect = أثر جانبي.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "What does \"in-patient\" mean?",
+     "options": [
+      "مريض يقيم في المستشفى",
+      "مريض خارجي",
+      "طبيب مقيم",
+      "زائر"
+     ],
+     "ci": 0,
+     "a": "مريض يقيم في المستشفى",
+     "why": "in-patient = مريض مقيم.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Write a sentence about the role of a pharmacist.",
+     "a": "A pharmacist explains how to take the medicine safely.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -3659,6 +3755,102 @@
     {
      "q": "Write two sentences about the disadvantages of machines.",
      "a": "Machines can cause pollution. They can also make some people lose their jobs.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"mechanic\" means...",
+     "options": [
+      "ميكانيكي",
+      "مهندس معماري",
+      "طبيب",
+      "نجار"
+     ],
+     "ci": 0,
+     "a": "ميكانيكي",
+     "why": "mechanic = ميكانيكي.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The tools ____ in a safe place.",
+     "options": [
+      "should be kept",
+      "should keep",
+      "should kept",
+      "should keeping"
+     ],
+     "ci": 0,
+     "a": "should be kept",
+     "why": "should be + p.p.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Machines make our lives ____.",
+     "options": [
+      "easier",
+      "easy",
+      "easiest",
+      "more easy"
+     ],
+     "ci": 0,
+     "a": "easier",
+     "why": "مقارنة.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence about a machine that needs repair.",
+     "a": "The old generator needs repairing before winter.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"because\" in a sentence about a breakdown.",
+     "a": "The production line stopped because a gear was broken.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"productivity\" means...",
+     "options": [
+      "الإنتاجية",
+      "التكلفة",
+      "الجودة",
+      "السرعة"
+     ],
+     "ci": 0,
+     "a": "الإنتاجية",
+     "why": "productivity = إنتاجية.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"safety helmet\" protects...",
+     "options": [
+      "الرأس",
+      "اليدين",
+      "القدمين",
+      "العينين"
+     ],
+     "ci": 0,
+     "a": "الرأس",
+     "why": "safety helmet = خوذة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The word \"wireless\" is closest in meaning to...",
+     "options": [
+      "without wires",
+      "with wires",
+      "broken",
+      "slow"
+     ],
+     "ci": 0,
+     "a": "without wires",
+     "why": "wireless = لاسلكي.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Write a sentence about a machine that failed.",
+     "a": "The old pump failed because nobody maintained it.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
     }
@@ -5477,6 +5669,115 @@
     {
      "q": "Write two sentences about water conservation.",
      "a": "We should fix leaking taps quickly. We can also collect rainwater for the garden.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"reforestation\" means...",
+     "options": [
+      "إعادة التشجير",
+      "قطع الأشجار",
+      "حرق الغابات",
+      "دراسة الغابات"
+     ],
+     "ci": 0,
+     "a": "إعادة التشجير",
+     "why": "reforestation = إعادة تشجير.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"recycling plant\" is a factory that...",
+     "options": [
+      "يعالج المخلفات لإعادة استخدامها",
+      "يصنع البلاستيك فقط",
+      "يحرق المخلفات",
+      "يبيع المخلفات"
+     ],
+     "ci": 0,
+     "a": "يعالج المخلفات لإعادة استخدامها",
+     "why": "recycling plant = مصنع تدوير.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Old newspapers ____ into new paper.",
+     "options": [
+      "are turned",
+      "turn",
+      "is turned",
+      "turning"
+     ],
+     "ci": 0,
+     "a": "are turned",
+     "why": "مبني للمجهول جمع.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "We should use ____ plastic than before.",
+     "options": [
+      "less",
+      "fewer",
+      "least",
+      "little of"
+     ],
+     "ci": 0,
+     "a": "less",
+     "why": "less + اسم غير معدود.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence about the effect of pollution on health.",
+     "a": "Air pollution can cause serious breathing problems.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"however\" in a sentence about cars.",
+     "a": "Cars are convenient. However, they cause a lot of pollution.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"emission test\" checks...",
+     "options": [
+      "مستوى انبعاث الغازات",
+      "سرعة السيارة",
+      "لون الدخان",
+      "حجم المحرك"
+     ],
+     "ci": 0,
+     "a": "مستوى انبعاث الغازات",
+     "why": "emission test = اختبار انبعاثات.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"green belt\" around a city is...",
+     "options": [
+      "حزام أخضر من الأشجار",
+      "طريق سريع",
+      "سور خرساني",
+      "منطقة صناعية"
+     ],
+     "ci": 0,
+     "a": "حزام أخضر من الأشجار",
+     "why": "green belt = حزام أخضر.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The word \"emission-free\" means...",
+     "options": [
+      "بلا انبعاثات ضارة",
+      "بانبعاثات عالية",
+      "بوقود أحفوري",
+      "مكلف"
+     ],
+     "ci": 0,
+     "a": "بلا انبعاثات ضارة",
+     "why": "emission-free = بلا انبعاثات.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Write a sentence about a law that protects the environment.",
+     "a": "The government passed a law to ban single-use plastic bags.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
     }
@@ -7406,6 +7707,115 @@
      "a": "I never leave rubbish on the sand. I also join beach clean-up days.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"shoal\" means...",
+     "options": [
+      "سرب أسماك",
+      "صخرة",
+      "جزيرة",
+      "قارب"
+     ],
+     "ci": 0,
+     "a": "سرب أسماك",
+     "why": "shoal = سرب.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Barnacle\" means...",
+     "options": [
+      "كائن بحري يلتصق بالصخور",
+      "سمكة كبيرة",
+      "طائر بحري",
+      "نبات"
+     ],
+     "ci": 0,
+     "a": "كائن بحري يلتصق بالصخور",
+     "why": "barnacle = برنقيل.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The sea ____ warmer year after year.",
+     "options": [
+      "is getting",
+      "get",
+      "gets to",
+      "getting"
+     ],
+     "ci": 0,
+     "a": "is getting",
+     "why": "المضارع المستمر.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "We saw ____ dolphins near the boat.",
+     "options": [
+      "a few",
+      "much",
+      "a little",
+      "any"
+     ],
+     "ci": 0,
+     "a": "a few",
+     "why": "a few + جمع معدود.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence about a sea creature you would like to see.",
+     "a": "I would like to see a whale in the open sea.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"so\" in a sentence about the beach.",
+     "a": "The beach was dirty, so we collected the rubbish.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"snorkel\" means...",
+     "options": [
+      "أنبوب تنفس للغطس",
+      "قارب صغير",
+      "شبكة صيد",
+      "زعانف"
+     ],
+     "ci": 0,
+     "a": "أنبوب تنفس للغطس",
+     "why": "snorkel = سنوركل.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"coral garden\" is...",
+     "options": [
+      "منطقة مرجان متنوعة",
+      "حديقة نباتات",
+      "مزرعة أسماك",
+      "متحف بحري"
+     ],
+     "ci": 0,
+     "a": "منطقة مرجان متنوعة",
+     "why": "coral garden = حديقة مرجان.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The word \"marine park\" means...",
+     "options": [
+      "محمية بحرية",
+      "ملعب رياضي",
+      "ميناء",
+      "مزرعة"
+     ],
+     "ci": 0,
+     "a": "محمية بحرية",
+     "why": "marine park = محمية بحرية.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Write a sentence about the effect of oil spills.",
+     "a": "Oil spills kill fish and birds along the coast.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
     }
    ]
   },
@@ -8926,6 +9336,141 @@
     {
      "q": "Write two sentences about how sport affects the mind.",
      "a": "Sport reduces stress and helps you sleep better. It also teaches you to work with others.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"sprint\" means...",
+     "options": [
+      "عدو سريع لمسافة قصيرة",
+      "مشي بطيء",
+      "سباحة",
+      "قفز"
+     ],
+     "ci": 0,
+     "a": "عدو سريع لمسافة قصيرة",
+     "why": "sprint = عدو سريع.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Core muscles\" are muscles of...",
+     "options": [
+      "منطقة وسط الجسم",
+      "الذراعين",
+      "الساقين فقط",
+      "الرقبة"
+     ],
+     "ci": 0,
+     "a": "منطقة وسط الجسم",
+     "why": "core muscles = عضلات الجذع.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"water break\" during exercise is important to...",
+     "options": [
+      "تعويض السوائل المفقودة",
+      "زيادة الوزن",
+      "إيقاف التمرين",
+      "تبريد الجسم فقط"
+     ],
+     "ci": 0,
+     "a": "تعويض السوائل المفقودة",
+     "why": "شرب الماء.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Burnout\" means...",
+     "options": [
+      "إجهاد شديد بسبب الجهد الزائد",
+      "زيادة الطاقة",
+      "راحة تامة",
+      "إصابة عضلية"
+     ],
+     "ci": 0,
+     "a": "إجهاد شديد بسبب الجهد الزائد",
+     "why": "burnout = إنهاك.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Doing exercise regularly ____ your mood.",
+     "options": [
+      "improves",
+      "improve",
+      "improving",
+      "improved to"
+     ],
+     "ci": 0,
+     "a": "improves",
+     "why": "الفاعل مفرد.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "She felt tired ____ she had slept badly.",
+     "options": [
+      "because",
+      "although",
+      "so that",
+      "unless"
+     ],
+     "ci": 0,
+     "a": "because",
+     "why": "سبب.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence about how you relax after studying.",
+     "a": "After studying I go for a short walk to relax.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"the more ... the better\" in a sentence about practice.",
+     "a": "The more you practise, the better you become.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"consistency\" means...",
+     "options": [
+      "الانتظام والاستمرار",
+      "التوقف",
+      "التنويع",
+      "التسريع"
+     ],
+     "ci": 0,
+     "a": "الانتظام والاستمرار",
+     "why": "consistency = انتظام.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"recovery day\" is a day for...",
+     "options": [
+      "الراحة بعد التمرين",
+      "التمرين العنيف",
+      "المباريات",
+      "الاختبارات"
+     ],
+     "ci": 0,
+     "a": "الراحة بعد التمرين",
+     "why": "recovery day = يوم راحة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The word \"willpower\" means...",
+     "options": [
+      "قوة الإرادة",
+      "قوة العضلات",
+      "سرعة الحركة",
+      "مرونة الجسم"
+     ],
+     "ci": 0,
+     "a": "قوة الإرادة",
+     "why": "willpower = إرادة.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Write a sentence about a sport you play or watch.",
+     "a": "I watch football matches with my friends every week.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
     }
@@ -10481,6 +11026,141 @@
     {
      "q": "Write two sentences about how technology changed learning.",
      "a": "Students can now attend lessons online. They can also watch videos to understand difficult topics.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"browser history\" means...",
+     "options": [
+      "سجل التصفح",
+      "سرعة الإنترنت",
+      "اسم المستخدم",
+      "نوع الجهاز"
+     ],
+     "ci": 0,
+     "a": "سجل التصفح",
+     "why": "browser history = سجل.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Cloud storage\" means saving files...",
+     "options": [
+      "على الإنترنت",
+      "على ورق",
+      "على فلاش فقط",
+      "على قرص صلب فقط"
+     ],
+     "ci": 0,
+     "a": "على الإنترنت",
+     "why": "cloud storage = تخزين سحابي.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"digital footprint\" is...",
+     "options": [
+      "أثر نشاطك على الإنترنت",
+      "حجم الجهاز",
+      "سرعة التنزيل",
+      "اسم الشبكة"
+     ],
+     "ci": 0,
+     "a": "أثر نشاطك على الإنترنت",
+     "why": "digital footprint = أثر رقمي.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "\"Video conference\" means...",
+     "options": [
+      "اجتماع عبر الفيديو",
+      "مؤتمر صحفي",
+      "محاضرة مسجلة",
+      "بث تلفزيوني"
+     ],
+     "ci": 0,
+     "a": "اجتماع عبر الفيديو",
+     "why": "video conference = مؤتمر مرئي.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The files ____ to the cloud last night.",
+     "options": [
+      "were uploaded",
+      "upload",
+      "is uploaded",
+      "uploading"
+     ],
+     "ci": 0,
+     "a": "were uploaded",
+     "why": "مبني للمجهول جمع ماضي.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "You should update your password ____ a few months.",
+     "options": [
+      "every",
+      "each of",
+      "all",
+      "much"
+     ],
+     "ci": 0,
+     "a": "every",
+     "why": "every few months.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Write a sentence about a useful app and why you use it.",
+     "a": "I use a dictionary app because it helps me learn new words quickly.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "Use \"not only ... but also\" in a sentence about phones.",
+     "a": "Phones are not only for calls but also for learning.",
+     "why": "إجابة نموذجية.",
+     "src": "مستوى متوسط"
+    },
+    {
+     "q": "The word \"notification\" is closest in meaning to...",
+     "options": [
+      "alert",
+      "silence",
+      "noise",
+      "error"
+     ],
+     "ci": 0,
+     "a": "alert",
+     "why": "notification = تنبيه.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "A \"smart board\" is used in...",
+     "options": [
+      "الفصول الدراسية",
+      "المطابخ",
+      "السيارات",
+      "المصانع"
+     ],
+     "ci": 0,
+     "a": "الفصول الدراسية",
+     "why": "smart board = سبورة ذكية.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "The word \"log in\" means...",
+     "options": [
+      "تسجيل الدخول",
+      "تسجيل الخروج",
+      "إغلاق الجهاز",
+      "حذف الحساب"
+     ],
+     "ci": 0,
+     "a": "تسجيل الدخول",
+     "why": "log in = تسجيل دخول.",
+     "src": "مستوى سهل"
+    },
+    {
+     "q": "Write a sentence about a rule for using phones in class.",
+     "a": "Students should keep their phones silent during lessons.",
      "why": "إجابة نموذجية.",
      "src": "مستوى متوسط"
     }
