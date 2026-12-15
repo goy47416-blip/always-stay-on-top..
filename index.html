@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1405";
+window.__BUILD_STAMP="2026-12-15T1330";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-1">
+<meta name="build" content="2026-12-14-3">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -26510,7 +26510,20 @@ closeQuizRunner();
 openPage("home");
 }
 
+function quizSubmitFab(on){
+var old=document.getElementById("quizSubmitFab");
+if(old&&old.parentNode)old.parentNode.removeChild(old);
+if(!on)return;
+var fb=document.createElement("button");
+fb.type="button";
+fb.id="quizSubmitFab";
+fb.className="quiz-sub-fab";
+fb.textContent="تسليم الكويز";
+fb.onclick=function(){try{quizSubmit();}catch(error){}};
+document.body.appendChild(fb);
+}
 function closeQuizRunner(){
+quizSubmitFab(false);
 quizAnsSave();
 quizLeaveHide();
 
@@ -27051,11 +27064,14 @@ html+=submitted?
 if(submitted){
 examClockStop();
 body.innerHTML=examPerfHtml()+html;
+quizSubmitFab(false);
 }else if(quizState.exam){
 body.innerHTML=examBarHtml()+html;
 examClockStart();
+quizSubmitFab(true);
 }else{
 body.innerHTML=html;
+quizSubmitFab(true);
 }
 
 }
@@ -33714,7 +33730,7 @@ listBox.scrollIntoView({behavior:"smooth",block:"start"});
 
 var LIB_VIEW={k:"",s:""};
 var LIB_STORY_CATS=["روايات","قصص وعبر","قصص الأنبياء","رعب","كتب حكم"];
-var LIB_TITLES={stories:"القصص والروايات",study:"الكتب العلمية",summary:"الملخصات والمذكرات",book:"المراجع",external:"الكتب الخارجية — تالتة ثانوي",fav:"المفضلة"};
+var LIB_TITLES={stories:"القصص والروايات",study:"الكتب التعليمية",summary:"الملخصات والمذكرات",book:"الكتب الخارجية والمراجع",fav:"المفضلة"};
 var LIB_TONE={
 "كيمياء":["#a78bfa","#6d28d9"],
 "فيزياء":["#f9a8d4","#be185d"],
@@ -33756,28 +33772,7 @@ function libBookGrid(rows,emptyText){
 if(!rows.length)return '<div class="lib-empty">'+escText(emptyText||"مفيش ملفات هنا لسه.")+'</div>';
 return '<div class="lib-bks">'+rows.map(libBookCard).join("")+'</div>';
 }
-function libExternalGrid(data){
-var rows=(data.externalCatalog&&data.externalCatalog.subjects)||[];
-if(!rows.length)return '<div class="lib-empty">قائمة الكتب الخارجية غير متاحة حاليًا.</div>';
-return '<div class="lib-ext-grid">'+rows.map(function(s){
-return '<button type="button" class="lib-ext-sub '+escText(s.tone)+'" onclick="libOpenSubject(&#39;'+escText(s.key)+'&#39;)">'+
-'<span class="lib-ext-cover"><i>'+escText(s.mark)+'</i><b>'+escText(s.title)+'</b><small>ثالثة ثانوي</small></span>'+
-'<strong>'+escText(s.title)+'</strong><small>'+s.books.length+' عناوين متاحة للعرض</small></button>';
-}).join("")+'</div><p class="lib-ext-note">العناوين وروابط المتاجر للعام 2026/2027. الشراء يتم من المتجر الخارجي، والاسعار والتوفر قد يتغيران.</p>';
-}
-function libExternalBooks(data,key){
-var rows=(data.externalCatalog&&data.externalCatalog.subjects)||[];
-var s=rows.filter(function(x){return x.key===key;})[0];
-if(!s)return '<div class="lib-empty">القسم غير موجود.</div>';
-return '<div class="lib-ext-list">'+s.books.map(function(title,i){
-return '<a class="lib-ext-book" href="'+escText(s.url)+'" target="_blank" rel="noopener noreferrer">'+
-'<span class="lib-ext-mini '+escText(s.tone)+'"><b>'+escText(s.mark)+'</b></span>'+
-'<span class="lib-ext-book-info"><b>'+escText(title)+'</b><small>كتاب خارجي • الصف الثالث الثانوي • 2026/2027</small></span>'+
-'<span class="lib-ext-go">عرض بالمتجر ↗</span></a>';
-}).join("")+'</div><div class="lib-ext-source"><span>المصدر الخارجي: '+escText(s.title)+'</span><a href="'+escText(s.url)+'" target="_blank" rel="noopener noreferrer">كل كتب المادة ↗</a></div>';
-}
-function libSubjectGrid(sections,kind,data){
-if(kind==="external")return libExternalGrid(data);
+function libSubjectGrid(sections,kind){
 var cards=[];
 sections.forEach(function(sec){
 if(sec.key==="قصص")return;
@@ -33823,7 +33818,7 @@ if(LIB_VIEW.s){
 var sec=sections.filter(function(x){return x.key===LIB_VIEW.s;})[0];
 if(!sec){LIB_VIEW.s="";libPaint();return;}
 title=sec.title;
-rows=k==="external"?[]:libSectionRows(sec,k);
+rows=libSectionRows(sec,k);
 }else if(k==="stories"){
 var story=sections.filter(function(x){return x.key==="قصص";})[0];
 rows=story?libSectionRows(story,"study"):[];
@@ -33837,13 +33832,11 @@ var html='<div class="lib-back-row"><button type="button" class="lib-back" oncli
 '<h3 class="lib-inner-t">'+escText(title)+'</h3>'+
 (subjects?'':'<small class="lib-inner-n">'+rows.length+' ملف</small>')+'</div>';
 if(subjects){
-html+=libSubjectGrid(sections,k,data);
+html+=libSubjectGrid(sections,k);
 }else if(k==="fav"&&!rows.length){
 html+='<div class="lib-empty">المفضلة لسه فاضية. دوس على النجمة ☆ فوق أي كتاب وهويتحفظ هنا.</div>';
 }else if(k==="stories"&&!rows.length){
 html+='<div class="lib-empty">مفيش قصص أو روايات في المكتبة لسه.</div>';
-}else if(k==="external"){
-html+=libExternalBooks(data,LIB_VIEW.s);
 }else{
 html+=libBookGrid(rows);
 }
@@ -33851,7 +33844,6 @@ html+='<div id="shelfList"></div>';
 box.innerHTML=html;
 libBind(box);
 }
-function catalogCount(){try{return (SHELF_CACHE&&SHELF_CACHE.externalCatalog&&SHELF_CACHE.externalCatalog.subjects||[]).reduce(function(n,s){return n+s.books.length;},0)||23;}catch(e){return 23;}}
 function shelfRender(){
 var box=document.getElementById("shelfGrid");
 if(!box)return;
@@ -33881,9 +33873,9 @@ html+='<div class="lib-resume'+(last?' has-last':'')+'" data-file="'+escText(Str
 
 var cards=[
 {ico:"book",t:"القصص والروايات",sub:"عالم من الحكايات",n:stories.length,act:"libOpenCat(&#39;stories&#39;)"},
-{ico:"cap",t:"الكتب العلمية",sub:"مراجع ومعرفة علمية",n:books.length,act:"libOpenCat(&#39;study&#39;)"},
-{ico:"shelf",t:"الكتب الخارجية",sub:"كتب تالتة ثانوي 2026/2027",n:catalogCount(),act:"libOpenCat(&#39;external&#39;)"},
+{ico:"cap",t:"الكتب التعليمية",sub:"تعلّم واكتشف",n:books.length+sums.length,act:"libOpenCat(&#39;study&#39;)"},
 {ico:"doc",t:"الملخصات والمذكرات",sub:"خلاصة كل درس",n:sums.length,act:"libOpenCat(&#39;summary&#39;)"},
+{ico:"shelf",t:"الكتب الخارجية والمراجع",sub:"مصادر إضافية",n:books.length,act:"libOpenCat(&#39;book&#39;)"},
 {ico:"mark",t:"المفضلة",sub:"محفوظاتك الخاصة",n:favs.length,act:"libOpenCat(&#39;fav&#39;)"}
 ];
 html+='<h3 class="lib-sec">استكشف المكتبة</h3><div class="lib-grid2">';
@@ -35849,6 +35841,10 @@ background:rgba(255,255,255,.05);color:#f6efe0;font-size:13px;margin:0 0 10px;fo
 .lib-empty{padding:16px;border-radius:14px;border:1px dashed rgba(217,178,106,.28);
 color:rgba(232,226,212,.7);font-size:12px;text-align:center;}
 #shelfList .lib-row{margin-bottom:8px;}
+.quiz-sub-fab{position:fixed;left:14px;right:auto;bottom:calc(100px + env(safe-area-inset-bottom));z-index:9998;
+padding:12px 20px;border:0;border-radius:14px;font-family:inherit;font-size:14px;font-weight:800;color:#fff;
+background:linear-gradient(110deg,#7657e8,#4b62c9);box-shadow:0 8px 20px rgba(65,63,160,.45);cursor:pointer;}
+.quiz-sub-fab:active{transform:scale(.97);}
 .lib-back-row{display:flex;align-items:center;gap:8px;margin:2px 0 12px;}
 .lib-back{border:1px solid rgba(217,178,106,.35);background:rgba(255,255,255,.05);color:#f0d9a8;
 font-size:12px;padding:7px 11px;border-radius:11px;cursor:pointer;font-family:inherit;flex:0 0 auto;}
@@ -35929,31 +35925,6 @@ border:1px solid rgba(255,255,255,.42) !important;
 }
 </style>
 <link rel="stylesheet" href="theme.css?v=20261215-mobile-fix">
-
-<style>
-/* External books library cards */
-.lib-ext-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:10px 0 16px}
-.lib-ext-sub{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center;padding:10px;border:1px solid rgba(217,178,106,.2);border-radius:17px;background:linear-gradient(155deg,#17243a,#101827);color:#f4ecda;font-family:inherit;cursor:pointer;min-width:0}
-.lib-ext-cover{height:148px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;border-radius:11px;position:relative;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.25);background:linear-gradient(145deg,#d6a94d,#77501d);color:#fff}
-.lib-ext-cover:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.38);border-radius:7px}
-.lib-ext-cover i{font-style:normal;font-size:30px;font-weight:900;z-index:1;text-shadow:0 2px 8px #0005}
-.lib-ext-cover b{font-size:14px;z-index:1}.lib-ext-cover small{font-size:10px;z-index:1;opacity:.9}
-.lib-ext-sub.ar .lib-ext-cover,.lib-ext-mini.ar{background:linear-gradient(145deg,#d6a94d,#80521e)}
-.lib-ext-sub.en .lib-ext-cover,.lib-ext-mini.en{background:linear-gradient(145deg,#5da9c7,#1b4268)}
-.lib-ext-sub.math .lib-ext-cover,.lib-ext-mini.math{background:linear-gradient(145deg,#62b6df,#174d80)}
-.lib-ext-sub.physics .lib-ext-cover,.lib-ext-mini.physics{background:linear-gradient(145deg,#d77ca9,#71365c)}
-.lib-ext-sub.chem .lib-ext-cover,.lib-ext-mini.chem{background:linear-gradient(145deg,#9c83d7,#49337d)}
-.lib-ext-sub.bio .lib-ext-cover,.lib-ext-mini.bio{background:linear-gradient(145deg,#54b994,#185b4a)}
-.lib-ext-sub>strong{font-size:13px}.lib-ext-sub>small{font-size:10px;color:rgba(232,226,212,.65)}
-.lib-ext-note{font-size:11px;color:rgba(232,226,212,.6);text-align:center;margin:8px 0 14px;line-height:1.8}
-.lib-ext-list{display:flex;flex-direction:column;gap:9px;margin:12px 0}
-.lib-ext-book{display:flex;align-items:center;gap:11px;text-decoration:none;padding:10px;border-radius:14px;background:linear-gradient(145deg,#17243a,#111a2a);border:1px solid rgba(217,178,106,.18);color:#f5ead1;min-width:0}
-.lib-ext-mini{width:45px;height:58px;flex:0 0 45px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(145deg,#d6a94d,#80521e);box-shadow:0 4px 10px #0005}
-.lib-ext-mini b{font-size:12px;color:white}.lib-ext-book-info{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.lib-ext-book-info b{font-size:12px;line-height:1.55}.lib-ext-book-info small{font-size:10px;color:rgba(232,226,212,.55)}
-.lib-ext-go{font-size:10px;color:#e5c078;white-space:nowrap}.lib-ext-source{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:11px;color:#cbd5e1}.lib-ext-source a{color:#f0c96f;text-decoration:none;white-space:nowrap}
-@media(max-width:380px){.lib-ext-go{font-size:9px}.lib-ext-book{gap:7px;padding:8px}}
-</style>
-
 </body>
 
 </html>  
