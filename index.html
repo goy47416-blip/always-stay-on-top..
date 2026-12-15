@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0030";
+window.__BUILD_STAMP="2026-12-18T0045";
 (function(){
 try{
 var seen="";
@@ -29619,6 +29619,13 @@ bar.className="t-bar";
 el.appendChild(ico);
 el.appendChild(body);
 el.appendChild(bar);
+const xbtn=document.createElement("button");
+xbtn.type="button";
+xbtn.className="t-x";
+xbtn.setAttribute("aria-label","\u0625\u063a\u0644\u0627\u0642");
+xbtn.textContent="\u2715";
+xbtn.onclick=function(ev){ev.stopPropagation();if(el.parentNode)el.parentNode.removeChild(el);};
+el.appendChild(xbtn);
 box.appendChild(el);
 setTimeout(function(){el.classList.add("in");},30);
 requestAnimationFrame(function(){el.classList.add("in");});
@@ -38221,6 +38228,30 @@ window.analysisRender=render;
 #pubLibList .pub-row b{color:#f6ecd9!important}
 #pubLibList .pub-row small{color:#aebbd0!important}
 #pubLibList .pub-row .pub-ico{background:rgba(217,178,106,.14)!important}
+</style>
+<style id="theme-fix-20261218">
+/* toasts: dark + closable */
+.top-toast{background:linear-gradient(160deg,#12332a,#0a1f1b)!important;border:1px solid rgba(233,194,92,.34)!important;border-right:4px solid #F0D060!important;box-shadow:0 12px 28px rgba(0,0,0,.45)!important}
+.top-toast .t-tag{color:#F0D060!important;opacity:.95!important}
+.top-toast .t-text{color:#EAF4EE!important}
+.top-toast .t-ico{color:#F0D060!important}
+.top-toast .t-bar{background:#F0D060!important}
+.top-toast .t-x{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(233,194,92,.4);background:rgba(233,194,92,.12);color:#F0D060;font-size:12px;line-height:1;font-weight:900;padding:0;cursor:pointer;z-index:2}
+/* quiz review: kill every light nth-child background and blue frame */
+#quizRunner .qr-option:nth-child(n){background:#0d241e!important;border:1px solid rgba(255,255,255,.13)!important;color:#E7F1EA!important;box-shadow:none!important}
+#quizRunner .qr-option:nth-child(n) .qr-letter{background:rgba(233,194,92,.16)!important;color:#F0D060!important;box-shadow:none!important}
+#quizRunner .qr-option.picked:nth-child(n){background:#132f26!important;border-color:rgba(233,194,92,.65)!important;color:#F6FBF7!important;box-shadow:0 0 0 1px rgba(233,194,92,.3)!important}
+#quizRunner .qr-option.picked:nth-child(n) .qr-letter{background:rgba(233,194,92,.32)!important;color:#20180a!important}
+#quizRunner .qr-option.right:nth-child(n){background:rgba(47,191,122,.16)!important;border-color:#2fbf7a!important;color:#EAFBF1!important;box-shadow:none!important}
+#quizRunner .qr-option.right:nth-child(n) .qr-letter{background:rgba(47,191,122,.3)!important;color:#8ff0b8!important}
+#quizRunner .qr-option.wrong:nth-child(n){background:rgba(214,64,64,.18)!important;border-color:#e05252!important;color:#FFE8E8!important;box-shadow:none!important}
+#quizRunner .qr-option.wrong:nth-child(n) .qr-letter{background:rgba(214,64,64,.3)!important;color:#ff9a9a!important}
+#quizRunner .qr-option.right:nth-child(n)::after{color:#2fbf7a!important}
+#quizRunner .qr-option.wrong:nth-child(n)::after{color:#e05252!important}
+#quizRunner .qr-review-item:nth-child(n){background:linear-gradient(160deg,#10312a,#0a1f1b)!important;border:1px solid rgba(233,194,92,.26)!important;box-shadow:none!important}
+#quizRunner .qr-qnum:nth-child(n){background:rgba(233,194,92,.16)!important;color:#F0D060!important;border:1px solid rgba(233,194,92,.42)!important;box-shadow:none!important}
+#quizRunner .qr-score:nth-child(n){color:#F0D060!important}
+#quizRunner .qr-review-line:nth-child(n){color:#A9C9B9!important}
 </style>
 <style id="profile-photo-20261218">
 #heroAvatar{position:relative;overflow:hidden;cursor:pointer}
