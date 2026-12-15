@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1900";
+window.__BUILD_STAMP="2026-12-15T1910";
 (function(){
 try{
 var seen="";
@@ -34390,7 +34390,7 @@ SPEED.total=speedSecs(q);
 SPEED.left=SPEED.total;
 var opts=(q.options&&q.options.length)?q.options:[q.a];
 var html='<div class="sp-top"><span>سؤال '+(SPEED.i+1)+' من ١٠</span><span class="sp-score">صح: '+SPEED.score+'</span></div>'+
-((SPEED.mode==="mini"||SPEED.mode==="wit")?'':'<div class="sp-bar"><i id="speedBar" style="width:100%"></i><b id="speedClock">'+SPEED.total+'ث</b></div>')+
+((SPEED.mode==="mini"||SPEED.mode==="wit"||SPEED.mode==="streak")?'':'<div class="sp-bar"><i id="speedBar" style="width:100%"></i><b id="speedClock">'+SPEED.total+'ث</b></div>')+
 '<div class="sp-q">'+escText(String(q.q||""))+'</div><div class="sp-opts">';
 opts.forEach(function(op,idx){
 html+='<button type="button" class="sp-opt" data-idx="'+idx+'" onclick="speedPick('+idx+')">'+escText(String(op))+'</button>';
@@ -34398,7 +34398,7 @@ html+='<button type="button" class="sp-opt" data-idx="'+idx+'" onclick="speedPic
 html+='</div><p class="sp-hint" id="speedWhy"></p>';
 stage.innerHTML=html;
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
-if(SPEED.mode!=="mini"&&SPEED.mode!=="wit"){
+if(SPEED.mode!=="mini"&&SPEED.mode!=="wit"&&SPEED.mode!=="streak"){
 SPEED.timer=setInterval(function(){
 SPEED.left-=1;
 var bar=document.getElementById("speedBar");
@@ -34457,17 +34457,22 @@ if(!isMini){
 try{
 if(isKnow)award=xpAward(50,"مهمة المعرفة","خلصت مهمة المعرفة ("+SPEED.score+"/10)","knowledge-"+todayString());
 else if(SPEED.mode==="wit")award=xpAward(40,"اختبار ذكائك","حليت اختبار ذكاء ("+SPEED.score+"/10)","wit-"+todayString());
+else if(SPEED.mode==="streak"){
+var chain=streakChalFinish();
+award=xpAward(30,"تحدي الاستمرارية","حافظت على سلسلتك النهاردة — "+chain+" يوم","streak-"+todayString());
+}
 else award=xpAward(45,"تحدي السرعة","خلصت تحدي السرعة — "+speedSubjectName(SPEED.key)+" ("+SPEED.score+"/10)","speed-"+SPEED.key+"-"+todayString());
 }catch(error){}
 }
 var isWit=SPEED.mode==="wit";
-var label=isKnow?"مهمة المعرفة":(isWit?"اختبار ذكائك":speedSubjectName(SPEED.key));
+var isStreak=SPEED.mode==="streak";
+var label=isKnow?"مهمة المعرفة":(isWit?"اختبار ذكائك":(isStreak?"تحدي الاستمرارية":speedSubjectName(SPEED.key)));
 var arDigits=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});};
 var msg=isMini?"امتحان تدريبي — النتيجة من ١٠":(award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم');
 stage.innerHTML='<div class="sp-done"><div class="sp-done-score">'+arDigits(SPEED.score)+' / ١٠</div>'+
 '<p>'+escText(label)+' — '+msg+'</p>'+
-'<button type="button" class="sp-start" onclick="'+(isMini?"miniStart()":(isKnow?"knowledgeStart()":(isWit?"witStart()":"speedStart()")))+'">جرّب تاني</button>'+
-'<button type="button" class="sp-again" onclick="'+(isMini?"miniOpen()":(isKnow?"knowledgeOpen()":(isWit?"witOpen()":"speedOpen()")))+'">اختار حاجة تانية</button></div>';
+'<button type="button" class="sp-start" onclick="'+(isMini?"miniStart()":(isKnow?"knowledgeStart()":(isWit?"witStart()":(isStreak?"streakChalStart()":"speedStart()"))))+'">جرّب تاني</button>'+
+'<button type="button" class="sp-again" onclick="'+(isMini?"miniOpen()":(isKnow?"knowledgeOpen()":(isWit?"witOpen()":(isStreak?"streakChalOpen()":"speedOpen()"))))+'">اختار حاجة تانية</button></div>';
 var btn=document.getElementById("speedStartBtn");
 if(btn)btn.disabled=false;
 }
@@ -34634,6 +34639,84 @@ speedQuestion();
 if(hint)hint.textContent="مش قادر أحمّل الأسئلة دلوقتي. جرّب تاني بعد شوية.";
 });
 }
+var SCHAL_KEY="astot-streakchal-v1";
+function schalDays(){
+try{var a=JSON.parse(localStorage.getItem(SCHAL_KEY)||"[]");return Array.isArray(a)?a:[];}catch(error){return [];}
+}
+function schalSave(list){
+try{localStorage.setItem(SCHAL_KEY,JSON.stringify(list.slice(-400)));}catch(error){}
+}
+function schalDoneToday(){
+return schalDays().indexOf(todayString())>=0;
+}
+function schalCount(){
+var list=schalDays();
+if(!list.length)return 0;
+var set={};
+list.forEach(function(d){set[String(d)]=1;});
+var day=todayString();
+if(!set[day]){
+var y=new Date(Date.now()-86400000);
+day=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+if(!set[day])return 0;
+}
+var n=0;
+var cur=new Date(day+"T12:00:00");
+while(set[cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-"+String(cur.getDate()).padStart(2,"0")]){
+n++;
+cur=new Date(cur.getTime()-86400000);
+if(n>400)break;
+}
+return n;
+}
+function streakChalOpen(){
+SPEED.mode="streak";SPEED.stage="miniStage";SPEED.key="";SPEED.lesson="";
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+try{openPage("miniexam");}catch(error){}
+miniHead("🔥 تحدي الاستمرارية","١٠ أسئلة كل يوم تحافظ على السلسلة");
+var st=document.getElementById("miniStage");if(st)st.innerHTML="";
+var ls=document.getElementById("miniLessons");if(ls)ls.innerHTML="";
+var done=schalDoneToday();
+var count=schalCount();
+var pick=document.getElementById("miniPick");
+if(pick)pick.innerHTML=done?'<button type="button" class="sp-chip on" onclick="streakChalStart()">جرّب تاني النهاردة</button>':'<button type="button" class="sp-chip on" onclick="streakChalStart()">ابدأ تحدي النهاردة</button>';
+var hint=document.getElementById("miniHint");
+if(hint)hint.textContent=(done?"خلصت تحدي النهاردة ✓ — ":"")+"سلسلتك دلوقتي: "+count+" يوم ورا بعض. الأسئلة من كل موادك.";
+}
+function streakChalStart(){
+var hint=document.getElementById("miniHint");
+if(hint)hint.textContent="بجيب الأسئلة...";
+var keys=BANK_SUBJECTS.map(function(row){return row[0];});
+Promise.all(keys.map(function(k){return bankFetch(k).catch(function(){return null;});})).then(function(list){
+var pool=[];
+list.forEach(function(data,idx){
+if(!data)return;
+try{
+bankPool(data,"all","","").forEach(function(q){
+if((q.options||[]).length<2)return;
+pool.push(q);
+});
+}catch(error){}
+});
+if(!pool.length){
+if(hint)hint.textContent="مش قادر أحمّل الأسئلة دلوقتي. جرّب تاني بعد شوية.";
+return;
+}
+for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+SPEED.pool=pool.slice(0,10);
+SPEED.i=0;SPEED.score=0;SPEED.locked=false;
+if(hint)hint.textContent="";
+speedQuestion();
+}).catch(function(){
+if(hint)hint.textContent="مش قادر أحمّل الأسئلة دلوقتي. جرّب تاني بعد شوية.";
+});
+}
+function streakChalFinish(){
+var list=schalDays();
+var day=todayString();
+if(list.indexOf(day)<0){list.push(day);schalSave(list);}
+return schalCount();
+}
 function missionGo(key){
 var row=MISSIONS.filter(function(item){return item.key===key;})[0];
 if(!row)return;
@@ -34642,6 +34725,7 @@ if(key==="mini"){miniOpen();return;}
 if(key==="knowledge"){knowledgeOpen();return;}
 if(key==="memory"){memoryOpen();return;}
 if(key==="wit"){witOpen();return;}
+if(key==="streak"){streakChalOpen();return;}
 var status=missionStatus(key);
 if(status==="locked"){missionLockedWhy(key);return;}
 try{
