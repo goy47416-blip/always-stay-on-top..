@@ -1,30 +1,36 @@
 {
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "note": "كل عنصر: id, title, author, category, subject, file, pages, source_url. category واحدة من: ملخصات / كتب خارجية / روايات / قصص وعبر / قصص الأنبياء / كتب حكم / رعب.",
   "categories": [
     {
-      "id": "ملخصات",
-      "kind": "summary",
-      "label": "ملخصات المنهج",
-      "icon": "📝"
+      "id": "روايات",
+      "kind": "book",
+      "label": "قصص وروايات",
+      "icon": "📚"
+    },
+    {
+      "id": "كتب علمية",
+      "kind": "book",
+      "label": "الكتب العلمية",
+      "icon": "🔬"
     },
     {
       "id": "كتب خارجية",
       "kind": "book",
-      "label": "كتب خارجية لكل مادة",
-      "icon": "📗"
+      "label": "الكتب الخارجية لكل مادة",
+      "icon": "📘"
     },
     {
-      "id": "روايات",
-      "kind": "book",
-      "label": "روايات",
-      "icon": "📚"
+      "id": "ملخصات",
+      "kind": "summary",
+      "label": "الملخصات والمذكرات",
+      "icon": "📝"
     },
     {
       "id": "قصص وعبر",
       "kind": "book",
-      "label": "قصص فيها عبر",
+      "label": "قصص وعبر",
       "icon": "🪶"
     },
     {
@@ -32,29 +38,18 @@
       "kind": "book",
       "label": "قصص الأنبياء",
       "icon": "🕌"
-    },
-    {
-      "id": "كتب حكم",
-      "kind": "book",
-      "label": "كتب حكم",
-      "icon": "🧭"
-    },
-    {
-      "id": "رعب",
-      "kind": "book",
-      "label": "رعب وغرائب",
-      "icon": "🕯️"
     }
   ],
   "counts": {
-    "total": 327,
-    "ملخصات": 306,
-    "كتب خارجية": 7,
+    "total": 98,
+    "ملخصات": 75,
+    "كتب علمية": 4,
     "روايات": 5,
     "قصص وعبر": 3,
     "قصص الأنبياء": 2,
-    "كتب حكم": 2,
-    "رعب": 2
+    "كتب حكم": 1,
+    "رعب": 2,
+    "كتب خارجية": 6
   },
   "items": [
     {
@@ -72,7 +67,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 69008
+      "bytes": 69008,
+      "cover": "assets/covers/subject-biology.svg"
     },
     {
       "id": "bio-02",
@@ -89,7 +85,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70531
+      "bytes": 70531,
+      "cover": "assets/covers/subject-biology.svg"
     },
     {
       "id": "bio-03",
@@ -106,7 +103,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 67879
+      "bytes": 67879,
+      "cover": "assets/covers/subject-biology.svg"
     },
     {
       "id": "bio-04",
@@ -123,7 +121,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 73311
+      "bytes": 73311,
+      "cover": "assets/covers/subject-biology.svg"
     },
     {
       "id": "bio-05",
@@ -140,7 +139,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71427
+      "bytes": 71427,
+      "cover": "assets/covers/subject-biology.svg"
     },
     {
       "id": "bio-06",
@@ -157,7 +157,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71939
+      "bytes": 71939,
+      "cover": "assets/covers/subject-biology.svg"
     },
     {
       "id": "bio-07",
@@ -174,7 +175,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 69299
+      "bytes": 69299,
+      "cover": "assets/covers/subject-biology.svg"
     },
     {
       "id": "en-01",
@@ -191,7 +193,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 78046
+      "bytes": 78046,
+      "cover": "assets/covers/subject-english.svg"
     },
     {
       "id": "en-02",
@@ -208,7 +211,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 74830
+      "bytes": 74830,
+      "cover": "assets/covers/subject-english.svg"
     },
     {
       "id": "en-03",
@@ -225,7 +229,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 74816
+      "bytes": 74816,
+      "cover": "assets/covers/subject-english.svg"
     },
     {
       "id": "en-04",
@@ -242,7 +247,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 76196
+      "bytes": 76196,
+      "cover": "assets/covers/subject-english.svg"
     },
     {
       "id": "en-05",
@@ -259,7 +265,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 74964
+      "bytes": 74964,
+      "cover": "assets/covers/subject-english.svg"
     },
     {
       "id": "en-06",
@@ -276,7 +283,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 72544
+      "bytes": 72544,
+      "cover": "assets/covers/subject-english.svg"
     },
     {
       "id": "math-01",
@@ -293,7 +301,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 81004
+      "bytes": 81004,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-02",
@@ -310,7 +319,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 85370
+      "bytes": 85370,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-03",
@@ -327,7 +337,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 77329
+      "bytes": 77329,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-04",
@@ -344,7 +355,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 79864
+      "bytes": 79864,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-05",
@@ -361,7 +373,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 86565
+      "bytes": 86565,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-06",
@@ -378,7 +391,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 81406
+      "bytes": 81406,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-07",
@@ -395,7 +409,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 83317
+      "bytes": 83317,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-08",
@@ -412,7 +427,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 86236
+      "bytes": 86236,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-09",
@@ -429,7 +445,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 77340
+      "bytes": 77340,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-10",
@@ -446,7 +463,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 79980
+      "bytes": 79980,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-11",
@@ -463,7 +481,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 84798
+      "bytes": 84798,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "math-12",
@@ -480,7 +499,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 76858
+      "bytes": 76858,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "physics-01",
@@ -497,7 +517,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 82730
+      "bytes": 82730,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "physics-02",
@@ -514,7 +535,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 78343
+      "bytes": 78343,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "physics-03",
@@ -531,7 +553,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 78320
+      "bytes": 78320,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "physics-04",
@@ -548,7 +571,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 82950
+      "bytes": 82950,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "physics-05",
@@ -565,7 +589,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 77156
+      "bytes": 77156,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "physics-06",
@@ -582,7 +607,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71400
+      "bytes": 71400,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "physics-07",
@@ -599,7 +625,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 72716
+      "bytes": 72716,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "physics-08",
@@ -616,7 +643,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 80714
+      "bytes": 80714,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "chem-01",
@@ -633,7 +661,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 97053
+      "bytes": 97053,
+      "cover": "assets/covers/subject-chemistry.svg"
     },
     {
       "id": "chem-02",
@@ -650,7 +679,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 89904
+      "bytes": 89904,
+      "cover": "assets/covers/subject-chemistry.svg"
     },
     {
       "id": "chem-03",
@@ -667,7 +697,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 96853
+      "bytes": 96853,
+      "cover": "assets/covers/subject-chemistry.svg"
     },
     {
       "id": "chem-04",
@@ -684,7 +715,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 89682
+      "bytes": 89682,
+      "cover": "assets/covers/subject-chemistry.svg"
     },
     {
       "id": "chem-05",
@@ -701,7 +733,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 94768
+      "bytes": 94768,
+      "cover": "assets/covers/subject-chemistry.svg"
     },
     {
       "id": "ar-01",
@@ -718,7 +751,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 84848
+      "bytes": 84848,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-02",
@@ -735,7 +769,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 76295
+      "bytes": 76295,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-03",
@@ -752,7 +787,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 78562
+      "bytes": 78562,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-04",
@@ -769,7 +805,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 77075
+      "bytes": 77075,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-05",
@@ -786,7 +823,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 73602
+      "bytes": 73602,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-06",
@@ -803,7 +841,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 74030
+      "bytes": 74030,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-07",
@@ -820,7 +859,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 84112
+      "bytes": 84112,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-08",
@@ -837,7 +877,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 73993
+      "bytes": 73993,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-09",
@@ -854,7 +895,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71126
+      "bytes": 71126,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-10",
@@ -871,7 +913,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71139
+      "bytes": 71139,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-11",
@@ -888,7 +931,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 74486
+      "bytes": 74486,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-12",
@@ -905,7 +949,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 73773
+      "bytes": 73773,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-13",
@@ -922,7 +967,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 66456
+      "bytes": 66456,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-14",
@@ -939,7 +985,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 69109
+      "bytes": 69109,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-15",
@@ -956,7 +1003,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71316
+      "bytes": 71316,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-16",
@@ -973,7 +1021,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70856
+      "bytes": 70856,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-17",
@@ -990,7 +1039,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70527
+      "bytes": 70527,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-18",
@@ -1007,7 +1057,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70872
+      "bytes": 70872,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-19",
@@ -1024,7 +1075,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70153
+      "bytes": 70153,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-20",
@@ -1041,7 +1093,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 73638
+      "bytes": 73638,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-21",
@@ -1058,7 +1111,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71079
+      "bytes": 71079,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-22",
@@ -1075,7 +1129,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 73074
+      "bytes": 73074,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-23",
@@ -1092,7 +1147,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70199
+      "bytes": 70199,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-24",
@@ -1109,7 +1165,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71435
+      "bytes": 71435,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-25",
@@ -1126,7 +1183,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70841
+      "bytes": 70841,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-26",
@@ -1143,7 +1201,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 71814
+      "bytes": 71814,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-27",
@@ -1160,7 +1219,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70329
+      "bytes": 70329,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-28",
@@ -1177,7 +1237,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 69555
+      "bytes": 69555,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-29",
@@ -1194,7 +1255,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 70738
+      "bytes": 70738,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-30",
@@ -1211,7 +1273,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 75684
+      "bytes": 75684,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-31",
@@ -1228,7 +1291,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 72830
+      "bytes": 72830,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-32",
@@ -1245,7 +1309,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 74522
+      "bytes": 74522,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-33",
@@ -1262,7 +1327,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 72885
+      "bytes": 72885,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-34",
@@ -1279,7 +1345,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 72511
+      "bytes": 72511,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-35",
@@ -1296,7 +1363,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 72186
+      "bytes": 72186,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-36",
@@ -1313,7 +1381,8 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 69984
+      "bytes": 69984,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "ar-37",
@@ -1330,13 +1399,14 @@
       "license": "إعداد المنصة",
       "license_url": "",
       "language": "ar",
-      "bytes": 73867
+      "bytes": 73867,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "elements-of-style",
       "title": "عناصر الأسلوب في الكتابة الإنجليزية",
       "author": "وليام سترانك الابن",
-      "category": "كتب خارجية",
+      "category": "كتب علمية",
       "subject": "إنجليزي",
       "file": "books/books/elements-of-style.pdf",
       "pages": 53,
@@ -1347,13 +1417,14 @@
       "language": "en",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://en.wikisource.org/wiki/The_Elements_of_Style",
-      "bytes": 306371
+      "bytes": 306371,
+      "cover": "assets/covers/subject-english.svg"
     },
     {
       "id": "al-jabr-wa-al-muqabala",
       "title": "الكتاب المختصر في حساب الجبر والمقابلة",
       "author": "محمد بن موسى الخوارزمي",
-      "category": "كتب خارجية",
+      "category": "كتب علمية",
       "subject": "رياضة",
       "file": "books/books/al-jabr-wa-al-muqabala.pdf",
       "pages": 120,
@@ -1364,13 +1435,14 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 410631
+      "bytes": 410631,
+      "cover": "assets/covers/subject-math.svg"
     },
     {
       "id": "al-manazir",
       "title": "كتاب المناظر",
       "author": "الحسن بن الهيثم",
-      "category": "كتب خارجية",
+      "category": "كتب علمية",
       "subject": "فيزياء",
       "file": "books/books/al-manazir.pdf",
       "pages": 217,
@@ -1381,13 +1453,14 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 708136
+      "bytes": 708136,
+      "cover": "assets/covers/subject-physics.svg"
     },
     {
       "id": "dalail-al-ijaz",
       "title": "دلائل الإعجاز",
       "author": "عبد القاهر الجرجاني",
-      "category": "كتب خارجية",
+      "category": "كتب علمية",
       "subject": "لغة عربية",
       "file": "books/books/dalail-al-ijaz.pdf",
       "pages": 67,
@@ -1398,7 +1471,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 254814
+      "bytes": 254814,
+      "cover": "assets/covers/subject-arabic.svg"
     },
     {
       "id": "alf-layla-1",
@@ -1415,7 +1489,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 334258
+      "bytes": 334258,
+      "cover": "assets/covers/category-novels.svg"
     },
     {
       "id": "hayy-ibn-yaqzan",
@@ -1432,7 +1507,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 234881
+      "bytes": 234881,
+      "cover": "assets/covers/category-novels.svg"
     },
     {
       "id": "maqamat-al-hariri",
@@ -1449,7 +1525,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 1454131
+      "bytes": 1454131,
+      "cover": "assets/covers/category-novels.svg"
     },
     {
       "id": "risalat-al-ghufran",
@@ -1466,7 +1543,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 475893
+      "bytes": 475893,
+      "cover": "assets/covers/category-novels.svg"
     },
     {
       "id": "tawq-al-hamama",
@@ -1483,7 +1561,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 772414
+      "bytes": 772414,
+      "cover": "assets/covers/category-novels.svg"
     },
     {
       "id": "akhbar-al-humqa",
@@ -1500,7 +1579,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 523159
+      "bytes": 523159,
+      "cover": "assets/covers/category-stories.svg"
     },
     {
       "id": "al-bukhala",
@@ -1517,7 +1597,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 683055
+      "bytes": 683055,
+      "cover": "assets/covers/category-stories.svg"
     },
     {
       "id": "khalila-wa-dimna",
@@ -1534,7 +1615,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 569718
+      "bytes": 569718,
+      "cover": "assets/covers/category-stories.svg"
     },
     {
       "id": "qisas-al-anbiya",
@@ -1551,7 +1633,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 840462
+      "bytes": 840462,
+      "cover": "assets/covers/category-prophets.svg"
     },
     {
       "id": "qisas-al-anbiya-2",
@@ -1568,7 +1651,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 1115600
+      "bytes": 1115600,
+      "cover": "assets/covers/category-prophets.svg"
     },
     {
       "id": "sayd-al-khatir",
@@ -1585,7 +1669,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 2966647
+      "bytes": 2966647,
+      "cover": "assets/covers/category-wisdom.svg"
     },
     {
       "id": "ajaib-al-makhluqat",
@@ -1602,7 +1687,8 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 853731
+      "bytes": 853731,
+      "cover": "assets/covers/category-mystery.svg"
     },
     {
       "id": "layla-supernatural",
@@ -1619,7 +1705,104 @@
       "language": "ar",
       "license": "المشاع الإبداعي نَسْب-بالمثل 4.0 (ويكي مصدر)",
       "license_url": "https://wikisource.org/wiki/Wikisource:Copyrights",
-      "bytes": 530500
+      "bytes": 530500,
+      "cover": "assets/covers/category-mystery.svg"
+    },
+    {
+      "id": "ext-arabic-2027",
+      "title": "كتاب الوزارة الرسمي — اللغة العربية",
+      "author": "وزارة التربية والتعليم والتعليم الفني",
+      "category": "كتب خارجية",
+      "subject": "لغة عربية",
+      "file": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "kind": "book",
+      "external": true,
+      "description": "افتح المكتبة الإلكترونية الرسمية، واختر الصف الثالث الثانوي والمادة والعام الدراسي 2026–2027 لعرض الكتاب المتاح.",
+      "source_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "license": "رابط رسمي — يفتح على موقع وزارة التربية والتعليم",
+      "license_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "language": "ar",
+      "cover": "assets/covers/subject-arabic.svg"
+    },
+    {
+      "id": "ext-english-2027",
+      "title": "كتاب الوزارة الرسمي — اللغة الإنجليزية",
+      "author": "وزارة التربية والتعليم والتعليم الفني",
+      "category": "كتب خارجية",
+      "subject": "إنجليزي",
+      "file": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "kind": "book",
+      "external": true,
+      "description": "افتح المكتبة الإلكترونية الرسمية، واختر الصف الثالث الثانوي والمادة والعام الدراسي 2026–2027 لعرض الكتاب المتاح.",
+      "source_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "license": "رابط رسمي — يفتح على موقع وزارة التربية والتعليم",
+      "license_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "language": "ar",
+      "cover": "assets/covers/subject-english.svg"
+    },
+    {
+      "id": "ext-pure-math-2027",
+      "title": "كتاب الوزارة الرسمي — الرياضيات البحتة",
+      "author": "وزارة التربية والتعليم والتعليم الفني",
+      "category": "كتب خارجية",
+      "subject": "رياضيات بحتة",
+      "file": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "kind": "book",
+      "external": true,
+      "description": "افتح المكتبة الإلكترونية الرسمية، واختر الصف الثالث الثانوي والمادة والعام الدراسي 2026–2027 لعرض الكتاب المتاح.",
+      "source_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "license": "رابط رسمي — يفتح على موقع وزارة التربية والتعليم",
+      "license_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "language": "ar",
+      "cover": "assets/covers/subject-pure-math.svg"
+    },
+    {
+      "id": "ext-applied-math-2027",
+      "title": "كتاب الوزارة الرسمي — الرياضيات التطبيقية",
+      "author": "وزارة التربية والتعليم والتعليم الفني",
+      "category": "كتب خارجية",
+      "subject": "رياضيات تطبيقية",
+      "file": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "kind": "book",
+      "external": true,
+      "description": "افتح المكتبة الإلكترونية الرسمية، واختر الصف الثالث الثانوي والمادة والعام الدراسي 2026–2027 لعرض الكتاب المتاح.",
+      "source_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "license": "رابط رسمي — يفتح على موقع وزارة التربية والتعليم",
+      "license_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "language": "ar",
+      "cover": "assets/covers/subject-applied-math.svg"
+    },
+    {
+      "id": "ext-physics-2027",
+      "title": "كتاب الوزارة الرسمي — الفيزياء",
+      "author": "وزارة التربية والتعليم والتعليم الفني",
+      "category": "كتب خارجية",
+      "subject": "فيزياء",
+      "file": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "kind": "book",
+      "external": true,
+      "description": "افتح المكتبة الإلكترونية الرسمية، واختر الصف الثالث الثانوي والمادة والعام الدراسي 2026–2027 لعرض الكتاب المتاح.",
+      "source_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "license": "رابط رسمي — يفتح على موقع وزارة التربية والتعليم",
+      "license_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "language": "ar",
+      "cover": "assets/covers/subject-physics.svg"
+    },
+    {
+      "id": "ext-chemistry-2027",
+      "title": "كتاب الوزارة الرسمي — الكيمياء",
+      "author": "وزارة التربية والتعليم والتعليم الفني",
+      "category": "كتب خارجية",
+      "subject": "كيمياء",
+      "file": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "kind": "book",
+      "external": true,
+      "description": "افتح المكتبة الإلكترونية الرسمية، واختر الصف الثالث الثانوي والمادة والعام الدراسي 2026–2027 لعرض الكتاب المتاح.",
+      "source_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "license": "رابط رسمي — يفتح على موقع وزارة التربية والتعليم",
+      "license_url": "https://ellibrary.moe.gov.eg/Books-sec/",
+      "language": "ar",
+      "cover": "assets/covers/subject-chemistry.svg"
     }
   ],
   "externalCatalog": {
