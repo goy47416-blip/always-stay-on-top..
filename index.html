@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0910";
+window.__BUILD_STAMP="2026-12-15T0930";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-0910">
+<meta name="build" content="2026-12-15-0930">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -8802,22 +8802,6 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <section id="home">
 
 
-<div class="home-top" id="homeTopRow">
-<div class="home-top-tile home-top-weather" id="homeTopWeather">🌤️ بنجيب الجو…</div>
-<button type="button" class="home-top-tile home-top-mission" id="dashTaskCard" onclick="dashTaskOpen()">
-<span class="dash-task-kind" id="dashTaskKind">★ مهمة اليوم</span>
-<strong id="dashTaskTitle">مفيش مهمة محددة النهاردة</strong>
-<small id="dashTaskMeta">ضيف مهمة صغيرة وابدأ بيها</small>
-</button>
-<button type="button" class="home-top-tile home-top-lessons" onclick="openPage('lessons')">
-<span class="ht-lbl">دروس النهاردة</span>
-<b id="homeTopLessonCount">0</b>
-<small id="homeTopLessonNext">مفيش دروس النهاردة</small>
-</button>
-<button type="button" class="home-top-tile home-top-asst" onclick="asstOpen()" aria-label="مساعدك الذكي">
-<span class="i3d"><img src="assets/icons3d/robot.png" alt=""></span>
-</button>
-</div>
 <div id="installNudge" style="display:none;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:16px;background:linear-gradient(160deg,#102a3d,#0d2130);border:1px solid rgba(120,190,255,.28);box-shadow:0 8px 20px rgba(0,0,0,.35)">
 <img src="assets/app/icon-192.png" alt="" width="38" height="38" style="border-radius:10px;flex:0 0 auto">
 <div style="flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.55;color:#dbeeff">خلي المنصة على شاشتك زي أي تطبيق، من غير شريط المتصفح.</div>
@@ -8842,6 +8826,14 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 
 </div>
 
+</div>
+
+<div class="home-top" id="homeTopRow">
+<button type="button" class="home-top-tile home-top-mission" id="dashTaskCard" onclick="dashTaskOpen()">
+<span class="dash-task-kind" id="dashTaskKind">★ مهمة اليوم</span>
+<strong id="dashTaskTitle">مفيش مهمة محددة النهاردة</strong>
+<small id="dashTaskMeta">ضيف مهمة صغيرة وابدأ بيها</small>
+</button>
 </div>
 
 
@@ -8882,7 +8874,7 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <button class="dash-sc" onclick="openPage('lessons')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/book.png" alt=""></span></span><small>دروسي</small></button>
 <button class="dash-sc" onclick="openPage('exhub')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/brain.png" alt=""></span></span><small>اختبرني</small></button>
 <button class="dash-sc" onclick="openPage('goals')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/target.png" alt=""></span></span><small>أهدافي</small></button>
-<button class="dash-sc" onclick="openPage('missions')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/checklist.png" alt=""></span></span><small>المهام</small></button>
+
 </div>
 </div>
 
@@ -8912,6 +8904,18 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 <div id="dashSubjectRows"></div>
 </div>
 
+</div>
+
+<div class="home-top" id="homeTopRow2">
+<div class="home-top-tile home-top-weather" id="homeTopWeather">🌤️ بنجيب الجو…</div>
+<button type="button" class="home-top-tile home-top-lessons" onclick="openPage('lessons')">
+<span class="ht-lbl">دروس النهاردة</span>
+<b id="homeTopLessonCount">0</b>
+<small id="homeTopLessonNext">مفيش دروس النهاردة</small>
+</button>
+<button type="button" class="home-top-tile home-top-asst" onclick="asstOpen()" aria-label="مساعدك الذكي">
+<span class="i3d"><img src="assets/icons3d/robot.png" alt=""></span>
+</button>
 </div>
 
 <div class="dash-more-head"><strong>أدوات إضافية</strong><small>مش في الموك أب، بس عليها شغلك اليومي</small></div>
@@ -9183,7 +9187,18 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 
 </div>
 
+<div id="hubTop" style="display:none">
+<div class="dash-card" id="menuTopCard"></div>
+</div>
+
 <div id="hubItems" class="hub-items"></div>
+
+<div id="hubRobot" style="display:none">
+<button type="button" class="menu-robot" onclick="asstOpen()">
+<span class="i3d"><img src="assets/icons3d/robot.png" alt=""></span>
+<span class="menu-robot-text"><b>المحادثة الذكية</b><small>اسألني أي حاجة في المنصة</small></span>
+</button>
+</div>
 
 </section>
 
@@ -12070,39 +12085,39 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <nav id="bottomBar">
 
+<button class="bar-tab" data-tab="life" onclick="barOpen('hub:routine')">
+<span class="i3d"><img src="assets/icons3d/mosque.png" alt=""></span>
+حياتي
+</button>
+
+<button class="bar-tab" data-tab="missions" onclick="barOpen('missions')">
+<span class="i3d"><img src="assets/icons3d/checklist.png" alt=""></span>
+المهام
+</button>
+
+<button class="bar-tab" data-tab="lessons" onclick="barOpen('lessons')">
+<span class="i3d"><img src="assets/icons3d/book.png" alt=""></span>
+المذاكرة
+</button>
+
 <button class="bar-tab" data-tab="home" onclick="barOpen('home')">
 <span class="i3d"><img src="assets/icons3d/crown.png" alt=""></span>
 الرئيسية
 </button>
 
-<button class="bar-tab" data-tab="videos" onclick="barOpen('videos')">
-<span class="i3d"><img src="assets/icons3d/video.png" alt=""></span>
-فيديو
-</button>
-
-<button class="bar-tab" data-tab="lessons" onclick="barOpen('lessons')">
-<span class="i3d"><img src="assets/icons3d/book.png" alt=""></span>
-مذاكرة
-</button>
-
-<button class="bar-tab" data-tab="schedule" onclick="barOpen('schedule')">
-<span class="i3d"><img src="assets/icons3d/calendar.png" alt=""></span>
-تنظيم
-</button>
-
 <button class="bar-tab" data-tab="pdf" onclick="barOpen('pdf')">
 <span class="i3d"><img src="assets/icons3d/books.png" alt=""></span>
-مكتبة
-</button>
-
-<button class="bar-tab" data-tab="mynotes" onclick="barOpen('mynotes')">
-<span>📝</span>
-ملاحظات
+المكتبة
 </button>
 
 <button class="bar-tab" data-tab="qbank" onclick="barOpen('testhub')">
 <span class="i3d"><img src="assets/icons3d/brain.png" alt=""></span>
-اختبارات
+الاختبارات
+</button>
+
+<button class="bar-tab" data-tab="more" onclick="barOpen('hub:menu')">
+<span class="bar-more">⋯</span>
+المزيد
 </button>
 
 </nav>
@@ -12560,7 +12575,8 @@ study:"#efe4ff",
 tests:"#d9f7e6",
 follow:"#ffe6d5",
 progress:"#ffdcea",
-routine:"#fdf1c4"
+routine:"#fdf1c4",
+menu:"#e9eef7"
 };
 
 const HUB_DATA={
@@ -12596,6 +12612,17 @@ progress:{title:"التقدّم",sub:"أهدافك وإنجازك وملخصات
 {ico:"🃏",name:"فلاش كاردز",sub:"راجع بسرعة من أسئلتك",page:"cards",soft:"#f1f5f9"}
 ]},
 
+menu:{title:"القائمة",sub:"كل حاجة في المنصة في مكان واحد",items:[
+{ico:"🎓",icon:"gradcap",name:"الدراسة",sub:"دروسك وجدولك وواجباتك",page:"hub",hub:"study"},
+{ico:"✅",icon:"checklist",name:"المهام",sub:"مهامك اليومية",page:"missions"},
+{ico:"🏆",icon:"trophy-progress",name:"التقدم",sub:"إنجازك ومستواك",page:"achievement"},
+{ico:"📈",icon:"chart",name:"متابعة وتقدم",sub:"تقدّمك في المنهج",page:"hub",hub:"follow"},
+{ico:"🕌",icon:"mosque",name:"الأذكار",sub:"أذكار وصلوات",page:"adhkar"},
+{ico:"📚",icon:"books",name:"المكتبة",sub:"كتبك وملفاتك",page:"pdf"},
+{ico:"🎬",icon:"video",name:"فيديوهات",sub:"شرح الدروس",page:"videos"},
+{ico:"🗓️",icon:"calendar",name:"التنظيم",sub:"جدول المذاكرة",page:"schedule"}
+]},
+
 routine:{title:"الروتين اليومي",sub:"صلاتك وجيمك ويومياتك",items:[
 {ico:"🕌",name:"صلاتي",sub:"متابعة الصلوات",page:"prayer",soft:"#f1f5f9"},
 {ico:"🏋️",name:"الجيم",sub:"تمارين أسبوعية",page:"gym",soft:"#e5e7ec"},
@@ -12610,6 +12637,19 @@ function openHub(key){
 
 openPage("hub",{hub:key});
 
+}
+
+function menuTopRender(){
+var box=document.getElementById("menuTopCard");
+if(!box)return;
+var info=xpLevelInfo();
+var badges=0;
+try{badges=(closetUnlockedCount?closetUnlockedCount():0);}catch(error){badges=0;}
+box.innerHTML='<div class="dash-head"><div class="tile3d">'+'<span class="i3d"><img src="assets/icons3d/shield.png" alt=""></span>'+'</div>'+
+'<div class="dash-head-text"><strong>المستوى '+info.level+'</strong><small>'+info.total+' XP</small></div></div>'+
+'<div class="ss-bar"><i style="width:'+Math.max(3,info.pct)+'%"></i></div>'+
+'<p class="ss-note">فاضل '+info.left+' XP للمستوى '+(info.level+1)+'</p>'+
+'<button type="button" class="menu-badges" onclick="openPage(\'closet\')"><span class="i3d"><img src="assets/icons3d/medal.png" alt=""></span><b>الشارات</b><small>'+(badges?badges+" مفتوحة":"شوف شاراتك")+'</small></button>';
 }
 
 function hubRender(){
@@ -12633,10 +12673,19 @@ return;
 
 const tint=(HUB_TINT[hubKey]||"#eaf0e6");
 
+box.className="hub-items"+(hubKey==="menu"?" hub-menu":"");
+var top=document.getElementById("hubTop");
+var robot=document.getElementById("hubRobot");
+if(top)top.style.display=(hubKey==="menu")?"block":"none";
+if(robot)robot.style.display=(hubKey==="menu")?"block":"none";
+if(hubKey==="menu"){try{menuTopRender();}catch(error){}}
+
 box.innerHTML=data.items.map(function(item){
 
-return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+item.soft+'" onclick="openPage(\''+item.page+'\')">'+
-'<div class="hblock-art">'+item.ico+'</div>'+
+var art=item.icon?('<span class="i3d"><img src="assets/icons3d/'+item.icon+'.png" alt=""></span>'):item.ico;
+var click=item.hub?('openPage(\'hub\',{hub:\''+item.hub+'\'})'):('openPage(\''+item.page+'\')');
+return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+item.soft+'" onclick="'+click+'">'+
+'<div class="hblock-art">'+art+'</div>'+
 '<h3>'+escText(item.name)+'</h3>'+
 '<p>'+escText(item.sub)+'</p>'+
 '</button>';
@@ -29275,6 +29324,14 @@ return;
 
 }
 
+if(tab.indexOf("hub:")===0){
+
+openPage("hub",{hub:tab.slice(4)});
+
+return;
+
+}
+
 openPage(tab);
 
 }
@@ -36742,6 +36799,28 @@ html body #home .home-top-tile.home-top-mission{background:linear-gradient(158de
 .dash-study-cards,.study-cards,.study-slider{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:none;}
 .dash-study-cards::-webkit-scrollbar,.study-cards::-webkit-scrollbar,.study-slider::-webkit-scrollbar{display:none;}
 .dash-study-cards>*,.study-cards>*,.study-slider>*{flex:0 0 62%;scroll-snap-align:start;}
+</style>
+
+<style id="menu-css">
+.hub-items.hub-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;}
+.hub-menu .hblock.inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;gap:7px;padding:15px 10px!important;min-height:150px;}
+.hub-menu .hblock-art{width:58px!important;height:58px!important;border-radius:50%!important;background:linear-gradient(180deg,#26364d,#141d2b)!important;border:1px solid rgba(201,162,39,.34)!important;box-shadow:0 6px 14px rgba(0,0,0,.4)!important;display:grid!important;place-items:center!important;}
+.hub-menu .hblock-art .i3d{width:100%;height:100%;}
+.hub-menu .hblock-art img{width:76%;height:76%;object-fit:contain;mix-blend-mode:screen;}
+.hub-menu h3{font-size:14px!important;margin:0!important;}
+.hub-menu p{font-size:11.5px!important;margin:0!important;line-height:1.4;}
+.menu-badges{margin-top:12px;width:100%;display:flex;align-items:center;gap:10px;border:1px solid rgba(201,162,39,.28);background:linear-gradient(180deg,#26364d,#141d2b);border-radius:14px;padding:10px 12px;color:#edf2ec;font:inherit;text-align:right;}
+.menu-badges .i3d{width:34px;height:34px;flex:0 0 auto;}
+.menu-badges .i3d img{width:80%;height:80%;object-fit:contain;mix-blend-mode:screen;}
+.menu-badges b{font-size:13.5px;}
+.menu-badges small{font-size:11.5px;color:#a9bccd;}
+.menu-robot{width:100%;margin-top:14px;display:flex;align-items:center;gap:12px;border:1px solid rgba(201,162,39,.3);background:linear-gradient(160deg,#1c2b40,#101a27);border-radius:18px;padding:14px;color:#edf2ec;font:inherit;text-align:right;box-shadow:0 8px 20px rgba(0,0,0,.35);}
+.menu-robot .i3d{width:48px;height:48px;flex:0 0 auto;border-radius:50%;background:linear-gradient(180deg,#26364d,#141d2b);border:1px solid rgba(201,162,39,.34);}
+.menu-robot .i3d img{width:78%;height:78%;object-fit:contain;mix-blend-mode:screen;}
+.menu-robot-text{display:flex;flex-direction:column;gap:2px;}
+.menu-robot-text b{font-size:14px;}
+.menu-robot-text small{font-size:11.5px;color:#a9bccd;}
+.bar-more{font-size:22px;line-height:1;color:#f0d060;font-weight:700;}
 </style>
 </body>
 
