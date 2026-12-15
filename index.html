@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1220";
+window.__BUILD_STAMP="2026-12-15T1235";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-1220">
+<meta name="build" content="2026-12-15-1235">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -37060,6 +37060,36 @@ background:linear-gradient(160deg,#F5DC8C,#D8A93F)!important;color:#0A1A12!impor
 *::-webkit-scrollbar{width:8px;height:8px;}
 *::-webkit-scrollbar-thumb{background:rgba(43,210,124,.28);border-radius:8px;}
 *::-webkit-scrollbar-track{background:transparent;}
+
+</style>
+<style id="mockup-theme-fixes-20261215">
+
+/* ---- تصحيحات الجولة الثانية: الهيدر، بانر التثبيت، كارت المستوى، الأشرطة ---- */
+header{display:grid!important;grid-template-columns:auto 1fr auto!important;grid-template-areas:"credit title chip" "sub sub sub"!important;align-items:center!important;column-gap:8px!important;row-gap:2px!important;padding:8px 10px 10px!important;}
+header h1{grid-area:title!important;font-size:19px!important;line-height:1.25!important;text-align:center!important;margin:0!important;}
+header p{grid-area:sub!important;text-align:center!important;font-size:11.5px!important;margin:0!important;}
+#settingsBtn,.lock-btn{grid-area:chip!important;justify-self:end!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;}
+.dev-credit{grid-area:credit!important;justify-self:start!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;font-size:10.5px!important;}
+#installNudge{background:linear-gradient(160deg,#0F3A28,#08201A)!important;border:1px solid rgba(43,210,124,.30)!important;}
+#installNudge>div{color:#CFE3D6!important;}
+#installNudge>button:nth-of-type(1){background:linear-gradient(160deg,#F5DC8C,#D8A93F)!important;color:#0A1A12!important;border:1px solid rgba(255,240,200,.5)!important;box-shadow:0 6px 14px rgba(216,169,63,.26)!important;transition:transform .16s ease,filter .16s ease;}
+#installNudge>button:nth-of-type(1):hover{filter:brightness(1.06);transform:translateY(-1px);}
+#installNudge>button:nth-of-type(1):active{transform:scale(.98);}
+#installNudge>button:nth-of-type(2){color:#8FA69A!important;}
+#menuTopCard,.dash-level{
+background:linear-gradient(158deg,#0F3A28 0%,#0A2A1E 58%,#061A14 100%)!important;
+border:1px solid rgba(43,210,124,.26)!important;border-radius:22px!important;
+box-shadow:0 16px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)!important;
+}
+.ss-bar{background:rgba(255,255,255,.08)!important;border-radius:999px!important;overflow:hidden!important;}
+.ss-bar i,.dash-level .ss-bar i{background:linear-gradient(90deg,#1F9E63,#34E08A)!important;box-shadow:0 0 12px rgba(43,210,124,.45)!important;}
+.menu-badges{background:rgba(43,210,124,.10)!important;border:1px solid rgba(43,210,124,.28)!important;color:#DFF6E7!important;}
+.menu-badges b{color:#F7E3A1!important;}
+.menu-badges small{color:#9FB6A8!important;}
+:root,html[data-palette],html[data-palette="green"]{
+--cd4:linear-gradient(158deg,#123A2A 0%,#0B2418 55%,#061610 100%);
+--bt5:linear-gradient(160deg,#123A2A,#081E16);
+}
 
 </style>
 </body>
