@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2240";
+window.__BUILD_STAMP="2026-12-17T2245";
 (function(){
 try{
 var seen="";
@@ -37936,8 +37936,7 @@ var hub=document.getElementById('hub');if(!hub)return;
 var isStudy=(typeof hubKey!=="undefined"&&hubKey==="study");
 hub.classList.toggle("study-mode",!!isStudy);
 if(!isStudy)return;
-var box=document.getElementById('hubItems');if(!box||box.dataset.sdone==="1")return;
-box.dataset.sdone="1";
+var box=document.getElementById('hubItems');if(!box||box.querySelector('.srow'))return;
 box.innerHTML=ROWS.map(function(r){return '<button type="button" class="srow" onclick="'+r[3]+'"><span class="snum">'+r[0]+'</span><span class="stxt"><b>'+r[1]+'</b><small>'+r[2]+'</small></span><span class="sgo">\u2039</span></button>';}).join('');
 }
 var _hr=window.hubRender;
