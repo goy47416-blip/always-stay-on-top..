@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2250";
+window.__BUILD_STAMP="2026-12-15T2300";
 (function(){
 try{
 var seen="";
@@ -36548,6 +36548,90 @@ html body #goals .gt-stat:nth-child(3){background:var(--bt3)!important;}
 html body #goals .gt-stat:nth-child(4){background:var(--bt4)!important;}
 html body #goals .gt-stat b{color:#f2e7cd!important;}
 html body #goals .gt-stat small{color:#a9b4c6!important;}
+</style>
+<style id="card-art-20261215">
+:root{
+--cd1:linear-gradient(158deg,#3b2f57 0%,#251d3d 55%,#181228 100%);
+--cd2:linear-gradient(158deg,#1f4547 0%,#163034 55%,#0e1e23 100%);
+--cd3:linear-gradient(158deg,#4a2b3b 0%,#331d29 55%,#20121a 100%);
+--cd4:linear-gradient(158deg,#443a22 0%,#2d2716 55%,#1b180e 100%);
+--cd5:linear-gradient(158deg,#2c3f38 0%,#1d2b26 55%,#121b18 100%);
+--cd6:linear-gradient(158deg,#3a3050 0%,#241e35 55%,#161125 100%);
+}
+/* الكاردات الرئيسية والداخلية */
+html body #hubItems .hblock,
+html body .hblocks .hblock{
+background:var(--cd1)!important;
+border:1px solid rgba(255,255,255,.10)!important;
+border-radius:22px!important;
+box-shadow:0 16px 32px rgba(6,10,20,.42),0 1px 0 rgba(255,255,255,.10) inset,0 0 0 1px rgba(255,255,255,.04)!important;
+overflow:hidden;
+position:relative;
+}
+html body #hubItems .hblock::before,
+html body .hblocks .hblock::before{
+content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(120% 80% at 85% 0%,rgba(255,255,255,.13),rgba(255,255,255,0) 60%);
+}
+html body #hubItems .hblock:nth-child(6n+2),
+html body .hblocks .hblock:nth-child(6n+2){background:var(--cd2)!important;}
+html body #hubItems .hblock:nth-child(6n+3),
+html body .hblocks .hblock:nth-child(6n+3){background:var(--cd3)!important;}
+html body #hubItems .hblock:nth-child(6n+4),
+html body .hblocks .hblock:nth-child(6n+4){background:var(--cd4)!important;}
+html body #hubItems .hblock:nth-child(6n+5),
+html body .hblocks .hblock:nth-child(6n+5){background:var(--cd5)!important;}
+html body #hubItems .hblock:nth-child(6n+6),
+html body .hblocks .hblock:nth-child(6n+6){background:var(--cd6)!important;}
+/* استيكرات صغيرة على الكارت */
+html body #hubItems .hblock::after,
+html body .hblocks .hblock::after{
+position:absolute;top:8px;right:8px;font-size:13px;line-height:1;
+padding:5px 7px;border-radius:999px;
+background:rgba(255,255,255,.10);
+border:1px solid rgba(255,255,255,.16);
+box-shadow:0 3px 8px rgba(0,0,0,.28);
+content:"\2728";
+}
+html body #hubItems .hblock:nth-child(6n+2)::after,
+html body .hblocks .hblock:nth-child(6n+2)::after{content:"\1F3C5";}
+html body #hubItems .hblock:nth-child(6n+3)::after,
+html body .hblocks .hblock:nth-child(6n+3)::after{content:"\1F525";}
+html body #hubItems .hblock:nth-child(6n+4)::after,
+html body .hblocks .hblock:nth-child(6n+4)::after{content:"\2B50";}
+html body #hubItems .hblock:nth-child(6n+5)::after,
+html body .hblocks .hblock:nth-child(6n+5)::after{content:"\1F33F";}
+html body #hubItems .hblock:nth-child(6n+6)::after,
+html body .hblocks .hblock:nth-child(6n+6)::after{content:"\1F3AF";}
+html body #hubItems .hblock h3,
+html body .hblocks .hblock h3{color:#f7f1e2!important;letter-spacing:.2px;}
+html body #hubItems .hblock p,
+html body .hblocks .hblock p{color:rgba(240,235,222,.78)!important;}
+html body #hubItems .hblock .hblock-count,
+html body .hblocks .hblock .hblock-count{background:rgba(255,255,255,.16)!important;color:#fff!important;}
+/* كاردات داخل الصفحات: مش رمادي ومش أزرق */
+html body[data-pg] .page .home-block{background:var(--cd1)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important;box-shadow:0 12px 26px rgba(6,10,20,.34)!important;}
+html body[data-pg] .page .home-block:nth-of-type(6n+2){background:var(--cd2)!important;}
+html body[data-pg] .page .home-block:nth-of-type(6n+3){background:var(--cd3)!important;}
+html body[data-pg] .page .home-block:nth-of-type(6n+4){background:var(--cd4)!important;}
+html body[data-pg] .page .home-block:nth-of-type(6n+5){background:var(--cd5)!important;}
+html body[data-pg] .page .home-block:nth-of-type(6n+6){background:var(--cd6)!important;}
+html body[data-pg] .page .home-block .block-title{color:#f6efdd!important;}
+html body[data-pg] .page .goal-box,
+html body[data-pg] .page .progress,
+html body[data-pg] .page .hub-card,
+html body[data-pg] .page .feature-card,
+html body[data-pg] .page .mini-card,
+html body[data-pg] .page .sumdoc,
+html body[data-pg] .page .ask-card,
+html body[data-pg] .page .rec-card,
+html body[data-pg] .page .live-card,
+html body[data-pg] .page .qb-card{background:var(--cd2)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 12px 26px rgba(6,10,20,.32)!important;}
+html body[data-pg] .page .goal-box:nth-of-type(2n),
+html body[data-pg] .page .hub-card:nth-of-type(2n),
+html body[data-pg] .page .feature-card:nth-of-type(2n),
+html body[data-pg] .page .mini-card:nth-of-type(2n),
+html body[data-pg] .page .qb-card:nth-of-type(2n){background:var(--cd6)!important;}
 </style>
 </body>
 
