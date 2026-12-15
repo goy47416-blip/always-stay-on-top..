@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0810";
+window.__BUILD_STAMP="2026-12-15T0835";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-0810">
+<meta name="build" content="2026-12-15-0835">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -473,14 +473,18 @@ margin-top:12px;
 }
 
 .prayer-button{
-border:1px solid #ddd;
-background:#f8fafc;
+border:1px solid rgba(201,162,39,.22);
+background:linear-gradient(180deg,#26364d,#1b2637);
+color:#edf2ec;
 padding:12px 4px;
 border-radius:10px;
+font-weight:bold;
 }
 
 .prayer-button.checked{
-background:#dbeafe;
+border-color:#f0d060;
+background:linear-gradient(160deg,#f0d060,#c9a227);
+color:#0a1120;
 }
 
 /* =========================
@@ -529,14 +533,17 @@ margin:10px 0;
 .week-day{
 padding:9px 3px;
 border-radius:8px;
-background:#f8fafc;
+background:linear-gradient(180deg,#26364d,#1b2637);
+color:#edf2ec;
 text-align:center;
-border:1px solid #ddd;
+border:1px solid rgba(201,162,39,.22);
 }
 
 .week-day.selected{
-background:var(--gold);
-color:#fff;
+background:linear-gradient(160deg,#f0d060,#c9a227);
+color:#0a1120;
+border-color:#f0d060;
+font-weight:bold;
 }
 
 /* =========================
@@ -880,7 +887,8 @@ font-size:14px;
 
 .achievement-progress{
 height:12px;
-background:#d3d9e4;
+background:#16202f;
+border:1px solid rgba(255,255,255,.07);
 border-radius:20px;
 overflow:hidden;
 margin-top:12px;
@@ -909,8 +917,9 @@ border:1px solid #dbeafe;
 }
 
 .warning-card{
-background:#fff7ed;
-border:1px solid #ced2da;
+background:linear-gradient(180deg,#1f2c40,#16202f);
+border:1px solid rgba(201,162,39,.22);
+color:#edf2ec;
 margin-bottom:12px;
 padding:18px;
 border-radius:18px;
@@ -918,7 +927,8 @@ border-radius:18px;
 
 .warning-item{
 padding:10px;
-background:#fff;
+background:linear-gradient(180deg,#26364d,#1b2637);
+color:#edf2ec;
 border-radius:10px;
 margin-top:7px;
 }
@@ -938,8 +948,9 @@ padding:15px;
 ========================= */
 
 .info-box{
-background:#eef4ea;
-border:1px solid #cfd6e3;
+background:linear-gradient(180deg,#1f2c40,#16202f);
+border:1px solid rgba(201,162,39,.22);
+color:#edf2ec;
 padding:14px;
 border-radius:12px;
 margin-bottom:15px;
@@ -1323,7 +1334,7 @@ header{background:var(--theme-primary);}
 
 .date-navigation button.active{background:var(--theme-accent);}
 
-.prayer-button.checked{background:var(--theme-soft);}
+.prayer-button.checked{border-color:#f0d060;background:linear-gradient(160deg,#f0d060,#c9a227);color:#0a1120;}
 
 .card h3{color:var(--theme-primary);}
 
