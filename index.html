@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1910";
+window.__BUILD_STAMP="2026-12-15T1920";
 (function(){
 try{
 var seen="";
@@ -10596,6 +10596,29 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 </section>
 
+<section id="closet" class="page">
+
+<button class="back" onclick="openPage('missions')">
+← المهام
+</button>
+
+<div class="page-title">
+<h2>
+🎁 الدولاب
+</h2>
+<p>
+جوايزك ونقاط خبرتك — كل جايزة بتفتح بحالة حقيقية
+</p>
+</div>
+
+<div class="cl-stats" id="closetHead"></div>
+
+<div class="cl-grid" id="closetGrid"></div>
+
+<p class="sp-hint" id="closetNote"></p>
+
+</section>
+
 <section id="miniexam" class="page">
 
 <button class="back" onclick="openPage('missions')">
@@ -12564,7 +12587,7 @@ function openPage(page,options){
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
 if(page==="settings"){try{displayNamePaint();}catch(error){}try{teacherStorePaint();}catch(error){}}
 if(page==="lessons"){try{planRender();}catch(error){}}
-if(page==="missions"){try{missionHubRender();}catch(error){}}try{if(page==="exhub"){exHubRender();}if(page==="testhub"){showQuizzes();}}catch(error){}},30);
+if(page==="missions"){try{missionHubRender();}catch(error){}}try{if(page==="exhub"){exHubRender();}if(page==="testhub"){showQuizzes();}if(page==="closet"){closetRender();}}catch(error){}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
 clearTimeout(navTimer);
@@ -34717,6 +34740,58 @@ var day=todayString();
 if(list.indexOf(day)<0){list.push(day);schalSave(list);}
 return schalCount();
 }
+var CLOSET=[
+{key:"first",name:"أول خطوة",ico:"bolt",xp:1,hint:"اكسب أول نقطة خبرة"},
+{key:"x100",name:"مئة نقطة",ico:"medal",xp:100,hint:"وصل ١٠٠ نقطة خبرة"},
+{key:"x500",name:"خمس مية",ico:"crown",xp:500,hint:"وصل ٥٠٠ نقطة خبرة"},
+{key:"x1500",name:"ألف وخمس مية",ico:"chart",xp:1500,hint:"وصل ١٥٠٠ نقطة خبرة"},
+{key:"streak3",name:"٣ أيام ورا بعض",ico:"clock",streak:3,hint:"٣ أيام نشاط ورا بعض"},
+{key:"streak7",name:"أسبوع كامل",ico:"clock",streak:7,hint:"٧ أيام نشاط ورا بعض"},
+{key:"boss",name:"جايزة تحدي الزعيم",ico:"crossed",kind:"تحدي الزعيم",hint:"عدّي تحدي الزعيم"},
+{key:"knowledge",name:"صيّاد المعرفة",ico:"brain",kind:"مهمة المعرفة",hint:"خلّص مهمة معرفة"},
+{key:"speed",name:"سريع البديهة",ico:"bolt",kind:"تحدي السرعة",hint:"خلّص تحدي سرعة"},
+{key:"wit",name:"حلّال المشاكل",ico:"medal",kind:"اختبار ذكائك",hint:"خلّص اختبار ذكاء"},
+{key:"memory",name:"مراجع الذاكرة",ico:"crown",kind:"اختبر ذاكرتك",hint:"راجع بطاقات ذاكرة"},
+{key:"streakchal",name:"محافظ على العادة",ico:"clock",kind:"تحدي الاستمرارية",hint:"خلّص تحدي استمرارية"}
+];
+function closetStats(){
+var total=0;
+try{total=xpTotalPoints();}catch(error){total=0;}
+var kinds={};
+try{
+xpLedger().forEach(function(row){kinds[String(row&&row.kind||"")]=1;});
+}catch(error){}
+var streak=0;
+try{streak=xpStreakDays();}catch(error){streak=0;}
+return {total:total,kinds:kinds,streak:streak};
+}
+function closetRender(){
+var box=document.getElementById("closetGrid");
+if(!box)return;
+var s=closetStats();
+var head=document.getElementById("closetHead");
+if(head){
+head.innerHTML='<div class="cl-stat"><b>'+s.total+'</b><small>نقطة خبرة</small></div>'+
+'<div class="cl-stat"><b>'+s.streak+'</b><small>يوم نشاط ورا بعض</small></div>';
+}
+var open=0;
+var html='';
+CLOSET.forEach(function(item){
+var got=true,why="";
+if(item.xp)got=s.total>=item.xp;
+if(item.streak)got=s.streak>=item.streak;
+if(item.kind)got=!!s.kinds[item.kind];
+if(!got)why=item.hint||"لسه مقفولة";
+if(got)open++;
+html+='<div class="cl-slot'+(got?' is-open':'')+'">'+
+'<span class="cl-ico">'+M_ICONS[item.ico]+'</span>'+
+'<b>'+escText(item.name)+'</b>'+
+'<small>'+(got?'مفتوحة ✓':escText(why))+'</small></div>';
+});
+box.innerHTML=html;
+var note=document.getElementById("closetNote");
+if(note)note.textContent="فتحت "+open+" من "+CLOSET.length+" في الدولاب. الجوايز بتفتح بحالة حقيقية من نشاطك، مش بضغطة.";
+}
 function missionGo(key){
 var row=MISSIONS.filter(function(item){return item.key===key;})[0];
 if(!row)return;
@@ -34755,6 +34830,7 @@ var box=document.getElementById("missionHub");
 if(!box)return;
 var shortcuts=[
 {name:"أهدافي",ico:"target",go:"goals"},
+{name:"الدولاب",ico:"crown",go:"closet"},
 {name:"اختبرني",ico:"brain",go:"quiz"},
 {name:"دروسي",ico:"book",go:"lessons"}
 ];
@@ -36220,6 +36296,18 @@ background:rgba(255,255,255,.05);color:#f6efe0;font-size:13px;margin:0 0 10px;fo
 color:rgba(232,226,212,.7);font-size:12px;text-align:center;}
 #shelfList .lib-row{margin-bottom:8px;}
 .qr-actions{position:sticky;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(9,14,24,0),rgba(9,14,24,.97) 45%);}
+.cl-stats{display:flex;gap:10px;margin:0 0 14px;}
+.cl-stat{flex:1;background:linear-gradient(160deg,rgba(32,46,72,.95),rgba(15,23,38,.95));border:1px solid rgba(217,178,106,.22);border-radius:16px;padding:12px;text-align:center;}
+.cl-stat b{display:block;font-size:22px;color:#f0d9a8;font-weight:800;}
+.cl-stat small{font-size:11px;color:rgba(232,226,212,.66);}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cl-slot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:1px dashed rgba(148,163,184,.28);background:rgba(15,23,38,.7);text-align:center;opacity:.75;}
+.cl-slot.is-open{border:1px solid rgba(217,178,106,.45);background:linear-gradient(160deg,rgba(38,52,80,.95),rgba(18,26,44,.95));opacity:1;}
+.cl-ico{width:42px;height:42px;display:flex;align-items:center;justify-content:center;}
+.cl-ico img{width:42px;height:42px;object-fit:contain;}
+.cl-slot b{font-size:12.5px;color:#f2ecdd;font-weight:700;line-height:1.35;}
+.cl-slot small{font-size:10.5px;color:rgba(232,226,212,.6);line-height:1.4;}
+.cl-slot.is-open small{color:#8de0c5;}
 .quiz-sub-fab{position:fixed;left:14px;right:auto;bottom:calc(100px + env(safe-area-inset-bottom));z-index:9998;
 padding:12px 20px;border:0;border-radius:14px;font-family:inherit;font-size:14px;font-weight:800;color:#fff;
 background:linear-gradient(110deg,#7657e8,#4b62c9);box-shadow:0 8px 20px rgba(65,63,160,.45);cursor:pointer;}
