@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1435";
+window.__BUILD_STAMP="2026-12-15T1450";
 (function(){
 try{
 var seen="";
@@ -37210,7 +37210,10 @@ input[type="date"]{position:relative;min-height:46px;color:transparent!important
 input[type="date"]::-webkit-datetime-edit{color:transparent!important;}
 input[type="date"]::-webkit-calendar-picker-indicator{opacity:.9;filter:invert(88%) sepia(24%) saturate(600%) hue-rotate(75deg);cursor:pointer;}
 input[type="date"]::-webkit-inner-spin-button{display:none;}
+.ar-wrap{position:relative;display:block;width:100%;}
+.ar-wrap>input[type="date"]{width:100%;}
 .ar-date{position:absolute;top:50%;inset-inline-start:14px;transform:translateY(-50%);font-size:13px;font-weight:600;color:#F1F7F3;pointer-events:none;white-space:nowrap;z-index:2;font-family:'Cairo',sans-serif;}
+.date-navigation button{font-size:10.5px!important;padding:8px 2px!important;}
 </style>
 <script id="ar-date-20261215">
 (function(){
@@ -37222,10 +37225,13 @@ input[type="date"]::-webkit-inner-spin-button{display:none;}
     return days[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
   }
   function paint(inp){
-    var parent=inp.parentElement; if(!parent) return;
-    var s=parent.querySelector(".ar-date");
-    if(!s){ s=document.createElement("span"); s.className="ar-date"; parent.appendChild(s);
-      if(getComputedStyle(parent).position==="static") parent.style.position="relative"; }
+    var wrap=inp.parentElement;
+    if(!wrap||!wrap.classList||!wrap.classList.contains("ar-wrap")){
+      wrap=document.createElement("span"); wrap.className="ar-wrap";
+      inp.parentNode.insertBefore(wrap,inp); wrap.appendChild(inp);
+    }
+    var s=wrap.querySelector(".ar-date");
+    if(!s){ s=document.createElement("span"); s.className="ar-date"; wrap.appendChild(s); }
     var val=fmt(inp.value);
     if(s.textContent!==val) s.textContent=val;
   }
