@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1000";
+window.__BUILD_STAMP="2026-12-15T1015";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-1000">
+<meta name="build" content="2026-12-15-1015">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -8829,11 +8829,12 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 </div>
 
 <div class="home-top" id="homeTopRow">
-<button type="button" class="home-top-tile home-top-mission" id="dashTaskCard" onclick="dashTaskOpen()">
+<div class="home-top-tile home-top-mission mission-card" id="dashTaskCard" onclick="dashTaskOpen()">
 <span class="dash-task-kind" id="dashTaskKind">★ مهمة اليوم</span>
 <strong id="dashTaskTitle">مفيش مهمة محددة النهاردة</strong>
 <small id="dashTaskMeta">ضيف مهمة صغيرة وابدأ بيها</small>
-</button>
+<span class="mission-start">ابدأ المذاكرة</span>
+</div>
 </div>
 
 
@@ -36831,6 +36832,22 @@ html body #home .home-top-tile.home-top-mission{background:linear-gradient(158de
 .menu-robot-text b{font-size:14px;}
 .menu-robot-text small{font-size:11.5px;color:#a9bccd;}
 .bar-more{font-size:22px;line-height:1;color:#f0d060;font-weight:700;}
+</style>
+<style id="visual-fix">
+.mission-card{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px;padding:16px!important;border-radius:18px!important;background:linear-gradient(160deg,#1c2b40,#101a27)!important;border:1px solid rgba(201,162,39,.3)!important;text-align:right!important;width:100%;}
+.mission-card .dash-task-kind{align-self:flex-start;background:linear-gradient(160deg,#f0d060,#c9a227);color:#0a1120;border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:800;}
+.mission-card #dashTaskTitle{font-size:15px;line-height:1.55;white-space:normal;color:#f3f6fa;}
+.mission-card #dashTaskMeta{font-size:12px;color:#a9bccd;white-space:normal;}
+.mission-start{align-self:flex-start;margin-top:2px;background:linear-gradient(160deg,#f0d060,#c9a227);color:#0a1120;border-radius:12px;padding:8px 16px;font-weight:800;font-size:12.5px;box-shadow:0 4px 10px rgba(0,0,0,.3);}
+.hero-avatar{position:relative;width:78px!important;height:78px!important;border-radius:50%!important;background:linear-gradient(180deg,#26364d,#141d2b)!important;border:1px solid rgba(201,162,39,.4)!important;display:grid!important;place-items:center!important;font-size:36px!important;flex:0 0 auto;}
+.hero-crown{position:absolute!important;top:-16px!important;left:50%!important;transform:translateX(-50%)!important;width:36px!important;height:36px!important;display:block;}
+.hub-menu .hblock-art{width:80px!important;height:80px!important;}
+.hub-menu .hblock-art img{width:86%!important;height:86%!important;}
+.hub-menu .hblock.inner{min-height:172px!important;padding:18px 10px!important;}
+.bar-tab .i3d{width:30px!important;height:30px!important;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;}
+.bar-tab .i3d img{width:100%!important;height:100%!important;object-fit:contain;}
+.bar-tab.active .i3d img,.bar-tab.on .i3d img{filter:sepia(.55) saturate(1.9) brightness(1.12) hue-rotate(-6deg);}
+.bar-tab.active,.bar-tab.on{color:#f0d060!important;}
 </style>
 </body>
 
