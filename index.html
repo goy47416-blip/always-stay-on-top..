@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2200";
+window.__BUILD_STAMP="2026-12-15T2215";
 (function(){
 try{
 var seen="";
@@ -5070,6 +5070,7 @@ body[data-pg="teachers"]{--pg-bg:#f8fafc;--pg-card:#ffffff;--pg-soft:#e2e8f0;--p
 body[data-pg="prayer"]{--pg-bg:#f1f5f9;--pg-card:#faf5ea;--pg-soft:#d8e1dc;--pg-line:#cbd5e1;--pg-accent:var(--gold-deep);--pg-text:#1c212b;--pg-muted:#566b60;--pg-on:#ffffff;}
 body[data-pg="gym"]{--pg-bg:#f6efe2;--pg-card:#f3f7f1;--pg-soft:#d1d7e4;--pg-line:#b6c3de;--pg-accent:#525b6c;--pg-text:#21252c;--pg-muted:#5a6375;--pg-on:#fffaf1;}
 body[data-pg="diary"]{--pg-bg:#f8f3e6;--pg-card:#f6f7ed;--pg-soft:#d5dae5;--pg-line:#e2e8f0;--pg-accent:#1f438a;--pg-text:#1e293b;--pg-muted:#565e6f;--pg-on:#ffffff;}
+.qr-lvl{background:#f0b429;color:#1a1a1a;font-weight:800;font-size:11.5px;border-radius:999px;padding:4px 10px;margin-inline-start:auto;white-space:nowrap;}
 body[data-pg="goals"]{--pg-bg:#f8f3e6;--pg-card:#f6f7ed;--pg-soft:#d5dae5;--pg-line:#e2e8f0;--pg-accent:#1f438a;--pg-text:#1e293b;--pg-muted:#565e6f;--pg-on:#ffffff;}
 #goals .goal-titlebar{background:linear-gradient(165deg,#eef3ff,#e7eefc);border:1px solid #dbe5f7;border-radius:18px;padding:14px 14px 12px;margin:0 0 14px;box-shadow:0 6px 18px rgba(31,67,138,.08);}
 #goals .gt-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
@@ -23586,7 +23587,7 @@ out=out.slice(1).concat(out.slice(0,1));
 }
 var picked=out.slice(0,count);
 QP_LAST[key]=sig(picked);
-return {picked:picked,available:out.length,requested:count,scope:scope,subject:data.subject||""};
+return {picked:picked,available:out.length,requested:count,scope:scope,subject:data.subject||"",level:wantLevel};
 }
 function qpRecordFrom(asm){
 var first=asm.picked[0]||{};
@@ -23599,7 +23600,7 @@ id:"pool-"+Date.now(),
 lesson:title,
 subject:asm.subject||"",
 bab:first.bab||"",
-level:"",
+level:(asm.level||""),
 minutes:null,
 summary:[],
 recap:[],
@@ -27057,7 +27058,8 @@ written.push(index);
 const order=choice.concat(written);
 
 let html='<div class="qr-head"><div class="qr-title">'+escText(quiz.lesson)+'</div>'+
-(quizState.practice?'<div class="qr-count">تدريب</div>':'<div class="qr-count">'+quiz.questions.length+' سؤال</div>')+'</div>';
+(quizState.practice?'<div class="qr-count">تدريب</div>':'<div class="qr-count">'+quiz.questions.length+' سؤال</div>')+
+(quiz.level?'<div class="qr-lvl">'+escText(quiz.level)+'</div>':'')+'</div>';
 
 if(submitted){
 html+='<div class="qr-score" style="background:linear-gradient(168deg,#1e293b,#0d1526);border:1px solid '+qAccentColour(quiz.subject||quiz.lesson||"")+';border-radius:12px;padding:10px 12px;color:#f8fafc">'+quizState.right+' صح من '+quiz.questions.length+'</div>'+
