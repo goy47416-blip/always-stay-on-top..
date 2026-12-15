@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0945";
+window.__BUILD_STAMP="2026-12-15T1000";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-0945">
+<meta name="build" content="2026-12-15-1000">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -34559,12 +34559,14 @@ var stage=document.getElementById("speedStage");
 if(stage)stage.innerHTML="";
 }
 function speedStart(){
-if(!SPEED.key)return;
+var isWit=(SPEED.mode==="wit");
+if(!isWit&&!SPEED.key)return;
 var btn=document.getElementById("speedStartBtn");
 if(btn)btn.disabled=true;
 var hint=document.getElementById("speedHint");
 if(hint)hint.textContent="بجيب الأسئلة...";
-bankFetch(SPEED.key).then(function(data){
+var srcWit=fetch("quiz-pool/iq.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();});
+(isWit?srcWit:bankFetch(SPEED.key)).then(function(data){
 var pool=bankPool(data,"all","","").filter(function(q){return (q.options||[]).length>=2;});
 if(!pool.length)throw new Error("empty");
 for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
