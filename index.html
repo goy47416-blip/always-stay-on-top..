@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1700";
+window.__BUILD_STAMP="2026-12-15T1715";
 (function(){
 try{
 var seen="";
@@ -10194,6 +10194,27 @@ onchange="filesPick(this)">
 <p>
 اسمك، باسوردك، مسارك، والخلفية
 </p>
+
+</div>
+
+<div class="home-block" id="aiKeyBlock">
+
+<h3 class="block-title">
+🔑 مفتاح الذكاء الاصطناعي (Google AI Studio)
+</h3>
+
+<p class="hint-text">
+المفتاح بيتحفظ على جهازك بس، ومش بيظهر في الكود ولا بيتبعت لأي حد. بتجيبه من aistudio.google.com/apikey.
+</p>
+
+<div class="set-name-row">
+<input id="aiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIza..." onkeydown="if(event.key==='Enter')aiKeySave()">
+<button class="add-btn" onclick="aiKeySave()">احفظ</button>
+</div>
+
+<p class="hint-text" id="aiKeyState">لسه مفيش مفتاح محفوظ.</p>
+
+<button class="secondary-btn" onclick="aiKeyClear()">امسح المفتاح</button>
 
 </div>
 
@@ -37458,6 +37479,33 @@ var n=0;
 (function tick(){if(wrap()||n++>120)return;setTimeout(tick,50);})();
 if(window.pdfjsLib)portFix();
 })();
+</script>
+<script id="ai-key-slot-20261215">
+var AI_KEY_STORE="astot-gemini-key-v1";
+function aiKeyGet(){try{return localStorage.getItem(AI_KEY_STORE)||"";}catch(e){return "";}}
+function aiKeyMask(k){return k?("محفوظ — بيبدأ بـ "+k.slice(0,6)+"… وبينتهي بـ "+k.slice(-4)):"لسه مفيش مفتاح محفوظ.";}
+function aiKeyPaint(msg,bad){
+var el=document.getElementById("aiKeyState");
+if(!el)return;
+el.textContent=msg||aiKeyMask(aiKeyGet());
+el.style.color=bad?"#ffb4a2":"";
+}
+function aiKeySave(){
+var inp=document.getElementById("aiKeyInput");
+if(!inp)return;
+var v=String(inp.value||"").replace(/\s+/g,"");
+if(!v){aiKeyPaint("اكتب المفتاح الأول.",1);return;}
+if(!/^AIza[0-9A-Za-z_\-]{35}$/.test(v)){aiKeyPaint("المفتاح لازم يبدأ بـ AIza وطوله ٣٩ حرف. راجعه من aistudio.google.com/apikey.",1);return;}
+try{localStorage.setItem(AI_KEY_STORE,v);}catch(e){aiKeyPaint("المتصفح مش راضي يحفظ. جرّب تاني.",1);return;}
+inp.value="";
+aiKeyPaint("تم الحفظ على جهازك. "+aiKeyMask(v));
+}
+function aiKeyClear(){
+try{localStorage.removeItem(AI_KEY_STORE);}catch(e){}
+var inp=document.getElementById("aiKeyInput");if(inp)inp.value="";
+aiKeyPaint("اتمسح. مفيش مفتاح محفوظ.");
+}
+try{aiKeyPaint();}catch(e){}
 </script>
 </body>
 
