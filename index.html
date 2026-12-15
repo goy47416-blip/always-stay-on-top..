@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0130";
+window.__BUILD_STAMP="2026-12-18T0150";
 (function(){
 try{
 var seen="";
@@ -38388,9 +38388,10 @@ setTimeout(boot,1600);
 #smartStudy .ss-av{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(244,208,111,.55);background:linear-gradient(160deg,#26305e,#1a2148);display:flex;align-items:center;justify-content:center;font-weight:900;color:#F4D06F}
 #smartStudy .ss-av img{width:100%;height:100%;object-fit:cover}
 #smartStudy .ss-av i{position:absolute;bottom:1px;left:1px;width:11px;height:11px;border-radius:50%;background:#35d07f;border:2px solid #101636}
-#smartStudy .ss-hero{position:relative;margin:6px 12px 12px;border-radius:20px;border:1px solid rgba(244,208,111,.55);background:linear-gradient(120deg,#1d2657,#141a40 60%,#101636);overflow:hidden;min-height:132px;display:flex;align-items:center}
-#smartStudy .ss-hero img{position:absolute;left:0;bottom:0;width:62%;max-width:230px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
-#smartStudy .ss-hero .txt{position:relative;z-index:2;padding:16px 14px;text-align:right;margin-right:auto;width:58%}
+#smartStudy .ss-hero{position:relative;margin:6px 12px 12px;border-radius:20px;border:1px solid rgba(244,208,111,.55);background:linear-gradient(120deg,#1d2657,#141a40 60%,#101636);overflow:hidden;min-height:150px;display:flex;align-items:center}
+#smartStudy .ss-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(20,26,64,.97) 0%,rgba(20,26,64,.86) 48%,rgba(20,26,64,.15) 78%,transparent 100%);z-index:1}
+#smartStudy .ss-hero img{position:absolute;left:-4px;bottom:0;width:47%;max-width:190px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+#smartStudy .ss-hero .txt{position:relative;z-index:2;padding:14px 12px;text-align:right;margin-right:auto;width:62%}
 #smartStudy .ss-hero h1{font-size:19px;line-height:1.35;color:#fff;font-weight:900;margin:0 0 6px}
 #smartStudy .ss-hero p{font-size:12px;color:#F4D06F;margin:0;line-height:1.6}
 #smartStudy .ss-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 12px 14px}
@@ -38486,9 +38487,9 @@ function render(){
  var week=c.pct>=80?'ممتاز ⭐':(c.pct>=50?'ماشي حالك':'بداية كويسة');
  var html='';
  html+='<div class="ss-top">'+
-  '<button type="button" class="ss-menu" onclick="smartStudyMenu()" aria-label="القائمة">☰</button>'+
+  avatarHtml()+
   '<div class="ss-brand"><img src="assets/icons3d/books.png" alt=""><b>Always<br>Stay on Top</b></div>'+
-  avatarHtml()+'</div>';
+  '<button type="button" class="ss-menu" onclick="smartStudyMenu()" aria-label="القائمة">☰</button></div>';
  html+='<div class="ss-hero"><img src="assets/study/hero-boy.webp" alt=""><div class="txt"><h1>جدول مذاكرتك الذكي</h1><p>خطط .. ذاكر .. وحقق أهدافك 🚀</p></div></div>';
  html+='<div class="ss-cards">'+
   '<div class="ss-c a"><small>هدف اليوم</small><b>'+c.tdyTotal+' جلسات</b></div>'+
