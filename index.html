@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1840";
+window.__BUILD_STAMP="2026-12-15T1850";
 (function(){
 try{
 var seen="";
@@ -34460,8 +34460,9 @@ else award=xpAward(45,"تحدي السرعة","خلصت تحدي السرعة �
 }catch(error){}
 }
 var label=isKnow?"مهمة المعرفة":speedSubjectName(SPEED.key);
+var arDigits=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});};
 var msg=isMini?"امتحان تدريبي — النتيجة من ١٠":(award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم');
-stage.innerHTML='<div class="sp-done"><div class="sp-done-score">'+SPEED.score+' / ١٠</div>'+
+stage.innerHTML='<div class="sp-done"><div class="sp-done-score">'+arDigits(SPEED.score)+' / ١٠</div>'+
 '<p>'+escText(label)+' — '+msg+'</p>'+
 '<button type="button" class="sp-start" onclick="'+(isMini?"miniStart()":(isKnow?"knowledgeStart()":"speedStart()"))+'">جرّب تاني</button>'+
 '<button type="button" class="sp-again" onclick="'+(isMini?"miniOpen()":(isKnow?"knowledgeOpen()":"speedOpen()"))+'">اختار حاجة تانية</button></div>';
