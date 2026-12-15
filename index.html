@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1955";
+window.__BUILD_STAMP="2026-12-15T2005";
 (function(){
 try{
 var seen="";
@@ -33786,13 +33786,17 @@ try{return JSON.parse(localStorage.getItem("astot-lastbook-v1")||"null");}catch(
 function libCoverSrc(row){
 var id=String((row&&row.id)||"");
 if(!id)return "";
-return libCoverGet(id)||(row&&row.cover?String(row.cover):("assets/covers/"+encodeURIComponent(id)+".jpg"));
+var saved=libCoverGet(id);
+if(saved)return saved;
+if(row&&row.external)return row.cover?String(row.cover):"";
+return "assets/covers/"+encodeURIComponent(id)+".jpg";
 }
 function libCover(row,size){
 var t=escText(String((row&&row.title)||"كتاب"));
 var initial=t.replace(/[^\u0621-\u064A0-9A-Za-z]/g,"").slice(0,1)||"ك";
 var src=libCoverSrc(row);
-var img=src?'<img class="lib-cv-img" src="'+src+'" alt="" loading="lazy" onerror="this.remove()">':"";
+var fb=(row&&row.cover)?String(row.cover):"";
+var img=src?'<img class="lib-cv-img" src="'+src+'" alt="" loading="lazy" data-fb="'+escText(fb)+'" onerror="if(this.dataset.fb&&this.src.indexOf(this.dataset.fb)<0){this.src=this.dataset.fb;}else{this.remove();}">':"";
 return '<span class="lib-cover '+(size||"sm")+'">'+img+'<i>'+initial+'</i><b>'+t+'</b></span>';
 }
 function libRow(row){
