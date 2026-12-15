@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1600";
+window.__BUILD_STAMP="2026-12-15T1640";
 (function(){
 try{
 var seen="";
@@ -10127,6 +10127,24 @@ onchange="filesPick(this)">
 </div>
 </div>
 
+<div id="pdfQuick" class="pdf-quick">
+<button type="button" onclick="pdfSearchToggle(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span>بحث</span></button>
+<button type="button" id="pdfNightBtn" onclick="pdfNightToggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a7 7 0 1010.5 10.5z"/></svg><span id="pdfNightLabel">ليلي</span></button>
+</div>
+
+<div id="pdfMissing" class="pdf-missing" aria-hidden="true">
+<div class="pm-ico">📄</div>
+<b id="pdfMissingTitle">الملف مش موجود</b>
+<p id="pdfMissingNote">الملف ده مش موجود على السيرفر. جرّب ترفعه من جهازك أو تختار ملف تاني.</p>
+<button type="button" class="pm-btn" onclick="pdfMissingHide();libTab('pdfs');">اختار ملف من جهازي</button>
+</div>
+
+<div id="pdfSearchSheet" class="pdf-search-sheet" aria-hidden="true">
+<div class="pss-head"><b>بحث في الملف</b><button type="button" onclick="pdfSearchToggle(false)" aria-label="إغلاق">✕</button></div>
+<div class="pss-row"><input id="pdfSearchInput" type="search" placeholder="اكتب كلمة أو جملة…" onkeydown="if(event.key==='Enter'){pdfSearchRun();}"><button type="button" class="pss-go" onclick="pdfSearchRun()">دوّر</button></div>
+<div id="pdfSearchResults" class="pss-results"><p class="pss-hint">اكتب كلمة وادوس «دوّر».</p></div>
+</div>
+
 <div id="pdfScrollChip" class="pdf-scroll-chip">1 / 1</div>
 
 <div id="pdfViewer" style="display:none">
@@ -18383,7 +18401,7 @@ filesNote("بفتح الملف...");
 pdfCurrentId=String(id||"");
 filesGet(id).then(function(row){
 if(!row||!row.blob){
-filesNote("مقدرتش ألاقي الملف ده. جرّب تضيفه تاني.");
+filesNote("الملف مش موجود — جرّب ترفعه تاني.");
 return;
 }
 filesNote("");
@@ -34345,7 +34363,10 @@ if(page>1)pdfScrollGoTo(page);
 }catch(error){}
 },300);
 }).catch(function(error){
-if(status)status.textContent="مش قادر أفتح الملف: "+error.message;
+var raw=String((error&&error.message)||"");
+var gone=/404|http 4|not found|failed to fetch|networkerror/i.test(raw);
+if(status)status.textContent=gone?"الملف مش موجود":"مش قادر أفتح الملف دلوقتي. جرّب تاني.";
+try{pdfMissingShow(gone?"الملف مش موجود":"مش قادر أفتح الملف دلوقتي", title||"");}catch(e){}
 });
 }
 
@@ -37304,6 +37325,110 @@ input[type="range"]::-webkit-slider-runnable-track{background:rgba(255,255,255,.
 input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(160deg,#F5DC8C,#D8A93F);border:1px solid rgba(255,240,200,.6);box-shadow:0 3px 8px rgba(0,0,0,.35);margin-top:-6px;}
 input[type="checkbox"]{accent-color:#2BD27C;}
 </style>
+<style id="pdf-reader-20261215">
+#pdfQuick{display:none;position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:2147482000;flex-direction:column;gap:8px;}
+body.pdf-immersive #pdfQuick{display:flex;}
+#pdfQuick button{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;padding:9px 4px;border-radius:16px;border:1px solid rgba(43,210,124,.30);background:linear-gradient(160deg,rgba(16,53,39,.96),rgba(7,29,22,.96));color:#DDF6E8;font:600 11px/1.1 "Cairo",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.45);}
+#pdfQuick button svg{width:20px;height:20px;color:#2BD27C;}
+#pdfQuick button.on{border-color:rgba(245,220,140,.55);background:linear-gradient(160deg,#F5DC8C,#D8A93F);color:#10281C;}
+#pdfQuick button.on svg{color:#10281C;}
+body.pdf-night #pdfViewer,body.pdf-night #pdfScroll{background:#050a08!important;}
+body.pdf-night #pdfCanvas,body.pdf-night .pdf-page-wrap canvas{filter:invert(1) hue-rotate(180deg) contrast(.9) brightness(.96);}
+.pdf-missing{display:none;position:fixed;inset:0;z-index:2147482500;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center;background:radial-gradient(circle at 50% 20%,#0b2a20,#050f0b 70%);color:#EAF7EF;font-family:"Cairo",system-ui,sans-serif;}
+.pdf-missing.show{display:flex;}
+.pdf-missing .pm-ico{font-size:44px;opacity:.9;}
+.pdf-missing b{font-size:20px;color:#F7E3A1;}
+.pdf-missing p{margin:0;max-width:340px;font-size:14px;line-height:1.7;color:#B9D6C6;}
+.pdf-missing .pm-btn{margin-top:8px;padding:13px 22px;border-radius:16px;border:0;background:linear-gradient(160deg,#F5DC8C,#D8A93F);color:#10281C;font:700 15px "Cairo",system-ui,sans-serif;cursor:pointer;}
+.pdf-search-sheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:2147482600;max-height:64vh;flex-direction:column;padding:14px 14px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-top:1px solid rgba(43,210,124,.28);background:linear-gradient(170deg,#0d2a20,#061410);color:#EAF7EF;font-family:"Cairo",system-ui,sans-serif;box-shadow:0 -18px 40px rgba(0,0,0,.6);}
+.pdf-search-sheet.show{display:flex;}
+.pss-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.pss-head b{font-size:16px;color:#F7E3A1;}
+.pss-head button{width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#EAF7EF;font-size:15px;cursor:pointer;}
+.pss-row{display:flex;gap:8px;}
+.pss-row input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid rgba(43,210,124,.26);background:rgba(4,18,13,.85);color:#EAF7EF;font:500 14px "Cairo",system-ui,sans-serif;}
+.pss-row input::placeholder{color:#7fa392;}
+.pss-go{padding:0 18px;border-radius:14px;border:0;background:linear-gradient(160deg,#F5DC8C,#D8A93F);color:#10281C;font:700 14px "Cairo",system-ui,sans-serif;cursor:pointer;}
+.pss-results{margin-top:12px;overflow:auto;-webkit-overflow-scrolling:touch;}
+.pss-hint{color:#8fb2a2;font-size:13px;margin:6px 2px;}
+.pss-hit{display:block;width:100%;text-align:right;padding:11px 12px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(43,210,124,.20);background:rgba(43,210,124,.07);color:#E3F4EA;font:500 13px/1.6 "Cairo",system-ui,sans-serif;cursor:pointer;}
+.pss-hit b{display:block;color:#F7E3A1;font-size:12px;margin-bottom:3px;}
+</style>
+<script id="pdf-reader-js-20261215">
+function pdfMissingShow(title,note){
+var box=document.getElementById("pdfMissing");
+if(!box)return;
+document.getElementById("pdfMissingTitle").textContent=title||"الملف مش موجود";
+if(note)document.getElementById("pdfMissingNote").textContent=note;
+box.classList.add("show");
+box.setAttribute("aria-hidden","false");
+}
+function pdfMissingHide(){
+var box=document.getElementById("pdfMissing");
+if(!box)return;
+box.classList.remove("show");
+box.setAttribute("aria-hidden","true");
+}
+function pdfNightToggle(){
+var on=document.body.classList.toggle("pdf-night");
+var btn=document.getElementById("pdfNightBtn");
+var lab=document.getElementById("pdfNightLabel");
+if(btn)btn.classList.toggle("on",on);
+if(lab)lab.textContent=on?"نهاري":"ليلي";
+try{localStorage.setItem("astot-pdf-night-v1",on?"1":"0");}catch(e){}
+}
+function pdfSearchToggle(open){
+var sheet=document.getElementById("pdfSearchSheet");
+if(!sheet)return;
+if(open){
+pdfMissingHide();
+sheet.classList.add("show");
+sheet.setAttribute("aria-hidden","false");
+setTimeout(function(){var i=document.getElementById("pdfSearchInput");if(i)i.focus();},120);
+}else{
+sheet.classList.remove("show");
+sheet.setAttribute("aria-hidden","true");
+}
+}
+function pdfArNorm(t){
+return String(t||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();
+}
+function pdfSearchRun(){
+var box=document.getElementById("pdfSearchResults");
+var q=String((document.getElementById("pdfSearchInput")||{}).value||"").trim();
+if(!box)return;
+if(!pdfDoc){box.innerHTML='<p class="pss-hint">افتح ملف الأول.</p>';return;}
+if(q.length<2){box.innerHTML='<p class="pss-hint">اكتب حرفين على الأقل.</p>';return;}
+box.innerHTML='<p class="pss-hint">ببحث في '+pdfDoc.numPages+' صفحة…</p>';
+var nq=pdfArNorm(q);
+var hits=[];
+var chain=Promise.resolve();
+for(var p=1;p<=pdfDoc.numPages;p++){
+(function(pageNo){
+chain=chain.then(function(){
+return pdfDoc.getPage(pageNo).then(function(page){return page.getTextContent();}).then(function(tc){
+var raw=tc.items.map(function(it){return it.str;}).join(" ");
+var norm=pdfArNorm(raw);
+var at=norm.indexOf(nq);
+if(at>-1){
+var start=Math.max(0,Math.min(raw.length-1,Math.round(at*raw.length/Math.max(1,norm.length))-45));
+hits.push({page:pageNo,snippet:raw.slice(start,start+120)});
+}
+}).catch(function(){});
+});
+})(p);
+}
+chain.then(function(){
+if(!hits.length){box.innerHTML='<p class="pss-hint">مفيش نتيجة لـ «'+q.replace(/[<>&]/g,"")+'» في الملف ده.</p>';return;}
+box.innerHTML='<p class="pss-hint">لقيت '+hits.length+' نتيجة'+(hits.length>=40?" (أول ٤٠)":"")+':</p>'+hits.slice(0,40).map(function(h){
+return '<button type="button" class="pss-hit" onclick="pdfJump('+h.page+');pdfSearchToggle(false);"><b>صفحة '+h.page+'</b>'+h.snippet.replace(/[<>&]/g,"")+'</button>';
+}).join("");
+});
+}
+try{
+if(localStorage.getItem("astot-pdf-night-v1")==="1"){document.body.classList.add("pdf-night");var b=document.getElementById("pdfNightBtn");if(b)b.classList.add("on");var l=document.getElementById("pdfNightLabel");if(l)l.textContent="نهاري";}
+}catch(e){}
+</script>
 </body>
 
 </html>  
