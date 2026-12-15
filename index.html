@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2130";
+window.__BUILD_STAMP="2026-12-15T2145";
 (function(){
 try{
 var seen="";
@@ -23802,7 +23802,7 @@ return;
 }
 if(waited>=480){
 clearInterval(QZ_POLL); QZ_POLL=null;
-qpServe(subject,lesson,qzLevelGet(),count).then(function(hit){
+qpServe(subject,lesson,qzLevelGet(),(QP_LEVELS.indexOf(qzLevelGet())>=0?null:count)).then(function(hit){
 quizWaitHide();
 if(hit){
 
@@ -23840,7 +23840,7 @@ var lesson=String((lessonBox&&lessonBox.value)||"").trim();
 var subject=String((subjectBox&&subjectBox.value)||"").trim();
 var count=parseInt((countBox&&countBox.value)||"10",10);
 if(!lesson){ instinctFlash("\u0627\u0643\u062a\u0628 \u0627\u0633\u0645 \u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0623\u0648\u0644"); return; }
-qpServe(subject,lesson,qzLevelGet(),count).then(function(hit){
+qpServe(subject,lesson,qzLevelGet(),(QP_LEVELS.indexOf(qzLevelGet())>=0?null:count)).then(function(hit){
 if(!hit){
 instinctFlash("\u0645\u0641\u064a\u0634 \u0643\u0648\u064a\u0632 \u062c\u0627\u0647\u0632 \u0644\u0644\u0645\u0627\u062f\u0629 \u062f\u064a \u0644\u0633\u0647 \u2014 \u0627\u062e\u062a\u0627\u0631 \u00ab\u062c\u062f\u064a\u062f\u00bb");
 return;
@@ -23865,7 +23865,7 @@ function qzTakeReady(){
 var pending=QZ_PENDING;
 if(QZ_POLL){ clearInterval(QZ_POLL); QZ_POLL=null; }
 if(!pending)return;
-qpServe(pending.subject,pending.lesson,qzLevelGet(),pending.count).then(function(hit){
+qpServe(pending.subject,pending.lesson,qzLevelGet(),(QP_LEVELS.indexOf(qzLevelGet())>=0?null:pending.count)).then(function(hit){
 quizWaitHide();
 if(hit){
 qzReqClear();
