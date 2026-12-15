@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2145";
+window.__BUILD_STAMP="2026-12-17T2200";
 (function(){
 try{
 var seen="";
@@ -37839,6 +37839,7 @@ background:linear-gradient(165deg,#123A2A,#0A1F18)!important;box-shadow:0 10px 2
 #hub.menu-mode .hblock p{font-size:11.5px!important;color:#9FB6A8!important;margin:0!important}
 /* كارت المحادثة: روبوت شمال والنص يمين وزر أخضر */
 #hub.menu-mode .menu-robot{flex-direction:row-reverse!important;justify-content:space-between!important;background:linear-gradient(160deg,#10312a,#0a1f1b)!important;border:1px solid rgba(233,194,92,.3)!important;border-radius:22px!important;padding:16px 18px!important;text-align:right!important}
+#hub.menu-mode .menu-robot .mr-bot{background:transparent!important;border:0!important;box-shadow:none!important}
 #hub.menu-mode .menu-robot .mr-body{align-items:flex-end!important;text-align:right!important;flex:1 1 auto}
 #hub.menu-mode .menu-robot .mr-body b{color:#eaf6ef!important;font-size:16px!important}
 #hub.menu-mode .menu-robot .mr-body small{color:#a9c9b9!important}
@@ -37870,7 +37871,7 @@ var next=total+left;
 var pct=Math.max(3,Math.min(100,Number(info.pct||0)));
 box.innerHTML='<div class="lvl3">'+
 '<button type="button" class="lvl3-badges" onclick="openPage(\'closet\')"><img src="assets/icons3d/medal.png" alt=""><b>شاراتي</b></button>'+
-'<div class="lvl3-mid"><strong>مستواك الحالي</strong><div class="ss-bar"><i style="width:'+pct+'%"></i></div><small>'+total+' / '+next+' XP</small></div>'+
+'<div class="lvl3-mid"><strong>مستواك الحالي</strong><div class="ss-bar"><i style="width:'+pct+'%"></i></div><small dir="ltr" style="direction:ltr;unicode-bidi:isolate">'+total+' / '+next+' XP</small></div>'+
 '<div class="lvl3-shield"><img src="assets/icons3d/shield.png" alt=""><b>Lv. '+Number(info.level||1)+'</b></div>'+
 '</div>';
 };
