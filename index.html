@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1725";
+window.__BUILD_STAMP="2026-12-15T1735";
 (function(){
 try{
 var seen="";
@@ -37511,6 +37511,26 @@ var inp=document.getElementById("aiKeyInput");if(inp)inp.value="";
 aiKeyPaint("اتمسح. مفيش مفتاح محفوظ.");
 }
 try{aiKeyPaint();}catch(e){}
+</script>
+<script id="pdf-chip-20261215">
+(function(){
+function paint(){
+try{
+if(window.pdfDoc&&!PDF_SCROLL.on)pdfScrollChip(pdfPage,pdfDoc.numPages);
+}catch(e){}
+}
+function wrap(){
+var f=window.pdfRender;
+if(typeof f==="function"&&!f.__chip){
+var wf=function(){var r=f.apply(this,arguments);paint();return r;};
+wf.__chip=1;
+window.pdfRender=wf;
+}
+return !!(window.pdfRender&&window.pdfRender.__chip);
+}
+var n=0;
+(function tick(){if(wrap()||n++>120)return;setTimeout(tick,50);})();
+})();
 </script>
 </body>
 
