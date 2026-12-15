@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0325";
+window.__BUILD_STAMP="2026-12-18T0335";
 (function(){
 try{
 var seen="";
@@ -38601,7 +38601,19 @@ window.smartStudyEdit=function(){
 };
 window.smartStudyLessons=function(){closeSmartStudy();try{openPage('lessons');}catch(e){}}
 window.smartStudyMenu=function(){try{closeSmartStudy();openPage('hub',{hub:'menu'});}catch(e){}}
-window.openSmartStudy=function(){var root=el('smartStudy');if(!root)return;root.classList.add('on');try{document.body.style.overflow='hidden';}catch(e){}render();};
+function navActive(on){
+ var all=document.querySelectorAll('button,a,li,div'),items=[],cls=null;
+ for(var i=0;i<all.length;i++){
+  var n=all[i],t=(n.textContent||'').trim();
+  if(t==='المذاكرة'&&n.closest('[class*=nav],[class*=tab],[class*=bottom]'))items.push(n);
+  if(!cls&&n.closest('[class*=nav],[class*=tab],[class*=bottom]')&&/(^|\s)(active|is-active|current)(\s|$)/.test(String(n.className||'')))cls=(String(n.className).match(/(active|is-active|current)/)||[])[0];
+ }
+ if(!cls||!items.length)return;
+ for(var i=0;i<all.length;i++){if(all[i].classList&&all[i].classList.contains(cls))all[i].classList.remove(cls);}
+ if(on)items.forEach(function(n){n.classList.add(cls);});
+}
+window.smartStudyNavActive=navActive;
+window.openSmartStudy=function(){var root=el('smartStudy');if(!root)return;root.classList.add('on');try{navActive(true);}catch(e){};try{document.body.style.overflow='hidden';}catch(e){}render();};
 window.closeSmartStudy=function(){var root=el('smartStudy');if(!root)return;root.classList.remove('on');root.classList.remove('edit');try{document.body.style.overflow='';}catch(e){}}
 window.smartStudyBoot=function(){
  if(el('smartStudy'))return;
