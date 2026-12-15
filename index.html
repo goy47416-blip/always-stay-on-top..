@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1350";
+window.__BUILD_STAMP="2026-12-15T1420";
 (function(){
 try{
 var seen="";
@@ -37227,7 +37227,8 @@ input[type="date"]::-webkit-inner-spin-button{display:none;}
     var s=null, kids=parent.children;
     for(var i=0;i<kids.length;i++){ if(kids[i].classList&&kids[i].classList.contains("ar-date")){ s=kids[i]; break; } }
     if(!s){ s=document.createElement("span"); s.className="ar-date"; parent.appendChild(s); }
-    s.textContent=fmt(inp.value);
+    var val=fmt(inp.value);
+    if(s.textContent!==val) s.textContent=val;
   }
   function scan(){
     var list=document.querySelectorAll('input[type="date"]');
@@ -37239,9 +37240,11 @@ input[type="date"]::-webkit-inner-spin-button{display:none;}
       paint(inp);
     }
   }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",scan); else scan();
-  try{ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); }catch(e){}
-  setInterval(scan,1500);
+  var busy=false;
+  function safeScan(){ if(busy) return; busy=true; try{ scan(); }catch(e){} busy=false; }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",safeScan); else safeScan();
+  try{ new MutationObserver(function(){ safeScan(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(safeScan,2500);
 })();
 </script>
 </body>
