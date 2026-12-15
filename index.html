@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2350";
+window.__BUILD_STAMP="2026-12-17T2358";
 (function(){
 try{
 var seen="";
@@ -32281,7 +32281,7 @@ instinctFlash("الورقة دي لسه قيد التجهيز");
 return;
 }
 mockAnswers={};
-mockState={subject:subject,scope:scope,paper:paper,minutes:minutes,endsAt:Date.now()+minutes*60000,submitted:false};
+mockState={subject:subject,scope:scope,paper:paper,minutes:minutes,endsAt:Date.now()+minutes*60000,submitted:false,startedAt:Date.now()};
 if(mockTimer){
 clearInterval(mockTimer);
 mockTimer=null;
@@ -32464,6 +32464,9 @@ try{
 const list=readList("mock-v1");
 list.push({at:Date.now(),subject:state.subject,scope:state.scope,minutes:state.minutes,mcqRight:mcqRight,mcqTotal:mcqTotal,essay:essayCount,answered:answered});
 writeList("mock-v1",list.slice(-20));
+}catch(error){}
+try{
+qrResSave({kind:"mock",subject:String(state.subject||""),topic:"امتحان محاكي"+(state.subject?(" — "+state.subject):""),total:mcqTotal,right:mcqRight,ms:(state.startedAt?Math.max(0,Date.now()-state.startedAt):0),at:Date.now()});
 }catch(error){}
 mockState=null;
 const box=mockHost();
@@ -38182,6 +38185,34 @@ setTimeout(function(){ensurePage();},600);
 window.analysisRender=render;
 })();
 </script>
+<style id="quiz-dark-20261217">
+#quizRunner,#quizRunner .qr-card{background:linear-gradient(180deg,#0a1f1b,#08150f)!important}
+#quizRunner .qr-head{border-bottom:1px solid rgba(233,194,92,.22)!important}
+#quizRunner .qr-title{color:#F6FBF7!important}
+#quizRunner .qr-count{color:#9FB6A8!important}
+#quizRunner .qr-close{background:rgba(233,194,92,.14)!important;color:#F0D060!important;border:1px solid rgba(233,194,92,.42)!important}
+#quizRunner .qr-score{background:rgba(233,194,92,.14)!important;border:1px solid rgba(233,194,92,.5)!important;color:#F0D060!important;box-shadow:0 0 0 6px rgba(233,194,92,.08)!important}
+#quizRunner .qr-review-item{background:linear-gradient(160deg,#10312a,#0a1f1b)!important;border:1px solid rgba(233,194,92,.26)!important}
+#quizRunner .qr-review-q{color:#F6FBF7!important}
+#quizRunner .qr-review-line{color:#A9C9B9!important}
+#quizRunner .qr-review-line b{color:#F0D060!important}
+#quizRunner .qr-qnum{color:#F0D060!important}
+#quizRunner .qr-option{background:#0d241e!important;border:1px solid rgba(255,255,255,.12)!important;color:#E7F1EA!important}
+#quizRunner .qr-option .qr-letter{background:rgba(233,194,92,.14)!important;color:#F0D060!important}
+#quizRunner .qr-option.picked{background:#122c24!important;border-color:rgba(233,194,92,.6)!important;color:#F6FBF7!important}
+#quizRunner .qr-option.picked .qr-letter{background:rgba(233,194,92,.28)!important;color:#F6FBF7!important}
+#quizRunner .qr-option.right{background:rgba(47,191,122,.14)!important;border-color:#2fbf7a!important;color:#EAFBF1!important}
+#quizRunner .qr-option.right .qr-letter{background:rgba(47,191,122,.25)!important;color:#7fe0a8!important}
+#quizRunner .qr-option.wrong{background:rgba(214,64,64,.16)!important;border-color:#e05252!important;color:#FFE8E8!important}
+#quizRunner .qr-option.wrong .qr-letter{background:rgba(214,64,64,.25)!important;color:#ff9a9a!important}
+#quizRunner .qr-text{background:#0d241e!important;color:#F6FBF7!important;border:1px solid rgba(233,194,92,.3)!important}
+#quizRunner .qr-text::placeholder{color:#7f8f86!important}
+#quizRunner .add-btn{background:linear-gradient(160deg,#F0D060,#D9A93C)!important;color:#20180a!important;border:0!important;font-weight:800!important}
+#quizRunner .secondary-btn{background:#0d241e!important;color:#E7F1EA!important;border:1px solid rgba(233,194,92,.38)!important;font-weight:800!important}
+#quizRunner .plan-btn{background:linear-gradient(160deg,#F0D060,#D9A93C)!important;color:#20180a!important;border:0!important;font-weight:800!important}
+#quizRunner .plan-btn.ghost{background:#0d241e!important;color:#E7F1EA!important;border:1px solid rgba(233,194,92,.38)!important}
+#quizRunner .hint-text,#quizRunner .mini-sub{color:#9FB6A8!important}
+</style>
 </body>
 
 </html>  
