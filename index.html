@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1340";
+window.__BUILD_STAMP="2026-12-15T1350";
 (function(){
 try{
 var seen="";
@@ -37189,6 +37189,61 @@ label,.mh-desc{color:#CFE3D6!important;}
 #shelfGrid .lib-shelf{border-color:rgba(43,210,124,.2)!important;}
 #pdf .page-title h2,#pdf .page-title p{color:inherit;}
 </style>
+<style id="mockup-theme-fixes7-20261215">
+/* ---- جولة ٧: عيوب الشكل اللي اتقالت ---- */
+/* ١) بلان المذاكرة: النص ياخد عرض الكارد كامل */
+#planBlock p,#planBlock .hint-text{width:100%!important;max-width:100%!important;text-align:start!important;line-height:1.85!important;}
+#planBlock{overflow:hidden!important;}
+#planBody p,#planGrid p{width:100%!important;max-width:none!important;}
+@media (max-width:430px){
+  #planGrid{display:flex!important;flex-direction:column!important;gap:10px!important;}
+  #planGrid>*{width:100%!important;}
+}
+/* ٢) أزرار شهور الصلاة: متساوية والنص كامل */
+.date-navigation{gap:8px!important;align-items:stretch!important;}
+.date-navigation button{flex:1 1 0!important;min-width:0!important;width:auto!important;height:auto!important;min-height:62px!important;
+font-size:11.5px!important;line-height:1.45!important;padding:8px 5px!important;white-space:normal!important;letter-spacing:0!important;text-align:center!important;display:flex!important;align-items:center!important;justify-content:center!important;word-break:normal!important;overflow-wrap:break-word!important;}
+.week-day{font-size:11px!important;line-height:1.4!important;white-space:normal!important;padding:8px 3px!important;}
+.prayer-button{font-size:12px!important;line-height:1.45!important;white-space:normal!important;padding:8px 4px!important;}
+/* ٣) حقل التاريخ بالعربي */
+input[type="date"]{position:relative;min-height:46px;color:transparent!important;caret-color:transparent!important;}
+input[type="date"]::-webkit-datetime-edit{color:transparent!important;}
+input[type="date"]::-webkit-calendar-picker-indicator{opacity:.9;filter:invert(88%) sepia(24%) saturate(600%) hue-rotate(75deg);cursor:pointer;}
+input[type="date"]::-webkit-inner-spin-button{display:none;}
+.ar-date{position:absolute;top:50%;inset-inline-start:14px;transform:translateY(-50%);font-size:13px;font-weight:600;color:#F1F7F3;pointer-events:none;white-space:nowrap;z-index:2;font-family:'Cairo',sans-serif;}
+</style>
+<script id="ar-date-20261215">
+(function(){
+  var days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function fmt(v){ if(!v) return "اختار التاريخ";
+    var parts=String(v).split("-"); if(parts.length!==3) return "اختار التاريخ";
+    var d=new Date(+parts[0],+parts[1]-1,+parts[2]); if(isNaN(d.getTime())) return "اختار التاريخ";
+    return days[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+  }
+  function paint(inp){
+    var parent=inp.parentElement; if(!parent) return;
+    if(getComputedStyle(parent).position==="static") parent.style.position="relative";
+    var s=null, kids=parent.children;
+    for(var i=0;i<kids.length;i++){ if(kids[i].classList&&kids[i].classList.contains("ar-date")){ s=kids[i]; break; } }
+    if(!s){ s=document.createElement("span"); s.className="ar-date"; parent.appendChild(s); }
+    s.textContent=fmt(inp.value);
+  }
+  function scan(){
+    var list=document.querySelectorAll('input[type="date"]');
+    for(var i=0;i<list.length;i++){ var inp=list[i];
+      if(inp.dataset.arDate!=="1"){ inp.dataset.arDate="1";
+        inp.addEventListener("change",function(){ paint(this); });
+        inp.addEventListener("input",function(){ paint(this); });
+      }
+      paint(inp);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",scan); else scan();
+  try{ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(scan,1500);
+})();
+</script>
 </body>
 
 </html>  
