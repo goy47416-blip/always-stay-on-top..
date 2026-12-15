@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1930";
+window.__BUILD_STAMP="2026-12-15T1945";
 (function(){
 try{
 var seen="";
@@ -5071,6 +5071,17 @@ body[data-pg="prayer"]{--pg-bg:#f1f5f9;--pg-card:#faf5ea;--pg-soft:#d8e1dc;--pg-
 body[data-pg="gym"]{--pg-bg:#f6efe2;--pg-card:#f3f7f1;--pg-soft:#d1d7e4;--pg-line:#b6c3de;--pg-accent:#525b6c;--pg-text:#21252c;--pg-muted:#5a6375;--pg-on:#fffaf1;}
 body[data-pg="diary"]{--pg-bg:#f8f3e6;--pg-card:#f6f7ed;--pg-soft:#d5dae5;--pg-line:#e2e8f0;--pg-accent:#1f438a;--pg-text:#1e293b;--pg-muted:#565e6f;--pg-on:#ffffff;}
 body[data-pg="goals"]{--pg-bg:#f8f3e6;--pg-card:#f6f7ed;--pg-soft:#d5dae5;--pg-line:#e2e8f0;--pg-accent:#1f438a;--pg-text:#1e293b;--pg-muted:#565e6f;--pg-on:#ffffff;}
+#goals .goal-titlebar{background:linear-gradient(165deg,#eef3ff,#e7eefc);border:1px solid #dbe5f7;border-radius:18px;padding:14px 14px 12px;margin:0 0 14px;box-shadow:0 6px 18px rgba(31,67,138,.08);}
+#goals .gt-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+#goals .gt-badge{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 3px 9px rgba(31,67,138,.14);}
+#goals .gt-who{display:flex;flex-direction:column;text-align:right;line-height:1.35;}
+#goals .gt-who b{font-size:16px;color:#1f438a;}
+#goals .gt-who small{font-size:11.5px;color:#5b6478;}
+#goals .gt-chips{margin:0 0 12px;gap:7px;}
+#goals .gt-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+#goals .gt-stat{background:#fff;border:1px solid #e3eaf7;border-radius:13px;padding:9px 10px;text-align:center;}
+#goals .gt-stat b{display:block;font-size:15px;color:#1f438a;}
+#goals .gt-stat small{font-size:11px;color:#5b6478;}
 body[data-pg="achievement"]{--pg-bg:#e8eaed;--pg-card:#fbf5f0;--pg-soft:#d4d7de;--pg-line:#bdc6d9;--pg-accent:#1e376a;--pg-text:#1c232a;--pg-muted:#535c6e;--pg-on:#fdfef8;}
 body[data-pg="cards"]{--pg-bg:#f9eee7;--pg-card:#f6f7ed;--pg-soft:#d9dce3;--pg-line:#cdd1da;--pg-accent:#a8503f;--pg-text:#1e262f;--pg-muted:#5c6577;--pg-on:#fffaf6;}
 body[data-pg="archive"]{--pg-bg:#f2f0ea;--pg-card:#ffffff;--pg-soft:#e0ded8;--pg-line:#c8cdd6;--pg-accent:#4f5a4c;--pg-text:#26251f;--pg-muted:#6b675c;--pg-on:#fdfcf8;}
@@ -9780,6 +9791,8 @@ onclick="saveDiary()">
 </div>
 
 
+<div class="goal-titlebar" id="goalTitleBar"></div>
+
 <div class="form-box">
 
 <input
@@ -12860,6 +12873,7 @@ showDiaries();
 if(page==="goals"){
 prepareGoals();
 showGoals();
+try{goalTitleRender();}catch(error){}
 }
 
 if(page==="achievement"){
@@ -34756,6 +34770,31 @@ var CLOSET=[
 ];
 function arNum(n){
 return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});
+}
+function goalTitleRender(){
+var box=document.getElementById("goalTitleBar");
+if(!box)return;
+var t=titleGet();
+var total=0,done=0,pct=0;
+try{
+total=goals.length;
+done=goals.filter(function(g){return Number(g.percent||0)>=100;}).length;
+if(total)pct=Math.round(goals.reduce(function(a,g){return a+Number(g.percent||0);},0)/total);
+}catch(error){}
+var xp=0,chain=0;
+try{var st=closetStats();xp=st.total;chain=st.streak;}catch(error){}
+box.innerHTML=
+'<div class="gt-head"><span class="gt-badge">🏷️</span><div class="gt-who"><b>'+(t?escText(t):"من غير لقب")+'</b><small>لقبك اللي بيتقال مع اسمك في الترحيب</small></div></div>'+
+'<div class="sum-chip-row gt-chips">'+TITLES.map(function(title){
+var value=(title==="من غير لقب")?"":title;
+return '<button class="sum-chip'+(t===value?" on":"")+'" data-t="'+escText(value)+'" onclick="titleSet(this.dataset.t);goalTitleRender();">'+escText(title)+'</button>';
+}).join("")+'</div>'+
+'<div class="gt-stats">'+
+'<div class="gt-stat"><b>'+arNum(done)+' / '+arNum(total)+'</b><small>أهداف مكتملة</small></div>'+
+'<div class="gt-stat"><b>'+arNum(pct)+'٪</b><small>متوسط الإنجاز</small></div>'+
+'<div class="gt-stat"><b>'+arNum(xp)+'</b><small>نقطة خبرة</small></div>'+
+'<div class="gt-stat"><b>'+arNum(chain)+'</b><small>يوم نشاط ورا بعض</small></div>'+
+'</div>';
 }
 function closetStats(){
 var total=0;
