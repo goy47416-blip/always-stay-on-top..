@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1815";
+window.__BUILD_STAMP="2026-12-15T1830";
 (function(){
 try{
 var seen="";
@@ -34446,22 +34446,72 @@ if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 var stage=speedStageEl();
 if(!stage)return;
 var award=0;
-if(SPEED.mode!=="mini"){
-try{award=xpAward(45,"تحدي السرعة","خلصت تحدي السرعة — "+speedSubjectName(SPEED.key)+" ("+SPEED.score+"/10)","speed-"+SPEED.key+"-"+todayString());}catch(error){}
+var isMini=SPEED.mode==="mini";
+var isKnow=SPEED.mode==="knowledge";
+if(!isMini){
+try{
+if(isKnow)award=xpAward(50,"مهمة المعرفة","خلصت مهمة المعرفة ("+SPEED.score+"/10)","knowledge-"+todayString());
+else award=xpAward(45,"تحدي السرعة","خلصت تحدي السرعة — "+speedSubjectName(SPEED.key)+" ("+SPEED.score+"/10)","speed-"+SPEED.key+"-"+todayString());
+}catch(error){}
 }
-var msg=SPEED.mode==="mini"?"امتحان تدريبي — النتيجة من ١٠":(award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم لكل مادة');
+var label=isKnow?"مهمة المعرفة":speedSubjectName(SPEED.key);
+var msg=isMini?"امتحان تدريبي — النتيجة من ١٠":(award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم');
 stage.innerHTML='<div class="sp-done"><div class="sp-done-score">'+SPEED.score+' / ١٠</div>'+
-'<p>'+escText(speedSubjectName(SPEED.key))+' — '+msg+'</p>'+
-'<button type="button" class="sp-start" onclick="'+(SPEED.mode==="mini"?"miniStart()":"speedStart()")+'">جرّب تاني</button>'+
-'<button type="button" class="sp-again" onclick="'+(SPEED.mode==="mini"?"miniOpen()":"speedOpen()")+'">اختار حاجة تانية</button></div>';
+'<p>'+escText(label)+' — '+msg+'</p>'+
+'<button type="button" class="sp-start" onclick="'+(isMini?"miniStart()":(isKnow?"knowledgeStart()":"speedStart()"))+'">جرّب تاني</button>'+
+'<button type="button" class="sp-again" onclick="'+(isMini?"miniOpen()":(isKnow?"knowledgeOpen()":"speedOpen()"))+'">اختار حاجة تانية</button></div>';
 var btn=document.getElementById("speedStartBtn");
 if(btn)btn.disabled=false;
+}
+function knowledgeOpen(){
+SPEED.mode="knowledge";SPEED.stage="miniStage";SPEED.key="";SPEED.lesson="";
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+try{openPage("miniexam");}catch(error){}
+var st=document.getElementById("miniStage");if(st)st.innerHTML="";
+var ls=document.getElementById("miniLessons");if(ls)ls.innerHTML="";
+var pick=document.getElementById("miniPick");
+if(pick)pick.innerHTML='<button type="button" class="sp-chip on" onclick="knowledgeStart()">١٠ أسئلة من كل موادك</button>';
+var hint=document.getElementById("miniHint");
+if(hint)hint.textContent="مهمة المعرفة: ١٠ أسئلة مختلطة من كل موادك، من غير وقت.";
+}
+function knowledgeStart(){
+var hint=document.getElementById("miniHint");
+if(hint)hint.textContent="بجيب الأسئلة...";
+var keys=BANK_SUBJECTS.map(function(row){return row[0];});
+Promise.all(keys.map(function(k){return bankFetch(k).catch(function(){return null;});})).then(function(list){
+var pool=[];
+list.forEach(function(data,idx){
+if(!data)return;
+var subject=BANK_SUBJECTS[idx][1];
+try{
+bankPool(data,"all","","").forEach(function(q){
+if((q.options||[]).length<2)return;
+var copy={};
+for(var f in q){if(Object.prototype.hasOwnProperty.call(q,f))copy[f]=q[f];}
+copy.__subject=subject;
+pool.push(copy);
+});
+}catch(error){}
+});
+if(!pool.length){
+if(hint)hint.textContent="مش قادر أحمّل الأسئلة دلوقتي. جرّب تاني بعد شوية.";
+return;
+}
+for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+SPEED.pool=pool.slice(0,10);
+SPEED.i=0;SPEED.score=0;SPEED.locked=false;
+if(hint)hint.textContent="";
+speedQuestion();
+}).catch(function(){
+if(hint)hint.textContent="مش قادر أحمّل الأسئلة دلوقتي. جرّب تاني بعد شوية.";
+});
 }
 function missionGo(key){
 var row=MISSIONS.filter(function(item){return item.key===key;})[0];
 if(!row)return;
 if(key==="speed"){speedOpen();return;}
 if(key==="mini"){miniOpen();return;}
+if(key==="knowledge"){knowledgeOpen();return;}
 var status=missionStatus(key);
 if(status==="locked"){missionLockedWhy(key);return;}
 try{
