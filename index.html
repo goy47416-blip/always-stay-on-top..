@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2005";
+window.__BUILD_STAMP="2026-12-15T2020";
 (function(){
 try{
 var seen="";
@@ -11838,6 +11838,8 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 <p class="watch-title" id="watchTitle"></p>
+
+<p class="hint-text" id="watchEmpty">مفيش فيديو مفتوح دلوقتي. افتح «فيديوهات» واختار درس، والفيديو هيتشغّل هنا.</p>
 
 <div id="cpBox"></div>
 
@@ -25209,6 +25211,8 @@ instinctFlash("مش قادر أجيب الفيديوهات دلوقتي، جرّ
 }
 
 function watchOpen(videoId,title){
+var we=document.getElementById("watchEmpty");
+if(we)we.style.display="none";
 watchState={videoId:videoId,title:title||"",marks:[],next:0,segs:[]};
 cpDuration=0;
 cpQuestions=[];
