@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2300";
+window.__BUILD_STAMP="2026-12-15T2310";
 (function(){
 try{
 var seen="";
@@ -36559,7 +36559,7 @@ html body #goals .gt-stat small{color:#a9b4c6!important;}
 --cd6:linear-gradient(158deg,#3a3050 0%,#241e35 55%,#161125 100%);
 }
 /* الكاردات الرئيسية والداخلية */
-html body #hubItems .hblock,
+html body[data-pg] #hubItems .hblock.inner,
 html body .hblocks .hblock{
 background:var(--cd1)!important;
 border:1px solid rgba(255,255,255,.10)!important;
@@ -36568,23 +36568,23 @@ box-shadow:0 16px 32px rgba(6,10,20,.42),0 1px 0 rgba(255,255,255,.10) inset,0 0
 overflow:hidden;
 position:relative;
 }
-html body #hubItems .hblock::before,
+html body[data-pg] #hubItems .hblock.inner::before,
 html body .hblocks .hblock::before{
 content:"";position:absolute;inset:0;pointer-events:none;
 background:radial-gradient(120% 80% at 85% 0%,rgba(255,255,255,.13),rgba(255,255,255,0) 60%);
 }
-html body #hubItems .hblock:nth-child(6n+2),
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+2),
 html body .hblocks .hblock:nth-child(6n+2){background:var(--cd2)!important;}
-html body #hubItems .hblock:nth-child(6n+3),
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+3),
 html body .hblocks .hblock:nth-child(6n+3){background:var(--cd3)!important;}
-html body #hubItems .hblock:nth-child(6n+4),
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+4),
 html body .hblocks .hblock:nth-child(6n+4){background:var(--cd4)!important;}
-html body #hubItems .hblock:nth-child(6n+5),
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+5),
 html body .hblocks .hblock:nth-child(6n+5){background:var(--cd5)!important;}
-html body #hubItems .hblock:nth-child(6n+6),
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+6),
 html body .hblocks .hblock:nth-child(6n+6){background:var(--cd6)!important;}
 /* استيكرات صغيرة على الكارت */
-html body #hubItems .hblock::after,
+html body[data-pg] #hubItems .hblock.inner::after,
 html body .hblocks .hblock::after{
 position:absolute;top:8px;right:8px;font-size:13px;line-height:1;
 padding:5px 7px;border-radius:999px;
@@ -36593,21 +36593,21 @@ border:1px solid rgba(255,255,255,.16);
 box-shadow:0 3px 8px rgba(0,0,0,.28);
 content:"\2728";
 }
-html body #hubItems .hblock:nth-child(6n+2)::after,
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+2)::after,
 html body .hblocks .hblock:nth-child(6n+2)::after{content:"\1F3C5";}
-html body #hubItems .hblock:nth-child(6n+3)::after,
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+3)::after,
 html body .hblocks .hblock:nth-child(6n+3)::after{content:"\1F525";}
-html body #hubItems .hblock:nth-child(6n+4)::after,
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+4)::after,
 html body .hblocks .hblock:nth-child(6n+4)::after{content:"\2B50";}
-html body #hubItems .hblock:nth-child(6n+5)::after,
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+5)::after,
 html body .hblocks .hblock:nth-child(6n+5)::after{content:"\1F33F";}
-html body #hubItems .hblock:nth-child(6n+6)::after,
+html body[data-pg] #hubItems .hblock.inner:nth-child(6n+6)::after,
 html body .hblocks .hblock:nth-child(6n+6)::after{content:"\1F3AF";}
-html body #hubItems .hblock h3,
+html body[data-pg] #hubItems .hblock.inner h3,
 html body .hblocks .hblock h3{color:#f7f1e2!important;letter-spacing:.2px;}
-html body #hubItems .hblock p,
+html body[data-pg] #hubItems .hblock.inner p,
 html body .hblocks .hblock p{color:rgba(240,235,222,.78)!important;}
-html body #hubItems .hblock .hblock-count,
+html body[data-pg] #hubItems .hblock.inner .hblock-count,
 html body .hblocks .hblock .hblock-count{background:rgba(255,255,255,.16)!important;color:#fff!important;}
 /* كاردات داخل الصفحات: مش رمادي ومش أزرق */
 html body[data-pg] .page .home-block{background:var(--cd1)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important;box-shadow:0 12px 26px rgba(6,10,20,.34)!important;}
