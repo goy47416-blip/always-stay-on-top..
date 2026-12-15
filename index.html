@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1100";
+window.__BUILD_STAMP="2026-12-15T1120";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-1100">
+<meta name="build" content="2026-12-15-1120">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -12114,14 +12114,14 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 الرئيسية
 </button>
 
-<button class="bar-tab" data-tab="pdf" onclick="barOpen('pdf')">
-<span class="i3d"><img src="assets/icons3d/books.png" alt=""></span>
-المكتبة
-</button>
-
 <button class="bar-tab" data-tab="qbank" onclick="barOpen('testhub')">
 <span class="i3d"><img src="assets/icons3d/brain.png" alt=""></span>
 الاختبارات
+</button>
+
+<button class="bar-tab" data-tab="pdf" onclick="barOpen('pdf')">
+<span class="i3d"><img src="assets/icons3d/books.png" alt=""></span>
+المكتبة
 </button>
 
 <button class="bar-tab" data-tab="more" onclick="barOpen('hub:menu')">
@@ -25426,11 +25426,6 @@ notify("المتصفح ده مش بيدعم العرض الكامل، جرّب �
 return;
 }
 Promise.resolve(req.call(wrap)).then(function(){
-try{
-if(screen.orientation&&screen.orientation.lock){
-screen.orientation.lock("landscape").catch(function(){});
-}
-}catch(error){}
 }).catch(function(){
 notify("مش قادر أفتح العرض الكامل هنا. جرّب زرار العرض الكامل جوه الفيديو نفسه.");
 });
