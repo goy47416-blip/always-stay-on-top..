@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2145";
+window.__BUILD_STAMP="2026-12-15T2200";
 (function(){
 try{
 var seen="";
@@ -23492,7 +23492,7 @@ return uw.every(function(w){return n.indexOf(w)>=0;});
 function qpQKey(q){
 return String((q&&q.q)||"").replace(/\s+/g,"").slice(0,160);
 }
-function qpCollect(entries){
+function qpCollect(entries,allowSeen){
 var seen={};
 var out=[];
 var list=entries.slice().sort(function(a,b){
@@ -23503,7 +23503,7 @@ list.forEach(function(entry){
 (entry.quiz.questions||[]).forEach(function(q){
 var k=qpQKey(q);
 if(!k||seen[k])return;
-if(qzSeenHas(qzHash(q.q)))return;
+if(!allowSeen&&qzSeenHas(qzHash(q.q)))return;
 seen[k]=1;
 out.push({q:q,group:q.group||entry.lesson,lesson:entry.lesson,level:q.level||entry.level,bab:entry.bab});
 });
@@ -23556,12 +23556,14 @@ var lessonHits=lessons.filter(function(x){return qpHit(userNorm,x.lesson.name);}
 if(lessonHits.length){
 scope={kind:"lesson",name:lessonHits[0].lesson.name};
 out=qpCollect(qpAllOf(lessonHits,null));
+if(!out.length)out=qpCollect(qpAllOf(lessonHits,null),true);
 }
 if(!out.length){
 var babHits=data.babs.filter(function(b){return qpHit(userNorm,b.name);});
 if(babHits.length){
 scope={kind:"bab",name:babHits[0].name};
 out=qpCollect(qpAllOf(lessons,function(x){return x.bab===babHits[0].name;}));
+if(!out.length)out=qpCollect(qpAllOf(lessons,function(x){return x.bab===babHits[0].name;}),true);
 }
 }
 }
