@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0400";
+window.__BUILD_STAMP="2026-12-18T0415";
 (function(){
 try{
 var seen="";
@@ -38663,6 +38663,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else setTimeout(window.smartStudyBoot,300);
 })();
 
+</script>
+<style id="mock-page-fix-20261218">
+#mockpage{background:linear-gradient(165deg,#0a1f1b,#08150f 60%,#061210)!important;background-image:none!important}
+#mockpage .page-title{max-width:100%!important;overflow:hidden!important;padding:0 10px!important;box-sizing:border-box!important}
+#mockpage .page-title h2{font-size:19px!important;line-height:1.45!important;max-width:100%!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:anywhere!important;color:#F6FBF7!important}
+#mockpage .page-title p{font-size:12px!important;line-height:1.8!important;max-width:100%!important;white-space:normal!important;word-break:break-word!important;color:#A9C9B9!important}
+#mockBody{min-height:56vh}
+#mockBody .mock-empty{background:linear-gradient(160deg,#10312a,#0a1f1b);border:1px solid rgba(233,194,92,.28);border-radius:18px;padding:18px 16px;text-align:center}
+#mockBody .mock-empty b{display:block;font-size:14px;color:#F0D060;margin-bottom:6px}
+#mockBody .mock-empty p{font-size:12px;color:#A9C9B9;line-height:1.8;margin:0 0 12px}
+#mockBody .mock-empty button{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-size:13px;font-weight:900;color:#20180a;background:linear-gradient(160deg,#F0D060,#D9A93C)}
+</style>
+<script id="mock-page-js-20261218">
+(function(){
+function fill(){
+ var page=document.getElementById('mockpage');
+ if(!page||page.style.display==='none')return;
+ var box=document.getElementById('mockBody');
+ if(!box)return;
+ if(box.innerHTML.trim())return;
+ box.innerHTML='<div class="mock-empty"><b>ابدأ امتحان محاكاة</b><p>اختار المادة والدرس من صفحة الاختبارات، والامتحان هيبدأ بوقت محدد ومن غير رجوع لسؤال فات.</p><button type="button" onclick="openPage(\'testhub\')">روح للاختبارات</button></div>';
+}
+var _op=window.openPage;
+if(typeof _op==='function'&&!_op.__mp){var w=function(){var r=_op.apply(this,arguments);setTimeout(fill,120);return r;};w.__mp=1;window.openPage=w;}
+setTimeout(fill,600);setTimeout(fill,1500);
+})();
 </script>
 </body>
 
