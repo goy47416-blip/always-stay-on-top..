@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2322";
+window.__BUILD_STAMP="2026-12-17T2340";
 (function(){
 try{
 var seen="";
@@ -38025,6 +38025,49 @@ pane.parentNode.insertBefore(wrap,pane);
 }
 document.addEventListener("DOMContentLoaded",function(){setTimeout(build,200);});
 setTimeout(build,500);
+})();
+</script>
+<style id="mistakes-top-20261217">
+#mkTopWrap{margin:2px 0 14px}
+#mkTopWrap .mk-card{display:flex;align-items:center;gap:14px;background:linear-gradient(160deg,#10312a,#0a1f1b);border:1px solid rgba(233,194,92,.32);border-radius:20px;padding:16px 18px;direction:rtl;width:100%;text-align:right;cursor:pointer}
+#mkTopWrap .mk-card .mk-txt{flex:1 1 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#mkTopWrap .mk-card .mk-txt b{font-size:19px;color:#F6FBF7;font-weight:800}
+#mkTopWrap .mk-card .mk-txt small{font-size:12.5px;color:#9FB6A8;line-height:1.6}
+#mkTopWrap .mk-card .mk-ico{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;border-radius:16px;background:rgba(233,194,92,.12);border:1px solid rgba(233,194,92,.35)}
+#mkTopWrap .mk-card .mk-ico img{width:40px;height:40px;object-fit:contain}
+</style>
+<script id="mistakes-top-js-20261217">
+(function(){
+function build(){
+var list=document.getElementById("mistakesList");
+if(!list||document.getElementById("mkTopWrap"))return;
+var n=0;
+try{n=(typeof mistakesGet==="function")?mistakesGet().length:0;}catch(e){n=0;}
+var sub=n?(("عندك "+n+" سؤال غلطت فيهم، اختبر نفسك فيهم تاني.")):"لسه مفيش أسئلة غلطت فيها. أول ما تغلط في سؤال هيتجمع هنا.";
+var wrap=document.createElement("div");
+wrap.id="mkTopWrap";
+wrap.innerHTML='<button type="button" class="mk-card" onclick="openPage(\'review\')"><span class="mk-txt"><b>اختبرني في نقاط ضعفي</b><small>'+sub+'</small></span><span class="mk-ico"><img src="assets/icons3d/target.png" alt=""></span></button>';
+list.parentNode.insertBefore(wrap,list);
+}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(build,200);});
+var _op=window.openPage;
+if(typeof _op==="function"&&!_op.__mk){var w=function(){var r=_op.apply(this,arguments);setTimeout(build,80);return r;};w.__mk=1;window.openPage=w;}
+setTimeout(build,500);
+})();
+</script>
+<script id="no-title-emoji-20261217">
+(function(){
+var RE=/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2460}-\u{24FF}\u{25A0}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu;
+function strip(){
+document.querySelectorAll(".page-title h2").forEach(function(h){
+var t=(h.textContent||"").replace(RE,"").replace(/\s+/g," ").trim();
+if(t&&t!==(h.textContent||"").trim())h.textContent=t;
+});
+}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(strip,150);});
+var _op=window.openPage;
+if(typeof _op==="function"&&!_op.__nt){var w=function(){var r=_op.apply(this,arguments);setTimeout(strip,60);return r;};w.__nt=1;window.openPage=w;}
+setTimeout(strip,500);
 })();
 </script>
 </body>
