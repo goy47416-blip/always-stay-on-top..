@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2330";
+window.__BUILD_STAMP="2026-12-15T0745";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-1815">
+<meta name="build" content="2026-12-15-0745">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -383,6 +383,19 @@ opacity:.55;
 .study-task.completed h4,
 .study-task.completed p{
 text-decoration:line-through;
+}
+
+.task-row{
+display:flex;
+gap:8px;
+align-items:baseline;
+flex-wrap:wrap;
+}
+
+.task-label{
+color:var(--gold);
+font-weight:bold;
+flex:0 0 auto;
 }
 
 .task-video{
@@ -9196,6 +9209,10 @@ placeholder="هتذاكر إيه؟">
 type="time">
 
 
+<input id="studyDur"
+placeholder="المدة - مثال: ٤٥ دقيقة">
+
+
 <input id="studyVideo"
 type="url"
 placeholder="🎥 رابط الفيديو - اختياري">
@@ -12987,10 +13004,13 @@ document.getElementById("studyTime").value;
 const video=
 document.getElementById("studyVideo").value.trim();
 
-if(!date||!subject||!task||!time){
+const dur=
+document.getElementById("studyDur").value.trim();
+
+if(!date||!subject||!task||!time||!dur){
 
 notify(
-"اكتب التاريخ والمادة والدرس والوقت."
+"اكتب التاريخ والمادة والدرس والوقت والمدة."
 );
 
 return;
@@ -13007,6 +13027,8 @@ subject,
 
 task,
 
+dur,
+
 time,
 
 video,
@@ -13021,6 +13043,8 @@ document.getElementById("studySubject").value="";
 document.getElementById("studyTask").value="";
 document.getElementById("studyTime").value="";
 document.getElementById("studyVideo").value="";
+
+document.getElementById("studyDur").value="";
 
 showStudy();
 
@@ -13113,7 +13137,7 @@ html+=`
 <div class="day-title">
 
 <h3>
-📅 ${safe(formatDate(date))}
+${safe(formatDate(date))}
 </h3>
 
 ${isToday?
@@ -13132,15 +13156,22 @@ html+=`
 <div class="study-task ${x.done?"completed":""}">
 
 <h4>
-📚 ${safe(x.subject)}
+${safe(x.subject)}
 </h4>
 
-<p>
-📝 ${safe(x.task)}
+<p class="task-row">
+<span class="task-label">هتذاكر</span>
+<span>${safe(x.task)}</span>
 </p>
 
-<p>
-⏰ ${safe(x.time)}
+<p class="task-row">
+<span class="task-label">المدة</span>
+<span>${safe(x.dur||"غير محددة")}</span>
+</p>
+
+<p class="task-row">
+<span class="task-label">الوقت</span>
+<span>${safe(x.time)}</span>
 </p>
 
 ${x.video?
@@ -13242,6 +13273,7 @@ fields:[
 {key:"date",label:"التاريخ YYYY-MM-DD",value:x.date},
 {key:"subject",label:"المادة",value:x.subject},
 {key:"task",label:"الدرس",value:x.task},
+{key:"dur",label:"المدة",value:x.dur||""},
 {key:"time",label:"الوقت",value:x.time},
 {key:"video",label:"رابط الفيديو (اختياري)",value:x.video}
 ]
@@ -13252,6 +13284,8 @@ x.date=String(values.date||"").trim();
 x.subject=String(values.subject||"").trim();
 
 x.task=String(values.task||"").trim();
+
+x.dur=String(values.dur||"").trim();
 
 x.time=String(values.time||"").trim();
 
