@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2250";
+window.__BUILD_STAMP="2026-12-17T2258";
 (function(){
 try{
 var seen="";
@@ -37944,6 +37944,50 @@ var _hr=window.hubRender;
 if(typeof _hr==="function"&&!_hr.__sl){var w=function(){var r=_hr.apply(this,arguments);setTimeout(apply,40);return r;};w.__sl=1;window.hubRender=w;}
 document.addEventListener("DOMContentLoaded",function(){setTimeout(apply,150);});
 setTimeout(apply,400);
+})();
+</script>
+<style id="nav-back-rule-20261217">
+/* زرار الرجوع يتشال من أي صفحة موجودة في الناف بار السفلي */
+#home>.back,#lessons>.back,#missions>.back,#pdf>.back,#testhub>.back,#hub>.back{display:none!important}
+</style>
+<style id="tests-list-20261217">
+#hub.tests-mode #hubItems{display:flex!important;flex-direction:column!important;gap:0!important;grid-template-columns:none!important;background:linear-gradient(180deg,#0a1f1b,#08150f)!important;border:1px solid rgba(233,194,92,.16)!important;border-radius:20px!important;overflow:hidden;padding:0 16px!important}
+#hub.tests-mode #hubItems .trow{display:flex;align-items:center;gap:16px;padding:16px 2px;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.07);text-align:right;direction:rtl;cursor:pointer}
+#hub.tests-mode #hubItems .trow:last-child{border-bottom:0}
+#hub.tests-mode .trow .tthumb{width:78px;height:78px;flex:0 0 78px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0d241e;display:grid;place-items:center}
+#hub.tests-mode .trow .tthumb img{width:100%;height:100%;object-fit:cover;display:block}
+#hub.tests-mode .trow .tthumb.ico img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.45))}
+#hub.tests-mode .trow .ttxt{flex:1 1 auto;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+#hub.tests-mode .trow .ttxt b{font-size:20px;color:#F6FBF7;font-weight:800;display:flex;align-items:center;gap:8px}
+#hub.tests-mode .trow .ttxt small{font-size:12.5px;color:#9FB6A8;line-height:1.65}
+#hub.tests-mode .trow .ttag{align-self:flex-start;margin-top:2px;background:rgba(47,191,122,.16);border:1px solid rgba(47,191,122,.4);color:#7fe0a8;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px}
+</style>
+<script id="tests-list-js-20261217">
+(function(){
+var ROWS=[
+["assets/hub-thumbs/t1.jpg","","اختبار سريع","5 أو 10 أو 20 سؤالًا في دقائق.","openPage('testhub')","مهم جدًا"],
+["assets/hub-thumbs/t2.jpg","","امتحان شامل","امتحان بوقت محدد ودرجات ونتيجة نهائية.","openPage('mockpage')",""],
+["assets/hub-thumbs/t3.jpg","","تحدي اليوم","5 أسئلة على السريع كل يوم، ونتايج بتتحسب.","openPage('challenge')",""],
+["assets/hub-thumbs/t4.jpg","","مراجعة النهاردة","الأسئلة اللي محتاجة مراجعة من دروسك.","openPage('review')",""],
+["","assets/icons3d/books.png","بنك الأسئلة","أسئلة المنهج الحقيقية.","openPage('qbank')",""],
+["","assets/icons3d/checklist.png","سجل الأسئلة","كل كويز طلبته، والأرشيف.","openPage('quizlog')",""]
+];
+function apply(){
+var hub=document.getElementById('hub');if(!hub)return;
+var isT=(typeof hubKey!=="undefined"&&hubKey==="tests");
+hub.classList.toggle("tests-mode",!!isT);
+if(!isT)return;
+var box=document.getElementById('hubItems');if(!box||box.querySelector('.trow'))return;
+box.innerHTML=ROWS.map(function(r){
+var th=r[0]?'<span class="tthumb"><img src="'+r[0]+'" alt=""></span>':'<span class="tthumb ico"><img src="'+r[1]+'" alt=""></span>';
+var tag=r[5]?'<span class="ttag">'+r[5]+'</span>':'';
+return '<button type="button" class="trow" onclick="'+r[4]+'">'+th+'<span class="ttxt"><b>'+r[2]+'</b><small>'+r[3]+'</small>'+tag+'</span></button>';
+}).join('');
+}
+var _hr=window.hubRender;
+if(typeof _hr==="function"&&!_hr.__tl){var w=function(){var r=_hr.apply(this,arguments);setTimeout(apply,40);return r;};w.__tl=1;window.hubRender=w;}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(apply,160);});
+setTimeout(apply,420);
 })();
 </script>
 </body>
