@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T0745";
+window.__BUILD_STAMP="2026-12-15T0810";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-0745">
+<meta name="build" content="2026-12-15-0810">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -383,6 +383,17 @@ opacity:.55;
 .study-task.completed h4,
 .study-task.completed p{
 text-decoration:line-through;
+}
+
+.prayer-past{
+margin-top:14px;
+}
+
+.prayer-past summary{
+cursor:pointer;
+font-weight:bold;
+color:var(--gold);
+padding:12px 4px;
 }
 
 .task-row{
@@ -13454,7 +13465,7 @@ year:"numeric"
 
 document.getElementById("prayerRange")
 .textContent=
-`النهاردة: ${formatDate(today)}`;
+`النهاردة: ${formatDate(today)} — كل أيام الشهر موجودة (${days} يوم)`;
 
 
 let html=`
@@ -13492,15 +13503,11 @@ key===today.slice(0,7)?
 Number(today.slice(8,10)):
 0;
 
-if(todayDay){
-order.push(todayDay);
-}
+const startDay=todayDay||1;
 
-for(let day=1;day<=days;day++){
+for(let day=startDay;day<=days;day++){
 
-if(day!==todayDay){
 order.push(day);
-}
 
 }
 
@@ -13512,6 +13519,28 @@ key+"-"+String(day).padStart(2,"0");
 html+=prayerDayCard(date,data,today);
 
 });
+
+if(todayDay>1){
+
+html+=`<details class="prayer-past" open>
+
+<summary>
+أيام فاتت في الشهر (١ – ${todayDay-1}) — موجودة كلها
+</summary>
+`;
+
+for(let day=1;day<todayDay;day++){
+
+const date=
+key+"-"+String(day).padStart(2,"0");
+
+html+=prayerDayCard(date,data,today);
+
+}
+
+html+=`</details>`;
+
+}
 
 box.innerHTML=html;
 
