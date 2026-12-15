@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0018";
+window.__BUILD_STAMP="2026-12-18T0030";
 (function(){
 try{
 var seen="";
@@ -38222,6 +38222,106 @@ window.analysisRender=render;
 #pubLibList .pub-row small{color:#aebbd0!important}
 #pubLibList .pub-row .pub-ico{background:rgba(217,178,106,.14)!important}
 </style>
+<style id="profile-photo-20261218">
+#heroAvatar{position:relative;overflow:hidden;cursor:pointer}
+#heroAvatar img.prof-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;z-index:1}
+#heroAvatar.has-photo{font-size:0;color:transparent}
+#heroAvatar .hero-crown{z-index:3}
+#heroAvatar .prof-edit{position:absolute;inset:auto 0 -2px 0;height:30%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);z-index:2;display:none}
+</style>
+<script id="profile-photo-js-20261218">
+(function(){
+var KEY="profile-photo-v1";
+var DEFAULT_SRC="assets/profile/default.webp";
+var defaultOk=null;
+function saved(){try{return localStorage.getItem(KEY)||"";}catch(e){return "";}}
+function paint(){
+var a=document.getElementById("heroAvatar");
+if(!a)return;
+var src=saved();
+var img=a.querySelector("img.prof-photo");
+if(!src){
+if(img){img.remove();a.classList.remove("has-photo");}
+return;
+}
+if(!img||!a.classList.contains("has-photo")){
+a.textContent="";
+img=document.createElement("img");
+img.className="prof-photo";
+img.alt="";
+a.appendChild(img);
+var crown=document.createElement("span");
+crown.className="hero-crown";
+crown.setAttribute("aria-hidden","true");
+crown.innerHTML='<img src="assets/icons3d/crown.png" alt="">';
+a.appendChild(crown);
+a.classList.add("has-photo");
+}
+if(img.getAttribute("src")!==src)img.src=src;
+}
+function pick(){
+var input=document.createElement("input");
+input.type="file";
+input.accept="image/*";
+input.style.display="none";
+input.onchange=function(){
+var file=input.files&&input.files[0];
+if(!file)return;
+if(!/^image\//.test(file.type||"")){try{instinctFlash("الملف ده مش صورة، اختار صورة تانية.");}catch(e){}return;}
+var reader=new FileReader();
+reader.onerror=function(){try{instinctFlash("مش قادر أقرا الصورة، جرب صورة تانية.");}catch(e){}};
+reader.onload=function(){
+var image=new Image();
+image.onerror=function(){try{instinctFlash("الصورة مش قابلة للقراءة، جرب صورة تانية.");}catch(e){}};
+image.onload=function(){
+try{
+var size=300;
+var canvas=document.createElement("canvas");
+canvas.width=size;canvas.height=size;
+var ctx=canvas.getContext("2d");
+var w=image.width,h=image.height;
+var side=Math.min(w,h);
+var sx=(w-side)/2, sy=(h-side)/2;
+ctx.drawImage(image,sx,sy,side,side,0,0,size,size);
+var data=canvas.toDataURL("image/webp",0.86);
+if(!data||data.indexOf("data:image")!==0)data=canvas.toDataURL("image/jpeg",0.86);
+if(data.length>1200000){data=canvas.toDataURL("image/jpeg",0.7);}
+localStorage.setItem(KEY,data);
+paint();
+try{instinctFlash("تم، صورتك بقت على الرئيسية.");}catch(e){}
+}catch(error){try{instinctFlash("حصلت مشكلة في حفظ الصورة، جرب صورة أصغر.");}catch(e){}}
+};
+image.src=String(reader.result||"");
+};
+reader.readAsDataURL(file);
+};
+document.body.appendChild(input);
+input.click();
+setTimeout(function(){try{input.remove();}catch(e){}},60000);
+}
+function bind(){
+var a=document.getElementById("heroAvatar");
+if(!a||a.dataset.ppBound==="1")return;
+a.dataset.ppBound="1";
+a.title="اضغط تغيّر صورتك";
+a.addEventListener("click",function(ev){ev.stopPropagation();pick();});
+}
+function boot(){
+bind();paint();
+var a=document.getElementById("heroAvatar");
+if(a&&!a.dataset.ppObs){
+a.dataset.ppObs="1";
+var obs=new MutationObserver(function(){if(saved())setTimeout(paint,0);});
+obs.observe(a,{childList:true,characterData:true,subtree:true});
+}
+}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(boot,260);});
+var _op=window.openPage;
+if(typeof _op==="function"&&!_op.__pp){var w=function(){var r=_op.apply(this,arguments);setTimeout(boot,90);return r;};w.__pp=1;window.openPage=w;}
+setTimeout(boot,700);
+setTimeout(boot,1600);
+})();
+</script>
 </body>
 
 </html>  
