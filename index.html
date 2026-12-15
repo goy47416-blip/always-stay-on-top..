@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2305";
+window.__BUILD_STAMP="2026-12-17T2315";
 (function(){
 try{
 var seen="";
@@ -37988,6 +37988,43 @@ var _hr=window.hubRender;
 if(typeof _hr==="function"&&!_hr.__tl){var w=function(){var r=_hr.apply(this,arguments);setTimeout(apply,40);return r;};w.__tl=1;window.hubRender=w;}
 document.addEventListener("DOMContentLoaded",function(){setTimeout(apply,160);});
 setTimeout(apply,420);
+})();
+</script>
+<style id="qbank-top-20261217">
+#qbTopWrap{margin:2px 0 14px}
+#qbTopWrap .qb-daily{display:flex;align-items:center;gap:14px;background:linear-gradient(160deg,#10312a,#0a1f1b);border:1px solid rgba(233,194,92,.32);border-radius:20px;padding:16px 18px;direction:rtl}
+#qbTopWrap .qb-daily .qbd-txt{flex:1 1 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#qbTopWrap .qb-daily .qbd-txt b{font-size:19px;color:#F6FBF7;font-weight:800}
+#qbTopWrap .qb-daily .qbd-txt small{font-size:12.5px;color:#9FB6A8;line-height:1.6}
+#qbTopWrap .qb-daily .qbd-ico{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;border-radius:16px;background:rgba(233,194,92,.12);border:1px solid rgba(233,194,92,.35)}
+#qbTopWrap .qb-daily .qbd-ico img{width:40px;height:40px;object-fit:contain}
+#qbTopWrap .qb-daily button{background:linear-gradient(160deg,#2fbf7a,#178a52);color:#04160f;border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer}
+#qbTopWrap .qb-types{background:linear-gradient(180deg,#0a1f1b,#08150f);border:1px solid rgba(233,194,92,.16);border-radius:20px;padding:14px 18px 8px;margin-top:12px;direction:rtl}
+#qbTopWrap .qb-types h3{margin:2px 0 10px;font-size:17px;color:#F0D060;font-weight:900}
+#qbTopWrap .qb-types ul{list-style:none;margin:0;padding:0}
+#qbTopWrap .qb-types li{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px;color:#E7F1EA}
+#qbTopWrap .qb-types li:last-child{border-bottom:0}
+#qbTopWrap .qb-types li i{width:7px;height:7px;border-radius:50%;background:#E9C25C;margin-top:7px;flex:0 0 7px}
+#qbTopWrap .qb-types li span small{display:block;color:#9FB6A8;font-size:12px;margin-top:3px}
+</style>
+<script id="qbank-top-js-20261217">
+(function(){
+var TYPES=[
+["اختيار من متعدد","سؤال بأربع اختيارات وجواب واحد صح."],
+["إجابة قصيرة","تكتب الإجابة بنفسك في سطر أو سطرين."],
+["سؤال مقالي","إجابة طويلة بتصيغك، والتصحيح عليها شرح."]
+];
+function build(){
+var pane=document.getElementById("qbBookPane");
+if(!pane||document.getElementById("qbTopWrap"))return;
+var wrap=document.createElement("div");
+wrap.id="qbTopWrap";
+wrap.innerHTML='<div class="qb-daily"><span class="qbd-ico"><img src="assets/icons3d/trophy-day.png" alt=""></span><div class="qbd-txt"><b>تحدي يومي</b><small>مجموعة أسئلة جديدة كل يوم، ونقاط بتحسبها لنفسك.</small></div><button type="button" onclick="openPage(\'challenge\')">ابدأ التحدي</button></div>'+
+'<div class="qb-types"><h3>أنواع الأسئلة</h3><ul>'+TYPES.map(function(t){return '<li><i></i><span>'+t[0]+'<small>'+t[1]+'</small></span></li>';}).join('')+'</ul></div>';
+pane.parentNode.insertBefore(wrap,pane);
+}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(build,200);});
+setTimeout(build,500);
 })();
 </script>
 </body>
