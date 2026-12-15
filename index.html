@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1920";
+window.__BUILD_STAMP="2026-12-15T1930";
 (function(){
 try{
 var seen="";
@@ -34754,6 +34754,9 @@ var CLOSET=[
 {key:"memory",name:"مراجع الذاكرة",ico:"crown",kind:"اختبر ذاكرتك",hint:"راجع بطاقات ذاكرة"},
 {key:"streakchal",name:"محافظ على العادة",ico:"clock",kind:"تحدي الاستمرارية",hint:"خلّص تحدي استمرارية"}
 ];
+function arNum(n){
+return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});
+}
 function closetStats(){
 var total=0;
 try{total=xpTotalPoints();}catch(error){total=0;}
@@ -34771,8 +34774,8 @@ if(!box)return;
 var s=closetStats();
 var head=document.getElementById("closetHead");
 if(head){
-head.innerHTML='<div class="cl-stat"><b>'+s.total+'</b><small>نقطة خبرة</small></div>'+
-'<div class="cl-stat"><b>'+s.streak+'</b><small>يوم نشاط ورا بعض</small></div>';
+head.innerHTML='<div class="cl-stat"><b>'+arNum(s.total)+'</b><small>نقطة خبرة</small></div>'+
+'<div class="cl-stat"><b>'+arNum(s.streak)+'</b><small>يوم نشاط ورا بعض</small></div>';
 }
 var open=0;
 var html='';
@@ -34790,7 +34793,7 @@ html+='<div class="cl-slot'+(got?' is-open':'')+'">'+
 });
 box.innerHTML=html;
 var note=document.getElementById("closetNote");
-if(note)note.textContent="فتحت "+open+" من "+CLOSET.length+" في الدولاب. الجوايز بتفتح بحالة حقيقية من نشاطك، مش بضغطة.";
+if(note)note.textContent="فتحت "+arNum(open)+" من "+arNum(CLOSET.length)+" في الدولاب. الجوايز بتفتح بحالة حقيقية من نشاطك، مش بضغطة.";
 }
 function missionGo(key){
 var row=MISSIONS.filter(function(item){return item.key===key;})[0];
