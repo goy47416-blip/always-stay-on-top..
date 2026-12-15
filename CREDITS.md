@@ -16,3 +16,8 @@
 
 ## ملاحظة
 أي مكتبة أو كود خارجي جديد يتضاف لازم يتسجل هنا قبل ما يتدفع على main.
+
+## قارئ PDF
+- PDF.js (pdf.min.js + pdf.worker.min.js + cmaps + standard_fonts) — Mozilla — رخصة Apache 2.0 — https://github.com/mozilla/pdf.js
+  - مستضاف جوّه الريبو في `assets/pdfjs/` (مفيش أي طلب لسيرفر خارجي وقت التشغيل).
+  - الترخيص: https://www.apache.org/licenses/LICENSE-2.0
