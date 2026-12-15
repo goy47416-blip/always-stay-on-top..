@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1830";
+window.__BUILD_STAMP="2026-12-15T1840";
 (function(){
 try{
 var seen="";
@@ -10604,11 +10604,11 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <div class="page-title">
 
-<h2>
+<h2 id="miniTitle">
 📝 امتحان صغير
 </h2>
 
-<p>
+<p id="miniSub">
 ١٠ أسئلة من الدرس اللي تختاره
 </p>
 
@@ -34247,8 +34247,13 @@ return null;
 }
 
 var MINI={lessons:[]};
+function miniHead(title,sub){
+var t=document.getElementById("miniTitle");if(t)t.textContent=title;
+var d=document.getElementById("miniSub");if(d)d.textContent=sub;
+}
 function miniOpen(){
 SPEED.mode="mini";SPEED.stage="miniStage";SPEED.key="";SPEED.lesson="";
+miniHead("📝 امتحان صغير","١٠ أسئلة من الدرس اللي تختاره");
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 try{openPage("miniexam");}catch(error){}
 var st=document.getElementById("miniStage");if(st)st.innerHTML="";
@@ -34465,6 +34470,7 @@ if(btn)btn.disabled=false;
 }
 function knowledgeOpen(){
 SPEED.mode="knowledge";SPEED.stage="miniStage";SPEED.key="";SPEED.lesson="";
+miniHead("🧠 مهمة المعرفة","١٠ أسئلة مختلطة من كل موادك، من غير وقت");
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 try{openPage("miniexam");}catch(error){}
 var st=document.getElementById("miniStage");if(st)st.innerHTML="";
