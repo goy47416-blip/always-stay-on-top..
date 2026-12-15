@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1035";
+window.__BUILD_STAMP="2026-12-15T1100";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-1035">
+<meta name="build" content="2026-12-15-1100">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -8810,11 +8810,13 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 </div>
 <div class="welcome home-hero" id="homeHero">
 
+<div class="hero-top">
+<button type="button" class="hero-bell" onclick="openPage('settings')" aria-label="التنبيهات"><span class="i3d"><img src="assets/icons3d/bell.png" alt=""></span></button>
+<p class="hero-date" id="heroDate"></p>
 <div class="hero-avatar" id="heroAvatar">🧑<span class="hero-crown" id="heroCrown" aria-hidden="true"><img src="assets/icons3d/crown.png" alt=""></span></div>
+</div>
 
 <div class="hero-info">
-
-<p class="hero-date" id="heroDate"></p>
 
 <h2 id="welcomeName">
 أهلاً بيك 👋
@@ -9189,6 +9191,11 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 </div>
 
 <div id="hubTop" style="display:none">
+<div class="menu-head">
+<button type="button" class="menu-head-btn" onclick="openPage('settings')" aria-label="الإعدادات"><span class="i3d"><img src="assets/icons3d/gear.png" alt=""></span></button>
+<div class="menu-head-title"><img src="assets/icons3d/crown.png" alt=""><b>Always Stay on Top</b><small>أكبر من مجرد موقع .. إنها رحلتك نحو النجاح</small></div>
+<button type="button" class="menu-head-btn" onclick="openPage('settings')" aria-label="خروج"><span class="i3d"><img src="assets/icons3d/logout.png" alt=""></span></button>
+</div>
 <div class="dash-card" id="menuTopCard"></div>
 </div>
 
@@ -9196,8 +9203,8 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 
 <div id="hubRobot" style="display:none">
 <button type="button" class="menu-robot" onclick="asstOpen()">
-<span class="i3d"><img src="assets/icons3d/robot.png" alt=""></span>
-<span class="menu-robot-text"><b>المحادثة الذكية</b><small>اسألني أي حاجة في المنصة</small></span>
+<span class="mr-bot"><img src="assets/icons3d/robot.png" alt=""></span>
+<span class="mr-body"><b>محادثتي الذكية</b><small>اسألني أي شيء .. وأنا معك دائمًا</small><span class="mr-btn">ابدأ المحادثة 💬</span></span>
 </button>
 </div>
 
@@ -36886,6 +36893,35 @@ html body #home .home-top-tile.home-top-mission{background:linear-gradient(158de
 @media (orientation:landscape){
 .player-wrap:fullscreen,.player-wrap:-webkit-full-screen{position:fixed;inset:0;}
 }
+</style>
+<style id="mockup-fix">
+#homeTopRow2,.dash-more-head,.feature-stack{display:none!important;}
+.home-hero{display:block!important;}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.hero-bell{width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,162,39,.32);background:linear-gradient(180deg,#26364d,#141d2b);display:grid;place-items:center;padding:0;}
+.hero-bell .i3d{width:26px;height:26px;}
+.hero-bell .i3d img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;}
+.hero-date{margin:0;font-size:12.5px;color:#cfd9e6;}
+.hero-avatar{margin:0!important;}
+.hero-info{text-align:center!important;}
+.menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:6px 0 14px;}
+.menu-head-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,162,39,.32);background:linear-gradient(180deg,#26364d,#141d2b);display:grid;place-items:center;padding:0;flex:0 0 auto;}
+.menu-head-btn .i3d{width:26px;height:26px;}
+.menu-head-btn .i3d img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;}
+.menu-head-title{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;flex:1 1 auto;}
+.menu-head-title img{width:34px;height:34px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 8px rgba(240,208,96,.45));}
+.menu-head-title b{font-size:17px;color:#f0d060;letter-spacing:.2px;}
+.menu-head-title small{font-size:11px;color:#a9bccd;}
+.menu-robot{align-items:center!important;padding:16px!important;border-radius:22px!important;background:linear-gradient(160deg,#16302a,#0d1f24)!important;}
+.menu-robot .mr-bot{width:86px;height:86px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1d3b34,#0b1719);border:1px solid rgba(240,208,96,.35);display:grid;place-items:center;}
+.menu-robot .mr-bot img{width:88%;height:88%;object-fit:contain;mix-blend-mode:screen;}
+.menu-robot .mr-body{display:flex;flex-direction:column;gap:5px;align-items:flex-start;}
+.menu-robot .mr-body b{font-size:16px;}
+.menu-robot .mr-body small{font-size:11.5px;color:#a9bccd;}
+.menu-robot .mr-btn{margin-top:4px;background:linear-gradient(160deg,#f0d060,#c9a227);color:#0a1120;border-radius:12px;padding:8px 14px;font-weight:800;font-size:12.5px;}
+.bar-tab.active .i3d,.bar-tab.on .i3d{border-radius:50%;box-shadow:0 0 0 2px #f0d060 inset,0 0 12px rgba(240,208,96,.4);}
+.bar-tab.active .i3d img,.bar-tab.on .i3d img{filter:sepia(.55) saturate(1.9) brightness(1.12) hue-rotate(-6deg);}
+.bar-tab.active,.bar-tab.on{color:#f0d060!important;}
 </style>
 </body>
 
