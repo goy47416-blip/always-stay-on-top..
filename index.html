@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2225";
+window.__BUILD_STAMP="2026-12-17T2240";
 (function(){
 try{
 var seen="";
@@ -37904,6 +37904,48 @@ html body #hubItems .hblock.inner:nth-child(6n+6)::after{content:none!important;
 /* أيقونات كروت القائمة 80px */
 #hub.menu-mode .hblock-art{width:80px!important;height:80px!important}
 </style>
+<style id="study-list-20261217">
+#hub.study-mode #hubItems{display:flex!important;flex-direction:column!important;gap:0!important;grid-template-columns:none!important;background:linear-gradient(180deg,#0a1f1b,#08150f)!important;border:1px solid rgba(233,194,92,.16)!important;border-radius:20px!important;overflow:hidden;padding:0 16px!important}
+#hub.study-mode #hubItems .srow{display:flex;align-items:center;gap:14px;padding:18px 4px;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.07);text-align:right;direction:rtl;cursor:pointer}
+#hub.study-mode #hubItems .srow:last-child{border-bottom:0}
+#hub.study-mode .srow .snum{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;font-size:30px;line-height:1;color:#E9C25C;min-width:52px;text-align:left;letter-spacing:.5px}
+#hub.study-mode .srow .stxt{flex:1 1 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#hub.study-mode .srow .stxt b{font-size:19px;color:#F6FBF7;font-weight:800}
+#hub.study-mode .srow .stxt small{font-size:12.5px;color:#9FB6A8;line-height:1.6}
+#hub.study-mode .srow .sgo{color:#8b9a91;font-size:20px;flex:0 0 auto}
+</style>
+<script id="study-list-js-20261217">
+(function(){
+var ROWS=[
+["01","موادي الدراسية","كل مادة وليها صفحة خاصة ودروسها","openPage('lessons')"],
+["02","قائمة الدروس","الدروس الجديدة والمتراكمة والمنتهية","openPage('archive')"],
+["03","بلان المذاكرة","خطة يومية وأسبوعية وشهرية","openPlanBlock()"],
+["04","جدول الحصص","مواعيد المدرسين والدروس والامتحانات","openPage('schedule')"],
+["05","جلسات التركيز","مؤقت مذاكرة واستراحات وتتبع الوقت","openPage('timer')"],
+["06","المراجعة الذكية","مواعيد مراجعة تلقائية للدروس","openPage('review')"]
+];
+window.openPlanBlock=function(){
+try{openPage('lessons');}catch(e){}
+setTimeout(function(){
+var t=[].slice.call(document.querySelectorAll('#lessons .block-title')).filter(function(x){return (x.textContent||'').indexOf('بلان')>=0;})[0];
+if(t&&t.scrollIntoView)try{t.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+},450);
+};
+function apply(){
+var hub=document.getElementById('hub');if(!hub)return;
+var isStudy=(typeof hubKey!=="undefined"&&hubKey==="study");
+hub.classList.toggle("study-mode",!!isStudy);
+if(!isStudy)return;
+var box=document.getElementById('hubItems');if(!box||box.dataset.sdone==="1")return;
+box.dataset.sdone="1";
+box.innerHTML=ROWS.map(function(r){return '<button type="button" class="srow" onclick="'+r[3]+'"><span class="snum">'+r[0]+'</span><span class="stxt"><b>'+r[1]+'</b><small>'+r[2]+'</small></span><span class="sgo">\u2039</span></button>';}).join('');
+}
+var _hr=window.hubRender;
+if(typeof _hr==="function"&&!_hr.__sl){var w=function(){var r=_hr.apply(this,arguments);setTimeout(apply,40);return r;};w.__sl=1;window.hubRender=w;}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(apply,150);});
+setTimeout(apply,400);
+})();
+</script>
 </body>
 
 </html>  
