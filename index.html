@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1420";
+window.__BUILD_STAMP="2026-12-15T1435";
 (function(){
 try{
 var seen="";
@@ -37217,34 +37217,27 @@ input[type="date"]::-webkit-inner-spin-button{display:none;}
   var days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
   var months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   function fmt(v){ if(!v) return "اختار التاريخ";
-    var parts=String(v).split("-"); if(parts.length!==3) return "اختار التاريخ";
-    var d=new Date(+parts[0],+parts[1]-1,+parts[2]); if(isNaN(d.getTime())) return "اختار التاريخ";
+    var p=String(v).split("-"); if(p.length!==3) return "اختار التاريخ";
+    var d=new Date(+p[0],+p[1]-1,+p[2]); if(isNaN(d.getTime())) return "اختار التاريخ";
     return days[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
   }
   function paint(inp){
     var parent=inp.parentElement; if(!parent) return;
-    if(getComputedStyle(parent).position==="static") parent.style.position="relative";
-    var s=null, kids=parent.children;
-    for(var i=0;i<kids.length;i++){ if(kids[i].classList&&kids[i].classList.contains("ar-date")){ s=kids[i]; break; } }
-    if(!s){ s=document.createElement("span"); s.className="ar-date"; parent.appendChild(s); }
+    var s=parent.querySelector(".ar-date");
+    if(!s){ s=document.createElement("span"); s.className="ar-date"; parent.appendChild(s);
+      if(getComputedStyle(parent).position==="static") parent.style.position="relative"; }
     var val=fmt(inp.value);
     if(s.textContent!==val) s.textContent=val;
   }
-  function scan(){
-    var list=document.querySelectorAll('input[type="date"]');
-    for(var i=0;i<list.length;i++){ var inp=list[i];
-      if(inp.dataset.arDate!=="1"){ inp.dataset.arDate="1";
-        inp.addEventListener("change",function(){ paint(this); });
-        inp.addEventListener("input",function(){ paint(this); });
-      }
-      paint(inp);
-    }
-  }
-  var busy=false;
-  function safeScan(){ if(busy) return; busy=true; try{ scan(); }catch(e){} busy=false; }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",safeScan); else safeScan();
-  try{ new MutationObserver(function(){ safeScan(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
-  setInterval(safeScan,2500);
+  function scan(){ var list=document.querySelectorAll('input[type="date"]');
+    for(var i=0;i<list.length;i++){ paint(list[i]); } }
+  document.addEventListener("change",function(e){ if(e.target&&e.target.type==="date") paint(e.target); },true);
+  document.addEventListener("input",function(e){ if(e.target&&e.target.type==="date") paint(e.target); },true);
+  if(typeof window.openPage==="function"){ var orig=window.openPage;
+    window.openPage=function(){ var r=orig.apply(this,arguments); setTimeout(scan,150); return r; }; }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(scan,300); });
+  else setTimeout(scan,300);
+  document.addEventListener("click",function(){ setTimeout(scan,200); },true);
 })();
 </script>
 </body>
