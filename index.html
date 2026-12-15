@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0335";
+window.__BUILD_STAMP="2026-12-18T0345";
 (function(){
 try{
 var seen="";
@@ -38507,7 +38507,7 @@ function render(){
  html+='<div class="ss-hero"><img src="assets/study/hero-boy.webp" alt=""><div class="txt"><h1>جدول مذاكرتك الذكي</h1><p>خطط .. ذاكر .. وحقق أهدافك 🚀</p></div></div>';
  html+='<div class="ss-cards">'+
   '<div class="ss-c a"><small>هدف اليوم</small><b>'+c.tdyTotal+' جلسات</b></div>'+
-  '<div class="ss-c b"><small>المكتمل حتى الآن</small><b>'+c.tdyDone+' / '+c.tdyTotal+'</b></div>'+
+  '<div class="ss-c b"><small>المكتمل حتى الآن</small><b>'+c.tdyDone+' من '+c.tdyTotal+'</b></div>'+
   '<div class="ss-c c"><small>أسبوعك القادم</small><b>'+week+'</b></div></div>';
  html+='<div class="ss-head"><h2>جدول الأسبوع</h2><button type="button" class="ss-gen" onclick="smartStudyGenerate()">إنشاء جدولي تلقائيًا</button></div>';
  html+='<div class="ss-editor" id="ssEditor"></div>';
@@ -38610,6 +38610,7 @@ function navActive(on){
  }
  if(!cls||!items.length)return;
  for(var i=0;i<all.length;i++){if(all[i].classList&&all[i].classList.contains(cls))all[i].classList.remove(cls);}
+ for(var i=0;i<all.length;i++){var n2=all[i];if(!n2.closest('[class*=nav],[class*=tab],[class*=bottom]'))continue;var keep=String(n2.className||'').split(/\s+/).filter(function(c){return c&&!/^(active|is-active|current|on|sel|selected|tab-on)$/.test(c);});n2.className=keep.join(' ');}
  if(on)items.forEach(function(n){n.classList.add(cls);});
 }
 window.smartStudyNavActive=navActive;
