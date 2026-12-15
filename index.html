@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0200";
+window.__BUILD_STAMP="2026-12-18T0215";
 (function(){
 try{
 var seen="";
@@ -38388,12 +38388,12 @@ setTimeout(boot,1600);
 #smartStudy .ss-av{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(244,208,111,.55);background:linear-gradient(160deg,#26305e,#1a2148);display:flex;align-items:center;justify-content:center;font-weight:900;color:#F4D06F}
 #smartStudy .ss-av img{width:100%;height:100%;object-fit:cover}
 #smartStudy .ss-av i{position:absolute;bottom:1px;left:1px;width:11px;height:11px;border-radius:50%;background:#35d07f;border:2px solid #101636}
-#smartStudy .ss-hero{position:relative;margin:6px 12px 12px;border-radius:20px;border:1px solid rgba(244,208,111,.55);background:linear-gradient(120deg,#1d2657,#141a40 60%,#101636);overflow:hidden;min-height:150px;display:flex;align-items:center}
+#smartStudy .ss-hero{position:relative;margin:6px 12px 12px;border-radius:20px;border:1px solid rgba(244,208,111,.55);background:linear-gradient(120deg,#1d2657,#141a40 60%,#101636);overflow:hidden;min-height:176px;display:flex;align-items:center}
 #smartStudy .ss-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(20,26,64,.97) 0%,rgba(20,26,64,.86) 48%,rgba(20,26,64,.15) 78%,transparent 100%);z-index:1}
-#smartStudy .ss-hero img{position:absolute;left:-4px;bottom:0;width:41%;max-width:170px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
-#smartStudy .ss-hero .txt{position:relative;z-index:2;padding:14px 12px;text-align:right;margin-right:auto;width:57%}
-#smartStudy .ss-hero h1{font-size:19px;line-height:1.35;color:#fff;font-weight:900;margin:0 0 6px}
-#smartStudy .ss-hero p{font-size:12px;color:#F4D06F;margin:0;line-height:1.6}
+#smartStudy .ss-hero img{position:absolute;left:-4px;bottom:0;width:52%;max-width:215px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+#smartStudy .ss-hero .txt{position:relative;z-index:2;padding:16px 12px;text-align:right;margin-right:auto;width:48%}
+#smartStudy .ss-hero h1{font-size:18px;line-height:1.35;color:#fff;font-weight:900;margin:0 0 6px}
+#smartStudy .ss-hero p{font-size:10.5px;white-space:nowrap;color:#F4D06F;margin:0;line-height:1.6}
 #smartStudy .ss-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 12px 14px}
 #smartStudy .ss-c{border-radius:16px;padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.14);min-height:74px;display:flex;flex-direction:column;justify-content:center;gap:3px}
 #smartStudy .ss-c small{font-size:9.5px;opacity:.85;line-height:1.35}
@@ -38444,6 +38444,9 @@ setTimeout(boot,1600);
 #smartStudy .pal button{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
 #smartStudy .pal button.sel{border-color:#fff}
 
+#smartStudy .qr-countx{}
+#smartStudy .cell svg{width:15px;height:15px}
+
 </style>
 <script id="smart-study-js-20261218">
 (function(){
@@ -38452,9 +38455,19 @@ var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأ�
 var SLOTS=['الجلسة الأولى','الجلسة الثانية','الجلسة الثالثة'];
 var SUBS=['صباحًا','ظهرًا','مساءً'];
 var PAL=['#7c3aed','#12724a','#1d4ed8','#c2410c','#be123c','#0e7490','#a16207'];
-var ICO={'كيمياء':'🧪','رياضة':'🏋️','فيزياء':'⚛️','عربي':'📖','إنجليزي':'🔤','أحياء':'🧬','ماث':'➗','رياضيات':'➗'};
+var SVG={
+ flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V3"/><path d="M7.5 14h9"/></svg>',
+ dumbbell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>',
+ atom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-60 12 12)"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>',
+ aa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 17l4-10 4 10M4.6 13.5h4.8"/><path d="M14 17l3-7 3 7M15.2 14.6h3.6"/></svg>',
+ dna:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3c0 6 8 6 8 12M16 3c0 6-8 6-8 12M6 21c0-3 2-4 6-4s6 1 6 4"/></svg>',
+ div:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 8h14M12 8v9M8 17h8"/><circle cx="12" cy="4.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/></svg>'
+};
+var ICO={'كيمياء':'flask','رياضة':'dumbbell','فيزياء':'atom','عربي':'book','إنجليزي':'aa','أحياء':'dna','ماث':'div','رياضيات':'div'};
 var TD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-function icoOf(name){for(var k in ICO){if(String(name).indexOf(k)>=0)return ICO[k];}return '📚';}
+function icoKey(name){for(var k in ICO){if(String(name).indexOf(k)>=0)return ICO[k];}return 'book';}
+function icoOf(name){return SVG[icoKey(name)]||SVG.book;}
 function today(){try{return TD[new Date().getDay()];}catch(e){return DAYS[0];}}
 function load(){
  try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.subjects&&r.plan)return r;}catch(e){}
@@ -38488,7 +38501,7 @@ function render(){
  var html='';
  html+='<div class="ss-top">'+
   avatarHtml()+
-  '<div class="ss-brand"><img src="assets/icons3d/books.png" alt=""><b>Always<br>Stay on Top</b></div>'+
+  '<div class="ss-brand"><img src="assets/study/logo.png" alt=""><b>Always<br>Stay on Top</b></div>'+
   '<button type="button" class="ss-menu" onclick="smartStudyMenu()" aria-label="القائمة">☰</button></div>';
  html+='<div class="ss-hero"><img src="assets/study/hero-boy.webp" alt=""><div class="txt"><h1>جدول مذاكرتك الذكي</h1><p>خطط .. ذاكر .. وحقق أهدافك 🚀</p></div></div>';
  html+='<div class="ss-cards">'+
@@ -38517,12 +38530,13 @@ function render(){
  html+='<div class="ss-stats">'+
   '<div class="ss-card"><h3>إحصائياتك الأسبوعية</h3>'+
    '<div class="ring" style="background:conic-gradient(#35d07f '+(c.pct*3.6)+'deg,rgba(255,255,255,.10) 0)"><div style="width:66px;height:66px;border-radius:50%;background:#121834;display:flex;flex-direction:column;align-items:center;justify-content:center">'+c.pct+'%<small>من الخطة</small></div></div>'+
-   '<div class="st-row"><span>جلسات مكتملة</span><b>'+c.done+'</b></div>'+
-   '<div class="st-row"><span>جلسات متبقية</span><b>'+Math.max(0,c.total-c.done)+'</b></div>'+
+   '<div class="st-row"><span>جلسة مكتملة</span><b>'+c.done+'</b></div>'+
+   '<div class="st-row"><span>جلسة متبقية</span><b>'+Math.max(0,c.total-c.done)+'</b></div>'+
    '<div class="st-row"><span>مواد مسجلة</span><b>'+st.subjects.length+'</b></div></div>'+
-  '<div class="ss-card"><h3>نصائح لك</h3><div class="tip"><span style="font-size:20px">💡</span><p>الالتزام ولو بجزء بسيط يصنع فرقًا كبيرًا. خلّص جلسة واحدة النهاردة وعلّم عليها.</p></div></div>'+
+  '<div class="ss-card"><h3>نصائح لك</h3><div class="tip"><span style="font-size:20px">💡</span><p>الالتزام ولو بجزء بسيط يصنع فرقًا كبيرًا. خد جلسة واحدة النهاردة وعلّم عليها.</p></div></div>'+
  '</div>';
  html+='<button type="button" class="ss-edit" onclick="smartStudyEdit()">'+(root.classList.contains('edit')?'خلّصت التعديل':'تعديل الجدول ✏️')+'</button>';
+ html+='<button type="button" class="ss-edit" style="background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(140,160,255,.35)" onclick="smartStudyLessons()">قائمة الدروس</button>';
  html+='<div class="ss-foot">أنت على الطريق الصحيح .. استمر 👑</div>';
  root.innerHTML=html;
  if(root.classList.contains('edit'))renderEditor();
@@ -38549,7 +38563,7 @@ window.smartStudyDelSub=function(id){
 };
 window.smartStudyPick=function(day,slot){
  var st=load();var h='<h4>'+day+' — '+SLOTS[slot]+'</h4><div class="opt-row">';
- st.subjects.forEach(function(s){h+='<button type="button" class="opt-b" style="border-color:'+s.color+'" onclick="smartStudySet(\''+day+'\','+slot+',\''+s.id+'\')">'+icoOf(s.name)+' '+s.name+'</button>';});
+ st.subjects.forEach(function(s){h+='<button type="button" class="opt-b" style="border-color:'+s.color+'" onclick="smartStudySet(\''+day+'\','+slot+',\''+s.id+'\')"><span style="display:inline-flex;width:14px;height:14px;vertical-align:-2px;margin-left:4px">'+icoOf(s.name)+'</span>'+s.name+'</button>';});
  h+='<button type="button" class="opt-b" onclick="smartStudySet(\''+day+'\','+slot+',\'\')">فاضي</button></div>';
  var sh=document.createElement('div');sh.className='ss-sheet on';sh.id='ssSheet';sh.innerHTML=h;
  var old=el('ssSheet');if(old)old.remove();
@@ -38584,6 +38598,7 @@ window.smartStudyEdit=function(){
  if(root.classList.contains('edit'))renderEditor();
  else{var e=el('ssEditor');if(e)e.innerHTML='';}
 };
+window.smartStudyLessons=function(){closeSmartStudy();try{openPage('lessons');}catch(e){}}
 window.smartStudyMenu=function(){try{closeSmartStudy();openPage('hub',{hub:'menu'});}catch(e){}}
 window.openSmartStudy=function(){var root=el('smartStudy');if(!root)return;root.classList.add('on');try{document.body.style.overflow='hidden';}catch(e){}render();};
 window.closeSmartStudy=function(){var root=el('smartStudy');if(!root)return;root.classList.remove('on');root.classList.remove('edit');try{document.body.style.overflow='';}catch(e){}}
@@ -38592,6 +38607,12 @@ window.smartStudyBoot=function(){
  var root=document.createElement('div');root.id='smartStudy';document.body.appendChild(root);
  render();
 };
+function wireNav(){
+ var all=document.querySelectorAll('button,a,li,div[data-page]');
+ for(var i=0;i<all.length;i++){var n=all[i];if(n.dataset.ssNav)continue;var t=(n.textContent||'').trim();if(t!=='المذاكرة')continue;if(n.querySelector('*')&&n.querySelectorAll('*').length>6)continue;n.dataset.ssNav='1';n.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();window.openSmartStudy();},true);}
+}
+window.smartStudyWireNav=wireNav;
+setTimeout(wireNav,1200);setTimeout(wireNav,2500);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(window.smartStudyBoot,300);});
 else setTimeout(window.smartStudyBoot,300);
 })();
