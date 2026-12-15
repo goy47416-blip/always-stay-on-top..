@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1330";
+window.__BUILD_STAMP="2026-12-15T1340";
 (function(){
 try{
 var seen="";
@@ -29645,24 +29645,69 @@ push(row.lesson);
 return out;
 }
 
+var ASUM_YEARS=["أولى ثانوي","تانية ثانوي","ثالثة ثانوي"];
+function asksumLessonsOf(subject){
+var out=[],seen={};
+function push(name){var v=String(name||"").trim();if(!v||seen[v])return;seen[v]=1;out.push(v);}
+try{summariesGet().forEach(function(row){if(String(row.subject||"")===String(subject))push(row.lesson);});}catch(error){}
+try{qbGet().forEach(function(row){if(String(row.subject||"")===String(subject))push(row.lesson);});}catch(error){}
+return out.slice(0,18);
+}
+function asksumSubjects(){
+var out=[];
+try{out=treeSubjectNames()||[];}catch(error){out=[];}
+if(!out.length)out=["لغة عربية","كيمياء","فيزياء","رياضيات","أحياء","إنجليزي"];
+return out;
+}
+function asksumPickYear(name){
+sumPick.year=String(name||"");
+sumPickSave();
+asksumRender();
+}
 function asksumRender(){
 const box=document.getElementById("asksumBox");
 if(!box)
 return;
-const track=trackGet();
-let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">مواد '+escText(track.sub)+'</div>'+
-'<div class="mini-sub">دي المواد اللي بتدرسها. اختار واحدة.</div></div>'+
-'<span class="mini-tag">'+escText(track.sub)+'</span></div>'+
-'<div class="sum-chip-row">'+treeSubjectNames().map(function(name){
-return '<button class="sum-chip'+(asksumSubject===name?" on":"")+'" onclick="asksumPickSubject(\''+escText(name)+'\')">'+escText(name)+'</button>';
+const year=String(sumPick.year||"");
+let html='';
+html+='<div class="mini-card"><div class="mini-head"><div><div class="mini-title">١) السنة الدراسية</div>'+
+'<div class="mini-sub">اختار سنتك، وعلامة ✓ هتفضل عليها.</div></div></div>'+
+'<div class="sum-chip-row">'+ASUM_YEARS.map(function(name){
+const on=year===name;
+return '<button class="sum-chip'+(on?" on":"")+'" onclick="asksumPickYear(\''+escText(name)+'\')">'+(on?"✓ ":"")+escText(name)+'</button>';
 }).join("")+'</div></div>';
+
+if(!year){
+box.innerHTML=html;
+return;
+}
+
+html+='<div class="mini-card" style="margin-top:12px"><div class="mini-head"><div><div class="mini-title">٢) المادة</div>'+
+'<div class="mini-sub">اختار المادة اللي عايز ملخصها.</div></div>'+
+(asksumSubject?'<span class="mini-tag">✓ '+escText(asksumSubject)+'</span>':'')+'</div>'+
+'<div class="sum-chip-row">'+asksumSubjects().map(function(name){
+const on=asksumSubject===name;
+return '<button class="sum-chip'+(on?" on":"")+'" onclick="asksumPickSubject(\''+escText(name)+'\')">'+(on?"✓ ":"")+escText(name)+'</button>';
+}).join("")+'</div></div>';
+
 if(asksumSubject){
-html+='<div class="mini-card" style="margin-top:12px"><div class="mini-head"><div><div class="mini-title">اكتب الدرس</div>'+
-'<div class="mini-sub">اكتب اسم الدرس اللي عايز ملخصه في '+escText(asksumSubject)+'، والملخص بييجي عليه.</div></div></div>'+
-'<input class="quiz-input" id="asksumLessonInput" placeholder="اسم الدرس">'+
-'<button class="add-btn big-action" onclick="asksumTyped()">هات الملخص</button></div>';
+const lessons=asksumLessonsOf(asksumSubject);
+html+='<div class="mini-card" style="margin-top:12px"><div class="mini-head"><div><div class="mini-title">٣) الدرس</div>'+
+'<div class="mini-sub">اكتب اسم الدرس أو اختار من دروس '+escText(asksumSubject)+'.</div></div></div>'+
+'<input class="quiz-input" id="asksumLessonInput" placeholder="اسم الدرس">';
+if(lessons.length){
+html+='<div class="sum-chip-row" style="margin-top:8px">'+lessons.map(function(name){
+return '<button class="sum-chip" onclick="asksumPickLesson(\''+escText(name).replace(/'/g,"&#39;")+'\')">'+escText(name)+'</button>';
+}).join("")+'</div>';
+}
+html+='<button class="add-btn big-action" style="margin-top:10px" onclick="asksumTyped()">٤) هات الملخص</button></div>';
 }
 box.innerHTML=html;
+}
+function asksumPickLesson(name){
+const field=document.getElementById("asksumLessonInput");
+if(field)field.value=String(name||"");
+asksumGo(String(name||""));
 }
 
 function asksumTyped(){
