@@ -1,0 +1,78 @@
+/* Always Stay on Top — visual refresh only. No layout logic or controls changed. */
+:root{
+ --ui-bg:#0b1020;--ui-surface:#141b2e;--ui-surface-2:#19233a;
+ --ui-border:rgba(148,163,184,.16);--ui-text:#edf2ff;--ui-muted:#aab6cc;
+ --ui-purple:#7657e8;--ui-blue:#3478d4;--ui-gold:#d9ad62;
+}
+html{background:var(--ui-bg)!important}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(80,68,160,.16),transparent 38%),var(--ui-bg)!important;color:var(--ui-text)!important}
+header{background:linear-gradient(115deg,#121a31,#20204b)!important;color:#f8faff!important;border-bottom:1px solid var(--ui-border)}
+header p,.page-title p,.card p{color:var(--ui-muted)!important}
+.container{max-width:1120px}
+.welcome,.card,.form-box,.day-box,.prayer-day,.exercise,.study-task,.subject-box,.diary-box,.homework-box,.goal-box,.progress,.achievement-card,.schedule-box{
+ background:linear-gradient(145deg,rgba(25,35,58,.98),rgba(18,26,45,.98))!important;
+ color:var(--ui-text)!important;border:1px solid var(--ui-border)!important;
+ border-radius:18px!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important
+}
+.welcome{border-inline-start:3px solid var(--ui-purple)!important}
+.card{transition:transform .18s ease,border-color .18s ease,background .18s ease!important}
+.card:hover{transform:translateY(-2px)!important;border-color:rgba(118,87,232,.55)!important}
+.card h3,.page-title,.day-title,h1,h2,h3,h4{color:#f3f5ff!important}
+.back,.add-btn,.start-btn,button.primary,.primary-btn{
+ background:linear-gradient(110deg,#7657e8,#4b62c9)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.10)!important;border-radius:12px!important;
+ box-shadow:0 5px 14px rgba(65,63,160,.20)!important;font-weight:700
+}
+button,.back,.add-btn,.secondary-btn,.small-btn,.video-btn,.start-btn{
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important
+}
+button:hover{filter:brightness(1.08)}
+button:active{transform:scale(.98)}
+.secondary-btn{background:#26334d!important;color:#dce6ff!important;border:1px solid var(--ui-border)!important;border-radius:11px!important}
+.small-btn{border:1px solid var(--ui-border)!important;border-radius:9px!important}
+.check-btn{background:#183b42!important;color:#8de0c5!important}
+.edit-btn{background:#29365b!important;color:#c7d4ff!important}
+.delete-btn{background:#492b3b!important;color:#ffc1cc!important}
+.video-btn{background:#28294e!important;color:#c9c3ff!important}
+input,select,textarea{
+ background:#0e1729!important;color:var(--ui-text)!important;
+ border:1px solid #34415c!important;border-radius:11px!important
+}
+input::placeholder,textarea::placeholder{color:#8190aa!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(118,87,232,.42)!important;border-color:#8067ed!important}
+.study-task{background:#17233a!important}
+.task-video{background:#202d49!important;color:var(--ui-text)!important}
+.task-video a{color:#b8a8ff!important}
+.today-badge{background:#243b63!important;color:#c8dcff!important}
+.past-badge{background:#30394b!important;color:#c5ccda!important}
+label{color:#dbe4f6!important}
+hr{border-color:var(--ui-border)!important}
+a{color:#b9aaff}
+@media(max-width:600px){
+ .container{width:94%!important;margin:16px auto!important}
+ .welcome,.card,.form-box,.day-box,.prayer-day,.exercise,.study-task,.subject-box,.diary-box,.homework-box,.goal-box,.progress,.achievement-card,.schedule-box{border-radius:15px!important}
+}
+
+/* Mobile-first portrait refinements */
+@media (max-width: 700px) {
+  body { min-width: 320px !important; overflow-x: hidden !important; }
+  .container { width: min(94%, 560px) !important; max-width: 560px !important; margin: 14px auto !important; }
+  header { padding: 34px 14px 22px !important; }
+  header h1 { font-size: clamp(22px, 6vw, 29px) !important; line-height: 1.35 !important; }
+  .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 11px !important; }
+  .card { min-width: 0 !important; padding: 17px 9px !important; }
+  .card span { font-size: 29px !important; }
+  .card h3 { font-size: 15px !important; }
+  .card p { font-size: 12px !important; }
+  .welcome,.form-box,.day-box,.prayer-day,.exercise,.study-task,.subject-box,.diary-box,.homework-box,.goal-box,.progress,.achievement-card,.schedule-box { padding: 15px !important; }
+  .page-title { font-size: 22px !important; }
+  input,select,textarea { font-size: 16px !important; max-width: 100% !important; }
+  button { max-width: 100%; }
+  img,video,iframe { max-width: 100%; }
+}
+@media (max-width: 380px) {
+  .dashboard { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 8px !important; }
+  .card { padding: 14px 6px !important; }
+  .card span { font-size: 25px !important; }
+  .card h3 { font-size: 14px !important; }
+}
