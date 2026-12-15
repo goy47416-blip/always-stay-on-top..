@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0525";
+window.__BUILD_STAMP="2026-12-18T0540";
 (function(){
 try{
 var seen="";
@@ -36316,6 +36316,7 @@ var hint=document.getElementById("speedHint");
 if(hint&&!SPEED.key)hint.textContent="اختار المادة الأول";
 var btn=document.getElementById("speedStartBtn");
 if(btn)btn.disabled=!SPEED.key;
+speedSetRunning(!!(SPEED.pool&&SPEED.pool.length&&SPEED.i<10&&SPEED.timer));
 }
 function speedChoose(key){
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
@@ -36327,6 +36328,7 @@ var hint=document.getElementById("speedHint");
 if(hint)hint.textContent="جاهز: "+speedSubjectName(key)+" — ١٠ أسئلة";
 var stage=document.getElementById("speedStage");
 if(stage)stage.innerHTML="";
+speedSetRunning(false);
 }
 function speedStart(){
 var isWit=(SPEED.mode==="wit");
@@ -36343,11 +36345,18 @@ for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=poo
 SPEED.pool=pool.slice(0,10);
 SPEED.i=0;SPEED.score=0;SPEED.locked=false;
 if(hint)hint.textContent="";
+speedSetRunning(true);
 speedQuestion();
 }).catch(function(){
 if(hint)hint.textContent="مش قادر أحمّل أسئلة المادة دي دلوقتي. جرّب تاني بعد شوية.";
 if(btn)btn.disabled=false;
 });
+}
+function speedDigits(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});}
+function speedSetRunning(on){
+var page=document.getElementById("speedtest");
+if(!page)return;
+if(on)page.classList.add("sp-running");else page.classList.remove("sp-running");
 }
 function speedCorrectIndex(q){
 if(typeof q.ci==="number")return q.ci;
@@ -36372,10 +36381,21 @@ SPEED.locked=false;
 SPEED.total=speedSecs(q);
 SPEED.left=SPEED.total;
 var opts=(q.options&&q.options.length)?q.options:[q.a];
-var html='<div class="sp-top"><span>سؤال '+(SPEED.i+1)+' من ١٠</span><span class="sp-score">صح: '+SPEED.score+'</span></div>'+
+var ciReal=speedCorrectIndex(q);
+var order=opts.map(function(_,k){return k;});
+for(var k=order.length-1;k>0;k--){var jj=Math.floor(Math.random()*(k+1));var tt=order[k];order[k]=order[jj];order[jj]=tt;}
+SPEED.order=order;
+SPEED.ci=order.indexOf(ciReal);
+if(SPEED.ci<0)SPEED.ci=0;
+SPEED.shown=order.map(function(k){return opts[k];});
+var qt=String(q.q||"");
+var latinN=(qt.match(/[A-Za-z]/g)||[]).length;
+var arabicN=(qt.match(/[\u0600-\u06FF]/g)||[]).length;
+var qAttr=latinN>arabicN?' dir="ltr"':'';
+var html='<div class="sp-top"><span class="sp-count">سؤال '+speedDigits(SPEED.i+1)+' من '+speedDigits(10)+'</span><span class="sp-score">صح: '+SPEED.score+'</span></div>'+
 ((SPEED.mode==="mini"||SPEED.mode==="wit"||SPEED.mode==="streak")?'':'<div class="sp-bar"><i id="speedBar" style="width:100%"></i><b id="speedClock">'+SPEED.total+'ث</b></div>')+
-'<div class="sp-q">'+escText(String(q.q||""))+'</div><div class="sp-opts">';
-opts.forEach(function(op,idx){
+'<div class="sp-q"'+qAttr+'>'+escText(qt)+'</div><div class="sp-opts">';
+SPEED.shown.forEach(function(op,idx){
 html+='<button type="button" class="sp-opt" data-idx="'+idx+'" onclick="speedPick('+idx+')">'+escText(String(op))+'</button>';
 });
 html+='</div><p class="sp-hint" id="speedWhy"></p>';
@@ -36397,7 +36417,7 @@ if(SPEED.locked)return;
 SPEED.locked=true;
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 var q=SPEED.pool[SPEED.i]||{};
-var ci=speedCorrectIndex(q);
+var ci=(typeof SPEED.ci==="number")?SPEED.ci:speedCorrectIndex(q);
 var stage=speedStageEl();
 if(stage){
 Array.prototype.forEach.call(stage.querySelectorAll(".sp-opt"),function(btn,idx){
@@ -36406,7 +36426,7 @@ if(idx===ci)btn.classList.add("is-right");
 });
 }
 var why=document.getElementById("speedWhy");
-if(why)why.textContent="خلص الوقت. الصح: "+String((q.options&&q.options[ci])||q.a||"");
+if(why)why.textContent="خلص الوقت. الصح: "+String((SPEED.shown&&SPEED.shown[ci])||"");
 setTimeout(function(){SPEED.i+=1;if(SPEED.i>=10){speedEnd();}else{speedQuestion();}},1200);
 }
 function speedPick(idx){
@@ -36415,7 +36435,7 @@ if(SPEED.mode==="mini"&&SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null
 SPEED.locked=true;
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 var q=SPEED.pool[SPEED.i]||{};
-var ci=speedCorrectIndex(q);
+var ci=(typeof SPEED.ci==="number")?SPEED.ci:speedCorrectIndex(q);
 var stage=speedStageEl();
 if(stage){
 Array.prototype.forEach.call(stage.querySelectorAll(".sp-opt"),function(btn,i){
@@ -36431,6 +36451,7 @@ setTimeout(function(){SPEED.i+=1;if(SPEED.i>=10){speedEnd();}else{speedQuestion(
 }
 function speedEnd(){
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+speedSetRunning(false);
 var stage=speedStageEl();
 if(!stage)return;
 var award=0;
@@ -38763,6 +38784,18 @@ if(typeof _op==='function'&&!_op.__mp){var w=function(){var r=_op.apply(this,arg
 setTimeout(fill,600);setTimeout(fill,1500);
 })();
 </script>
+<style id="speed-fix-20261218">
+#speedtest{background:linear-gradient(168deg,#0a1f1b 0%,#08170f 55%,#061210 100%)!important;background-image:linear-gradient(168deg,#0a1f1b 0%,#08170f 55%,#061210 100%)!important}
+#speedtest .page-title{padding:4px 10px 0!important;overflow:visible!important;max-width:100%!important;box-sizing:border-box!important}
+#speedtest .page-title h2{font-size:20px!important;line-height:1.5!important;white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+#speedtest .page-title p{font-size:12.5px!important;line-height:1.9!important;white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important;color:#A9C9B9!important}
+#speedtest.sp-running #speedPick,#speedtest.sp-running #speedStartBtn,#speedtest.sp-running #speedHint{display:none!important}
+#speedtest .sp-top{align-items:center!important}
+#speedtest .sp-top .sp-count{unicode-bidi:isolate!important;direction:rtl!important;display:inline-block!important;font-size:13px!important;color:#F0D060!important}
+#speedtest .sp-q[dir="ltr"]{direction:ltr!important;text-align:left!important;unicode-bidi:isolate!important;font-family:"Segoe UI",system-ui,sans-serif!important}
+#speedtest .sp-opt{text-align:right!important}
+#speedtest .sp-opt[dir="ltr"]{direction:ltr!important;text-align:left!important}
+</style>
 </body>
 
 </html>  
