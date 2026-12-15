@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1915";
+window.__BUILD_STAMP="2026-12-15T1935";
 (function(){
 try{
 var seen="";
@@ -8864,8 +8864,8 @@ box-shadow:0 6px 18px rgba(var(--gold-rgb),.3);
 
 
 <div class="dash-chips">
-<div class="dash-chip"><i>⏱️</i><b id="dashMinutes">0</b><small>دقيقة مذاكرة النهاردة</small></div>
 <div class="dash-chip"><i>🔥</i><b id="dashStreak">0</b><small>سلسلة الالتزام</small></div>
+<div class="dash-chip"><i>⏱️</i><b id="dashMinutes">0</b><small>دقيقة مذاكرة النهاردة</small></div>
 </div>
 
 <div class="dash-card">
@@ -37549,8 +37549,8 @@ body:not(.pdf-scroll) .pdf-scroll-chip.show{display:block;position:fixed;left:50
 /* hero card with photo + gold edge */
 #homeHero{
 display:block!important;
-min-height:158px;
-padding:20px 16px!important;
+min-height:204px;
+padding:14px 16px 18px!important;
 border-radius:22px!important;
 border:1px solid rgba(233,194,92,.55)!important;
 background:linear-gradient(to left,rgba(4,14,11,.72) 0%,rgba(4,14,11,.35) 42%,rgba(4,14,11,0) 66%),url('assets/hero/welcome-library.png') left center/cover no-repeat!important;
@@ -37560,9 +37560,13 @@ overflow:hidden;
 justify-content:center!important;
 text-align:center;
 }
-#homeHero .hero-info{width:100%;text-align:right!important;padding-right:8px!important}
-#homeHero #welcomeName{font-size:26px!important;color:#F7E3A1!important;margin:0 0 6px!important;text-align:right!important;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-#homeHero #heroSub{color:#8FE3B0!important;font-size:15px!important;margin:0;text-align:right!important}
+#homeHero .hero-top{margin:0 0 12px!important;padding:0!important;position:relative;z-index:2}
+#homeHero .hero-date{color:#e2f0e6!important;font-size:12.5px!important;text-align:center!important;flex:1 1 auto;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+#homeHero .hero-avatar{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#homeHero .hero-bell{background:rgba(8,24,18,.72)!important;border:1px solid rgba(233,194,92,.45)!important}
+#homeHero .hero-info{width:100%;text-align:right!important;padding:26px 8px 0 0!important}
+#homeHero #welcomeName{font-size:29px!important;color:#F7E3A1!important;margin:0 0 6px!important;text-align:right!important;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#homeHero #heroSub{color:#8FE3B0!important;font-size:16px!important;margin:0;text-align:right!important}
 /* day card first, then the mission card */
 .dash-card.dash-today{margin:0 0 12px!important}
 /* bigger shortcut tiles + weekly chart like the mockup */
@@ -37598,10 +37602,7 @@ try{
 var hero=document.getElementById("homeHero");
 if(!hero)return;
 var top=hero.querySelector(".hero-top");
-if(top&&!document.getElementById("homeHeroHead")){
-top.id="homeHeroHead";
-hero.parentNode.insertBefore(top,hero);
-}
+if(top){top.removeAttribute("id");top.style.margin="0 0 10px";top.style.position="relative";top.style.zIndex="2";}
 var today=document.querySelector("#homeDash .dash-card.dash-today");
 var row=document.getElementById("homeTopRow");
 if(today&&row&&today.parentNode!==row.parentNode){
