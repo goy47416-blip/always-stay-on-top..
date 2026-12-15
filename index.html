@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2020";
+window.__BUILD_STAMP="2026-12-15T2130";
 (function(){
 try{
 var seen="";
@@ -10704,6 +10704,10 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <label class="quiz-label" for="quizType">
 نوع الكويز
 </label>
+<label class="quiz-label">المستوى</label>
+<div class="sum-chip-row" id="quizLevelRow"></div>
+<p class="hint-text" id="quizLevelHint">«صعب» بيجيب كل أسئلة الدرس الصعبة من البنك — ٢٠ سؤال لكل درس.</p>
+
 <select id="quizType" onchange="quizTypeChanged()">
 <option value="mcq" selected>
 اختيارات — كل الأسئلة اختيارات
@@ -12812,6 +12816,7 @@ showQb();
 
 if(page==="askquiz"){
 fillQuizSubjects();
+try{qzLevelPaint();}catch(error){}
 let quizWaiting=null;
 try{quizWaiting=localStorage.getItem("quizWait-v1");}catch(error){}
 if(quizWaiting)
@@ -23539,9 +23544,8 @@ list.forEach(function(x){if(x==="سهل")easy++;else if(x==="صعب")hard++;else
 return "مستويات متنوعة بالتبادل: "+easy+" سهل، "+hard+" صعب، "+mid+" متوسط — مش مستوى واحد.";
 }
 function qpAssemble(data,lesson,level,count){
-count=parseInt(count,10);
-if(!count||isNaN(count))count=10;
-count=Math.max(1,Math.min(100,count));
+var wantLevel=String(level||"").trim();
+var explicit=(count!==null&&count!==undefined&&String(count).trim()!=="")?parseInt(count,10):NaN;
 var userNorm=qpNorm(lesson);
 var lessons=[];
 data.babs.forEach(function(b){(b.lessons||[]).forEach(function(ls){lessons.push({bab:b.name,lesson:ls});});});
@@ -23566,7 +23570,14 @@ scope=scope||{kind:"subject",name:data.subject||""};
 out=qpCollect(qpAllOf(lessons,null));
 }
 if(!out.length)return null;
-var key=userNorm+"|"+count;
+if(QP_LEVELS.indexOf(wantLevel)>=0){
+var onlyLevel=out.filter(function(row){return String(row.level||"")===wantLevel;});
+if(onlyLevel.length)out=onlyLevel;
+}
+if(isNaN(explicit)||explicit<1)count=(QP_LEVELS.indexOf(wantLevel)>=0)?out.length:10;
+else count=explicit;
+count=Math.max(1,Math.min(100,count));
+var key=userNorm+"|"+wantLevel+"|"+count;
 var sig=function(list){return list.map(function(x){return qpQKey(x.q);}).join("|");};
 if(out.length>count&&QP_LAST[key]&&QP_LAST[key]===sig(out.slice(0,count))){
 out=out.slice(1).concat(out.slice(0,1));
@@ -23791,7 +23802,7 @@ return;
 }
 if(waited>=480){
 clearInterval(QZ_POLL); QZ_POLL=null;
-qpServe(subject,lesson,"\u0645\u062a\u0648\u0633\u0637",count).then(function(hit){
+qpServe(subject,lesson,qzLevelGet(),count).then(function(hit){
 quizWaitHide();
 if(hit){
 
@@ -23804,6 +23815,23 @@ instinctFlash("\u0627\u0644\u0643\u0648\u064a\u0632 \u0644\u0633\u0647 \u0628\u0
 }
 },3000);
 }
+var QZ_LEVEL_KEY="astot-quiz-level-v1";
+function qzLevelGet(){
+try{return localStorage.getItem(QZ_LEVEL_KEY)||"متنوّع";}catch(error){return "متنوّع";}
+}
+function qzLevelSet(value){
+try{localStorage.setItem(QZ_LEVEL_KEY,String(value||"متنوّع"));}catch(error){}
+qzLevelPaint();
+}
+function qzLevelPaint(){
+var row=document.getElementById("quizLevelRow");
+if(!row)return;
+var cur=qzLevelGet();
+var levels=["سهل","متوسط","صعب","متنوّع"];
+row.innerHTML=levels.map(function(v){
+return '<button type="button" class="sum-chip'+(cur===v?" on":"")+'" data-v="'+v+'" onclick="qzLevelSet(this.dataset.v)">'+v+'</button>';
+}).join("");
+}
 function quizRequestReady(){
 var lessonBox=document.getElementById("quizLesson");
 var subjectBox=document.getElementById("quizSubject");
@@ -23812,7 +23840,7 @@ var lesson=String((lessonBox&&lessonBox.value)||"").trim();
 var subject=String((subjectBox&&subjectBox.value)||"").trim();
 var count=parseInt((countBox&&countBox.value)||"10",10);
 if(!lesson){ instinctFlash("\u0627\u0643\u062a\u0628 \u0627\u0633\u0645 \u0627\u0644\u062f\u0631\u0633 \u0627\u0644\u0623\u0648\u0644"); return; }
-qpServe(subject,lesson,"\u0645\u062a\u0648\u0633\u0637",count).then(function(hit){
+qpServe(subject,lesson,qzLevelGet(),count).then(function(hit){
 if(!hit){
 instinctFlash("\u0645\u0641\u064a\u0634 \u0643\u0648\u064a\u0632 \u062c\u0627\u0647\u0632 \u0644\u0644\u0645\u0627\u062f\u0629 \u062f\u064a \u0644\u0633\u0647 \u2014 \u0627\u062e\u062a\u0627\u0631 \u00ab\u062c\u062f\u064a\u062f\u00bb");
 return;
@@ -23837,7 +23865,7 @@ function qzTakeReady(){
 var pending=QZ_PENDING;
 if(QZ_POLL){ clearInterval(QZ_POLL); QZ_POLL=null; }
 if(!pending)return;
-qpServe(pending.subject,pending.lesson,"\u0645\u062a\u0648\u0633\u0637",pending.count).then(function(hit){
+qpServe(pending.subject,pending.lesson,qzLevelGet(),pending.count).then(function(hit){
 quizWaitHide();
 if(hit){
 qzReqClear();
