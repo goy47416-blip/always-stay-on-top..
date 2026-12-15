@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1640";
+window.__BUILD_STAMP="2026-12-15T1655";
 (function(){
 try{
 var seen="";
@@ -37428,6 +37428,36 @@ return '<button type="button" class="pss-hit" onclick="pdfJump('+h.page+');pdfSe
 try{
 if(localStorage.getItem("astot-pdf-night-v1")==="1"){document.body.classList.add("pdf-night");var b=document.getElementById("pdfNightBtn");if(b)b.classList.add("on");var l=document.getElementById("pdfNightLabel");if(l)l.textContent="نهاري";}
 }catch(e){}
+</script>
+<script id="pdf-worker-port-20261215">
+(function(){
+var ABS=null;
+try{ABS=new URL("assets/pdfjs/pdf.worker.min.js",location.href).href;}catch(e){}
+function portFix(){
+try{
+var L=window.pdfjsLib;
+if(!L||!ABS)return;
+var G=L.GlobalWorkerOptions;
+if(!G||G.workerPort)return;
+var src="importScripts("+JSON.stringify(ABS)+");";
+var w=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+G.workerPort=w;
+}catch(e){}
+}
+window.__pdfPortFix=portFix;
+function wrap(){
+var f=window.pdfLoadLib;
+if(typeof f==="function"&&!f.__pf){
+var wf=function(){var r=f.apply(this,arguments);return Promise.resolve(r).then(function(v){portFix();return v;});};
+wf.__pf=1;
+window.pdfLoadLib=wf;
+}
+return !!(window.pdfLoadLib&&window.pdfLoadLib.__pf);
+}
+var n=0;
+(function tick(){if(wrap()||n++>120)return;setTimeout(tick,50);})();
+if(window.pdfjsLib)portFix();
+})();
 </script>
 </body>
 
