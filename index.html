@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1015";
+window.__BUILD_STAMP="2026-12-15T1035";
 (function(){
 try{
 var seen="";
@@ -25,7 +25,7 @@ location.replace(u.toString());
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="2026-12-15-1015">
+<meta name="build" content="2026-12-15-1035">
 
 <title>Always Stay on Top..</title>
 <link rel="manifest" href="manifest.json">
@@ -11895,8 +11895,9 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 ← رجوع
 </button>
 
-<div class="player-wrap">
+<div class="player-wrap" id="playerWrap">
 <div id="playerFrame"></div>
+<button type="button" class="fs-btn" id="fsBtn" onclick="playerFullscreen(event)" aria-label="عرض كامل">⛶ عرض كامل</button>
 </div>
 
 <p class="watch-title" id="watchTitle"></p>
@@ -25402,6 +25403,32 @@ requestVideoCheckpoints(videoId,title);
 openPage("watch");
 }
 
+function playerFullscreen(ev){
+try{if(ev&&ev.stopPropagation)ev.stopPropagation();}catch(error){}
+var wrap=document.getElementById("playerWrap");
+if(!wrap)return;
+var doc=document;
+var isFs=doc.fullscreenElement||doc.webkitFullscreenElement;
+if(isFs){
+try{(doc.exitFullscreen||doc.webkitExitFullscreen).call(doc);}catch(error){}
+return;
+}
+var req=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
+if(!req){
+notify("المتصفح ده مش بيدعم العرض الكامل، جرّب زرار العرض الكامل جوه الفيديو نفسه.");
+return;
+}
+Promise.resolve(req.call(wrap)).then(function(){
+try{
+if(screen.orientation&&screen.orientation.lock){
+screen.orientation.lock("landscape").catch(function(){});
+}
+}catch(error){}
+}).catch(function(){
+notify("مش قادر أفتح العرض الكامل هنا. جرّب زرار العرض الكامل جوه الفيديو نفسه.");
+});
+}
+
 function watchBackGo(){
 if(watchFrom==="channel")
 openPage("channel");
@@ -36848,6 +36875,17 @@ html body #home .home-top-tile.home-top-mission{background:linear-gradient(158de
 .bar-tab .i3d img{width:100%!important;height:100%!important;object-fit:contain;}
 .bar-tab.active .i3d img,.bar-tab.on .i3d img{filter:sepia(.55) saturate(1.9) brightness(1.12) hue-rotate(-6deg);}
 .bar-tab.active,.bar-tab.on{color:#f0d060!important;}
+</style>
+<style id="video-fs">
+.player-wrap{position:relative;}
+.player-wrap .fs-btn{position:absolute;left:10px;bottom:10px;z-index:9;border:1px solid rgba(201,162,39,.45);background:rgba(10,17,32,.82);color:#f0d060;border-radius:11px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;backdrop-filter:blur(4px);cursor:pointer;}
+.player-wrap:fullscreen,.player-wrap:-webkit-full-screen{width:100vw!important;height:100vh!important;aspect-ratio:auto!important;border-radius:0!important;background:#000!important;box-shadow:none!important;}
+.player-wrap:fullscreen iframe,.player-wrap:-webkit-full-screen iframe{width:100vw!important;height:100vh!important;border:0!important;display:block!important;}
+.player-wrap:fullscreen .fs-btn,.player-wrap:-webkit-full-screen .fs-btn{left:14px;bottom:14px;z-index:2147483647;}
+.player-wrap iframe{width:100%;height:100%;border:0;display:block;}
+@media (orientation:landscape){
+.player-wrap:fullscreen,.player-wrap:-webkit-full-screen{position:fixed;inset:0;}
+}
 </style>
 </body>
 
