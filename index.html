@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0045";
+window.__BUILD_STAMP="2026-12-18T0055";
 (function(){
 try{
 var seen="";
@@ -38237,21 +38237,32 @@ window.analysisRender=render;
 .top-toast .t-ico{color:#F0D060!important}
 .top-toast .t-bar{background:#F0D060!important}
 .top-toast .t-x{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(233,194,92,.4);background:rgba(233,194,92,.12);color:#F0D060;font-size:12px;line-height:1;font-weight:900;padding:0;cursor:pointer;z-index:2}
-/* quiz review: kill every light nth-child background and blue frame */
-#quizRunner .qr-option:nth-child(n){background:#0d241e!important;border:1px solid rgba(255,255,255,.13)!important;color:#E7F1EA!important;box-shadow:none!important}
-#quizRunner .qr-option:nth-child(n) .qr-letter{background:rgba(233,194,92,.16)!important;color:#F0D060!important;box-shadow:none!important}
-#quizRunner .qr-option.picked:nth-child(n){background:#132f26!important;border-color:rgba(233,194,92,.65)!important;color:#F6FBF7!important;box-shadow:0 0 0 1px rgba(233,194,92,.3)!important}
-#quizRunner .qr-option.picked:nth-child(n) .qr-letter{background:rgba(233,194,92,.32)!important;color:#20180a!important}
-#quizRunner .qr-option.right:nth-child(n){background:rgba(47,191,122,.16)!important;border-color:#2fbf7a!important;color:#EAFBF1!important;box-shadow:none!important}
-#quizRunner .qr-option.right:nth-child(n) .qr-letter{background:rgba(47,191,122,.3)!important;color:#8ff0b8!important}
-#quizRunner .qr-option.wrong:nth-child(n){background:rgba(214,64,64,.18)!important;border-color:#e05252!important;color:#FFE8E8!important;box-shadow:none!important}
-#quizRunner .qr-option.wrong:nth-child(n) .qr-letter{background:rgba(214,64,64,.3)!important;color:#ff9a9a!important}
-#quizRunner .qr-option.right:nth-child(n)::after{color:#2fbf7a!important}
-#quizRunner .qr-option.wrong:nth-child(n)::after{color:#e05252!important}
-#quizRunner .qr-review-item:nth-child(n){background:linear-gradient(160deg,#10312a,#0a1f1b)!important;border:1px solid rgba(233,194,92,.26)!important;box-shadow:none!important}
-#quizRunner .qr-qnum:nth-child(n){background:rgba(233,194,92,.16)!important;color:#F0D060!important;border:1px solid rgba(233,194,92,.42)!important;box-shadow:none!important}
-#quizRunner .qr-score:nth-child(n){color:#F0D060!important}
-#quizRunner .qr-review-line:nth-child(n){color:#A9C9B9!important}
+/* quiz review: dark options, green/red borders, no light blue */
+#quizRunner #quizRunnerBody .qr-option{background:#0d241e!important;border:1px solid rgba(255,255,255,.13)!important;color:#E7F1EA!important;box-shadow:none!important}
+#quizRunner #quizRunnerBody .qr-option .qr-opt-text{color:#E7F1EA!important}
+#quizRunner #quizRunnerBody .qr-option .qr-letter{background:rgba(233,194,92,.16)!important;color:#F0D060!important;border:0!important}
+#quizRunner #quizRunnerBody .qr-option.picked{background:#132f26!important;border:2px solid rgba(233,194,92,.7)!important;color:#F6FBF7!important}
+#quizRunner #quizRunnerBody .qr-option.picked .qr-opt-text{color:#F6FBF7!important}
+#quizRunner #quizRunnerBody .qr-option.picked .qr-letter{background:rgba(233,194,92,.35)!important;color:#20180a!important}
+#quizRunner #quizRunnerBody .qr-option.right{background:rgba(47,191,122,.16)!important;border:2px solid #2fbf7a!important;color:#EAFBF1!important}
+#quizRunner #quizRunnerBody .qr-option.right .qr-opt-text{color:#EAFBF1!important}
+#quizRunner #quizRunnerBody .qr-option.right .qr-letter{background:rgba(47,191,122,.3)!important;color:#8ff0b8!important}
+#quizRunner #quizRunnerBody .qr-option.wrong{background:rgba(214,64,64,.18)!important;border:2px solid #e05252!important;color:#FFE8E8!important}
+#quizRunner #quizRunnerBody .qr-option.wrong .qr-opt-text{color:#FFE8E8!important}
+#quizRunner #quizRunnerBody .qr-option.wrong .qr-letter{background:rgba(214,64,64,.3)!important;color:#ff9a9a!important}
+#quizRunner #quizRunnerBody .qr-option[disabled]{opacity:1!important}
+#quizRunner #quizRunnerBody .qr-text{background:#0d241e!important;border:1px solid rgba(233,194,92,.3)!important;color:#F6FBF7!important}
+#quizRunner #quizRunnerBody .qm-row,#quizRunner #quizRunnerBody .qo-btn,#quizRunner #quizRunnerBody .wr-block{background:#0d241e!important;border:1px solid rgba(255,255,255,.12)!important;color:#E7F1EA!important}
+#quizRunner #quizRunnerBody .qm-left,#quizRunner #quizRunnerBody .wr-block b{color:#E7F1EA!important}
+#quizRunner #quizRunnerBody .qr-select{background:#0d241e!important;border:1px solid rgba(233,194,92,.3)!important;color:#F6FBF7!important}
+/* chips + score + review cards: gold on dark instead of sky blue */
+#quizRunner #quizRunnerBody .qr-count{background:rgba(233,194,92,.16)!important;border:1px solid rgba(233,194,92,.5)!important;color:#F0D060!important}
+#quizRunner #quizRunnerBody .qr-count b{color:#F0D060!important}
+#quizRunner #quizRunnerBody .qr-score{background:rgba(233,194,92,.14)!important;border:1px solid rgba(233,194,92,.55)!important;color:#F0D060!important;box-shadow:0 0 0 6px rgba(233,194,92,.07)!important}
+#quizRunner #quizRunnerBody .qr-score b{color:#F0D060!important}
+#quizRunner #quizRunnerBody .qr-review-item{background:linear-gradient(160deg,#10312a,#0a1f1b)!important;border:1px solid rgba(233,194,92,.26)!important;box-shadow:none!important}
+#quizRunner #quizRunnerBody .qr-qnum{background:rgba(233,194,92,.16)!important;color:#F0D060!important;border:1px solid rgba(233,194,92,.42)!important;box-shadow:none!important}
+#quizRunner #quizRunnerBody .qr-review-line{color:#A9C9B9!important}
 </style>
 <style id="profile-photo-20261218">
 #heroAvatar{position:relative;overflow:hidden;cursor:pointer}
