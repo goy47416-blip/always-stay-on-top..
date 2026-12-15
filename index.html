@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1520";
+window.__BUILD_STAMP="2026-12-15T1530";
 (function(){
 try{
 var seen="";
@@ -37245,6 +37245,15 @@ input[type="date"]::-webkit-inner-spin-button{display:none;}
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(scan,300); });
   else setTimeout(scan,300);
   document.addEventListener("click",function(){ setTimeout(scan,200); },true);
+  function trimArrows(){
+    var b=document.querySelectorAll(".date-navigation button");
+    for(var i=0;i<b.length;i++){ var t=b[i].textContent||""; var c=t.replace(/[\u2039\u203A]/g,"").replace(/\s+/g," ").trim();
+      if(c && c!==t.trim()) b[i].textContent=c; }
+  }
+  if(typeof window.openPage==="function"){ var op2=window.openPage;
+    window.openPage=function(){ var r=op2.apply(this,arguments); setTimeout(function(){scan();trimArrows();},200); return r; }; }
+  setTimeout(trimArrows,600);
+  document.addEventListener("click",function(){ setTimeout(trimArrows,250); },true);
 })();
 </script>
 </body>
