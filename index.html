@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T1750";
+window.__BUILD_STAMP="2026-12-17T2115";
 (function(){
 try{
 var seen="";
@@ -10047,6 +10047,14 @@ onchange="showGoals()">
 <button type="button" class="lib-tab" data-libtab="notes" onclick="libTab('notes')">ملاحظاتك</button>
 </div>
 
+<div class="home-block" id="pubLibBlock">
+<div class="pub-lib-head">
+<span class="pub-lib-title">📥 اللي نزل من المدرسين</span>
+<button type="button" class="pub-lib-refresh" onclick="pubRefresh(true)">تحديث</button>
+</div>
+<div id="pubLibList"><p class="hint-text">بجيب اللي نزل…</p></div>
+</div>
+
 <input
 id="filesInput"
 class="file-hidden"
@@ -10222,6 +10230,41 @@ onchange="filesPick(this)">
 </button>
 
 <div id="teacherItemsBox"></div>
+
+</div>
+
+<div class="home-block" id="pubBlock">
+
+<h3 class="block-title">
+📤 انشر للطلبة
+</h3>
+
+<p class="hint-text" id="pubWhoLine">لسه مسجلتش أرقامك. اختار أرقامك الأول من «أنا المدرس» فوق.</p>
+
+<div class="set-name-row">
+<input id="pubTitle" type="text" maxlength="80" placeholder="عنوان اللي بتنشره">
+<select id="pubKind" style="flex:0 0 110px">
+<option value="ملخص">ملخص</option>
+<option value="امتحان">امتحان</option>
+<option value="واجب">واجب</option>
+<option value="فيديو">فيديو</option>
+</select>
+</div>
+
+<div class="set-name-row">
+<input id="pubSubject" type="text" maxlength="40" placeholder="المادة">
+</div>
+
+<div class="set-name-row">
+<input id="pubBody" type="text" maxlength="400" placeholder="وصف قصير (اختياري)">
+</div>
+
+<div class="set-name-row">
+<input id="pubFile" type="file" accept="application/pdf,application/x-pdf" style="flex:1 1 auto;min-width:0">
+<button class="add-btn" id="pubGo" onclick="pubSend()">انشر</button>
+</div>
+
+<p class="hint-text" id="pubState"></p>
 
 </div>
 
@@ -37606,6 +37649,157 @@ document.addEventListener("DOMContentLoaded",fix);
 #home .dash-shortcuts>.dash-sc small{color:#e6f0e8!important;font-weight:700}
 #dashTaskCard #dashTaskTitle{font-size:15px!important;line-height:1.5}
 </style>
+<style id="store-connect-20261217">
+#pubLibBlock .pub-lib-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+#pubLibBlock .pub-lib-title{font-weight:800;font-size:14.5px;color:#F7E3A1}
+#pubLibBlock .pub-lib-refresh{border:1px solid rgba(233,194,92,.45);background:rgba(6,22,17,.7);color:#F7E3A1;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer}
+#pubLibList .pub-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(233,194,92,.22);border-radius:14px;background:rgba(8,26,20,.72);margin:0 0 8px}
+#pubLibList .pub-row .pub-ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(233,194,92,.14);display:grid;place-items:center;font-size:17px}
+#pubLibList .pub-row .pub-txt{flex:1 1 auto;min-width:0;text-align:right}
+#pubLibList .pub-row b{display:block;font-size:13.5px;color:#eaf6ef;margin:0 0 2px}
+#pubLibList .pub-row small{display:block;font-size:11.5px;color:#a9c9b9}
+#pubLibList .pub-row button{border:0;border-radius:11px;padding:8px 14px;font-size:12px;font-weight:800;background:linear-gradient(160deg,#f0d060,#c9a227);color:#0a1120;cursor:pointer;flex:0 0 auto}
+#pubLibList .pub-row .pub-body{margin:8px 0 0;font-size:12px;color:#cfe3d6;line-height:1.7;white-space:pre-wrap}
+#bottomBar .bar-tab[data-tab="pdf"]{position:relative}
+#bottomBar .bar-tab[data-tab="pdf"].has-new::after{content:"";position:absolute;top:2px;left:12px;width:9px;height:9px;border-radius:50%;background:#f05a5a;box-shadow:0 0 0 2px rgba(6,22,17,.9)}
+</style>
+<script id="store-connect-js-20261217">
+(function(){
+var STORE={url:"https://fyspxumkgthpzrfbjhux.supabase.co",key:"sb_publishable_y58_3ZWomMEQRcCsNjlE5Q_lgqxRT07",bucket:"library"};
+var SEEN_KEY="astot-pub-seen-v1";
+var LAST_ROWS=[];
+function hdr(extra){var h={apikey:STORE.key,"Content-Type":"application/json"};if(extra){for(var k in extra)h[k]=extra[k];}return h;}
+function req(path,opt){opt=opt||{};opt.headers=hdr(opt.headers);
+return fetch(STORE.url+path,opt).then(function(r){return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null;}catch(e){d=t;}return {ok:r.ok,status:r.status,data:d};});}).catch(function(e){return {ok:false,status:0,data:String(e)};});}
+function rpc(name,body){return req("/rest/v1/rpc/"+name,{method:"POST",body:JSON.stringify(body||{})});}
+function pubUrl(path){return STORE.url+"/storage/v1/object/public/"+STORE.bucket+"/"+String(path||"").replace(/^\/+/,"");}
+function esc(v){try{return escText(String(v==null?"":v));}catch(e){return String(v==null?"":v);}}
+function flash(msg){try{instinctFlash(msg);}catch(e){}}
+function setText(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+function pinGet(){try{return teacherPinGet()||"";}catch(e){return "";}}
+
+function paintWho(){
+var p=pinGet();
+setText("pubWhoLine",p?"انت مسجل كمدرس على الجهاز ده. أي حاجة تنشرها بتنزل للطلبة باسمك.":"لسه مسجلتش أرقامك. اختار أرقامك الأول من «أنا المدرس» فوق.");
+}
+function refreshTeacher(){
+if(!pinGet())return;
+rpc("teacher_info",{}).then(function(r){
+if(!r.ok||!r.data)return;
+var d=r.data||{};
+setText("pubWhoLine","انت مسجل كمدرس على الجهاز ده"+(d.name?" — "+d.name:"")+(d.subject?" — "+d.subject:"")+".");
+});
+}
+
+function latest(cb){
+req("/rest/v1/items?select=created_at&order=created_at.desc&limit=1").then(function(r){
+var rows=r.ok&&Array.isArray(r.data)?r.data:[];
+var newest=rows[0]&&rows[0].created_at?String(rows[0].created_at):"";
+var seen="";try{seen=localStorage.getItem(SEEN_KEY)||"";}catch(e){}
+var t=document.querySelector('#bottomBar .bar-tab[data-tab="pdf"]');
+if(t)t.classList.toggle("has-new",!!(newest&&newest!==seen));
+if(cb)cb(newest,seen);
+});
+}
+function markSeen(){
+req("/rest/v1/items?select=created_at&order=created_at.desc&limit=1").then(function(r){
+var rows=r.ok&&Array.isArray(r.data)?r.data:[];
+var newest=rows[0]&&rows[0].created_at?String(rows[0].created_at):"";
+if(newest){try{localStorage.setItem(SEEN_KEY,newest);}catch(e){}}
+var t=document.querySelector('#bottomBar .bar-tab[data-tab="pdf"]');
+if(t)t.classList.remove("has-new");
+});
+}
+
+function rowHtml(row){
+var id=esc(row.id),title=esc(row.title||"بدون عنوان");
+var who=esc(row.teacher_name||""),sub=esc(row.subject||""),kind=esc(row.kind||"");
+var meta=[who,sub,kind].filter(Boolean).join(" — ");
+var when="";try{when=new Date(row.created_at).toLocaleDateString("ar-EG",{day:"numeric",month:"long"});}catch(e){}
+var hasFile=!!row.file_path;
+var ico=hasFile?"📄":"📝";
+var btn=hasFile?'<button type="button" onclick="pubOpen(\''+id+'\')">افتح</button>':'<button type="button" onclick="pubOpen(\''+id+'\')">اقرا</button>';
+var body=row.body?'<p class="pub-body" id="pubbody-'+id+'" style="display:none">'+esc(row.body)+'</p>':'';
+return '<div class="pub-row" data-id="'+id+'"><span class="pub-ico">'+ico+'</span><span class="pub-txt"><b>'+title+'</b><small>'+meta+(when?" • "+esc(when):"")+'</small>'+body+'</span>'+btn+'</div>';
+}
+function paintList(){
+var box=document.getElementById("pubLibList");
+if(!box)return;
+req("/rest/v1/items?select=id,kind,title,subject,body,file_path,file_name,teacher_name,created_at&order=created_at.desc&limit=200").then(function(r){
+if(!r.ok){box.innerHTML='<p class="hint-text">المخزن مش رادّ دلوقتي. جرّب تحديث بعد شوية.</p>';return;}
+LAST_ROWS=Array.isArray(r.data)?r.data:[];
+if(!LAST_ROWS.length){box.innerHTML='<p class="hint-text">لسه مفيش حاجة نزلت من أي مدرس.</p>';return;}
+box.innerHTML=LAST_ROWS.map(rowHtml).join("");
+markSeen();
+});
+}
+function findRow(id){for(var i=0;i<LAST_ROWS.length;i++){if(String(LAST_ROWS[i].id)===String(id))return LAST_ROWS[i];}return null;}
+
+window.pubRefresh=function(manual){paintList();if(manual)flash("بحدث…");};
+window.pubOpen=function(id){
+var row=findRow(id);if(!row)return;
+if(row.file_path){try{shelfOpenBook(pubUrl(row.file_path),row.title||"ملف المدرس");}catch(e){}return;}
+var b=document.getElementById("pubbody-"+id);
+if(b){b.style.display=b.style.display==="none"?"block":"none";return;}
+flash("العنصر ده مش فيه ملف");
+};
+
+function uploadPdf(file){
+var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(String(Date.now())+"-"+Math.random().toString(16).slice(2));
+var path=id+".pdf";
+return fetch(STORE.url+"/storage/v1/object/"+STORE.bucket+"/"+path,{method:"POST",headers:{apikey:STORE.key,"Content-Type":"application/pdf","x-upsert":"false"},body:file}).then(function(r){
+if(!r.ok)throw new Error("upload "+r.status);
+return path;
+});
+}
+window.pubSend=function(){
+var p=pinGet();
+if(!p){flash("اختار أرقامك الأول من «أنا المدرس»");return;}
+var titleEl=document.getElementById("pubTitle"),subEl=document.getElementById("pubSubject"),bodyEl=document.getElementById("pubBody"),kindEl=document.getElementById("pubKind"),fileEl=document.getElementById("pubFile"),btn=document.getElementById("pubGo");
+var title=String(titleEl&&titleEl.value||"").trim();
+if(!title){setText("pubState","اكتب عنوان الأول.");return;}
+var subject=String(subEl&&subEl.value||"").trim();
+var body=String(bodyEl&&bodyEl.value||"").trim();
+var kind=String(kindEl&&kindEl.value||"ملخص");
+var file=fileEl&&fileEl.files&&fileEl.files[0]?fileEl.files[0]:null;
+if(file&&file.type&&file.type.indexOf("pdf")<0){setText("pubState","الملف لازم يكون PDF.");return;}
+if(btn){btn.disabled=true;}
+setText("pubState",file?"برفع الملف…":"بنشر…");
+var chain=file?uploadPdf(file):Promise.resolve(null);
+chain.then(function(path){
+return rpc("publish_item",{p_pin:p,p_kind:kind,p_title:title,p_subject:subject,p_body:body,p_file_path:path,p_file_name:file?file.name:null});
+}).then(function(r){
+if(btn){btn.disabled=false;}
+if(r&&r.ok){
+setText("pubState","تم النشر. الطلبة هيشوفوه في المكتبة.");
+if(titleEl)titleEl.value="";if(subEl)subEl.value="";if(bodyEl)bodyEl.value="";if(fileEl)fileEl.value="";
+paintList();
+}else{
+var msg=r&&r.data&&r.data.message?String(r.data.message):("مش راضي ينشر ("+(r?r.status:0)+")");
+setText("pubState","مش ناشر: "+msg);
+}
+}).catch(function(e){
+if(btn){btn.disabled=false;}
+setText("pubState","مش ناشر: "+String(e&&e.message||e));
+});
+};
+
+function onOpenPage(){
+try{
+if(document.getElementById("pubWhoLine")){paintWho();refreshTeacher();}
+if(document.getElementById("pubLibList")){paintList();}
+}catch(e){}
+}
+var _op=window.openPage;
+if(typeof _op==="function"&&!_op.__store){
+var w=function(){var r=_op.apply(this,arguments);setTimeout(onOpenPage,80);return r;};
+w.__store=1;window.openPage=w;
+}
+document.addEventListener("DOMContentLoaded",function(){onOpenPage();latest();});
+setTimeout(function(){onOpenPage();latest();},700);
+setInterval(function(){try{latest();}catch(e){}},20*60*1000);
+})();
+</script>
 </body>
 
 </html>  
