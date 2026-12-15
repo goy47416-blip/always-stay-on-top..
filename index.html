@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T2310";
+window.__BUILD_STAMP="2026-12-15T2320";
 (function(){
 try{
 var seen="";
@@ -36632,6 +36632,16 @@ html body[data-pg] .page .hub-card:nth-of-type(2n),
 html body[data-pg] .page .feature-card:nth-of-type(2n),
 html body[data-pg] .page .mini-card:nth-of-type(2n),
 html body[data-pg] .page .qb-card:nth-of-type(2n){background:var(--cd6)!important;}
+/* كاردات الرئيسية (إنجاز اليوم، الاختصارات، الشرائط العلوية) */
+html body #home .dash-card{background:var(--cd5)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 14px 30px rgba(6,10,20,.38)!important;}
+html body #home .dash-card:nth-of-type(2n){background:var(--cd1)!important;}
+html body #home .dash-card.dash-today{background:linear-gradient(158deg,#2c3f38 0%,#1c2a26 55%,#111a17 100%)!important;}
+html body #home .dash-shortcuts>.dash-sc{background:var(--cd2)!important;}
+html body #home .dash-shortcuts>.dash-sc:nth-child(6n+2){background:var(--cd1)!important;}
+html body #home .dash-shortcuts>.dash-sc:nth-child(6n+3){background:var(--cd3)!important;}
+html body #home .dash-shortcuts>.dash-sc:nth-child(6n+4){background:var(--cd4)!important;}
+html body #home .dash-chip{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.08)!important;}
+html body #home .dash-strip>*,html body #home .home-top-strip>*{border-radius:16px!important;}
 </style>
 </body>
 
