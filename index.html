@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2315";
+window.__BUILD_STAMP="2026-12-17T2322";
 (function(){
 try{
 var seen="";
@@ -37998,7 +37998,7 @@ setTimeout(apply,420);
 #qbTopWrap .qb-daily .qbd-txt small{font-size:12.5px;color:#9FB6A8;line-height:1.6}
 #qbTopWrap .qb-daily .qbd-ico{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;border-radius:16px;background:rgba(233,194,92,.12);border:1px solid rgba(233,194,92,.35)}
 #qbTopWrap .qb-daily .qbd-ico img{width:40px;height:40px;object-fit:contain}
-#qbTopWrap .qb-daily button{background:linear-gradient(160deg,#2fbf7a,#178a52);color:#04160f;border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer}
+#qbTopWrap button.qb-daily{width:100%;text-align:right;cursor:pointer}
 #qbTopWrap .qb-types{background:linear-gradient(180deg,#0a1f1b,#08150f);border:1px solid rgba(233,194,92,.16);border-radius:20px;padding:14px 18px 8px;margin-top:12px;direction:rtl}
 #qbTopWrap .qb-types h3{margin:2px 0 10px;font-size:17px;color:#F0D060;font-weight:900}
 #qbTopWrap .qb-types ul{list-style:none;margin:0;padding:0}
@@ -38019,7 +38019,7 @@ var pane=document.getElementById("qbBookPane");
 if(!pane||document.getElementById("qbTopWrap"))return;
 var wrap=document.createElement("div");
 wrap.id="qbTopWrap";
-wrap.innerHTML='<div class="qb-daily"><span class="qbd-ico"><img src="assets/icons3d/trophy-day.png" alt=""></span><div class="qbd-txt"><b>تحدي يومي</b><small>مجموعة أسئلة جديدة كل يوم، ونقاط بتحسبها لنفسك.</small></div><button type="button" onclick="openPage(\'challenge\')">ابدأ التحدي</button></div>'+
+wrap.innerHTML='<button type="button" class="qb-daily" onclick="openPage(\'challenge\')"><span class="qbd-txt"><b>تحدي يومي</b><small>مجموعة أسئلة جديدة كل يوم، ونقاط بتحسبها لنفسك.</small></span><span class="qbd-ico"><img src="assets/icons3d/trophy-day.png" alt=""></span></button>'+
 '<div class="qb-types"><h3>أنواع الأسئلة</h3><ul>'+TYPES.map(function(t){return '<li><i></i><span>'+t[0]+'<small>'+t[1]+'</small></span></li>';}).join('')+'</ul></div>';
 pane.parentNode.insertBefore(wrap,pane);
 }
