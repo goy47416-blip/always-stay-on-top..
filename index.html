@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2340";
+window.__BUILD_STAMP="2026-12-17T2350";
 (function(){
 try{
 var seen="";
@@ -26809,7 +26809,7 @@ return row.id===id;
 if(!quiz||!quiz.questions.length)
 return;
 
-quizState={quiz:quiz,right:0,submitted:false,answers:{},recapRead:false,helps:{},scroll:0,anchor:null};
+quizState={quiz:quiz,right:0,submitted:false,answers:{},recapRead:false,helps:{},scroll:0,anchor:null,startedAt:Date.now()};
 
 try{
 const saved=quizAnsAll()[String(quiz.id)];
@@ -27756,6 +27756,10 @@ writeList("mistakes-v1",list);
 quizState.right=right;
 
 quizState.submitted=true;
+
+try{
+qrResSave({kind:"quiz",subject:String(quiz.subject||quiz.lesson||""),topic:String(quiz.lesson||quiz.subject||"كويز"),total:quiz.questions.length,right:right,ms:(quizState.startedAt?Math.max(0,Date.now()-quizState.startedAt):0),at:Date.now()});
+}catch(error){}
 
 try{
 const stats=xpStats();
@@ -32018,7 +32022,7 @@ if(!questions.length){
 instinctFlash("مفيش أسئلة كفاية للتحدي");
 return;
 }
-challengeRun={questions:questions,index:0,answers:{},score:0,subject:subject};
+challengeRun={questions:questions,index:0,answers:{},score:0,subject:subject,startedAt:Date.now()};
 challengeRenderOne();
 }
 
@@ -32091,6 +32095,9 @@ ok=answerMatches(String(mine.text||""),question.a);
 if(ok)right++;
 });
 const total=challengeRun.questions.length;
+try{
+qrResSave({kind:"challenge",subject:"",topic:"تحدي اليوم",total:total,right:right,ms:(challengeRun.startedAt?Math.max(0,Date.now()-challengeRun.startedAt):0),at:Date.now()});
+}catch(error){}
 const arabic=function(number){return String(number).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[Number(d)];});};
 try{
 localStorage.setItem("challenge-v1",JSON.stringify({date:todayKey(),score:right,total:total,done:true}));
@@ -38046,7 +38053,8 @@ try{n=(typeof mistakesGet==="function")?mistakesGet().length:0;}catch(e){n=0;}
 var sub=n?(("عندك "+n+" سؤال غلطت فيهم، اختبر نفسك فيهم تاني.")):"لسه مفيش أسئلة غلطت فيها. أول ما تغلط في سؤال هيتجمع هنا.";
 var wrap=document.createElement("div");
 wrap.id="mkTopWrap";
-wrap.innerHTML='<button type="button" class="mk-card" onclick="openPage(\'review\')"><span class="mk-txt"><b>اختبرني في نقاط ضعفي</b><small>'+sub+'</small></span><span class="mk-ico"><img src="assets/icons3d/target.png" alt=""></span></button>';
+wrap.innerHTML='<button type="button" class="mk-card" onclick="openPage(\'review\')"><span class="mk-txt"><b>اختبرني في نقاط ضعفي</b><small>'+sub+'</small></span><span class="mk-ico"><img src="assets/icons3d/target.png" alt=""></span></button>'+
+'<button type="button" class="mk-card" style="margin-top:12px" onclick="openPage(\'analysis\')"><span class="mk-txt"><b>تحليل مستوايا</b><small>نسبتك في كل كويز، الموضوعات اللي محتاجة مراجعة، ومقارنة بآخر 5 نتايج.</small></span><span class="mk-ico"><img src="assets/icons3d/chart.png" alt=""></span></button>';
 list.parentNode.insertBefore(wrap,list);
 }
 document.addEventListener("DOMContentLoaded",function(){setTimeout(build,200);});
@@ -38068,6 +38076,110 @@ document.addEventListener("DOMContentLoaded",function(){setTimeout(strip,150);})
 var _op=window.openPage;
 if(typeof _op==="function"&&!_op.__nt){var w=function(){var r=_op.apply(this,arguments);setTimeout(strip,60);return r;};w.__nt=1;window.openPage=w;}
 setTimeout(strip,500);
+})();
+</script>
+<style id="analysis-20261217">
+#analysis .an-wrap{display:flex;flex-direction:column;gap:12px}
+#analysis .an-card{background:linear-gradient(160deg,#10312a,#0a1f1b);border:1px solid rgba(233,194,92,.28);border-radius:20px;padding:16px 18px;direction:rtl}
+#analysis .an-card h3{margin:0 0 10px;font-size:16px;color:#F0D060;font-weight:900}
+#analysis .an-big{font-size:34px;font-weight:900;color:#F6FBF7;line-height:1;direction:ltr;text-align:right}
+#analysis .an-sub{font-size:12.5px;color:#9FB6A8;margin-top:6px}
+#analysis .an-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px;color:#E7F1EA}
+#analysis .an-row:last-child{border-bottom:0}
+#analysis .an-row b{color:#F6FBF7;font-weight:800}
+#analysis .an-pct{color:#E9C25C;font-weight:900;direction:ltr}
+#analysis .an-empty{background:linear-gradient(160deg,#10312a,#0a1f1b);border:1px solid rgba(233,194,92,.22);border-radius:20px;padding:22px 18px;text-align:center;color:#9FB6A8;font-size:14px;line-height:1.8;direction:rtl}
+#analysis .an-delta{font-size:12px;font-weight:800;direction:ltr}
+#analysis .an-up{color:#4ddb92}
+#analysis .an-down{color:#ff8a8a}
+</style>
+<script id="analysis-js-20261217">
+(function(){
+var KEY="quiz-results-v1";
+window.qrResSave=function(row){
+try{
+var list=[];
+try{list=JSON.parse(localStorage.getItem(KEY)||"[]")||[];}catch(e){list=[];}
+if(!Array.isArray(list))list=[];
+list.push(row);
+if(list.length>200)list=list.slice(list.length-200);
+localStorage.setItem(KEY,JSON.stringify(list));
+}catch(error){}
+};
+function getList(){
+try{var l=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(l)?l:[];}catch(e){return [];}
+}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function mmss(ms){var s=Math.max(0,Math.round(ms/1000));var m=Math.floor(s/60);s=s%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function fmtDate(ts){
+try{var d=new Date(ts);var dd=String(d.getDate()).padStart(2,"0"),mm=String(d.getMonth()+1).padStart(2,"0");return dd+"/"+mm+" — "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}catch(e){return "";}
+}
+function render(){
+var host=document.getElementById("analysisBody");
+if(!host)return;
+var list=getList();
+if(!list.length){
+host.innerHTML='<div class="an-empty">لسه مفيش نتايج.<br>أول ما تخلّص كويز أو امتحان أو تحدي، نتيجته هتتحفظ هنا وهتشوف تحليل مستواك.</div>';
+return;
+}
+var totalQ=0,rightQ=0,msSum=0,msN=0;
+var byTopic={};
+list.forEach(function(r){
+var t=Number(r.total)||0,ri=Number(r.right)||0;
+totalQ+=t;rightQ+=ri;
+if(Number(r.ms)){msSum+=Number(r.ms);msN++;}
+var k=String(r.topic||r.subject||"عام");
+if(!byTopic[k])byTopic[k]={total:0,right:0};
+byTopic[k].total+=t;byTopic[k].right+=ri;
+});
+var overall=pct(rightQ,totalQ);
+var weak=[];
+Object.keys(byTopic).forEach(function(k){
+var p=pct(byTopic[k].right,byTopic[k].total);
+if(p<60)weak.push([k,p,byTopic[k].total]);
+});
+weak.sort(function(a,b){return a[1]-b[1];});
+var html='<div class="an-wrap">';
+html+='<div class="an-card"><h3>نسبة الإجابات الصحيحة</h3><div class="an-big">'+overall+'%</div><div class="an-sub">'+rightQ+' صح من '+totalQ+' سؤال، على '+list.length+' نتيجة محفوظة.</div></div>';
+html+='<div class="an-card"><h3>موضوعات أقل من 60%</h3>';
+if(weak.length){
+weak.forEach(function(w){html+='<div class="an-row"><span>'+escText(w[0])+'</span><b class="an-pct">'+w[1]+'%</b></div>';});
+}else{
+html+='<div class="an-sub">مفيش موضوع تحت 60% لحد دلوقتي.</div>';
+}
+html+='</div>';
+html+='<div class="an-card"><h3>متوسط الوقت</h3><div class="an-big" style="font-size:26px">'+(msN?mmss(msSum/msN):"—")+'</div><div class="an-sub">متوسط وقت كل نتيجة اتسجلت.</div></div>';
+var last=list.slice(-5).reverse();
+html+='<div class="an-card"><h3>آخر 5 نتايج</h3>';
+last.forEach(function(r,i){
+var p=pct(Number(r.right)||0,Number(r.total)||0);
+var prev=list.slice(0,list.length-i-1).slice(-1)[0];
+var delta="";
+if(prev){var d=p-pct(Number(prev.right)||0,Number(prev.total)||0);delta='<span class="an-delta '+(d>=0?"an-up":"an-down")+'">'+(d>=0?"+":"")+d+'%</span>';}
+html+='<div class="an-row"><span>'+escText(String(r.topic||r.subject||"عام"))+' <small style="color:#7f8f86">'+fmtDate(Number(r.at)||0)+'</small></span><span style="display:flex;gap:8px;align-items:center"><b class="an-pct">'+p+'%</b>'+delta+'</span></div>';
+});
+html+='</div>';
+html+='</div>';
+host.innerHTML=html;
+}
+function ensurePage(){
+if(document.getElementById("analysis"))return;
+var anchor=document.getElementById("mistakes");
+if(!anchor||!anchor.parentNode)return;
+var sec=document.createElement("section");
+sec.id="analysis";
+sec.className="page";
+sec.innerHTML='<button class="back" onclick="openPage(\'mistakes\')">← رجوع</button><div class="page-title"><h2>تحليل مستوايا</h2><p>نسبتك، الموضوعات اللي محتاجة مراجعة، ووقتك</p></div><div id="analysisBody"></div>';
+anchor.parentNode.insertBefore(sec,anchor.nextSibling);
+}
+var _op=window.openPage;
+if(typeof _op==="function"&&!_op.__an){
+var w=function(){var r=_op.apply(this,arguments);try{ensurePage();if(arguments[0]==="analysis")setTimeout(render,30);}catch(e){}return r;};
+w.__an=1;window.openPage=w;
+}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){ensurePage();},220);});
+setTimeout(function(){ensurePage();},600);
+window.analysisRender=render;
 })();
 </script>
 </body>
