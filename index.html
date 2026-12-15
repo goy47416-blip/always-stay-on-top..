@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1530";
+window.__BUILD_STAMP="2026-12-15T1545";
 (function(){
 try{
 var seen="";
@@ -37254,6 +37254,44 @@ input[type="date"]::-webkit-inner-spin-button{display:none;}
     window.openPage=function(){ var r=op2.apply(this,arguments); setTimeout(function(){scan();trimArrows();},200); return r; }; }
   setTimeout(trimArrows,600);
   document.addEventListener("click",function(){ setTimeout(trimArrows,250); },true);
+})();
+</script>
+<style id="mockup-theme-fixes8-20261215">
+/* ---- جولة ٨: أزرار الشهور تحت ٣٨٠px + زر اختيار الملف بالعربي ---- */
+@media (max-width:380px){
+  .date-navigation button{font-size:9px!important;padding:8px 4px!important;line-height:1.5!important;}
+  .week-day{font-size:10px!important;}
+}
+.ar-file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;}
+.ar-file>input[type="file"]{display:none!important;}
+.ar-file-btn{background:linear-gradient(160deg,#F5DC8C,#D8A93F)!important;color:#0A1A12!important;border:1px solid rgba(255,240,200,.55)!important;border-radius:13px!important;padding:11px 16px!important;font-family:'Cairo',sans-serif!important;font-weight:800!important;font-size:13px!important;cursor:pointer;box-shadow:0 8px 18px rgba(216,169,63,.26)!important;transition:transform .16s ease,filter .16s ease;}
+.ar-file-btn:hover{filter:brightness(1.06);transform:translateY(-1px);}
+.ar-file-btn:active{transform:scale(.98);}
+.ar-file-name{font-size:12px;color:#93AC9E;font-family:'Cairo',sans-serif;}
+</style>
+<script id="ar-file-20261215">
+(function(){
+  function styleFiles(){
+    var list=document.querySelectorAll('input[type="file"]');
+    for(var i=0;i<list.length;i++){ var inp=list[i];
+      if(inp.dataset.arFile==="1") continue;
+      if(!inp.parentNode) continue;
+      inp.dataset.arFile="1";
+      var wrap=document.createElement("span"); wrap.className="ar-file";
+      inp.parentNode.insertBefore(wrap,inp); wrap.appendChild(inp);
+      var btn=document.createElement("button"); btn.type="button"; btn.className="ar-file-btn"; btn.textContent="اختار ملف";
+      var name=document.createElement("span"); name.className="ar-file-name"; name.textContent="مفيش ملف مختار";
+      wrap.appendChild(btn); wrap.appendChild(name);
+      (function(input,label){ btn.addEventListener("click",function(){ input.click(); });
+        input.addEventListener("change",function(){ label.textContent=(input.files&&input.files[0])?input.files[0].name:"مفيش ملف مختار"; });
+      })(inp,name);
+    }
+  }
+  if(typeof window.openPage==="function"){ var op=window.openPage;
+    window.openPage=function(){ var r=op.apply(this,arguments); setTimeout(styleFiles,200); return r; }; }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(styleFiles,300); });
+  else setTimeout(styleFiles,300);
+  document.addEventListener("click",function(){ setTimeout(styleFiles,250); },true);
 })();
 </script>
 </body>
