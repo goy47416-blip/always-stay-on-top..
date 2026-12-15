@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1850";
+window.__BUILD_STAMP="2026-12-15T1900";
 (function(){
 try{
 var seen="";
@@ -34390,7 +34390,7 @@ SPEED.total=speedSecs(q);
 SPEED.left=SPEED.total;
 var opts=(q.options&&q.options.length)?q.options:[q.a];
 var html='<div class="sp-top"><span>سؤال '+(SPEED.i+1)+' من ١٠</span><span class="sp-score">صح: '+SPEED.score+'</span></div>'+
-(SPEED.mode==="mini"?'':'<div class="sp-bar"><i id="speedBar" style="width:100%"></i><b id="speedClock">'+SPEED.total+'ث</b></div>')+
+((SPEED.mode==="mini"||SPEED.mode==="wit")?'':'<div class="sp-bar"><i id="speedBar" style="width:100%"></i><b id="speedClock">'+SPEED.total+'ث</b></div>')+
 '<div class="sp-q">'+escText(String(q.q||""))+'</div><div class="sp-opts">';
 opts.forEach(function(op,idx){
 html+='<button type="button" class="sp-opt" data-idx="'+idx+'" onclick="speedPick('+idx+')">'+escText(String(op))+'</button>';
@@ -34398,7 +34398,7 @@ html+='<button type="button" class="sp-opt" data-idx="'+idx+'" onclick="speedPic
 html+='</div><p class="sp-hint" id="speedWhy"></p>';
 stage.innerHTML=html;
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
-if(SPEED.mode!=="mini"){
+if(SPEED.mode!=="mini"&&SPEED.mode!=="wit"){
 SPEED.timer=setInterval(function(){
 SPEED.left-=1;
 var bar=document.getElementById("speedBar");
@@ -34456,16 +34456,18 @@ var isKnow=SPEED.mode==="knowledge";
 if(!isMini){
 try{
 if(isKnow)award=xpAward(50,"مهمة المعرفة","خلصت مهمة المعرفة ("+SPEED.score+"/10)","knowledge-"+todayString());
+else if(SPEED.mode==="wit")award=xpAward(40,"اختبار ذكائك","حليت اختبار ذكاء ("+SPEED.score+"/10)","wit-"+todayString());
 else award=xpAward(45,"تحدي السرعة","خلصت تحدي السرعة — "+speedSubjectName(SPEED.key)+" ("+SPEED.score+"/10)","speed-"+SPEED.key+"-"+todayString());
 }catch(error){}
 }
-var label=isKnow?"مهمة المعرفة":speedSubjectName(SPEED.key);
+var isWit=SPEED.mode==="wit";
+var label=isKnow?"مهمة المعرفة":(isWit?"اختبار ذكائك":speedSubjectName(SPEED.key));
 var arDigits=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});};
 var msg=isMini?"امتحان تدريبي — النتيجة من ١٠":(award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم');
 stage.innerHTML='<div class="sp-done"><div class="sp-done-score">'+arDigits(SPEED.score)+' / ١٠</div>'+
 '<p>'+escText(label)+' — '+msg+'</p>'+
-'<button type="button" class="sp-start" onclick="'+(isMini?"miniStart()":(isKnow?"knowledgeStart()":"speedStart()"))+'">جرّب تاني</button>'+
-'<button type="button" class="sp-again" onclick="'+(isMini?"miniOpen()":(isKnow?"knowledgeOpen()":"speedOpen()"))+'">اختار حاجة تانية</button></div>';
+'<button type="button" class="sp-start" onclick="'+(isMini?"miniStart()":(isKnow?"knowledgeStart()":(isWit?"witStart()":"speedStart()")))+'">جرّب تاني</button>'+
+'<button type="button" class="sp-again" onclick="'+(isMini?"miniOpen()":(isKnow?"knowledgeOpen()":(isWit?"witOpen()":"speedOpen()")))+'">اختار حاجة تانية</button></div>';
 var btn=document.getElementById("speedStartBtn");
 if(btn)btn.disabled=false;
 }
@@ -34513,12 +34515,133 @@ speedQuestion();
 if(hint)hint.textContent="مش قادر أحمّل الأسئلة دلوقتي. جرّب تاني بعد شوية.";
 });
 }
+var MEM={pool:[],i:0,known:0,subject:""};
+function memoryOpen(){
+SPEED.mode="memory";
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+try{openPage("miniexam");}catch(error){}
+miniHead("🧠 اختبر ذاكرتك","اقرا السؤال، استرجع الإجابة في دماغك، وبعدين اعرضها وقول عرفت ولا نسيت");
+var st=document.getElementById("miniStage");if(st)st.innerHTML="";
+var ls=document.getElementById("miniLessons");if(ls)ls.innerHTML="";
+var pick=document.getElementById("miniPick");
+if(pick)pick.innerHTML=BANK_SUBJECTS.map(function(row){
+return '<button type="button" class="sp-chip" onclick="memoryChoose(\''+row[0]+'\')">'+escText(row[1])+'</button>';
+}).join("");
+var hint=document.getElementById("miniHint");
+if(hint)hint.textContent="اختار المادة اللي عايز تراجعها";
+}
+function memoryChoose(key){
+MEM.subject=key;
+var hint=document.getElementById("miniHint");
+if(hint)hint.textContent="بجيب البطاقات...";
+bankFetch(key).then(function(data){
+var pool=bankPool(data,"all","","").filter(function(q){return String(q.q||"").trim()&&String(q.a||"").trim();});
+if(!pool.length)throw new Error("empty");
+for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+MEM.pool=pool.slice(0,10);
+MEM.i=0;MEM.known=0;
+if(hint)hint.textContent="";
+memoryCard();
+}).catch(function(){
+if(hint)hint.textContent="مش قادر أحمّل بطاقات المادة دي دلوقتي. جرّب تاني بعد شوية.";
+});
+}
+function memoryCard(){
+var stage=document.getElementById("miniStage");
+if(!stage)return;
+var q=MEM.pool[MEM.i];
+if(!q){memoryEnd();return;}
+stage.innerHTML='<div class="sp-top"><span>بطاقة '+(MEM.i+1)+' من ١٠</span><span class="sp-score">عرفت: '+MEM.known+'</span></div>'+
+'<div class="sp-q">'+escText(String(q.q||""))+'</div>'+
+'<button type="button" class="sp-start" style="margin-top:14px" onclick="memoryReveal()">اعرض الإجابة</button>';
+}
+function memoryReveal(){
+var stage=document.getElementById("miniStage");
+var q=MEM.pool[MEM.i];
+if(!stage||!q)return;
+stage.innerHTML='<div class="sp-top"><span>بطاقة '+(MEM.i+1)+' من ١٠</span><span class="sp-score">عرفت: '+MEM.known+'</span></div>'+
+'<div class="sp-q">'+escText(String(q.q||""))+'</div>'+
+'<div class="sp-opts"><div class="sp-opt" style="cursor:default;border-color:rgba(217,178,106,.55)">'+escText(String(q.a||""))+'</div></div>'+
+'<p class="sp-hint">كانت في دماغك؟ اختار بصراحة.</p>'+
+'<div style="display:flex;gap:8px"><button type="button" class="sp-start" style="flex:1" onclick="memoryGrade(true)">عرفت ✓</button>'+
+'<button type="button" class="sp-again" style="flex:1" onclick="memoryGrade(false)">نسيت</button></div>';
+}
+function memoryGrade(ok){
+if(ok)MEM.known+=1;
+MEM.i+=1;
+memoryCard();
+}
+function memoryEnd(){
+var stage=document.getElementById("miniStage");
+if(!stage)return;
+var award=0;
+try{award=xpAward(30,"اختبر ذاكرتك","راجعت "+MEM.known+" من ١٠ بطاقات — "+speedSubjectName(MEM.subject),"memory-"+MEM.subject+"-"+todayString());}catch(error){}
+var arDigits=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});};
+stage.innerHTML='<div class="sp-done"><div class="sp-done-score">'+arDigits(MEM.known)+' / ١٠</div>'+
+'<p>'+escText(speedSubjectName(MEM.subject))+' — '+(award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم')+'</p>'+
+'<button type="button" class="sp-start" onclick="memoryChoose(MEM.subject)">جرّب تاني</button>'+
+'<button type="button" class="sp-again" onclick="memoryOpen()">اختار مادة تانية</button></div>';
+}
+
+var WIT_WORDS=["تحليل","استنتاج","مقارنة","تقويم","تفسير","استنتج","لماذا","علل","قارن","فسر","اشرح","استدل"];
+function witIsThinking(q){
+var text=String(q.q||"")+" "+String(q.src||"")+" "+String(q.level||"")+" "+String(q.why||"");
+for(var i=0;i<WIT_WORDS.length;i++){if(text.indexOf(WIT_WORDS[i])>=0)return true;}
+return false;
+}
+function witOpen(){
+SPEED.mode="wit";SPEED.stage="miniStage";SPEED.key="";SPEED.lesson="";
+if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
+try{openPage("miniexam");}catch(error){}
+miniHead("🧠 اختبار ذكائك","أسئلة بتخليك تفكر، من موادك");
+var st=document.getElementById("miniStage");if(st)st.innerHTML="";
+var ls=document.getElementById("miniLessons");if(ls)ls.innerHTML="";
+var pick=document.getElementById("miniPick");
+if(pick)pick.innerHTML='<button type="button" class="sp-chip on" onclick="witStart()">ابدأ</button>';
+var hint=document.getElementById("miniHint");
+if(hint)hint.textContent="الأسئلة دي تحليل واستنتاج ومقارنة من بنك أسئلة موادك.";
+}
+function witStart(){
+var hint=document.getElementById("miniHint");
+if(hint)hint.textContent="بجمع أسئلة التفكير...";
+var keys=BANK_SUBJECTS.map(function(row){return row[0];});
+Promise.all(keys.map(function(k){return bankFetch(k).catch(function(){return null;});})).then(function(list){
+var pool=[];
+list.forEach(function(data,idx){
+if(!data)return;
+var subject=BANK_SUBJECTS[idx][1];
+try{
+bankPool(data,"all","","").forEach(function(q){
+if((q.options||[]).length<2)return;
+if(!witIsThinking(q))return;
+var copy={};
+for(var f in q){if(Object.prototype.hasOwnProperty.call(q,f))copy[f]=q[f];}
+copy.__subject=subject;
+pool.push(copy);
+});
+}catch(error){}
+});
+if(!pool.length){
+if(hint)hint.textContent="مفيش أسئلة تفكير في البنك دلوقتي. جرّب تاني بعد شوية.";
+return;
+}
+for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+SPEED.pool=pool.slice(0,10);
+SPEED.i=0;SPEED.score=0;SPEED.locked=false;
+if(hint)hint.textContent="";
+speedQuestion();
+}).catch(function(){
+if(hint)hint.textContent="مش قادر أحمّل الأسئلة دلوقتي. جرّب تاني بعد شوية.";
+});
+}
 function missionGo(key){
 var row=MISSIONS.filter(function(item){return item.key===key;})[0];
 if(!row)return;
 if(key==="speed"){speedOpen();return;}
 if(key==="mini"){miniOpen();return;}
 if(key==="knowledge"){knowledgeOpen();return;}
+if(key==="memory"){memoryOpen();return;}
+if(key==="wit"){witOpen();return;}
 var status=missionStatus(key);
 if(status==="locked"){missionLockedWhy(key);return;}
 try{
