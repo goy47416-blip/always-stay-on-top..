@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-17T2115";
+window.__BUILD_STAMP="2026-12-17T2130";
 (function(){
 try{
 var seen="";
@@ -37775,7 +37775,9 @@ setText("pubState","تم النشر. الطلبة هيشوفوه في المكت
 if(titleEl)titleEl.value="";if(subEl)subEl.value="";if(bodyEl)bodyEl.value="";if(fileEl)fileEl.value="";
 paintList();
 }else{
-var msg=r&&r.data&&r.data.message?String(r.data.message):("مش راضي ينشر ("+(r?r.status:0)+")");
+var raw=r&&r.data&&r.data.message?String(r.data.message):"";
+var map={bad_pin:"أرقامك مش مظبوطة. اختار أرقامك من «أنا المدرس».",pin_too_short:"الأرقام لازم ٦.",not_teacher:"مش مسجل مدرس بالأرقام دي.",missing_title:"اكتب عنوان الأول."};
+var msg=map[raw]||raw||("مش راضي ينشر ("+(r?r.status:0)+")");
 setText("pubState","مش ناشر: "+msg);
 }
 }).catch(function(e){
@@ -37786,7 +37788,7 @@ setText("pubState","مش ناشر: "+String(e&&e.message||e));
 
 function onOpenPage(){
 try{
-if(document.getElementById("pubWhoLine")){paintWho();refreshTeacher();}
+if(document.getElementById("pubWhoLine")){paintWho();refreshTeacher();setText("pubState","");}
 if(document.getElementById("pubLibList")){paintList();}
 }catch(e){}
 }
