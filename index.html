@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-15T1655";
+window.__BUILD_STAMP="2026-12-15T1700";
 (function(){
 try{
 var seen="";
@@ -34319,7 +34319,7 @@ listBox.scrollIntoView({behavior:"smooth",block:"start"});
 
 
 function shelfOpenBook(url,title){
-if(!url)return;
+if(!url){try{pdfMissingShow("الملف مش موجود",title||"");}catch(e){}return;}
 try{localStorage.setItem("astot-lastbook-v1",JSON.stringify({file:url,title:title||""}));}catch(e){}
 SHELF_GROUP=(LIB_VIEW.k||"")+"|"+(LIB_VIEW.s||"");
 PDF_ORIGIN={key:SHELF_GROUP};
