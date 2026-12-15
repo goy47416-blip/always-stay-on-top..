@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0245";
+window.__BUILD_STAMP="2026-12-18T0255";
 (function(){
 try{
 var seen="";
@@ -38435,9 +38435,9 @@ setTimeout(boot,1600);
 #smartStudy .sub-chip{display:flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.2)}
 #smartStudy .sub-chip button{border:0;background:rgba(0,0,0,.25);color:#fff;width:16px;height:16px;border-radius:50%;font-size:9px;line-height:1;padding:0}
 #smartStudy .ss-sheet{position:fixed;inset:auto 0 0 0;z-index:80;background:linear-gradient(180deg,#1a2350,#0f1430);border-top:1px solid rgba(244,208,111,.4);border-radius:20px 20px 0 0;padding:14px 14px 22px;display:none}
-#smartStudy .ss-sheet.on{display:block}
+#smartStudy .ss-sheet.on{display:block;max-height:78vh;overflow-y:auto}
 #smartStudy .ss-sheet h4{font-size:12.5px;margin:0 0 10px;color:#F4D06F}
-#smartStudy .opt-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+#smartStudy .opt-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;max-height:44vh;overflow-y:auto}
 #smartStudy .opt-b{border-radius:12px;padding:8px 11px;font-size:11px;font-weight:800;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#EAF0FF}
 #smartStudy .opt-b.sel{border-color:#F4D06F;box-shadow:0 0 0 1px #F4D06F inset}
 #smartStudy .inp{width:100%;border-radius:12px;padding:10px;font:inherit;font-size:12px;background:#0f1430;border:1px solid rgba(140,160,255,.35);color:#fff;margin-bottom:8px}
@@ -38614,6 +38614,31 @@ function wireNav(){
 }
 window.smartStudyWireNav=wireNav;
 setTimeout(wireNav,1200);setTimeout(wireNav,2500);
+window.smartStudyPick=function(day,slot){
+ var st=load();
+ var h='<h4>'+day+' — '+SLOTS[slot]+'</h4><div class="opt-row">';
+ st.subjects.forEach(function(s){
+  var cur=(st.plan[day]||{})[slot]===s.id;
+  h+='<button type="button" class="opt-b'+(cur?' sel':'')+'" style="border-color:'+s.color+'" onclick="smartStudySet(&#39;'+day+'&#39;,'+slot+',&#39;'+s.id+'&#39;)"><span style="display:inline-flex;width:14px;height:14px;vertical-align:-2px;margin-left:4px">'+icoOf(s.name)+'</span>'+s.name+'</button>';
+ });
+ h+='<button type="button" class="opt-b" onclick="smartStudySet(&#39;'+day+'&#39;,'+slot+',&#39;&#39;)">امسح الخانة</button></div>';
+ h+='<input class="inp" id="ssNewName2" placeholder="اسم مادة جديدة"><div class="pal" id="ssPal2">';
+ PAL.forEach(function(col,i){h+='<button type="button" style="background:'+col+'" data-col="'+col+'" class="'+(i===0?'sel':'')+'" onclick="smartStudyPal(this)"></button>';});
+ h+='</div><button type="button" class="ss-gen" style="width:100%" onclick="smartStudyAddHere(&#39;'+day+'&#39;,'+slot+')">أضف مادة جديدة</button>';
+ var sh=document.createElement('div');sh.className='ss-sheet on';sh.id='ssSheet';sh.innerHTML=h;
+ var old=el('ssSheet');if(old)old.remove();
+ el('smartStudy').appendChild(sh);
+};
+window.smartStudyAddHere=function(day,slot){
+ var st=load();var inp=el('ssNewName2');var n=inp?(inp.value||'').trim():'';
+ if(!n){try{instinctFlash('اكتب اسم المادة الأول.');}catch(e){}return;}
+ var sel=document.querySelector('#ssPal2 button.sel');var col=sel?sel.getAttribute('data-col'):PAL[0];
+ var id='s'+(Date.now()%100000);
+ st.subjects.push({id:id,name:n,color:col});
+ if(!st.plan[day])st.plan[day]={};
+ st.plan[day][slot]=id;
+ save(st);var sh=el('ssSheet');if(sh)sh.remove();render();
+};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(window.smartStudyBoot,300);});
 else setTimeout(window.smartStudyBoot,300);
 })();
