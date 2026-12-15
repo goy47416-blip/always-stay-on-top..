@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0440";
+window.__BUILD_STAMP="2026-12-18T0455";
 (function(){
 try{
 var seen="";
@@ -12792,7 +12792,7 @@ navRenderedHub=page==="hub"?hubKey:"";
 showPageNow(page,opts,same);
 if(!same)navMotion(page,false);
 };
-const delay=prior&&!same&&!opts.instant&&performance.now()-navAudioAt<450&&navAudioAt?navMotion(prior,true):0;
+const delay=prior&&!same&&page!=="home"&&!opts.instant&&performance.now()-navAudioAt<450&&navAudioAt?navMotion(prior,true):0;
 if(!same)navSound(!!delay);
 if(delay)navTimer=setTimeout(commit,Math.min(delay,220));else commit();
 }
@@ -12815,9 +12815,7 @@ target.style.display="block";
 
 target.classList.remove("page-in");
 
-void target.offsetWidth;
-
-target.classList.add("page-in");
+requestAnimationFrame(function(){try{target.classList.add("page-in");}catch(error){}});
 
 }
 
