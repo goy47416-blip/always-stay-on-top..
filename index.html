@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1910";
+window.__BUILD_STAMP="2026-12-18T1920";
 (function(){
 try{
 var seen="";
@@ -29783,6 +29783,59 @@ body[data-pg="lessons"] #wbFab{display:none!important}
 #lessons .subject-box{padding:14px!important}
 #lessons .subject-box .small-btn{padding:6px 9px!important;font-size:11px!important;flex:0 0 auto}
 </style>
+<style id="lessons-compact-css-20261218">
+#lessons .subject-box{padding:12px 14px!important}
+#lessons .subject-header{flex-direction:row!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin-bottom:0!important}
+#lessons .subject-header h3{font-size:15px!important;margin:0!important;flex:1 1 auto}
+#lessons .sbc-bar{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+#lessons .sbc-count{font-size:11.5px;font-weight:800;color:#A9C9B9;background:rgba(255,255,255,.06);border:1px solid rgba(240,208,96,.28);border-radius:999px;padding:5px 10px;white-space:nowrap}
+#lessons .sbc-add{font-family:inherit;font-size:12px;font-weight:900;color:#0b1220;background:#F0D060;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+#lessons .subject-box.sb-open .sbc-add{background:transparent;color:#F0D060;border:1px solid rgba(240,208,96,.5)}
+#lessons .subject-box:not(.sb-open) .subject-details,
+#lessons .subject-box:not(.sb-open) .schedule-form,
+#lessons .subject-box:not(.sb-open) .empty,
+#lessons .subject-box:not(.sb-open) .lesson-schedule,
+#lessons .subject-box:not(.sb-open) .lesson,
+#lessons .subject-box:not(.sb-open) .section-title{display:none!important}
+#lessons .subject-box.sb-open .subject-details{margin-top:12px}
+#lessons .subject-box.sb-open .schedule-form{margin-top:12px}
+</style>
+<script id="lessons-compact-js-20261218">
+(function(){
+function apply(){
+var boxes=document.querySelectorAll("#lessons .subject-box");
+Array.prototype.forEach.call(boxes,function(box){
+if(box.getAttribute("data-sbc"))return;
+var hdr=box.querySelector(".subject-header");
+if(!hdr)return;
+box.setAttribute("data-sbc","1");
+var del=box.querySelector(".delete-btn");
+var det=box.querySelector(".subject-details");
+if(del&&det){det.appendChild(del);}
+var n=box.querySelectorAll(".lesson").length;
+var bar=document.createElement("div");
+bar.className="sbc-bar";
+var cnt=document.createElement("span");
+cnt.className="sbc-count";
+cnt.textContent="الدروس: "+n;
+var btn=document.createElement("button");
+btn.type="button";
+btn.className="sbc-add";
+btn.textContent="+ إضافة درس";
+btn.onclick=function(){box.classList.toggle("sb-open");btn.textContent=box.classList.contains("sb-open")?"إغلاق":"+ إضافة درس";};
+bar.appendChild(cnt);
+bar.appendChild(btn);
+hdr.appendChild(bar);
+});
+}
+window.sbcApply=apply;
+var t=null;
+function kick(){if(t)clearTimeout(t);t=setTimeout(apply,150);}
+try{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(apply,600);});
+setTimeout(apply,1500);
+})();
+</script>
 </body>
 
 </html>  
