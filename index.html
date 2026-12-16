@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1435";
+window.__BUILD_STAMP="2026-12-18T1440";
 (function(){
 try{
 var seen="";
@@ -4146,7 +4146,7 @@ try{if(typeof quizState!=="undefined"&&quizState){closeQuizRunner();}}catch(erro
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
 if(page==="settings"){try{displayNamePaint();}catch(error){}try{teacherStorePaint();}catch(error){}}
 if(page==="lessons"){try{planRender();}catch(error){}}
-if(page==="missions"){try{missionHubRender();}catch(error){}}try{if(page==="exhub"){exHubRender();}if(page==="testhub"){showQuizzes();}if(page==="closet"){closetRender();}}catch(error){}},30);
+if(page==="missions"){try{missionHubRender();}catch(error){}try{tasksWeekRender();}catch(error){}}try{if(page==="exhub"){exHubRender();}if(page==="testhub"){showQuizzes();}if(page==="closet"){closetRender();}}catch(error){}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
 clearTimeout(navTimer);
@@ -29390,9 +29390,11 @@ if(!api||!api.load){
 if(!box.__twWait){
 box.__twWait=setInterval(function(){
 if(window.ssAPI&&window.ssAPI.load){
+try{tasksWeekRender();}catch(error){}
+if(box.children.length){
 clearInterval(box.__twWait);
 box.__twWait=null;
-try{tasksWeekRender();}catch(error){}
+}
 }
 },400);
 setTimeout(function(){if(box.__twWait){clearInterval(box.__twWait);box.__twWait=null;}},60000);
