@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1155";
+window.__BUILD_STAMP="2026-12-18T1200";
 (function(){
 try{
 var seen="";
@@ -49,10 +49,10 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218c">
+<link rel="stylesheet" href="app-1.css?v=20261218d">
 
 
-<link rel="stylesheet" href="app-2.css?v=20261218c">
+<link rel="stylesheet" href="app-2.css?v=20261218d">
 
 </head>
 
@@ -172,6 +172,15 @@ Always Stay on Top
 
 </div>
 
+</div>
+
+<div class="dash-card" id="motdCard" hidden>
+<div class="dash-head">
+<div class="tile3d sm"><span class="i3d"><img src="assets/icons3d/brain.png" alt=""></span></div>
+<div class="dash-head-text"><strong>عبارة اليوم</strong><small id="motdSlotLabel">كل يوم عبارة جديدة</small></div>
+</div>
+<p class="motd-text" id="motdText"></p>
+<p class="motd-now" id="motdNow" hidden><span class="motd-tag" id="motdTag"></span><span id="motdNowText"></span></p>
 </div>
 
 <div class="home-top" id="homeTopRow">
@@ -10986,8 +10995,9 @@ if(box&&!document.getElementById("gateLines")){
 box.innerHTML='<div class="start-adhkar gate-adhkar" id="gateLines"></div><button class="start-btn gate-btn" onclick="startPlatform()">ابدأ</button>';
 }
 
-poolEnsure();
+poolEnsure().then(function(){try{motdPaint();}catch(error){}});
 gateLinesPaint();
+setInterval(function(){try{motdPaint();}catch(error){}},300000);
 
 }
 
@@ -16412,6 +16422,64 @@ function poolStateSave(obj){
 try{localStorage.setItem(POOL_STATE_KEY,JSON.stringify(obj));}catch(error){}
 }
 
+var MOTD_SLOTS=[
+{label:"الصبح",from:5,to:11,themes:["بداية","انتظام","أمل"]},
+{label:"الضهر",from:11,to:16,themes:["انتظام","وقت","تعب"]},
+{label:"العصر",from:16,to:20,themes:["تعب","وقت","تعثر"]},
+{label:"بالليل",from:20,to:5,themes:["حياة","أمل","خوف"]}
+];
+
+function motdDayNumber(){
+var now=new Date();
+return Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+}
+
+function motdCurrentSlot(){
+var hour=new Date().getHours();
+for(var i=0;i<MOTD_SLOTS.length;i++){
+var slot=MOTD_SLOTS[i];
+var inside=slot.from<slot.to?(hour>=slot.from&&hour<slot.to):(hour>=slot.from||hour<slot.to);
+if(inside)
+return {slot:slot,index:i};
+}
+return {slot:MOTD_SLOTS[0],index:0};
+}
+
+function motdPaint(){
+var card=document.getElementById("motdCard");
+if(!card)
+return;
+var items=(POOL_DATA.motivational||[]).filter(function(row){return row&&row.text;});
+if(!items.length){
+card.hidden=true;
+return;
+}
+var day=motdDayNumber();
+var daily=items[day%items.length];
+var textEl=document.getElementById("motdText");
+if(textEl)
+textEl.textContent=daily.text;
+var current=motdCurrentSlot();
+var labelEl=document.getElementById("motdSlotLabel");
+if(labelEl)
+labelEl.textContent="كل يوم عبارة جديدة";
+var candidates=items.filter(function(row){
+return current.slot.themes.indexOf(row.theme)>=0&&row.id!==daily.id;
+});
+var nowEl=document.getElementById("motdNow");
+var tagEl=document.getElementById("motdTag");
+var nowTextEl=document.getElementById("motdNowText");
+if(nowEl&&tagEl&&nowTextEl&&candidates.length){
+var pick=candidates[(day+current.index)%candidates.length];
+tagEl.textContent="دلوقتي · "+current.slot.label;
+nowTextEl.textContent=pick.text;
+nowEl.hidden=false;
+}else if(nowEl){
+nowEl.hidden=true;
+}
+card.hidden=false;
+}
+
 function poolEnsure(){
 if(POOL_READY)
 return POOL_READY;
@@ -16422,6 +16490,7 @@ fetch("data/motivational.json",{cache:"no-store"}).then(function(r){return r.ok?
 POOL_DATA.adhkar=(res[0]&&Array.isArray(res[0].items))?res[0].items:[];
 POOL_DATA.motivational=(res[1]&&Array.isArray(res[1].items))?res[1].items:[];
 try{gateLinesPaint();}catch(error){}
+try{motdPaint();}catch(error){}
 return POOL_DATA;
 });
 return POOL_READY;

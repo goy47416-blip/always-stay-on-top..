@@ -1016,3 +1016,8 @@ html body #hubItems .hblock.inner:nth-child(6n+6)::after{content:none!important;
 #mockBody .mock-empty p{font-size:12px;color:#A9C9B9;line-height:1.8;margin:0 0 12px}
 #mockBody .mock-empty button{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-size:13px;font-weight:900;color:#20180a;background:linear-gradient(160deg,#F0D060,#D9A93C)}
 
+/* عبارة اليوم في الرئيسية */
+#motdCard{margin:0 0 12px!important}
+#motdCard .motd-text{margin:0;font-size:14.5px;line-height:1.95;color:#f4eedf;font-weight:700;text-align:right}
+#motdCard .motd-now{margin:10px 0 0;padding:9px 11px;border-radius:12px;background:rgba(var(--gold-rgb),.10);border:1px solid rgba(var(--gold-rgb),.22);font-size:12.5px;line-height:1.85;color:#d5e8da;text-align:right}
+#motdCard .motd-tag{display:inline-block;margin-inline-end:8px;padding:2px 9px;border-radius:999px;background:rgba(var(--gold-rgb),.16);color:#F7E3A1;font-size:11px;font-weight:800;white-space:nowrap}
