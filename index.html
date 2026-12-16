@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1335";
+window.__BUILD_STAMP="2026-12-18T1340";
 (function(){
 try{
 var seen="";
@@ -26185,11 +26185,19 @@ page.style.minHeight="calc(100vh - 92px)";
 page.style.paddingBottom="0";
 }
 var picker=document.getElementById("speedLessonPick");
+var card=document.getElementById("speedLast");
+var hasPicker=!!(picker&&picker.children.length);
 if(picker){
-picker.style.flex=running?"0 0 auto":"1 1 0";
+picker.style.flex=(!running&&hasPicker)?"1 1 0":"0 0 auto";
 picker.style.minHeight="0";
 picker.style.maxHeight=running?"150px":"none";
 picker.style.overflowY="auto";
+}
+if(card){
+card.style.display="flex";
+card.style.flexDirection="column";
+card.style.justifyContent="center";
+card.style.flex=(!running&&!hasPicker)?"1 1 auto":"0 0 auto";
 }
 var stage=document.getElementById("speedStage");
 if(stage){stage.style.flex=running?"1 1 auto":"0 0 auto";stage.style.minHeight="0";}
@@ -26230,6 +26238,7 @@ var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢�
 box.innerHTML='<div class="sp-last-head">آخر تحدي سرعة</div>'+
 '<div class="sp-last-row"><b>'+ar(Number(last.score)||0)+' / ١٠</b><span>'+escText(last.subject||"")+(last.lesson?" — "+escText(last.lesson):"")+'</span><em>'+when+'</em></div>';
 box.hidden=false;
+try{speedFillHeight();}catch(error){}
 }
 
 function speedPaintLessons(){
@@ -26251,6 +26260,7 @@ box.innerHTML=html;
 Array.prototype.forEach.call(box.querySelectorAll("[data-lesson]"),function(btn){
 btn.onclick=function(){speedChooseLesson(btn.getAttribute("data-lesson")||"");};
 });
+try{speedFillHeight();}catch(error){}
 }).catch(function(){box.innerHTML="";});
 }
 
