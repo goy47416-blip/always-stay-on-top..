@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2200";
+window.__BUILD_STAMP="2026-12-18T2220";
 (function(){
 try{
 var seen="";
@@ -2327,6 +2327,15 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <button class="back" onclick="openPage('home')">← الرئيسية</button>
 <div class="page-title"><h2>المهام</h2><p>اختار مهمة وابدأ، وكل مهمة بتفتح الشغل الحقيقي بتاعها.</p></div>
 <button type="button" class="add-btn" id="missionsAddBtn" onclick="missionsAddGo()">+ ضيف مهمة</button>
+<div class="form-box" id="missionsAddCard" style="display:none">
+<input id="mAddSubject" placeholder="المادة">
+<input id="mAddTask" placeholder="هتذاكر إيه؟">
+<label>وقت البداية (اختياري)</label>
+<input id="mAddTime" type="time">
+<input id="mAddDur" placeholder="المدة - مثال: ٤٥ دقيقة">
+<button class="add-btn" type="button" onclick="missionsAddSave()">+ احفظ المهمة</button>
+<p style="margin:10px 0 0;font-size:12px;color:#9fd3b4">بتتخزن في نفس جدول المذاكرة، وتظهر فوق في خانات الأسبوع.</p>
+</div>
 <div id="tasksWeek"></div>
 <div id="missionHub"></div>
 </section>
@@ -29131,7 +29140,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #quizRunner #quizRunnerBody .qr-option.wrong{background:#F3D2CE!important;border:2px solid #B3261E!important}
 #quizRunner #quizRunnerBody .qr-option.wrong .qr-opt-text{color:#5A1410!important}
 </style>
-<style id="buildtag-20261218">#buildTag{position:fixed;left:10px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;font-size:10px;letter-spacing:.3px;color:rgba(240,208,96,.75);background:rgba(6,20,15,.55);border:1px solid rgba(240,208,96,.25);border-radius:9px;padding:3px 7px;pointer-events:none;direction:ltr}
+<style id="buildtag-20261218">#buildTag{position:static;display:block;width:max-content;margin:16px auto calc(104px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.3px;color:rgba(240,208,96,.75);background:rgba(6,20,15,.55);border:1px solid rgba(240,208,96,.25);border-radius:9px;padding:3px 7px;pointer-events:none;direction:ltr}
 </style>
 <script id="buildtag-js-20261218">
 (function(){function go(){if(document.getElementById('buildTag'))return;var d=document.createElement('div');d.id='buildTag';d.textContent='v '+String(window.__BUILD_STAMP||'');document.body.appendChild(d);}
@@ -29627,12 +29636,61 @@ window.__rqSecretOpen();
 }
 
 function missionsAddGo(){
-try{openPage("schedule");}catch(error){}
+var card=document.getElementById("missionsAddCard");
+if(!card)return;
+var open=card.style.display!=="none";
+card.style.display=open?"none":"block";
+if(!open){
 setTimeout(function(){
-var f=document.getElementById("studyTask");
+var f=document.getElementById("mAddTask");
 if(f&&f.focus)f.focus();
 try{if(f&&f.scrollIntoView)f.scrollIntoView({block:"center"});}catch(error){}
-},350);
+},120);
+}
+}
+
+function missionsAddSave(){
+var sub=(document.getElementById("mAddSubject")||{}).value||"";
+var task=(document.getElementById("mAddTask")||{}).value||"";
+var dur=(document.getElementById("mAddDur")||{}).value||"";
+var time=(document.getElementById("mAddTime")||{}).value||"";
+sub=sub.trim();task=task.trim();dur=dur.trim();
+if(!sub||!task||!dur){
+try{notify("اكتب المادة وهتذاكر إيه والمدة.");}catch(error){}
+return;
+}
+var d=new Date();
+var ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+var row={id:Date.now(),date:ds,subject:sub,task:task,dur:dur,time:time,video:"",done:false};
+var ok=false;
+try{
+if(typeof studies!=="undefined"&&studies&&studies.push){
+studies.push(row);
+if(typeof saveStudies==="function")saveStudies();
+ok=true;
+}
+}catch(error){}
+if(!ok){
+try{
+var arr=JSON.parse(localStorage.getItem("studies-v3")||"[]");
+arr.push(row);
+localStorage.setItem("studies-v3",JSON.stringify(arr));
+ok=true;
+}catch(error2){}
+}
+if(!ok){
+try{notify("مقدرتش أحفظ المهمة، جرّب تاني.");}catch(error){}
+return;
+}
+document.getElementById("mAddSubject").value="";
+document.getElementById("mAddTask").value="";
+document.getElementById("mAddDur").value="";
+document.getElementById("mAddTime").value="";
+document.getElementById("missionsAddCard").style.display="none";
+try{if(typeof tasksWeekRender==="function")tasksWeekRender();}catch(error){}
+try{if(typeof showStudy==="function")showStudy();}catch(error){}
+try{if(typeof dashRender==="function")dashRender();}catch(error){}
+try{notify("المهمة اتضافت: "+sub+" — "+task);}catch(error){}
 }
 function tasksWeekRender(){
 var box=document.getElementById("tasksWeek");
