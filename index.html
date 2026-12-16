@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1830";
+window.__BUILD_STAMP="2026-12-18T1840";
 (function(){
 try{
 var seen="";
@@ -5716,7 +5716,7 @@ try{
 var rows=planTodayItems();
 if(!rows.length)return false;
 var hour=new Date().getHours();
-if(!force&&hour<8)return false;
+if(!force&&hour<9)return false;
 var stamp=todayString();
 if(!force&&localStorage.getItem(DAILY_NOTIFY_KEY)===stamp)return false;
 localStorage.setItem(DAILY_NOTIFY_KEY,stamp);
@@ -5730,13 +5730,19 @@ reg.showNotification("Always Stay on Top",{body:text,tag:"daily-tasks",icon:"ass
 }).catch(function(){});
 }
 }catch(error){}
-try{instinctFlash(text);}catch(error){}
+try{instinctFlash(text+"\nالملخص بيظهر والتطبيق مفتوح بس.");}catch(error){}
 return true;
 }catch(error){return false;}
 }
 function dailyNotifyStart(){
 setTimeout(function(){try{dailyNotifyCheck(false);}catch(error){}},4000);
-setInterval(function(){try{dailyNotifyCheck(false);}catch(error){}},30*60*1000);
+try{
+var now=new Date();
+var nine=new Date(now.getFullYear(),now.getMonth(),now.getDate(),9,0,0,0);
+if(now.getTime()<nine.getTime()){
+setTimeout(function(){try{dailyNotifyCheck(false);}catch(error){}},nine.getTime()-now.getTime()+1500);
+}
+}catch(error){}
 }
 var PLAN_DAY_LETTERS=["ح","ن","ث","ر","خ","ج","س"];
 function planSubjectDays(subject){
@@ -12855,6 +12861,10 @@ let dwShown=false;
 function dayWelcomeShow(){
 const box=document.getElementById("dayWelcome");
 if(!box||dwShown)return;
+try{
+if(localStorage.getItem("dayWelcome-v1")===todayKey())return;
+localStorage.setItem("dayWelcome-v1",todayKey());
+}catch(error){}
 dwShown=true;
 let name="";
 try{
@@ -28756,9 +28766,51 @@ var TD=['الأحد','الاثنين','الثلاثاء','الأربعاء','ا�
 function icoKey(name){for(var k in ICO){if(String(name).indexOf(k)>=0)return ICO[k];}return 'book';}
 function icoOf(name){return SVG[icoKey(name)]||SVG.book;}
 function today(){try{return TD[new Date().getDay()];}catch(e){return DAYS[0];}}
+function backupOnce(){
+ try{
+  var cur=localStorage.getItem(KEY);
+  if(cur&&!localStorage.getItem(KEY+"-backup"))localStorage.setItem(KEY+"-backup",cur);
+ }catch(e){}
+}
+function realSubjects(){
+ try{var arr=JSON.parse(localStorage.getItem('mySubjects-v3')||'[]');return Array.isArray(arr)?arr:[];}catch(e){return [];}
+}
 function load(){
- try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.subjects&&r.plan)return r;}catch(e){}
- return seed();
+ backupOnce();
+ var subs=realSubjects();
+ var stored=null;
+ try{stored=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+ var st={subjects:[],plan:{},done:{}};
+ subs.forEach(function(s,i){st.subjects.push({id:String(s.id),name:String(s.name||''),color:PAL[i%PAL.length]});});
+ var known={};st.subjects.forEach(function(s){known[s.id]=true;});
+ if(stored&&stored.plan){
+  Object.keys(stored.plan).forEach(function(day){
+   var row=stored.plan[day]||{};
+   Object.keys(row).forEach(function(slot){
+    var id=String(row[slot]);
+    if(!known[id])return;
+    if(!st.plan[day])st.plan[day]={};
+    st.plan[day][slot]=id;
+   });
+  });
+ }
+ if(stored&&stored.done){Object.keys(stored.done).forEach(function(k){if(stored.done[k])st.done[k]=true;});}
+ if(!Object.keys(st.plan).length){
+  var dayNames=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var slotOf=function(t){var h=parseInt(String(t||'0').split(':')[0],10);if(isNaN(h))h=0;return h<12?0:(h<16?1:2);};
+  subs.forEach(function(s){
+   (s.lessons||[]).forEach(function(l){
+    if(!l||l.done===true)return;
+    var d=dayNames[Number(l.day)];
+    if(!d||d==='الجمعة')return;
+    if(!st.plan[d])st.plan[d]={};
+    var slot=slotOf(l.time);
+    if(st.plan[d][slot])return;
+    st.plan[d][slot]=String(s.id);
+   });
+  });
+ }
+ return st;
 }
 function save(st){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function seed(){
@@ -28791,6 +28843,10 @@ function render(){
  }
  var c=counts(st);
  var root=el('smartStudy');if(!root)return;
+ if(!st.subjects.length){
+  root.innerHTML='<div class="ss-empty"><div class="ss-empty-ic">📚</div><h2>لسه مفيش جدول</h2><p>ضيف موادك ودروسها من «دروسي»، وهنبنيلك الجدول هنا من مواعيدك الحقيقية.</p><button type="button" class="ss-gen" onclick="smartStudyLessons()">ضيف موادك من دروسي</button></div>';
+  return;
+ }
  var week=c.pct>=80?'ممتاز ⭐':(c.pct>=50?'ماشي حالك':'بداية كويسة');
  var html='';
  html+='<div class="ss-top">'+
@@ -28799,8 +28855,8 @@ function render(){
   '<button type="button" class="ss-menu" onclick="smartStudyMenu()" aria-label="القائمة">☰</button></div>';
  html+='<div class="ss-hero"><img src="assets/study/hero-boy.webp" alt=""><div class="txt"><h1>جدول مذاكرتك الذكي</h1><p>خطط .. ذاكر .. وحقق أهدافك 🚀</p></div></div>';
  html+='<div class="ss-cards">'+
-  '<div class="ss-c a"><small>هدف اليوم</small><b>'+c.tdyTotal+' جلسات</b></div>'+
-  '<div class="ss-c b"><small>المكتمل حتى الآن</small><b>'+c.tdyDone+' من '+c.tdyTotal+'</b></div>'+
+  '<div class="ss-c a"><small>هدف اليوم</small><b>'+(c.tdyTotal?c.tdyTotal+' جلسات':'—')+'</b></div>'+
+  '<div class="ss-c b"><small>المكتمل حتى الآن</small><b>'+(c.tdyTotal?c.tdyDone+' من '+c.tdyTotal:'—')+'</b></div>'+
   '<div class="ss-c c"><small>أسبوعك القادم</small><b>'+week+'</b></div></div>';
  html+='<div class="ss-head"><h2>جدول الأسبوع</h2><button type="button" class="ss-gen" onclick="smartStudyGenerate()">إنشاء جدولي تلقائيًا</button></div>';
  html+='<div class="ss-editor" id="ssEditor"></div>';
@@ -29455,7 +29511,7 @@ setInterval(function(){if(!document.getElementById("readyQuizList"))load();},300
 })();
 </script>
 <style id="page-fill-empty-css-20261218">
-.page-fill-empty{min-height:calc(100vh - 250px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:24px 18px}
+.page-fill-empty{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:26px 18px}
 .page-fill-empty .pfe-title{font-size:16px;font-weight:900;color:#F0D060;margin:0}
 .page-fill-empty .pfe-text{font-size:13px;line-height:1.9;color:#A9C9B9;margin:0;max-width:300px}
 .page-fill-empty.pfe-short{min-height:calc(100vh - 560px)}
@@ -29704,6 +29760,10 @@ align-items:flex-start!important;
 margin-top:auto!important;
 margin-bottom:auto!important;
 }
+.ss-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:70px 24px;min-height:70vh;color:#e8f0ff}
+.ss-empty-ic{font-size:46px}
+.ss-empty h2{margin:0;font-size:22px;color:#F4D06F}
+.ss-empty p{margin:0;font-size:14px;line-height:1.9;color:#b9c6d8;max-width:300px}
 #authErr{
 box-sizing:border-box!important;
 width:100%!important;
