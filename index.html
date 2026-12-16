@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2250";
+window.__BUILD_STAMP="2026-12-18T2300";
 (function(){
 try{
 var seen="";
@@ -3348,6 +3348,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </select>
 </div>
 
+<div id="realChannels"></div>
 <div id="channelList"></div>
 
 </section>
@@ -17055,7 +17056,54 @@ return '<button class="follow-av" onclick="openChannelByName(\''+safeName+'\')">
 }
 
 let channelViewSeq=0;
-async function renderChannel(){
+async 
+window.__realChannels=[
+{subject:"عربي",name:"رضا الفاروق",url:"https://www.youtube.com/@RedaElFaroukOfficial"},
+{subject:"عربي",name:"محمد عاشور — النحو أسهل",url:"https://www.youtube.com/channel/UCXXEPXmkSUeYFxDbtFlRZ9w"},
+{subject:"إنجليزي",name:"محمود رضوان — إنجلشاوي",url:"https://www.youtube.com/channel/UCndPJfSCMRiJTI2QuCqjn_Q"},
+{subject:"رياضيات",name:"محمود جادو",url:"https://www.youtube.com/channel/UCPdrj7ImptU9AAHeiIB9ULw"},
+{subject:"فيزياء",name:"Physics Society — محمود مجدي",url:"https://www.youtube.com/@PhysicsMahmoudMagdy"},
+{subject:"كيمياء",name:"خالد صقر",url:"https://www.youtube.com/@khaledsakr8181"},
+{subject:"أحياء",name:"أحمد الجوهري",url:"https://www.youtube.com/@Gohary"}
+];
+
+function realChannelsRender(){
+var box=document.getElementById("realChannels");
+if(!box)return;
+var list=window.__realChannels||[];
+var html='<div class="mh-block"><div class="mh-head"><span>قنوات يوتيوب حقيقية لمادتك</span><i></i></div><div class="rc-list">';
+list.forEach(function(row){
+var color="";
+try{color=sumSubjectColor(row.subject)||"";}catch(error){}
+html+='<div class="rc-row">'+
+'<span class="rc-sub" style="'+(color?'background:'+color+'22;border-color:'+color+'66;color:'+color:'')+'">'+escText(row.subject)+'</span>'+
+'<span class="rc-name">'+escText(row.name)+'</span>'+
+'<button type="button" class="rc-go" onclick="realChannelOpen(\''+escText(row.url)+'\')">افتح القناة</button>'+
+'</div>';
+});
+html+='</div><p class="rc-note">دي قنوات المدرسين على يوتيوب — بتفتح على يوتيوب، والفيديوهات بتتفرج هناك.</p></div>';
+box.innerHTML=html;
+}
+
+function realChannelOpen(url){
+if(!url)return;
+try{window.open(url,"_blank","noopener");}catch(error){}
+}
+
+(function(){
+var lastPg=null;
+setInterval(function(){
+try{
+if(!document.body||document.body.dataset.pg!=="channel")return;
+if(lastPg==="channel")return;
+lastPg="channel";
+realChannelsRender();
+}catch(error){}
+if(document.body&&document.body.dataset.pg!=="channel")lastPg=null;
+},900);
+})();
+
+function renderChannel(){
 const box=document.getElementById("channelList");
 if(!box||!chanState.name)return;
 const seq=++channelViewSeq;
@@ -29146,6 +29194,14 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #missionsTasks .mt-row b{color:#F0D060;font-size:14px}
 #missionsTasks .mt-row span{color:#EAF7EF;font-size:13px}
 #missionsTasks .mt-row em{color:#9FD3B4;font-size:11px;font-style:normal}
+</style>
+<style id="real-channels-20261218">
+#realChannels .rc-list{display:flex;flex-direction:column;gap:8px}
+#realChannels .rc-row{display:flex;align-items:center;gap:8px;background:rgba(12,40,30,.75);border:1px solid rgba(240,208,96,.22);border-radius:14px;padding:9px 11px}
+#realChannels .rc-sub{font-size:11px;padding:2px 8px;border-radius:9px;border:1px solid rgba(240,208,96,.35);color:#F0D060;white-space:nowrap}
+#realChannels .rc-name{flex:1;color:#EAF7EF;font-size:13px;text-align:right}
+#realChannels .rc-go{background:#F0D060;color:#12261C;border:0;border-radius:11px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+#realChannels .rc-note{margin:8px 0 0;font-size:11px;color:#9FD3B4}
 </style>
 <style id="buildtag-20261218">#buildTag{position:static;display:block;width:max-content;margin:16px auto calc(104px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.3px;color:rgba(240,208,96,.75);background:rgba(6,20,15,.55);border:1px solid rgba(240,208,96,.25);border-radius:9px;padding:3px 7px;pointer-events:none;direction:ltr}
 </style>
