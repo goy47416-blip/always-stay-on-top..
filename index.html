@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0935";
+window.__BUILD_STAMP="2026-12-18T0945";
 (function(){
 try{
 var seen="";
@@ -28546,6 +28546,55 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #quizRunner #quizRunnerBody .qr-option.picked .qr-letter{background:#6C5BA7!important;color:#FFFFFF!important;border-color:#6C5BA7!important}
 #speedStage .sp-opt.picked,#miniStage .sp-opt.picked,#mockBody .mock-opt.picked{background:#EDE7F8!important;border:2px solid #6C5BA7!important;color:#241C3D!important}
 </style>
+<style id="cheer-css-20261218">
+#cheerPop{position:fixed;left:50%;transform:translate(-50%,14px);bottom:calc(150px + env(safe-area-inset-bottom));z-index:200;max-width:calc(100% - 40px);padding:11px 18px;border-radius:16px;font-size:13.5px;font-weight:800;color:#20180a;background:linear-gradient(160deg,#F5DE8A,#D9A93C);box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;text-align:center}
+#cheerPop.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<script id="cheer-js-20261218">
+(function(){
+var KEY="cheer-v1",DATA=null,CUR=null,LAST=0;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function pick(group){
+if(!DATA)return "";
+var arr=DATA.groups&&DATA.groups[group]||[];
+if(!arr.length)return "";
+var st=load();var used=st[group]&&st[group].used||[];var pool=arr.filter(function(x){return used.indexOf(x)<0;});
+if(!pool.length){used=[];pool=arr.slice();}
+var choice=pool[Math.floor(Math.random()*pool.length)];
+used.push(choice);st[group]={used:used,lastAt:Date.now()};save(st);
+return choice;
+}
+function show(text){
+if(!text)return;
+var now=Date.now();if(now-LAST<700)return;LAST=now;
+var el=document.getElementById("cheerPop");
+if(!el){el=document.createElement("div");el.id="cheerPop";document.body.appendChild(el);}
+el.textContent=text;el.classList.add("on");
+clearTimeout(el.__t);el.__t=setTimeout(function(){el.classList.remove("on");},2400);
+}
+window.__cheer=function(group){show(pick(group));};
+fetch("data/cheers.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){DATA=d;}).catch(function(){});
+function wrap(fn){
+if(typeof window[fn]!=="function"||window[fn].__cheer)return;
+var orig=window[fn];
+var w=function(){var r=orig.apply(this,arguments);try{window.__cheer("afterQuestion");}catch(e){}return r;};
+w.__cheer=1;window[fn]=w;
+}
+["speedPick","challengePick","memoryGrade"].forEach(wrap);
+var seen=false;
+setInterval(function(){
+var q=document.getElementById("quizRunner");
+if(!q)return;
+var open=q.style.display!=="none";
+if(!open){seen=false;return;}
+var txt=q.innerText||"";
+var done=txt.indexOf("صح من")>=0||txt.indexOf("إعادة الكويز")>=0;
+if(done&&!seen){seen=true;var m=txt.match(/(\d+)\s*صح من\s*(\d+)/);var pct=m?(Number(m[1])/Math.max(1,Number(m[2])))*100:null;
+window.__cheer(pct!==null&&pct>50?"abovePass":(pct!==null?"belowPass":"afterFinish"));}
+},900);
+})();
+</script>
 </body>
 
 </html>  
