@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1230";
+window.__BUILD_STAMP="2026-12-18T1240";
 (function(){
 try{
 var seen="";
@@ -26029,6 +26029,7 @@ return '<button type="button" class="sp-chip'+(SPEED.key===row[0]?" on":"")+'" o
 }
 function speedOpen(){
 if(!document.getElementById("speedtest"))return;
+speedFillHeight();
 SPEED.mode="speed";SPEED.stage="speedStage";SPEED.lesson="";
 try{openPage("speedtest");}catch(error){}
 speedPaintSubjects();
@@ -26039,6 +26040,20 @@ var btn=document.getElementById("speedStartBtn");
 if(btn)btn.disabled=!SPEED.key;
 speedSetRunning(!!(SPEED.pool&&SPEED.pool.length&&SPEED.i<10&&SPEED.timer));
 }
+function speedFillHeight(){
+var page=document.getElementById("speedtest");
+if(!page)return;
+page.style.display="flex";
+page.style.flexDirection="column";
+page.style.minHeight="calc(100vh - 92px)";
+var stage=document.getElementById("speedStage");
+if(stage){stage.style.flex="1 1 auto";stage.style.minHeight="0";}
+var btn=document.getElementById("speedStartBtn");
+if(btn)btn.style.marginTop="18px";
+var hint=document.getElementById("speedHint");
+if(hint)hint.style.marginTop="12px";
+}
+
 function speedChoose(key){
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 SPEED.key=key;
@@ -26114,6 +26129,7 @@ function speedDigits(n){return String(n).replace(/[0-9]/g,function(d){return "٠
 function speedSetRunning(on){
 var page=document.getElementById("speedtest");
 if(!page)return;
+speedFillHeight();
 if(on)page.classList.add("sp-running");else page.classList.remove("sp-running");
 }
 function speedCorrectIndex(q){
@@ -28931,6 +28947,35 @@ window.__rqAgain=function(){if(CUR)window.__rqOpen(DATA.quizzes.indexOf(CUR));};
 window.__rqHome=function(){window.__rqClose();try{openPage("home");}catch(e){}};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 setTimeout(load,1500);
+function prefetchKey(){
+var d=new Date();
+return "astot-prefetch-v1-"+(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));
+}
+function prefetchQuestions(){
+try{if(localStorage.getItem(prefetchKey()))return;}catch(e){}
+var urls=["data/quizzes.json"];
+try{
+if(typeof BANK_SUBJECTS!=="undefined"&&BANK_SUBJECTS&&BANK_SUBJECTS.length){
+BANK_SUBJECTS.forEach(function(row){urls.push("bank/"+row[0]+".json");});
+}
+}catch(e){}
+var index=0;
+function next(){
+if(index>=urls.length){
+try{localStorage.setItem(prefetchKey(),String(Date.now()));}catch(e){}
+try{if(typeof instinctFlash==="function")instinctFlash("الأسئلة بقت جاهزة على جهازك — هتفتح على طول من غير انتظار.");}catch(e){}
+return;
+}
+var url=urls[index++];
+fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(){setTimeout(next,250);});
+}
+next();
+}
+function prefetchSchedule(){
+var run=function(){setTimeout(prefetchQuestions,2500);};
+try{if(window.requestIdleCallback)requestIdleCallback(run,{timeout:6000});else setTimeout(run,3000);}catch(e){setTimeout(run,3000);}
+}
+prefetchSchedule();
 setInterval(function(){if(!document.getElementById("readyQuizList"))load();},3000);
 })();
 </script>
