@@ -9114,7 +9114,7 @@ transform:translateX(-50%);
 .mh-head span{font-size:13px;font-weight:800;color:#f1f5f9;}
 .mh-head i{width:34px;height:34px;display:block;}
 .mh-head svg{width:100%;height:100%;}
-.mh-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.mh-shortcuts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
 .mh-short{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px;border-radius:14px;background:#0f172a;border:1px solid rgba(148,163,184,.2);color:#e2e8f0;font-family:inherit;font-size:11.5px;cursor:pointer;}
 .mh-short-ico{width:42px;height:42px;display:block;}
 .mh-short-ico svg{width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(2,6,23,.55));}

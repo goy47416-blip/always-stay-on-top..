@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1420";
+window.__BUILD_STAMP="2026-12-18T1425";
 (function(){
 try{
 var seen="";
@@ -49,7 +49,7 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218q">
+<link rel="stylesheet" href="app-1.css?v=20261218r">
 
 
 <link rel="stylesheet" href="app-2.css?v=20261218q">
@@ -29386,9 +29386,14 @@ if(!box)
 return;
 var api=window.ssAPI;
 if(!api||!api.load){
-box.innerHTML="";
+var tries=Number(box.getAttribute("data-tw-tries")||0);
+if(tries<25){
+box.setAttribute("data-tw-tries",String(tries+1));
+setTimeout(tasksWeekRender,300);
+}
 return;
 }
+box.removeAttribute("data-tw-tries");
 var st=api.load();
 var tdy=api.today();
 var html='<div class="tw-wrap"><div class="tw-head"><div class="tw-day">اليوم</div>';
