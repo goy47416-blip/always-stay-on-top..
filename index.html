@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1530";
+window.__BUILD_STAMP="2026-12-18T1600";
 (function(){
 try{
 var seen="";
@@ -8386,11 +8386,11 @@ style="width:${studyPercent}%">
 </h3>
 
 <div class="achievement-number">
-${gymPercent}%
+${gymTotal?gymPercent+"%":"—"}
 </div>
 
 <p class="achievement-small">
-${gymDone} من ${gymTotal}
+${gymTotal?gymDone+" من "+gymTotal:"لسه مفيش برنامج أسبوعي"}
 </p>
 
 <div class="achievement-progress">
@@ -8485,7 +8485,7 @@ ${quizAvg}%
 </div>
 
 <p class="achievement-small">
-${quizCount} كويز — أحسن نتيجة ${quizBest}%
+متوسط ${quizCount} كويز — أحسن نتيجة ${quizBest}%
 </p>
 
 <div class="achievement-progress">
@@ -8524,11 +8524,11 @@ ${streak}
 </h3>
 
 <div class="achievement-number">
-${best ? best.value+"%" : "0%"}
+${best&&best.value>0 ? best.value+"%" : "—"}
 </div>
 
 <p class="achievement-small">
-${best ? safe(best.name) : "لسه البداية"}
+${best&&best.value>0 ? safe(best.name) : "لسه محتاج بيانات"}
 </p>
 
 </div>
