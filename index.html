@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2450";
+window.__BUILD_STAMP="2026-12-18T2460";
 (function(){
 try{
 var seen="";
@@ -27991,6 +27991,17 @@ VID_INDEX_P=fetch("teachers/search-index.json",{cache:"force-cache"}).then(funct
 return VID_INDEX_P;
 }
 
+var VIDS_LITE=null,VIDS_LITE_P=null;
+function vidSuggestLoad(){
+if(VIDS_LITE)return Promise.resolve(VIDS_LITE);
+if(VIDS_LITE_P)return VIDS_LITE_P;
+VIDS_LITE_P=fetch("teachers/suggest-lite.json",{cache:"force-cache"}).then(function(r){
+if(!r.ok)throw new Error("http");
+return r.json();
+}).then(function(data){VIDS_LITE=data;return data;}).catch(function(){VIDS_LITE_P=null;throw new Error("lite");});
+return VIDS_LITE_P;
+}
+
 function videosSuggest(){
 var box=document.getElementById("vidSearchAllResults");
 if(!box)return;
@@ -27999,7 +28010,7 @@ var hint=document.getElementById("vidSearchAllHint");
 var input=document.getElementById("vidSearchAllInput");
 if(input&&input.value.trim())return;
 if(hint)hint.textContent="بجيب فيديوهات من مدرسين موادك...";
-vidIndexLoad().then(function(data){
+vidSuggestLoad().then(function(data){
 var teachers=data.t||[],videos=data.v||[];
 var grade=(typeof gradeGet==="function")?gradeGet():"أولى ثانوي";
 var rows=[];
@@ -28022,7 +28033,7 @@ if(hint)hint.textContent=rows.length+" فيديو من موادك";
 videoRows(box,rows,"فيديوهات من مدرسين موادك · "+grade,function(row){return [row.channel,row.duration].filter(Boolean).join(" · ");});
 }).catch(function(){
 if(hint)hint.textContent="";
-box.innerHTML='<p class="hint-text">مش قادر أجيب الفهرس دلوقتي. اكتب اسم الدرس ودوّر.</p>';
+box.innerHTML='<p class="hint-text">مش قادر أجيب الاقتراحات دلوقتي — البحث فوق لسه شغال.</p>';
 });
 }
 
