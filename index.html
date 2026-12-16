@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2300";
+window.__BUILD_STAMP="2026-12-18T2310";
 (function(){
 try{
 var seen="";
@@ -17056,7 +17056,7 @@ return '<button class="follow-av" onclick="openChannelByName(\''+safeName+'\')">
 }
 
 let channelViewSeq=0;
-async 
+
 window.__realChannels=[
 {subject:"عربي",name:"رضا الفاروق",url:"https://www.youtube.com/@RedaElFaroukOfficial"},
 {subject:"عربي",name:"محمد عاشور — النحو أسهل",url:"https://www.youtube.com/channel/UCXXEPXmkSUeYFxDbtFlRZ9w"},
@@ -17103,7 +17103,7 @@ if(document.body&&document.body.dataset.pg!=="channel")lastPg=null;
 },900);
 })();
 
-function renderChannel(){
+async function renderChannel(){
 const box=document.getElementById("channelList");
 if(!box||!chanState.name)return;
 const seq=++channelViewSeq;
