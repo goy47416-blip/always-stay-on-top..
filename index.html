@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1255";
+window.__BUILD_STAMP="2026-12-18T1300";
 (function(){
 try{
 var seen="";
@@ -49,10 +49,10 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218j">
+<link rel="stylesheet" href="app-1.css?v=20261218k">
 
 
-<link rel="stylesheet" href="app-2.css?v=20261218j">
+<link rel="stylesheet" href="app-2.css?v=20261218k">
 
 </head>
 
@@ -1565,6 +1565,12 @@ onchange="filesPick(this)">
 اسمك، باسوردك، مسارك، والخلفية
 </p>
 
+</div>
+
+<div class="home-block" id="trackBlock">
+<h3 class="block-title">شعبتك</h3>
+<p class="hint-text" id="trackLine">الأسئلة والمواد بتتفلتر حسب شعبتك. غيّرها في أي وقت، وتقدمك بيفضل زي ما هو.</p>
+<div class="track-opts" id="trackOpts"></div>
 </div>
 
 <div class="home-block" id="aiKeyNote">
@@ -25965,7 +25971,7 @@ miniPaintSubjects();
 function miniPaintSubjects(){
 var box=document.getElementById("miniPick");
 if(!box)return;
-box.innerHTML=BANK_SUBJECTS.map(function(row){
+box.innerHTML=bankSubjectsForTrack().map(function(row){
 return '<button type="button" class="sp-chip'+(SPEED.key===row[0]?" on":"")+'" onclick="miniChoose(\''+row[0]+'\')">'+escText(row[1])+'</button>';
 }).join("");
 }
@@ -26023,7 +26029,10 @@ return row?row[1]:key;
 function speedPaintSubjects(){
 var box=document.getElementById("speedPick");
 if(!box)return;
-box.innerHTML=BANK_SUBJECTS.map(function(row){
+box.innerHTML=BANK_SUBJECTS.filter(function(row){
+try{if(typeof trackKeyAllowed==="function")return trackKeyAllowed(row[0]);}catch(error){}
+return true;
+}).map(function(row){
 return '<button type="button" class="sp-chip'+(SPEED.key===row[0]?" on":"")+'" onclick="speedChoose(\''+row[0]+'\')">'+escText(row[1])+'</button>';
 }).join("");
 }
@@ -26284,12 +26293,12 @@ if(hint)hint.textContent="مهمة المعرفة: ١٠ أسئلة مختلطة 
 function knowledgeStart(){
 var hint=document.getElementById("miniHint");
 if(hint)hint.textContent="بجيب الأسئلة...";
-var keys=BANK_SUBJECTS.map(function(row){return row[0];});
+var keys=bankSubjectsForTrack().map(function(row){return row[0];});
 Promise.all(keys.map(function(k){return bankFetch(k).catch(function(){return null;});})).then(function(list){
 var pool=[];
 list.forEach(function(data,idx){
 if(!data)return;
-var subject=BANK_SUBJECTS[idx][1];
+var subject=bankSubjectsForTrack()[idx][1];
 try{
 bankPool(data,"all","","").forEach(function(q){
 if((q.options||[]).length<2)return;
@@ -26322,7 +26331,7 @@ miniHead("🧠 اختبر ذاكرتك","اقرا السؤال، استرجع ا
 var st=document.getElementById("miniStage");if(st)st.innerHTML="";
 var ls=document.getElementById("miniLessons");if(ls)ls.innerHTML="";
 var pick=document.getElementById("miniPick");
-if(pick)pick.innerHTML=BANK_SUBJECTS.map(function(row){
+if(pick)pick.innerHTML=bankSubjectsForTrack().map(function(row){
 return '<button type="button" class="sp-chip" onclick="memoryChoose(\''+row[0]+'\')">'+escText(row[1])+'</button>';
 }).join("");
 var hint=document.getElementById("miniHint");
@@ -26402,12 +26411,12 @@ if(hint)hint.textContent="الأسئلة دي تحليل واستنتاج ومق
 function witStart(){
 var hint=document.getElementById("miniHint");
 if(hint)hint.textContent="بجمع أسئلة التفكير...";
-var keys=BANK_SUBJECTS.map(function(row){return row[0];});
+var keys=bankSubjectsForTrack().map(function(row){return row[0];});
 Promise.all(keys.map(function(k){return bankFetch(k).catch(function(){return null;});})).then(function(list){
 var pool=[];
 list.forEach(function(data,idx){
 if(!data)return;
-var subject=BANK_SUBJECTS[idx][1];
+var subject=bankSubjectsForTrack()[idx][1];
 try{
 bankPool(data,"all","","").forEach(function(q){
 if((q.options||[]).length<2)return;
@@ -26479,7 +26488,7 @@ if(hint)hint.textContent=(done?"خلصت تحدي النهاردة ✓ — ":"")
 function streakChalStart(){
 var hint=document.getElementById("miniHint");
 if(hint)hint.textContent="بجيب الأسئلة...";
-var keys=BANK_SUBJECTS.map(function(row){return row[0];});
+var keys=bankSubjectsForTrack().map(function(row){return row[0];});
 Promise.all(keys.map(function(k){return bankFetch(k).catch(function(){return null;});})).then(function(list){
 var pool=[];
 list.forEach(function(data,idx){
@@ -27070,6 +27079,10 @@ return html;
 </div>
 <script>
 const BANK_SUBJECTS=[["ar","عربي"],["chem","كيمياء"],["physics","فيزياء"],["math","رياضيات"],["bio","أحياء"],["en","إنجليزي"]];
+function bankSubjectsForTrack(){
+try{if(typeof trackKeyAllowed==="function")return BANK_SUBJECTS.filter(function(row){return trackKeyAllowed(row[0]);});}catch(error){}
+return BANK_SUBJECTS;
+}
 let bankMemory={};
 let examSetup={key:"",mode:"exam",scope:"all",bab:"",lesson:"",count:0,minutes:0,loaded:null,busy:false,note:""};
 
@@ -28794,6 +28807,54 @@ if(typeof window.quizSubmitFab==="function"&&!window.quizSubmitFab.__top){}
 #readyQuiz .rq-done button{display:block;width:100%;margin:8px 0;padding:14px;border-radius:16px;border:1px solid rgba(240,208,96,.4);background:transparent;color:#F0D060;font:inherit;font-size:14px;font-weight:900}
 #readyQuiz .rq-done button.primary{background:linear-gradient(160deg,#F0D060,#D9A93C);color:#20180a;border:0}
 </style>
+<script id="track-20261218">
+var TRACK_KEY="astot-track-v1";
+var TRACK_DEF={
+"sci-math":{label:"علمي رياضة",keys:["ar","en","chem","physics","math"],words:["عربي","العربية","إنجليزي","الإنجليزية","كيمياء","الكيمياء","فيزياء","الفيزياء","رياضيات","الرياضيات","رياضة","ماث"]},
+"sci-bio":{label:"علمي علوم",keys:["ar","en","chem","physics","bio"],words:["عربي","العربية","إنجليزي","الإنجليزية","كيمياء","الكيمياء","فيزياء","الفيزياء","أحياء","الأحياء"]},
+"arts":{label:"أدبي",keys:["ar","en"],words:["عربي","العربية","إنجليزي","الإنجليزية","تاريخ","جغرافيا","فلسفة"]}
+};
+function trackGet(){
+try{var value=localStorage.getItem(TRACK_KEY);if(value&&TRACK_DEF[value])return value;}catch(error){}
+return "sci-math";
+}
+function trackDef(){return TRACK_DEF[trackGet()]||TRACK_DEF["sci-math"];}
+function trackKeyAllowed(key){return trackDef().keys.indexOf(String(key||""))>=0;}
+function trackSubjectAllowed(name){
+var text=String(name||"");
+if(!text)return true;
+var words=trackDef().words;
+for(var i=0;i<words.length;i++){if(text.indexOf(words[i])>=0)return true;}
+return false;
+}
+function trackPaint(){
+var box=document.getElementById("trackOpts");
+if(!box)return;
+var current=trackGet();
+box.innerHTML=Object.keys(TRACK_DEF).map(function(key){
+return '<button type="button" class="track-opt'+(current===key?" on":"")+'" data-track="'+key+'">'+TRACK_DEF[key].label+'</button>';
+}).join("");
+Array.prototype.forEach.call(box.querySelectorAll("[data-track]"),function(btn){
+btn.onclick=function(){trackSet(btn.getAttribute("data-track"));};
+});
+}
+function trackSet(key){
+if(!TRACK_DEF[key])return;
+try{localStorage.setItem(TRACK_KEY,key);}catch(error){}
+trackPaint();
+trackRefreshAll();
+try{if(typeof instinctFlash==="function")instinctFlash("شعبتك بقت "+TRACK_DEF[key].label+".");}catch(error){}
+}
+function trackRefreshAll(){
+try{if(typeof speedPaintSubjects==="function")speedPaintSubjects();}catch(error){}
+try{if(typeof window.__rqRefilter==="function")window.__rqRefilter();}catch(error){}
+try{if(typeof tasksWeekRender==="function")tasksWeekRender();}catch(error){}
+try{if(typeof secretCardPaint==="function")secretCardPaint();}catch(error){}
+}
+window.trackGet=trackGet;window.trackSet=trackSet;window.trackKeyAllowed=trackKeyAllowed;
+window.trackSubjectAllowed=trackSubjectAllowed;window.trackPaint=trackPaint;window.trackRefreshAll=trackRefreshAll;
+setTimeout(function(){try{trackPaint();}catch(error){}},1500);
+</script>
 <script id="ready-quiz-js-20261218">
 (function(){
 var DATA=null,CUR=null,ANS={},ORDER={},SUBMITTED=false;
@@ -28807,6 +28868,11 @@ var host=document.getElementById("readyQuizList");
 if(!host){host=document.createElement("div");host.id="readyQuizList";page.appendChild(host);}
 return host;
 }
+function visibleQuizzes(){
+var all=(DATA&&DATA.quizzes)?DATA.quizzes:[];
+try{if(typeof trackSubjectAllowed==="function")return all.filter(function(q){return trackSubjectAllowed(q.subject);});}catch(error){}
+return all;
+}
 function paintList(){
 var host=ensureHost();
 if(!host)return;
@@ -28814,13 +28880,26 @@ if(!DATA||!DATA.quizzes||!DATA.quizzes.length){
 host.innerHTML='<div class="rq-head">كويزات جاهزة</div><p class="rq-empty">مفيش كويزات جاهزة دلوقتي. أول ما تنزل هتلاقيها هنا كاملة.</p>';
 return;
 }
-host.innerHTML='<div class="rq-head">كويزات جاهزة — كاملة مش أجزاء</div>'+DATA.quizzes.map(function(q,i){
-return '<button type="button" class="rq-card" onclick="window.__rqOpen('+i+')">'+
+var shown=visibleQuizzes();
+if(!shown.length){
+host.innerHTML='<div class="rq-head">كويزات جاهزة</div><p class="rq-empty">مفيش كويزات لشعبتك دلوقتي. غيّر الشعبة من الإعدادات لو ده مش صح.</p>';
+return;
+}
+host.innerHTML='<div class="rq-head">كويزات جاهزة — كاملة مش أجزاء</div>'+shown.map(function(q){
+return '<button type="button" class="rq-card" data-quiz="'+esc(q.id)+'">'+
 '<span class="rq-sub">'+esc(q.subject)+'</span>'+
 '<span class="rq-title">'+esc(q.title)+'</span>'+
 '<span class="rq-meta">'+ar((q.questions||[]).length)+' سؤال · '+esc((q.level==="mixed"||!q.level)?"متنوع":q.level)+'</span></button>';
 }).join("");
+Array.prototype.forEach.call(host.querySelectorAll("[data-quiz]"),function(btn){
+btn.onclick=function(){window.__rqOpenId(btn.getAttribute("data-quiz"));};
+});
 }
+window.__rqOpenId=function(id){
+var list=(DATA&&DATA.quizzes)||[];
+for(var i=0;i<list.length;i++){if(String(list[i].id)===String(id)){openQuiz(list[i]);return;}}
+};
+window.__rqRefilter=paintList;
 function load(){
 fetch("data/quizzes.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){DATA=d;paintList();}).catch(function(){DATA={quizzes:[]};paintList();});
 }
@@ -28888,6 +28967,11 @@ var finished=[];
 try{finished=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]");}catch(e){finished=[];}
 var finishedIds={};
 finished.forEach(function(row){if(row&&row.id)finishedIds[row.id]=true;});
+try{if(typeof trackSubjectAllowed==="function")pool=pool.filter(function(row){return trackSubjectAllowed(row.quiz.subject);});}catch(error){}
+if(!pool.length){
+try{instinctFlash("مفيش أسئلة لشعبتك في البنك دلوقتي.");}catch(error){}
+return;
+}
 var old=pool.filter(function(row){return finishedIds[row.quiz.id];});
 var source=old.length?old:pool;
 var seed=0;
@@ -29091,6 +29175,7 @@ html+='<div class="tw-rest">يوم راحة</div>';
 for(var slot=0;slot<3;slot++){
 var id=(st.plan[day]||{})[slot];
 var sub=api.subById(st,id);
+if(sub&&typeof trackSubjectAllowed==="function"&&!trackSubjectAllowed(sub.name))sub=null;
 if(!sub){
 html+='<button type="button" class="tw-cell empty" onclick="tasksWeekPick(\''+day+'\','+slot+')">فاضي</button>';
 }else{
@@ -29135,7 +29220,7 @@ var sheet=document.createElement("div");
 sheet.className="tw-sheet";
 sheet.id="twSheet";
 var html='<div class="tw-sheet-in"><h4>'+day+' — '+api.SLOTS[slot]+'</h4><div class="tw-opts">';
-st.subjects.forEach(function(sub){
+st.subjects.filter(function(sub){try{if(typeof trackSubjectAllowed==="function")return trackSubjectAllowed(sub.name);}catch(error){}return true;}).forEach(function(sub){
 html+='<button type="button" onclick="tasksWeekSet(\''+day+'\','+slot+',\''+sub.id+'\')" style="border-color:'+sub.color+'">'+api.icoOf(sub.name)+'<span>'+sub.name+'</span></button>';
 });
 html+='<button type="button" onclick="tasksWeekSet(\''+day+'\','+slot+',\'\')">فاضي</button>';
