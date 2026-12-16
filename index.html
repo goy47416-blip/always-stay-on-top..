@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2410";
+window.__BUILD_STAMP="2026-12-18T2420";
 (function(){
 try{
 var seen="";
@@ -29381,6 +29381,28 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #hubRecent .hr-wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 #hubRecent .hr-lbl{font-size:11px;color:#9FD3B4}
 #hubRecent .hr-chip{background:rgba(240,208,96,.14);border:1px solid rgba(240,208,96,.45);color:#FFE9A8;border-radius:11px;padding:5px 10px;font-size:12px}
+</style>
+
+(function(){
+function go(e){
+try{
+var node=e.target;
+while(node&&node!==document.body&&!node.classList){node=node.parentNode;}
+if(!node||!node.classList)return;
+if(node.closest&&node.closest("button"))return;
+var card=node.closest?node.closest(".quiz-card"):null;
+if(!card)return;
+var btn=card.querySelector('button[onclick^="startQuiz"]');
+if(!btn)return;
+var m=/startQuiz\('([^']+)'\)/.exec(btn.getAttribute("onclick")||"");
+if(m&&m[1]&&typeof startQuiz==="function")startQuiz(m[1]);
+}catch(error){}
+}
+document.addEventListener("click",go,false);
+})();
+</script>
+<style id="quiz-card-tap-20261218">
+#exQuizList .quiz-card{cursor:pointer}
 </style>
 <style id="buildtag-20261218">#buildTag{position:static;display:block;width:max-content;margin:16px auto calc(104px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.3px;color:rgba(240,208,96,.75);background:rgba(6,20,15,.55);border:1px solid rgba(240,208,96,.25);border-radius:9px;padding:3px 7px;pointer-events:none;direction:ltr}
 </style>
