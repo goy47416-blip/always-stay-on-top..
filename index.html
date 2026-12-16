@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2110";
+window.__BUILD_STAMP="2026-12-18T2120";
 (function(){
 try{
 var seen="";
@@ -29953,9 +29953,11 @@ var l=[];try{l=JSON.parse(localStorage.getItem("quizzes-v1")||"[]");}catch(e){l=
 if(!Array.isArray(l))l=[];
 var before=l.length;
 l=l.filter(function(q){return !(q&&q.id&&RM[q.id]);});
-var have={};l.forEach(function(q){if(q&&q.id)have[q.id]=1;});
-if(!have[MERGED.id])l.push(MERGED);
-if(l.length!==before)localStorage.setItem("quizzes-v1",JSON.stringify(l));
+var changed=(l.length!==before);
+var mi=-1;for(var i2=0;i2<l.length;i2++){if(l[i2]&&l[i2].id===MERGED.id){mi=i2;break;}}
+if(mi<0){l.push(MERGED);changed=true;}
+else if(l[mi].lesson!==MERGED.lesson){l[mi].lesson=MERGED.lesson;changed=true;}
+if(changed)localStorage.setItem("quizzes-v1",JSON.stringify(l));
 var seen=[];try{seen=JSON.parse(localStorage.getItem("inboxSeen-v1")||"[]");}catch(e){seen=[];}
 if(!Array.isArray(seen))seen=[];
 var ch=false;Object.keys(RM).forEach(function(id){if(seen.indexOf(id)<0){seen.push(id);ch=true;}});
