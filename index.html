@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2230";
+window.__BUILD_STAMP="2026-12-18T2240";
 (function(){
 try{
 var seen="";
@@ -29734,16 +29734,16 @@ try{notify("المهمة اتضافت: "+sub+" — "+task);}catch(error){}
 }
 try{missionsTasksRender();}catch(error){}
 (function(){
-if(typeof window.openPage!=="function"||window.openPage.__mtWrapped)return;
-var orig=window.openPage;
-var wrapped=function(p){
-var r=orig.apply(this,arguments);
-try{if(p==="missions"&&typeof missionsTasksRender==="function")setTimeout(missionsTasksRender,60);}catch(error){}
-return r;
-};
-wrapped.__mtWrapped=true;
-window.openPage=wrapped;
-try{if(document.body&&document.body.dataset&&document.body.dataset.pg==="missions"&&typeof missionsTasksRender==="function")missionsTasksRender();}catch(error){}
+var last=null;
+setInterval(function(){
+try{
+if(!document.body||document.body.dataset.pg!=="missions")return;
+var raw=localStorage.getItem("studies-v3")||"[]";
+if(raw===last)return;
+last=raw;
+missionsTasksRender();
+}catch(error){}
+},900);
 })();
 
 function tasksWeekRender(){
