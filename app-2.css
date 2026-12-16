@@ -1056,3 +1056,9 @@ html body #hubItems .hblock.inner:nth-child(6n+6)::after{content:none!important;
 #speedtest,#miniexam,#exams,#challenge,#testhub,#quiz,#review{padding-bottom:calc(220px + env(safe-area-inset-bottom))!important}
 #quizRunner .qr-card{padding-bottom:calc(220px + env(safe-area-inset-bottom))!important}
 #readyQuiz{padding-bottom:calc(220px + env(safe-area-inset-bottom))!important}
+
+/* تحدي السرعة: اختيار الدرس */
+#speedLessonPick{margin-top:-2px}
+#speedLessonPick .sp-lesson-hint{font-size:11.5px;color:#A9C9B9}
+#speedLessonPick .sp-chip{font-size:11.5px}
+#speedLessonPick .sp-chip-all{font-weight:900}

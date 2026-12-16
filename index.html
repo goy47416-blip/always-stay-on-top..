@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1220";
+window.__BUILD_STAMP="2026-12-18T1225";
 (function(){
 try{
 var seen="";
@@ -49,10 +49,10 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218h">
+<link rel="stylesheet" href="app-1.css?v=20261218i">
 
 
-<link rel="stylesheet" href="app-2.css?v=20261218h">
+<link rel="stylesheet" href="app-2.css?v=20261218i">
 
 </head>
 
@@ -2093,6 +2093,8 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 </div>
 
 <div class="sp-chips" id="speedPick"></div>
+
+<div class="sp-chips sp-lessons" id="speedLessonPick"></div>
 
 <button type="button" class="sp-start" id="speedStartBtn" disabled onclick="speedStart()">ابدأ التحدي</button>
 
@@ -26027,9 +26029,10 @@ return '<button type="button" class="sp-chip'+(SPEED.key===row[0]?" on":"")+'" o
 }
 function speedOpen(){
 if(!document.getElementById("speedtest"))return;
-SPEED.mode="speed";SPEED.stage="speedStage";
+SPEED.mode="speed";SPEED.stage="speedStage";SPEED.lesson="";
 try{openPage("speedtest");}catch(error){}
 speedPaintSubjects();
+speedPaintLessons();
 var hint=document.getElementById("speedHint");
 if(hint&&!SPEED.key)hint.textContent="اختار المادة الأول";
 var btn=document.getElementById("speedStartBtn");
@@ -26039,15 +26042,51 @@ speedSetRunning(!!(SPEED.pool&&SPEED.pool.length&&SPEED.i<10&&SPEED.timer));
 function speedChoose(key){
 if(SPEED.timer){clearInterval(SPEED.timer);SPEED.timer=null;}
 SPEED.key=key;
+SPEED.lesson="";
 speedPaintSubjects();
+speedPaintLessons();
 var btn=document.getElementById("speedStartBtn");
 if(btn)btn.disabled=false;
 var hint=document.getElementById("speedHint");
-if(hint)hint.textContent="جاهز: "+speedSubjectName(key)+" — ١٠ أسئلة";
+if(hint)hint.textContent="جاهز: "+speedSubjectName(key)+" — كل الدروس — ١٠ أسئلة";
 var stage=document.getElementById("speedStage");
 if(stage)stage.innerHTML="";
 speedSetRunning(false);
 }
+function speedPaintLessons(){
+var box=document.getElementById("speedLessonPick");
+if(!box)return;
+if(!SPEED.key){box.innerHTML="";return;}
+box.innerHTML='<span class="sp-lesson-hint">بتحمّل الدروس...</span>';
+bankFetch(SPEED.key).then(function(data){
+var lessons=bankLessons(data);
+var names=Object.keys(lessons);
+if(!names.length){box.innerHTML="";return;}
+var html='<button type="button" class="sp-chip sp-chip-all'+(SPEED.lesson?"":" on")+'" data-lesson="">كل الدروس</button>';
+names.forEach(function(name){
+var count=(lessons[name].questions||[]).length;
+if(!count)return;
+html+='<button type="button" class="sp-chip'+(SPEED.lesson===name?" on":"")+'" data-lesson="'+escText(name)+'">'+escText(name)+'</button>';
+});
+box.innerHTML=html;
+Array.prototype.forEach.call(box.querySelectorAll("[data-lesson]"),function(btn){
+btn.onclick=function(){speedChooseLesson(btn.getAttribute("data-lesson")||"");};
+});
+}).catch(function(){box.innerHTML="";});
+}
+
+function speedChooseLesson(name){
+SPEED.lesson=name||"";
+speedPaintLessons();
+var hint=document.getElementById("speedHint");
+if(hint)hint.textContent="جاهز: "+speedSubjectName(SPEED.key)+(name?" — "+name:" — كل الدروس")+" — ١٠ أسئلة";
+var btn=document.getElementById("speedStartBtn");
+if(btn)btn.disabled=false;
+var stage=document.getElementById("speedStage");
+if(stage)stage.innerHTML="";
+speedSetRunning(false);
+}
+
 function speedStart(){
 var isWit=(SPEED.mode==="wit");
 if(!isWit&&!SPEED.key)return;
@@ -26057,7 +26096,8 @@ var hint=document.getElementById("speedHint");
 if(hint)hint.textContent="بجيب الأسئلة...";
 var srcWit=fetch("quiz-pool/iq.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();});
 (isWit?srcWit:bankFetch(SPEED.key)).then(function(data){
-var pool=bankPool(data,"all","","").filter(function(q){return (q.options||[]).length>=2;});
+var pool=bankPool(data,SPEED.lesson?"lesson":"all","",SPEED.lesson).filter(function(q){return (q.options||[]).length>=2;});
+if(!pool.length&&SPEED.lesson)pool=bankPool(data,"all","","").filter(function(q){return (q.options||[]).length>=2;});
 if(!pool.length)throw new Error("empty");
 for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
 SPEED.pool=pool.slice(0,10);
