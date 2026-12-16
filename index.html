@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2150";
+window.__BUILD_STAMP="2026-12-18T2200";
 (function(){
 try{
 var seen="";
@@ -29378,6 +29378,18 @@ var st=secretState();
 return st.day===secretDay()&&!!st.done;
 };
 window.__rqSecretState=function(){return secretState();};
+window.__rqSecretSource=function(){
+try{
+if(!DATA||!DATA.quizzes||!DATA.quizzes.length)return "general";
+var finished=[];
+try{finished=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]");}catch(e){finished=[];}
+var ids={};
+(finished||[]).forEach(function(row){if(row&&row.id)ids[row.id]=true;});
+var any=false;
+DATA.quizzes.forEach(function(q){if(q&&ids[q.id])any=true;});
+return any?"old":"general";
+}catch(e){return "general";}
+};
 window.__rqSecretOpen=function(){
 if(!DATA||!DATA.quizzes||!DATA.quizzes.length){
 try{instinctFlash("لسه مفيش أسئلة جاهزة، أول ما تنزل هتلاقيها هنا.");}catch(e){}
@@ -29603,14 +29615,7 @@ if(state&&state.day&&state.day!==new Date().getFullYear()+"-"+String(new Date().
 meta.textContent="٣ أسئلة من موادك، مرة كل يوم";
 if(text){
 var src="أسئلة عامة من بنك الأسئلة.";
-try{
-var fin=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]")||[];
-var ids={};
-(fin||[]).forEach(function(r){if(r&&r.id)ids[r.id]=true;});
-var anyOld=false;
-if(DATA&&DATA.quizzes)DATA.quizzes.forEach(function(q){if(q&&ids[q.id])anyOld=true;});
-if(anyOld)src="أسئلة من دروسك اللي خلصتها.";
-}catch(error){}
+try{if(typeof window.__rqSecretSource==="function"&&window.__rqSecretSource()==="old")src="أسئلة من دروسك اللي خلصتها.";}catch(error){}
 text.textContent="مهمة النهاردة جاهزة — "+src;
 }
 card.hidden=false;
