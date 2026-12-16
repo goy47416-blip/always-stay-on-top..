@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0825";
+window.__BUILD_STAMP="2026-12-18T0840";
 (function(){
 try{
 var seen="";
@@ -4134,9 +4134,9 @@ if(page==="hub")hubKey=nextHub;
 navCurrent=page;
 navRenderedHub=page==="hub"?hubKey:"";
 showPageNow(page,opts,same);
-if(!same)navMotion(page,false);
+
 };
-const delay=prior&&!same&&page!=="home"&&!opts.instant&&performance.now()-navAudioAt<450&&navAudioAt?navMotion(prior,true):0;
+const delay=0;
 if(!same)navSound(!!delay);
 if(delay)navTimer=setTimeout(commit,Math.min(delay,220));else commit();
 }
