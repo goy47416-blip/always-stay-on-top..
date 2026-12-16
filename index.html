@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1240";
+window.__BUILD_STAMP="2026-12-18T1245";
 (function(){
 try{
 var seen="";
@@ -26043,13 +26043,21 @@ speedSetRunning(!!(SPEED.pool&&SPEED.pool.length&&SPEED.i<10&&SPEED.timer));
 function speedFillHeight(){
 var page=document.getElementById("speedtest");
 if(!page)return;
+var running=page.classList.contains("sp-running");
 page.style.display="flex";
 page.style.flexDirection="column";
 page.style.minHeight="calc(100vh - 92px)";
+page.style.paddingBottom="calc(220px + env(safe-area-inset-bottom))";
+var picker=document.getElementById("speedLessonPick");
+if(picker){
+picker.style.flex=running?"0 0 auto":"1 1 auto";
+picker.style.maxHeight=running?"150px":"none";
+picker.style.overflowY="auto";
+}
 var stage=document.getElementById("speedStage");
-if(stage){stage.style.flex="1 1 auto";stage.style.minHeight="0";}
+if(stage){stage.style.flex=running?"1 1 auto":"0 0 auto";stage.style.minHeight="0";}
 var btn=document.getElementById("speedStartBtn");
-if(btn)btn.style.marginTop="18px";
+if(btn)btn.style.marginTop=running?"0":"auto";
 var hint=document.getElementById("speedHint");
 if(hint)hint.style.marginTop="12px";
 }
