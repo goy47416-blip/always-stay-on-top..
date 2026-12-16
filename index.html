@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1318";
+window.__BUILD_STAMP="2026-12-18T1320";
 (function(){
 try{
 var seen="";
@@ -23546,6 +23546,7 @@ let html='<div class="mini-card"><div class="mini-head"><div><div class="mini-ti
 '<div class="ch-progress"><i style="width:'+pct+'%"></i></div>'+
 '<div class="qr-qhead" style="margin-top:10px"><span class="qr-qnum">'+arabic(index+1)+'</span>'+
 '<div class="qr-review-q">'+escText(qStem(question.q))+'</div></div>';
+html+='<p class="ch-explain" id="chExplain" hidden></p>';
 if(question.options&&question.options.length){
 html+='<div class="qr-opts">'+question.options.map(function(option,oi){
 return '<button class="qr-option" id="chOpt'+oi+'" onclick="challengePick('+oi+')">'+
@@ -23554,7 +23555,6 @@ return '<button class="qr-option" id="chOpt'+oi+'" onclick="challengePick('+oi+'
 }else{
 html+='<textarea class="qr-text" rows="3" id="chText" placeholder="اكتب إجابتك" oninput="challengeType(this.value)"></textarea>';
 }
-html+='<p class="ch-explain" id="chExplain" hidden></p>';
 html+='<div class="ch-next-row"><button type="button" class="ch-next" onclick="challengeNext()">'+(index+1>=total?"خلّص وشوف نتيجتك":"التالي")+'</button></div></div>';
 host.innerHTML=html;
 challengeStartTimer();
