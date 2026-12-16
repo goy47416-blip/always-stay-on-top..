@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0900";
+window.__BUILD_STAMP="2026-12-18T0915";
 (function(){
 try{
 var seen="";
@@ -28140,7 +28140,7 @@ var image=new Image();
 image.onerror=function(){try{instinctFlash("الصورة مش قابلة للقراءة، جرب صورة تانية.");}catch(e){}};
 image.onload=function(){
 try{
-var size=300;
+var size=512;
 var canvas=document.createElement("canvas");
 canvas.width=size;canvas.height=size;
 var ctx=canvas.getContext("2d");
@@ -28148,10 +28148,25 @@ var w=image.width,h=image.height;
 var side=Math.min(w,h);
 var sx=(w-side)/2, sy=(h-side)/2;
 ctx.drawImage(image,sx,sy,side,side,0,0,size,size);
-var data=canvas.toDataURL("image/webp",0.86);
-if(!data||data.indexOf("data:image")!==0)data=canvas.toDataURL("image/jpeg",0.86);
-if(data.length>1200000){data=canvas.toDataURL("image/jpeg",0.7);}
+var data=canvas.toDataURL("image/webp",0.82);
+if(!data||data.indexOf("data:image")!==0)data=canvas.toDataURL("image/jpeg",0.82);
+if(data.length>260000){data=canvas.toDataURL("image/jpeg",0.6);}
+var saved=false;
+try{localStorage.setItem(KEY,data);saved=localStorage.getItem(KEY)===data;}catch(error){saved=false;}
+if(!saved){
+try{
+var small=document.createElement("canvas");
+small.width=320;small.height=320;
+small.getContext("2d").drawImage(canvas,0,0,320,320);
+data=small.toDataURL("image/jpeg",0.55);
 localStorage.setItem(KEY,data);
+saved=localStorage.getItem(KEY)===data;
+}catch(error2){saved=false;}
+}
+if(!saved){try{instinctFlash("مش قادر أحفظ الصورة على الجهاز — المساحة مليانة. جرّب صورة أصغر.");}catch(e){}
+try{window.__lastPhoto=data;}catch(e){}
+paint();
+return;}
 paint();
 try{instinctFlash("تم، صورتك بقت على الرئيسية.");}catch(e){}
 }catch(error){try{instinctFlash("حصلت مشكلة في حفظ الصورة، جرب صورة أصغر.");}catch(e){}}
