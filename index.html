@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0955";
+window.__BUILD_STAMP="2026-12-18T1005";
 (function(){
 try{
 var seen="";
@@ -18211,6 +18211,8 @@ closeQuizRunner();
 openPage("home");
 }
 
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});}
+function quizScrollTop(){try{window.scrollTo({top:0,left:0,behavior:"auto"});document.documentElement.scrollTop=0;document.body.scrollTop=0;var q=document.getElementById("quizRunner");if(q)q.scrollTop=0;}catch(e){}}
 function quizSubmitFab(on){
 var old=document.getElementById("quizSubmitFab");
 if(old&&old.parentNode)old.parentNode.removeChild(old);
@@ -26873,9 +26875,9 @@ const ring='<div class="exam-ring"><svg width="96" height="96" viewBox="0 0 96 9
 '<b>'+right+'<small>من '+total+'</small></b></div>';
 let html='<div class="exam-perf"><h4>أداء الامتحان</h4><div class="exam-top">'+ring+
 '<div class="exam-lines">'+
-'<div class="exam-line good"><span>صح</span><b>'+right+' / '+total+'</b></div>'+
-'<div class="exam-line bad"><span>غلط</span><b>'+wrong+' / '+total+'</b></div>'+
-'<div class="exam-line"><span>مش متجاوب</span><b>'+blank+' / '+total+'</b></div>'+
+'<div class="exam-line good"><span>صح</span><b>'+arNum(right)+' من '+arNum(total)+'</b></div>'+
+'<div class="exam-line bad"><span>غلط</span><b>'+arNum(wrong)+' من '+arNum(total)+'</b></div>'+
+'<div class="exam-line"><span>مش متجاوب</span><b>'+arNum(blank)+' من '+arNum(total)+'</b></div>'+
 '<div class="exam-line"><span>الدقة</span><b>'+pct+'%</b></div>'+
 '</div></div>';
 const all=quizAnsAll();
@@ -28593,6 +28595,17 @@ var done=txt.indexOf("صح من")>=0||txt.indexOf("إعادة الكويز")>=0;
 if(done&&!seen){seen=true;var m=txt.match(/(\d+)\s*صح من\s*(\d+)/);var pct=m?(Number(m[1])/Math.max(1,Number(m[2])))*100:null;
 window.__cheer(pct!==null&&pct>50?"abovePass":(pct!==null?"belowPass":"afterFinish"));}
 },900);
+})();
+</script>
+<script id="quiz-top-20261218">
+(function(){
+function top(){try{window.scrollTo({top:0,left:0,behavior:"auto"});document.documentElement.scrollTop=0;document.body.scrollTop=0;var q=document.getElementById("quizRunner");if(q)q.scrollTop=0;}catch(e){}}
+if(typeof window.quizSubmit==="function"&&!window.quizSubmit.__top){
+var o=window.quizSubmit;
+window.quizSubmit=function(){var r=o.apply(this,arguments);top();setTimeout(top,0);setTimeout(top,120);return r;};
+window.quizSubmit.__top=1;
+}
+if(typeof window.quizSubmitFab==="function"&&!window.quizSubmitFab.__top){}
 })();
 </script>
 </body>
