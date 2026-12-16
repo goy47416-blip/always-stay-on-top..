@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2350";
+window.__BUILD_STAMP="2026-12-18T2360";
 (function(){
 try{
 var seen="";
@@ -561,6 +561,10 @@ Always Stay on Top
 <div class="dash-card" id="menuTopCard"></div>
 </div>
 
+<div class="home-block" id="hubSearchWrap" style="display:none">
+<input id="hubSearch" placeholder="دوّر على صفحة — اكتب اسم الحاجة" autocomplete="off" oninput="hubFilter(this.value)">
+<p class="hint-text" id="hubSearchNote"></p>
+</div>
 <div id="hubItems" class="hub-items"></div>
 
 <div id="hubRobot" style="display:none">
@@ -3368,6 +3372,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <p class="watch-title" id="watchTitle"></p>
 
 <p class="hint-text" id="watchEmpty">مفيش فيديو مفتوح دلوقتي. افتح «فيديوهات» واختار درس، والفيديو هيتشغّل هنا.</p>
+<button type="button" class="add-btn" id="watchEmptyBtn" onclick="openPage('videos')">افتح فيديوهات</button>
 
 <div id="cpBox"></div>
 
@@ -4130,6 +4135,22 @@ box.innerHTML='<div class="dash-head"><div class="tile3d">'+'<span class="i3d"><
 '<button type="button" class="menu-badges" onclick="openPage(\'closet\')"><span class="i3d"><img src="assets/icons3d/medal.png" alt=""></span><b>الشارات</b><small>'+(badges?badges+" مفتوحة":"شوف شاراتك")+'</small></button>';
 }
 
+function hubFilter(term){
+var box=document.getElementById("hubItems");
+if(!box)return;
+var t=String(term||"").trim();
+var blocks=[].slice.call(box.querySelectorAll(".hblock"));
+var shown=0;
+blocks.forEach(function(b){
+var txt=(b.innerText||"").replace(/\s+/g," ");
+var hit=!t||txt.indexOf(t)>=0;
+b.style.display=hit?"":"none";
+if(hit)shown++;
+});
+var note=document.getElementById("hubSearchNote");
+if(note)note.textContent=t?(shown?shown+" صفحة":"مفيش صفحة بالاسم ده — جرّب كلمة تانية"):"";
+}
+
 function hubRender(){
 
 const data=HUB_DATA[hubKey]||HUB_DATA.study;
@@ -4152,6 +4173,12 @@ return;
 const tint=(HUB_TINT[hubKey]||"#eaf0e6");
 
 box.className="hub-items"+(hubKey==="menu"?" hub-menu":"");
+var sw=document.getElementById("hubSearchWrap");
+if(sw)sw.style.display=(hubKey==="menu")?"block":"none";
+var si=document.getElementById("hubSearch");
+if(si){si.value="";}
+var sn=document.getElementById("hubSearchNote");
+if(sn)sn.textContent="";
 var top=document.getElementById("hubTop");
 var robot=document.getElementById("hubRobot");
 if(top)top.style.display=(hubKey==="menu")?"block":"none";
