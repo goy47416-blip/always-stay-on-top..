@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1500";
+window.__BUILD_STAMP="2026-12-18T1505";
 (function(){
 try{
 var seen="";
@@ -20027,7 +20027,7 @@ let html='<div class="home-block"><h3 class="block-title">📊 أرقامك</h3>
 
 if(!subjects.length){
 
-html+='<div class="page-fill-empty pfe-short"><p class="pfe-title">لسه مفيش مواد</p><p class="pfe-text">ضيف موادك ودروسها من «دروسي» وهتلاقي تقدّمك هنا بيتحرك لوحده.</p><button type="button" class="add-btn" onclick="openPage(\'lessons\')">افتح دروسي</button></div>';
+html+='<div class="page-fill-empty pfe-compact"><p class="pfe-title">لسه مفيش مواد</p><p class="pfe-text">ضيف موادك ودروسها من «دروسي» وهتلاقي تقدّمك هنا بيتحرك لوحده.</p><button type="button" class="add-btn" onclick="openPage(\'lessons\')">افتح دروسي</button></div>';
 
 }else{
 
@@ -29319,6 +29319,8 @@ setInterval(function(){if(!document.getElementById("readyQuizList"))load();},300
 .page-fill-empty .pfe-title{font-size:16px;font-weight:900;color:#F0D060;margin:0}
 .page-fill-empty .pfe-text{font-size:13px;line-height:1.9;color:#A9C9B9;margin:0;max-width:300px}
 .page-fill-empty.pfe-short{min-height:calc(100vh - 560px)}
+.page-fill-empty.pfe-compact{min-height:0;padding:10px 0 4px;gap:8px;justify-content:flex-start}
+.page-fill-empty.pfe-compact .pfe-text{max-width:none}
 </style>
 <style id="feature-cards-css-20261218">
 #featureCards{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
