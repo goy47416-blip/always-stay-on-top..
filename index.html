@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1505";
+window.__BUILD_STAMP="2026-12-18T1510";
 (function(){
 try{
 var seen="";
@@ -4146,7 +4146,7 @@ try{if(typeof quizState!=="undefined"&&quizState){closeQuizRunner();}}catch(erro
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
 if(page==="settings"){try{displayNamePaint();}catch(error){}try{teacherStorePaint();}catch(error){}}
 if(page==="lessons"){try{planRender();}catch(error){}}
-if(page==="missions"){try{missionHubRender();}catch(error){}try{tasksWeekRender();}catch(error){}}try{if(page==="exhub"){exHubRender();}if(page==="testhub"){showQuizzes();}if(page==="closet"){closetRender();}}catch(error){}},30);
+if(page==="missions"){try{missionHubRender();}catch(error){}try{tasksWeekRender();}catch(error){}}try{setTimeout(fillEmptyBlocks,80);}catch(error){}try{if(page==="exhub"){exHubRender();}if(page==="testhub"){showQuizzes();}if(page==="closet"){closetRender();}}catch(error){}},30);
 const opts=options||{};
 if(!document.getElementById(page))return;
 clearTimeout(navTimer);
@@ -29322,6 +29322,27 @@ setInterval(function(){if(!document.getElementById("readyQuizList"))load();},300
 .page-fill-empty.pfe-compact{min-height:0;padding:10px 0 4px;gap:8px;justify-content:flex-start}
 .page-fill-empty.pfe-compact .pfe-text{max-width:none}
 </style>
+<script id="page-fill-js-20261218">
+function fillEmptyBlocks(){
+try{
+var pages=Array.prototype.slice.call(document.querySelectorAll(".page"));
+pages.forEach(function(page){
+if(getComputedStyle(page).display==="none")return;
+var el=page.querySelector(".page-fill-empty");
+if(!el)return;
+el.style.minHeight="0";
+var top=el.getBoundingClientRect().top;
+var bar=document.getElementById("bottomBar");
+var barH=bar?bar.getBoundingClientRect().height:0;
+var room=window.innerHeight-barH-top-10;
+if(room>0)el.style.minHeight=room+"px";
+});
+}catch(error){}
+}
+window.fillEmptyBlocks=fillEmptyBlocks;
+window.addEventListener("resize",function(){setTimeout(fillEmptyBlocks,120);});
+document.addEventListener("DOMContentLoaded",function(){setTimeout(fillEmptyBlocks,600);});
+</script>
 <style id="feature-cards-css-20261218">
 #featureCards{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
 #featureCards .fc-head{font-size:13px;font-weight:900;color:#F0D060;margin:6px 2px 2px}
