@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1100";
+window.__BUILD_STAMP="2026-12-18T1110";
 (function(){
 try{
 var seen="";
@@ -28782,7 +28782,7 @@ if(!DATA||!DATA.items||!DATA.items.length){h.innerHTML='<div class="fc-head">م�
 h.innerHTML='<div class="fc-head">مميزات المنصة</div>'+DATA.items.map(function(it){
 var live=it.status==="live";
 return '<button type="button" class="fc-card" '+(live?'onclick="try{openPage(\''+esc(it.page||"")+'\')}catch(e){}"':'')+'>'+
-'<span class="fc-ico">'+(it.name||"").trim().charAt(0)+'</span>'+
+'<span class="fc-ico"><img src="'+esc(it.icon_file||("assets/icons3d/"+(it.icon||"brain")+".png"))+'" alt="" loading="lazy" decoding="async" style="width:26px;height:26px;object-fit:contain"></span>'+
 '<span class="fc-body"><span class="fc-name">'+esc(it.name)+'</span>'+
 '<span class="fc-desc">'+esc(it.description)+'</span>'+
 '<ul class="fc-bullets">'+(it.bullets||[]).map(function(b){return '<li>'+esc(b)+'</li>';}).join("")+'</ul>'+

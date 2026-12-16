@@ -12,10 +12,11 @@
     "يساعد في ترتيب خطة المذاكرة وتقسيم الوقت",
     "يشرح النقط اللي الطالب واقف عندها"
    ],
-   "icon": "assistant",
+   "icon": "brain",
    "page": "assistant",
    "status": "planned",
-   "note": "محتاج ربط فعلي بنموذج — من غير مفتاح API في صفحة عامة"
+   "note": "محتاج ربط فعلي بنموذج — من غير مفتاح API في صفحة عامة",
+   "icon_file": "assets/icons3d/brain.png"
   },
   {
    "id": "mini-exam",
@@ -27,9 +28,10 @@
     "شرح لكل إجابة",
     "مقارنة النتيجة بمحاولاتك السابقة"
    ],
-   "icon": "exam",
+   "icon": "target",
    "page": "miniexam",
-   "status": "live"
+   "status": "live",
+   "icon_file": "assets/icons3d/target.png"
   },
   {
    "id": "rescue-mission",
@@ -41,9 +43,10 @@
     "بترتب الأولويات حسب موعد التسليم",
     "بتقترح جدول تعويض واقعي على أيامك الجاية"
    ],
-   "icon": "rescue",
+   "icon": "shield",
    "page": "missions",
-   "status": "planned"
+   "status": "planned",
+   "icon_file": "assets/icons3d/shield.png"
   },
   {
    "id": "secret-mission",
@@ -55,9 +58,10 @@
     "مكافآت على قد صعوبة التحدي",
     "أسئلة من دروس سابقة، ومفيش تكرار قبل ما الدورة تخلص"
    ],
-   "icon": "secret",
+   "icon": "crown",
    "page": "missions",
-   "status": "planned"
+   "status": "planned",
+   "icon_file": "assets/icons3d/crown.png"
   }
  ]
 }
