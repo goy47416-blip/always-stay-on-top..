@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2220";
+window.__BUILD_STAMP="2026-12-18T2230";
 (function(){
 try{
 var seen="";
@@ -2337,6 +2337,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <p style="margin:10px 0 0;font-size:12px;color:#9fd3b4">بتتخزن في نفس جدول المذاكرة، وتظهر فوق في خانات الأسبوع.</p>
 </div>
 <div id="tasksWeek"></div>
+<div id="missionsTasks"></div>
 <div id="missionHub"></div>
 </section>
 
@@ -29140,6 +29141,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #quizRunner #quizRunnerBody .qr-option.wrong{background:#F3D2CE!important;border:2px solid #B3261E!important}
 #quizRunner #quizRunnerBody .qr-option.wrong .qr-opt-text{color:#5A1410!important}
 </style>
+<style id="missions-tasks-20261218">
+#missionsTasks .mt-list{display:flex;flex-direction:column;gap:8px}
+#missionsTasks .mt-row{background:rgba(12,40,30,.75);border:1px solid rgba(240,208,96,.28);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;text-align:right}
+#missionsTasks .mt-row b{color:#F0D060;font-size:14px}
+#missionsTasks .mt-row span{color:#EAF7EF;font-size:13px}
+#missionsTasks .mt-row em{color:#9FD3B4;font-size:11px;font-style:normal}
+</style>
 <style id="buildtag-20261218">#buildTag{position:static;display:block;width:max-content;margin:16px auto calc(104px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.3px;color:rgba(240,208,96,.75);background:rgba(6,20,15,.55);border:1px solid rgba(240,208,96,.25);border-radius:9px;padding:3px 7px;pointer-events:none;direction:ltr}
 </style>
 <script id="buildtag-js-20261218">
@@ -29649,6 +29657,37 @@ try{if(f&&f.scrollIntoView)f.scrollIntoView({block:"center"});}catch(error){}
 }
 }
 
+function missionsTasksRender(){
+var box=document.getElementById("missionsTasks");
+if(!box)return;
+var arr=[];
+try{arr=JSON.parse(localStorage.getItem("studies-v3")||"[]")||[];}catch(error){arr=[];}
+var d=new Date();
+var tds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+var rows=arr.filter(function(r){return r&&r.date&&r.date>=tds;}).sort(function(a,b){
+if(a.date!==b.date)return a.date<b.date?-1:1;
+return String(a.time||"").localeCompare(String(b.time||""));
+}).slice(0,8);
+var days=["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function label(ds){
+if(ds===tds)return "النهاردة";
+try{var p=ds.split("-");var dd=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+return days[dd.getDay()]+" "+Number(p[2])+"/"+Number(p[1]);}catch(error){return ds;}
+}
+var html='<div class="mh-block"><div class="mh-head"><span>مهامك الجاية</span><i></i></div>';
+if(!rows.length){
+html+='<p class="mh-note" style="display:block">لسه مفيش مهام محفوظة — اضغط «+ ضيف مهمة» فوق.</p>';
+}else{
+html+='<div class="mt-list">';
+rows.forEach(function(r){
+html+='<div class="mt-row"><b>'+escText(r.subject||"")+'</b><span>'+escText(r.task||"")+'</span><em>'+label(r.date)+(r.time?" · "+escText(r.time):"")+(r.dur?" · "+escText(r.dur):"")+'</em></div>';
+});
+html+='</div>';
+}
+html+='</div>';
+box.innerHTML=html;
+}
+
 function missionsAddSave(){
 var sub=(document.getElementById("mAddSubject")||{}).value||"";
 var task=(document.getElementById("mAddTask")||{}).value||"";
@@ -29688,10 +29727,25 @@ document.getElementById("mAddDur").value="";
 document.getElementById("mAddTime").value="";
 document.getElementById("missionsAddCard").style.display="none";
 try{if(typeof tasksWeekRender==="function")tasksWeekRender();}catch(error){}
+try{if(typeof missionsTasksRender==="function")missionsTasksRender();}catch(error){}
 try{if(typeof showStudy==="function")showStudy();}catch(error){}
 try{if(typeof dashRender==="function")dashRender();}catch(error){}
 try{notify("المهمة اتضافت: "+sub+" — "+task);}catch(error){}
 }
+try{missionsTasksRender();}catch(error){}
+(function(){
+if(typeof window.openPage!=="function"||window.openPage.__mtWrapped)return;
+var orig=window.openPage;
+var wrapped=function(p){
+var r=orig.apply(this,arguments);
+try{if(p==="missions"&&typeof missionsTasksRender==="function")setTimeout(missionsTasksRender,60);}catch(error){}
+return r;
+};
+wrapped.__mtWrapped=true;
+window.openPage=wrapped;
+try{if(document.body&&document.body.dataset&&document.body.dataset.pg==="missions"&&typeof missionsTasksRender==="function")missionsTasksRender();}catch(error){}
+})();
+
 function tasksWeekRender(){
 var box=document.getElementById("tasksWeek");
 if(!box)
