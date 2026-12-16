@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1425";
+window.__BUILD_STAMP="2026-12-18T1430";
 (function(){
 try{
 var seen="";
@@ -28748,6 +28748,7 @@ window.smartStudyEdit=function(){
 };
 window.smartStudyLessons=function(){closeSmartStudy();try{openPage('lessons');}catch(e){}}
 window.ssAPI={load:load,save:save,subById:subById,icoOf:icoOf,today:today,render:render,DAYS:DAYS,SLOTS:SLOTS,SUBS:SUBS,PAL:PAL};
+try{if(typeof tasksWeekRender==="function")tasksWeekRender();}catch(error){}
 window.smartStudyMenu=function(){try{closeSmartStudy();openPage('hub',{hub:'menu'});}catch(e){}}
 function navActive(on){
  var all=document.querySelectorAll('button,a,li,div'),items=[],cls=null;
