@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1625";
+window.__BUILD_STAMP="2026-12-18T1640";
 (function(){
 try{
 var seen="";
@@ -29540,6 +29540,36 @@ tasksWeekRender();
 try{api.render();}catch(error){}
 }
 </script>
+<style id="lessons-sheet-dark-20261218">
+/* شيت مواعيد الدروس: يبقى غامق زي باقي الشاشات ونصوصه واضحة */
+#lessons .schedule-form{
+background:var(--ink-card2,#0f3526)!important;
+border:1px solid var(--ink-line-soft,rgba(255,255,255,.14))!important;
+}
+#lessons .schedule-form label{
+color:var(--ink-text,#edf2ec)!important;
+font-weight:800!important;
+}
+#lessons .schedule-form select,
+#lessons .schedule-form input{
+background:rgba(6,22,15,.72)!important;
+color:var(--ink-text,#edf2ec)!important;
+border:1px solid var(--ink-line-soft,rgba(255,255,255,.16))!important;
+}
+#lessons .schedule-form select option{
+background:#0b2a1c!important;
+color:#edf2ec!important;
+}
+#lessons .schedule-form ::placeholder{
+color:#b9c9c0!important;
+opacity:1!important;
+}
+#lessons .schedule-form input[type="time"]::-webkit-calendar-picker-indicator{
+filter:invert(1) brightness(1.6);
+}
+/* زرار القلم العايم مش محتاجينه في صفحة الدروس وبيغطي المحتوى */
+body[data-pg="lessons"] #wbFab{display:none!important}
+</style>
 </body>
 
 </html>  
