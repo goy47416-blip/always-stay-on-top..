@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2140";
+window.__BUILD_STAMP="2026-12-18T2150";
 (function(){
 try{
 var seen="";
@@ -2326,6 +2326,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <section id="missions" class="page">
 <button class="back" onclick="openPage('home')">← الرئيسية</button>
 <div class="page-title"><h2>المهام</h2><p>اختار مهمة وابدأ، وكل مهمة بتفتح الشغل الحقيقي بتاعها.</p></div>
+<button type="button" class="add-btn" id="missionsAddBtn" onclick="missionsAddGo()">+ ضيف مهمة</button>
 <div id="tasksWeek"></div>
 <div id="missionHub"></div>
 </section>
@@ -29600,8 +29601,18 @@ var meta=document.getElementById("secretMeta");
 var text=document.getElementById("secretText");
 if(state&&state.day&&state.day!==new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0")&&meta)
 meta.textContent="٣ أسئلة من موادك، مرة كل يوم";
-if(text)
-text.textContent="مهمة النهاردة جاهزة — أسئلة من دروسك اللي خلصتها.";
+if(text){
+var src="أسئلة عامة من بنك الأسئلة.";
+try{
+var fin=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]")||[];
+var ids={};
+(fin||[]).forEach(function(r){if(r&&r.id)ids[r.id]=true;});
+var anyOld=false;
+if(DATA&&DATA.quizzes)DATA.quizzes.forEach(function(q){if(q&&ids[q.id])anyOld=true;});
+if(anyOld)src="أسئلة من دروسك اللي خلصتها.";
+}catch(error){}
+text.textContent="مهمة النهاردة جاهزة — "+src;
+}
 card.hidden=false;
 }
 
@@ -29610,6 +29621,14 @@ if(typeof window.__rqSecretOpen==="function")
 window.__rqSecretOpen();
 }
 
+function missionsAddGo(){
+try{openPage("schedule");}catch(error){}
+setTimeout(function(){
+var f=document.getElementById("studyTask");
+if(f&&f.focus)f.focus();
+try{if(f&&f.scrollIntoView)f.scrollIntoView({block:"center"});}catch(error){}
+},350);
+}
 function tasksWeekRender(){
 var box=document.getElementById("tasksWeek");
 if(!box)
