@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1515";
+window.__BUILD_STAMP="2026-12-18T1520";
 (function(){
 try{
 var seen="";
@@ -22306,7 +22306,7 @@ if(!box)
 return;
 const list=summariesGet();
 if(!list.length){
-box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش ملخصات محفوظة. من «هات ملخص» اعمل ملخص ودوس «احفظها في المكتبة».</p></div>';
+box.innerHTML='<div class="page-fill-empty"><p class="pfe-title">مفيش ملخصات محفوظة</p><p class="pfe-text">من «هات ملخص» اعمل ملخص واحفظه في المكتبة، وهتلاقيه هنا في أي وقت.</p><button type="button" class="add-btn" onclick="openPage(\'summaries\');try{sumMode(\'ask\');}catch(error){}">هات ملخص جديد</button></div>';
 return;
 }
 box.innerHTML='<div class="home-block"><h3 class="block-title">📄 ملخصاتك ('+list.length+')</h3>'+
@@ -22326,6 +22326,8 @@ return '<div class="lib-item sum-card">'+
 '<button class="secondary-btn" onclick="summaryRemove('+item.id+')">حذف</button>'+
 '</div></div>';
 }).join("")+'</div>';
+box.innerHTML+='<div class="page-fill-empty pfe-compact"><p class="pfe-text">عايز ملخص تاني؟ من «هات ملخص» فوق اعمل ملخص جديد واحفظه في المكتبة.</p><button type="button" class="add-btn" onclick="openPage(\'summaries\');try{sumMode(\'ask\');}catch(error){}">هات ملخص جديد</button></div>';
+try{setTimeout(fillEmptyBlocks,60);}catch(error){}
 }
 
 function sumMode(mode){
