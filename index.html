@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2360";
+window.__BUILD_STAMP="2026-12-18T2370";
 (function(){
 try{
 var seen="";
@@ -564,6 +564,7 @@ Always Stay on Top
 <div class="home-block" id="hubSearchWrap" style="display:none">
 <input id="hubSearch" placeholder="دوّر على صفحة — اكتب اسم الحاجة" autocomplete="off" oninput="hubFilter(this.value)">
 <p class="hint-text" id="hubSearchNote"></p>
+<div id="hubSearchResults"></div>
 </div>
 <div id="hubItems" class="hub-items"></div>
 
@@ -4137,18 +4138,36 @@ box.innerHTML='<div class="dash-head"><div class="tile3d">'+'<span class="i3d"><
 
 function hubFilter(term){
 var box=document.getElementById("hubItems");
-if(!box)return;
-var t=String(term||"").trim();
-var blocks=[].slice.call(box.querySelectorAll(".hblock"));
-var shown=0;
-blocks.forEach(function(b){
-var txt=(b.innerText||"").replace(/\s+/g," ");
-var hit=!t||txt.indexOf(t)>=0;
-b.style.display=hit?"":"none";
-if(hit)shown++;
-});
+var res=document.getElementById("hubSearchResults");
 var note=document.getElementById("hubSearchNote");
-if(note)note.textContent=t?(shown?shown+" صفحة":"مفيش صفحة بالاسم ده — جرّب كلمة تانية"):"";
+if(!box||!res)return;
+var t=String(term||"").trim();
+if(!t){
+res.innerHTML="";
+box.style.display="";
+if(note)note.textContent="";
+return;
+}
+box.style.display="none";
+var hits=[];
+Object.keys(HUB_DATA).forEach(function(key){
+var section=HUB_DATA[key]||{};
+(section.items||[]).forEach(function(item){
+var text=[item.name,item.sub,section.title].join(" ").replace(/\s+/g," ");
+if(text.indexOf(t)<0)return;
+hits.push({name:item.name,sub:item.sub,section:section.title||"",page:item.page||"",hub:item.hub||""});
+});
+});
+if(!hits.length){
+res.innerHTML="";
+if(note)note.textContent="مفيش صفحة بالاسم ده — جرّب كلمة تانية";
+return;
+}
+if(note)note.textContent=hits.length+" نتيجة";
+res.innerHTML='<div class="home-block"><div class="hs-list">'+hits.map(function(row){
+var go=row.hub?('openPage(\'hub\',{hub:\''+row.hub+'\'})'):('openPage(\''+row.page+'\')');
+return '<button type="button" class="hs-row" onclick="'+go+'"><b>'+escText(row.name)+'</b><span>'+escText(row.sub)+'</span><em>'+escText(row.section)+'</em></button>';
+}).join("")+'</div></div>';
 }
 
 function hubRender(){
@@ -4179,6 +4198,8 @@ var si=document.getElementById("hubSearch");
 if(si){si.value="";}
 var sn=document.getElementById("hubSearchNote");
 if(sn)sn.textContent="";
+var sr=document.getElementById("hubSearchResults");
+if(sr)sr.innerHTML="";
 var top=document.getElementById("hubTop");
 var robot=document.getElementById("hubRobot");
 if(top)top.style.display=(hubKey==="menu")?"block":"none";
@@ -29291,6 +29312,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #realChannels .rc-name{flex:1;color:#EAF7EF;font-size:13px;text-align:right}
 #realChannels .rc-go{background:#F0D060;color:#12261C;border:0;border-radius:11px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
 #realChannels .rc-note{margin:8px 0 0;font-size:11px;color:#9FD3B4}
+</style>
+<style id="hub-search-20261218">
+#hubSearchResults .hs-list{display:flex;flex-direction:column;gap:8px}
+#hubSearchResults .hs-row{display:flex;flex-direction:column;gap:2px;text-align:right;background:rgba(12,40,30,.75);border:1px solid rgba(240,208,96,.28);border-radius:14px;padding:10px 12px}
+#hubSearchResults .hs-row b{color:#F0D060;font-size:14px}
+#hubSearchResults .hs-row span{color:#EAF7EF;font-size:12px}
+#hubSearchResults .hs-row em{color:#9FD3B4;font-size:11px;font-style:normal}
 </style>
 <style id="buildtag-20261218">#buildTag{position:static;display:block;width:max-content;margin:16px auto calc(104px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.3px;color:rgba(240,208,96,.75);background:rgba(6,20,15,.55);border:1px solid rgba(240,208,96,.25);border-radius:9px;padding:3px 7px;pointer-events:none;direction:ltr}
 </style>
