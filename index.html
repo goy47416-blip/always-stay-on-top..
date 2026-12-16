@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1215";
+window.__BUILD_STAMP="2026-12-18T1220";
 (function(){
 try{
 var seen="";
@@ -49,10 +49,10 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218f">
+<link rel="stylesheet" href="app-1.css?v=20261218h">
 
 
-<link rel="stylesheet" href="app-2.css?v=20261218f">
+<link rel="stylesheet" href="app-2.css?v=20261218h">
 
 </head>
 
@@ -181,6 +181,15 @@ Always Stay on Top
 </div>
 <p class="motd-text" id="motdText"></p>
 <p class="motd-now" id="motdNow" hidden><span class="motd-tag" id="motdTag"></span><span id="motdNowText"></span></p>
+</div>
+
+<div class="dash-card" id="secretCard" hidden>
+<div class="dash-head">
+<div class="tile3d sm"><span class="i3d"><img src="assets/icons3d/key.png" alt=""></span></div>
+<div class="dash-head-text"><strong>المهمة السرية</strong><small id="secretMeta">٣ أسئلة من موادك، مرة كل يوم</small></div>
+</div>
+<p class="motd-text" id="secretText">مهمة النهاردة جاهزة — أسئلة من دروسك اللي خلصتها.</p>
+<button type="button" class="secret-go" onclick="secretCardOpen()">افتح المهمة</button>
 </div>
 
 <div class="home-top" id="homeTopRow">
@@ -10999,6 +11008,8 @@ box.innerHTML='<div class="start-adhkar gate-adhkar" id="gateLines"></div><butto
 poolEnsure().then(function(){try{motdPaint();}catch(error){}});
 gateLinesPaint();
 setInterval(function(){try{motdPaint();}catch(error){}},300000);
+setTimeout(function(){try{secretCardPaint();}catch(error){}},2500);
+setInterval(function(){try{secretCardPaint();}catch(error){}},4000);
 
 }
 
@@ -28931,6 +28942,31 @@ setInterval(function(){if(!document.getElementById("featureCards"))load();},3000
 <style id="hero-no-crown-20261218">
 </style>
 <script id="tasks-week-js-20261218">
+function secretCardPaint(){
+var card=document.getElementById("secretCard");
+if(!card)
+return;
+var ready=typeof window.__rqSecretOpen==="function";
+var done=ready&&typeof window.__rqSecretDone==="function"&&window.__rqSecretDone();
+if(!ready||done){
+card.hidden=true;
+return;
+}
+var state=(typeof window.__rqSecretState==="function")?window.__rqSecretState():{};
+var meta=document.getElementById("secretMeta");
+var text=document.getElementById("secretText");
+if(state&&state.day&&state.day!==new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0")&&meta)
+meta.textContent="٣ أسئلة من موادك، مرة كل يوم";
+if(text)
+text.textContent="مهمة النهاردة جاهزة — أسئلة من دروسك اللي خلصتها.";
+card.hidden=false;
+}
+
+function secretCardOpen(){
+if(typeof window.__rqSecretOpen==="function")
+window.__rqSecretOpen();
+}
+
 function tasksWeekRender(){
 var box=document.getElementById("tasksWeek");
 if(!box)
