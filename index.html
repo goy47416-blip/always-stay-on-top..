@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1415";
+window.__BUILD_STAMP="2026-12-18T1420";
 (function(){
 try{
 var seen="";
@@ -29261,7 +29261,9 @@ done.innerHTML=(passed?'<div class="rq-cup">🏆</div>':'')+
 '<p>'+(passed?"عدّيت النص — شغل نضيف، كمّل بنفس النفس.":"عاش على المحاولة، اللي بيحاول بيكسب في الآخر.")+'</p>'+
 '<button type="button" class="primary" onclick="window.__rqAgain()">أعد الكويز</button>'+
 '<button type="button" onclick="window.__rqHome()">رجوع للرئيسية</button>';
-o.appendChild(done);
+var bar=o.querySelector(".rq-bar");
+if(bar&&bar.nextSibling)o.insertBefore(done,bar.nextSibling);
+else o.appendChild(done);
 try{window.scrollTo({top:0,behavior:"auto"});o.scrollTop=0;}catch(e){}
 };
 window.__rqAgain=function(){if(CUR)window.__rqOpen(DATA.quizzes.indexOf(CUR));};
