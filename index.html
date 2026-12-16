@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1840";
+window.__BUILD_STAMP="2026-12-18T1850";
 (function(){
 try{
 var seen="";
@@ -29523,15 +29523,9 @@ function fillEmptyBlocks(){
 try{
 var pages=Array.prototype.slice.call(document.querySelectorAll(".page"));
 pages.forEach(function(page){
-if(getComputedStyle(page).display==="none")return;
 var el=page.querySelector(".page-fill-empty");
 if(!el)return;
 el.style.minHeight="0";
-var top=el.getBoundingClientRect().top;
-var bar=document.getElementById("bottomBar");
-var barH=bar?bar.getBoundingClientRect().height:0;
-var room=window.innerHeight-barH-top-22;
-if(room>0)el.style.minHeight=room+"px";
 });
 }catch(error){}
 }
