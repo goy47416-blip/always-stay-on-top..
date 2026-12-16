@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1005";
+window.__BUILD_STAMP="2026-12-18T1020";
 (function(){
 try{
 var seen="";
@@ -28606,6 +28606,148 @@ window.quizSubmit=function(){var r=o.apply(this,arguments);top();setTimeout(top,
 window.quizSubmit.__top=1;
 }
 if(typeof window.quizSubmitFab==="function"&&!window.quizSubmitFab.__top){}
+})();
+</script>
+<style id="ready-quiz-css-20261218">
+#readyQuizList{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
+#readyQuizList .rq-head{font-size:13px;font-weight:900;color:#F0D060;margin:6px 2px 2px}
+#readyQuizList .rq-card{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:right;padding:14px 16px;border-radius:16px;border:1px solid rgba(240,208,96,.35);background:linear-gradient(160deg,#10312a,#0a1f1b);font-family:inherit;cursor:pointer}
+#readyQuizList .rq-sub{font-size:11.5px;font-weight:800;color:#F0D060}
+#readyQuizList .rq-title{font-size:14.5px;font-weight:900;color:#F6FBF7;line-height:1.5}
+#readyQuizList .rq-meta{font-size:11.5px;color:#A9C9B9}
+#readyQuizList .rq-empty{font-size:12.5px;color:#A9C9B9;line-height:1.9;padding:14px 16px;border-radius:16px;border:1px dashed rgba(169,201,185,.35)}
+#readyQuiz{position:fixed;inset:0;z-index:150;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(170deg,#0a1f1b,#08150f 60%,#061210);display:none;padding:0 14px 150px}
+#readyQuiz.on{display:block}
+#readyQuiz .rq-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;background:linear-gradient(180deg,#0a1f1b,rgba(10,31,27,.85));border-bottom:1px solid rgba(240,208,96,.25);margin-bottom:10px}
+#readyQuiz .rq-bar b{font-size:13px;color:#F6FBF7}
+#readyQuiz .rq-bar button{border:1px solid rgba(240,208,96,.4);background:transparent;color:#F0D060;border-radius:12px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800}
+#readyQuiz .rq-q{background:linear-gradient(160deg,#10312a,#0a1f1b);border:1px solid rgba(240,208,96,.22);border-radius:18px;padding:14px 14px 12px;margin-bottom:12px}
+#readyQuiz .rq-qn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:9px;background:rgba(240,208,96,.16);color:#F0D060;font-size:12px;font-weight:900;margin-left:8px}
+#readyQuiz .rq-qt{display:inline;font-size:14px;font-weight:800;color:#F6FBF7;line-height:1.75}
+#readyQuiz .rq-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;margin-top:9px;padding:13px 14px;border-radius:14px;border:1px solid rgba(27,20,8,.22);background:#EDE4D2;color:#1B1408;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+#readyQuiz .rq-opt .rq-l{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:#D9C7A6;color:#1B1408;font-weight:900;font-size:12px}
+#readyQuiz .rq-opt.picked{border:2px solid #6C5BA7;background:#EDE7F8;color:#241C3D}
+#readyQuiz .rq-opt.picked .rq-l{background:#6C5BA7;color:#fff}
+#readyQuiz .rq-opt.right{border:2px solid #2E7D32;background:#CFE8C9;color:#0F2E17}
+#readyQuiz .rq-opt.wrong{border:2px solid #B3261E;background:#F3D2CE;color:#5A1410}
+#readyQuiz .rq-explain{margin-top:9px;font-size:12px;color:#A9C9B9;line-height:1.85}
+#readyQuiz .rq-submit{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));margin:0 auto;width:min(360px,calc(100% - 24px));z-index:160;padding:14px 18px;border:0;border-radius:16px;font:inherit;font-size:15px;font-weight:900;color:#20180a;background:linear-gradient(160deg,#F0D060,#D9A93C);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+#readyQuiz .rq-done{text-align:center;padding:26px 12px}
+#readyQuiz .rq-score{font-size:30px;font-weight:900;color:#F0D060;margin-bottom:6px}
+#readyQuiz .rq-cup{font-size:44px;margin:6px 0 10px}
+#readyQuiz .rq-done p{font-size:13px;color:#A9C9B9;line-height:1.9;margin:0 0 16px}
+#readyQuiz .rq-done button{display:block;width:100%;margin:8px 0;padding:14px;border-radius:16px;border:1px solid rgba(240,208,96,.4);background:transparent;color:#F0D060;font:inherit;font-size:14px;font-weight:900}
+#readyQuiz .rq-done button.primary{background:linear-gradient(160deg,#F0D060,#D9A93C);color:#20180a;border:0}
+</style>
+<script id="ready-quiz-js-20261218">
+(function(){
+var DATA=null,CUR=null,ANS={},ORDER={},SUBMITTED=false;
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ensureHost(){
+var page=document.getElementById("testhub");
+if(!page)return null;
+var host=document.getElementById("readyQuizList");
+if(!host){host=document.createElement("div");host.id="readyQuizList";page.appendChild(host);}
+return host;
+}
+function paintList(){
+var host=ensureHost();
+if(!host)return;
+if(!DATA||!DATA.quizzes||!DATA.quizzes.length){
+host.innerHTML='<div class="rq-head">كويزات جاهزة</div><p class="rq-empty">مفيش كويزات جاهزة دلوقتي. أول ما تنزل هتلاقيها هنا كاملة.</p>';
+return;
+}
+host.innerHTML='<div class="rq-head">كويزات جاهزة — كاملة مش أجزاء</div>'+DATA.quizzes.map(function(q,i){
+return '<button type="button" class="rq-card" onclick="window.__rqOpen('+i+')">'+
+'<span class="rq-sub">'+esc(q.subject)+'</span>'+
+'<span class="rq-title">'+esc(q.title)+'</span>'+
+'<span class="rq-meta">'+ar((q.questions||[]).length)+' سؤال · '+esc(q.level||"متنوع")+'</span></button>';
+}).join("");
+}
+function load(){
+fetch("data/quizzes.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){DATA=d;paintList();}).catch(function(){DATA={quizzes:[]};paintList();});
+}
+function overlay(){
+var o=document.getElementById("readyQuiz");
+if(!o){o=document.createElement("div");o.id="readyQuiz";document.body.appendChild(o);}
+return o;
+}
+window.__rqOpen=function(i){
+if(!DATA||!DATA.quizzes[i])return;
+CUR=DATA.quizzes[i];ANS={};ORDER={};SUBMITTED=false;
+var o=overlay();
+o.innerHTML='<div class="rq-bar"><b>'+esc(CUR.title)+'</b><button type="button" onclick="window.__rqClose()">إغلاق</button></div>'+
+CUR.questions.map(function(q,qi){
+ORDER[qi]=shuffle((q.options||[]).slice(0,4));
+return '<div class="rq-q" data-q="'+qi+'">'+
+'<span class="rq-qn">'+ar(qi+1)+'</span><span class="rq-qt">'+esc(q.q)+'</span>'+
+ORDER[qi].map(function(opt,oi){
+return '<button type="button" class="rq-opt" data-q="'+qi+'" data-o="'+oi+'" onclick="window.__rqPick('+qi+','+oi+')"><span class="rq-l">'+["أ","ب","ج","د"][oi]+'</span><span>'+esc(opt)+'</span></button>';
+}).join("")+'</div>';
+}).join("")+
+'<button type="button" class="rq-submit" onclick="window.__rqSubmit()">تسليم الكويز</button>';
+o.classList.add("on");
+try{document.body.style.overflow="hidden";}catch(e){}
+try{window.scrollTo({top:0,behavior:"auto"});o.scrollTop=0;}catch(e){}
+};
+window.__rqClose=function(){
+var o=overlay();o.classList.remove("on");o.innerHTML="";
+try{document.body.style.overflow="";}catch(e){}
+};
+window.__rqPick=function(qi,oi){
+if(SUBMITTED)return;
+ANS[qi]=ORDER[qi][oi];
+var card=document.querySelector('#readyQuiz .rq-q[data-q="'+qi+'"]');
+if(!card)return;
+Array.prototype.forEach.call(card.querySelectorAll(".rq-opt"),function(b){b.classList.remove("picked");});
+var btn=card.querySelector('.rq-opt[data-o="'+oi+'"]');
+if(btn)btn.classList.add("picked");
+};
+window.__rqSubmit=function(){
+if(SUBMITTED||!CUR)return;
+SUBMITTED=true;
+var right=0;
+CUR.questions.forEach(function(q,qi){
+var picked=ANS[qi]||"";
+var ok=picked&&String(picked)===String(q.answer);
+if(ok)right++;
+var card=document.querySelector('#readyQuiz .rq-q[data-q="'+qi+'"]');
+if(!card)return;
+Array.prototype.forEach.call(card.querySelectorAll(".rq-opt"),function(b){
+var opt=ORDER[qi][Number(b.getAttribute("data-o"))];
+b.disabled=true;
+if(String(opt)===String(q.answer))b.classList.add("right");
+else if(String(opt)===String(picked))b.classList.add("wrong");
+});
+var ex=document.createElement("div");ex.className="rq-explain";
+ex.textContent="الصح: "+q.answer+(q.explain?" — "+q.explain:"");
+card.appendChild(ex);
+});
+var total=CUR.questions.length;
+var pct=total?Math.round((right/total)*100):0;
+var passed=pct>50;
+try{var store=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]");
+store.push({id:CUR.id,right:right,total:total,pct:pct,at:Date.now()});
+localStorage.setItem("readyQuizResults-v1",JSON.stringify(store.slice(-100)));}catch(e){}
+try{if(window.__cheer)window.__cheer(passed?"abovePass":"belowPass");}catch(e){}
+var o=overlay();
+var sub=o.querySelector(".rq-submit");if(sub)sub.remove();
+var done=document.createElement("div");done.className="rq-done";
+done.innerHTML=(passed?'<div class="rq-cup">🏆</div>':'')+
+'<div class="rq-score">'+ar(right)+' من '+ar(total)+'</div>'+
+'<p>'+(passed?"عدّيت النص — شغل نضيف، كمّل بنفس النفس.":"عاش على المحاولة، اللي بيحاول بيكسب في الآخر.")+'</p>'+
+'<button type="button" class="primary" onclick="window.__rqAgain()">أعد الكويز</button>'+
+'<button type="button" onclick="window.__rqHome()">رجوع للرئيسية</button>';
+o.appendChild(done);
+try{window.scrollTo({top:0,behavior:"auto"});o.scrollTop=0;}catch(e){}
+};
+window.__rqAgain=function(){if(CUR)window.__rqOpen(DATA.quizzes.indexOf(CUR));};
+window.__rqHome=function(){window.__rqClose();try{openPage("home");}catch(e){}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
+setTimeout(load,1500);
+setInterval(function(){if(!document.getElementById("readyQuizList"))load();},3000);
 })();
 </script>
 </body>
