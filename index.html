@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1040";
+window.__BUILD_STAMP="2026-12-18T1100";
 (function(){
 try{
 var seen="";
@@ -28732,6 +28732,7 @@ try{var store=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]");
 store.push({id:CUR.id,right:right,total:total,pct:pct,at:Date.now()});
 localStorage.setItem("readyQuizResults-v1",JSON.stringify(store.slice(-100)));}catch(e){}
 try{if(window.__cheer)window.__cheer(passed?"abovePass":"belowPass");}catch(e){}
+try{if(typeof xpAward==="function"){xpAward(passed?40:15,"كويز جاهز",CUR.title,"ready-"+CUR.id+"-"+new Date().toISOString().slice(0,10));}}catch(e){}
 var o=overlay();
 var sub=o.querySelector(".rq-submit");if(sub)sub.remove();
 var done=document.createElement("div");done.className="rq-done";
@@ -28748,6 +28749,50 @@ window.__rqHome=function(){window.__rqClose();try{openPage("home");}catch(e){}};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 setTimeout(load,1500);
 setInterval(function(){if(!document.getElementById("readyQuizList"))load();},3000);
+})();
+</script>
+<style id="feature-cards-css-20261218">
+#featureCards{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
+#featureCards .fc-head{font-size:13px;font-weight:900;color:#F0D060;margin:6px 2px 2px}
+#featureCards .fc-card{display:flex;gap:12px;align-items:flex-start;text-align:right;padding:14px;border-radius:18px;border:1px solid rgba(240,208,96,.3);background:linear-gradient(160deg,#10312a,#0a1f1b);font-family:inherit;cursor:pointer;width:100%}
+#featureCards .fc-ico{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(240,208,96,.14);border:1px solid rgba(240,208,96,.28);font-size:18px;color:#F0D060;font-weight:900}
+#featureCards .fc-body{flex:1;min-width:0}
+#featureCards .fc-name{display:block;font-size:14px;font-weight:900;color:#F6FBF7;margin-bottom:4px}
+#featureCards .fc-desc{display:block;font-size:12px;color:#A9C9B9;line-height:1.75}
+#featureCards .fc-bullets{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+#featureCards .fc-bullets li{font-size:11.5px;color:#8FB6A2;line-height:1.6}
+#featureCards .fc-bullets li:before{content:"• ";color:#F0D060}
+#featureCards .fc-pill{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:9px;background:rgba(240,208,96,.16);color:#F0D060;border:1px solid rgba(240,208,96,.3)}
+#featureCards .fc-empty{font-size:12.5px;color:#A9C9B9;padding:14px 16px;border-radius:16px;border:1px dashed rgba(169,201,185,.35)}
+</style>
+<script id="feature-cards-js-20261218">
+(function(){
+var DATA=null;
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function host(){
+var page=document.getElementById("testhub");
+if(!page)return null;
+var h=document.getElementById("featureCards");
+if(!h){h=document.createElement("div");h.id="featureCards";page.appendChild(h);}
+return h;
+}
+function paint(){
+var h=host();if(!h)return;
+if(!DATA||!DATA.items||!DATA.items.length){h.innerHTML='<div class="fc-head">مميزات المنصة</div><p class="fc-empty">المميزات هتظهر هنا.</p>';return;}
+h.innerHTML='<div class="fc-head">مميزات المنصة</div>'+DATA.items.map(function(it){
+var live=it.status==="live";
+return '<button type="button" class="fc-card" '+(live?'onclick="try{openPage(\''+esc(it.page||"")+'\')}catch(e){}"':'')+'>'+
+'<span class="fc-ico">'+(it.name||"").trim().charAt(0)+'</span>'+
+'<span class="fc-body"><span class="fc-name">'+esc(it.name)+'</span>'+
+'<span class="fc-desc">'+esc(it.description)+'</span>'+
+'<ul class="fc-bullets">'+(it.bullets||[]).map(function(b){return '<li>'+esc(b)+'</li>';}).join("")+'</ul>'+
+'<span class="fc-pill">'+(live?"متاحة دلوقتي":"قريب")+'</span></span></button>';
+}).join("");
+}
+function load(){fetch("data/features.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){DATA=d;paint();}).catch(function(){DATA={items:[]};paint();});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
+setTimeout(load,1500);
+setInterval(function(){if(!document.getElementById("featureCards"))load();},3000);
 })();
 </script>
 </body>
