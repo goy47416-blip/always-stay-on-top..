@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1120";
+window.__BUILD_STAMP="2026-12-18T1130";
 (function(){
 try{
 var seen="";
@@ -25747,7 +25747,7 @@ flag:'<img class="ic3d" src="assets/icons3d/scroll.png" alt="">',
 layers:'<img class="ic3d" src="assets/icons3d/books.png" alt="">',
 eye:'<img class="ic3d" src="assets/icons3d/gem.png" alt="">',
 clock:'<img class="ic3d" src="assets/icons3d/hourglass.png" alt="">',
-crown:'<img class="ic3d" src="assets/icons3d/crown.png" alt="">',
+crown:'<img class="ic3d" src="assets/icons3d/medal.png" alt="">',
 repeat:'<img class="ic3d" src="assets/icons3d/target.png" alt="">',
 grid4:'<img class="ic3d" src="assets/icons3d/medal.png" alt="">'
 ,
@@ -25829,7 +25829,7 @@ var MISSIONS=[
 {key:"wit",title:"اختبر ذكاءك",desc:"أسئلة تحتاج تفكير، مش حفظ.",ico:"medal",go:"quiz"},
 {key:"save",title:"مهمة الإنقاذ",desc:"لو عندك تراكمات، النظام يقسمها لمهام صغيرة قابلة للإنجاز.",ico:"shield",go:"schedule"},
 {key:"weekly",title:"التحدي الأسبوعي",desc:"أهداف واختبارات تتنافس فيها مع نفسك.",ico:"chart",go:"progress"},
-{key:"memory",title:"اختبر ذاكرتك",desc:"مراجعة سريعة لدرس قديم قبل ما تنساه.",ico:"crown",go:"quiz"},
+{key:"memory",title:"اختبر ذاكرتك",desc:"مراجعة سريعة لدرس قديم قبل ما تنساه.",ico:"medal",go:"quiz"},
 {key:"streak",title:"تحدي الاستمرارية",desc:"المحافظة على عادة دراسية صغيرة بانتظام.",ico:"clock",go:"timer"}
 ];
 
@@ -26361,7 +26361,7 @@ return schalCount();
 var CLOSET=[
 {key:"first",name:"أول خطوة",ico:"bolt",xp:1,hint:"اكسب أول نقطة خبرة"},
 {key:"x100",name:"مئة نقطة",ico:"medal",xp:100,hint:"وصل ١٠٠ نقطة خبرة"},
-{key:"x500",name:"خمس مية",ico:"crown",xp:500,hint:"وصل ٥٠٠ نقطة خبرة"},
+{key:"x500",name:"خمس مية",ico:"medal",xp:500,hint:"وصل ٥٠٠ نقطة خبرة"},
 {key:"x1500",name:"ألف وخمس مية",ico:"chart",xp:1500,hint:"وصل ١٥٠٠ نقطة خبرة"},
 {key:"streak3",name:"٣ أيام ورا بعض",ico:"clock",streak:3,hint:"٣ أيام نشاط ورا بعض"},
 {key:"streak7",name:"أسبوع كامل",ico:"clock",streak:7,hint:"٧ أيام نشاط ورا بعض"},
@@ -26369,7 +26369,7 @@ var CLOSET=[
 {key:"knowledge",name:"صيّاد المعرفة",ico:"brain",kind:"مهمة المعرفة",hint:"خلّص مهمة معرفة"},
 {key:"speed",name:"سريع البديهة",ico:"bolt",kind:"تحدي السرعة",hint:"خلّص تحدي سرعة"},
 {key:"wit",name:"حلّال المشاكل",ico:"medal",kind:"اختبار ذكائك",hint:"خلّص اختبار ذكاء"},
-{key:"memory",name:"مراجع الذاكرة",ico:"crown",kind:"اختبر ذاكرتك",hint:"راجع بطاقات ذاكرة"},
+{key:"memory",name:"مراجع الذاكرة",ico:"medal",kind:"اختبر ذاكرتك",hint:"راجع بطاقات ذاكرة"},
 {key:"streakchal",name:"محافظ على العادة",ico:"clock",kind:"تحدي الاستمرارية",hint:"خلّص تحدي استمرارية"}
 ];
 function arNum(n){
@@ -26476,7 +26476,7 @@ var box=document.getElementById("missionHub");
 if(!box)return;
 var shortcuts=[
 {name:"أهدافي",ico:"target",go:"goals"},
-{name:"الدولاب",ico:"crown",go:"closet"},
+{name:"الدولاب",ico:"medal",go:"closet"},
 {name:"اختبرني",ico:"brain",go:"quiz"},
 {name:"دروسي",ico:"book",go:"lessons"}
 ];
@@ -28795,6 +28795,7 @@ setTimeout(load,1500);
 setInterval(function(){if(!document.getElementById("featureCards"))load();},3000);
 })();
 </script>
+<style id="no-crown-anywhere-20261218">img[src*="crown"]{display:none!important}</style>
 </body>
 
 </html>  
