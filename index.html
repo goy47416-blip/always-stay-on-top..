@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2010";
+window.__BUILD_STAMP="2026-12-18T2020";
 (function(){
 try{
 var seen="";
@@ -29884,7 +29884,7 @@ var SEED=[{"id": "k-arabic", "lesson": "كويز اللغة العربية - م�
 function load(){var l=[];try{l=JSON.parse(localStorage.getItem("quizzes-v1")||"[]");}catch(e){l=[];}if(!Array.isArray(l))l=[];return l;}
 function merge(){var list=load();var have={};list.forEach(function(r){if(r&&r.id)have[r.id]=1;});var added=0;SEED.forEach(function(q){if(!have[q.id]){list.push(q);added++;}});if(added){try{localStorage.setItem("quizzes-v1",JSON.stringify(list));}catch(e){}}return added;}
 try{window.__quizSeedAdded=merge();}catch(e){}
-function subjOf(q){return q.subject||"عام";}
+function subjOf(q){var s=String(q.subject||"عام");if(/لغة\s*عربية|عربي|العربية/.test(s))return "عربي";if(/انجليز|إنجليز|english/i.test(s))return "إنجليزي";if(/كيمياء|chemistry/i.test(s))return "كيمياء";if(/فيزياء|physics/i.test(s))return "فيزياء";if(/رياض|math/i.test(s))return "رياضة";return s;}
 window.showQuizzes=function(){
 var box=document.getElementById("exQuizList")||document.getElementById("quizList");
 if(!box)return;
