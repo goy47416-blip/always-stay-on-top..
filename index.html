@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1020";
+window.__BUILD_STAMP="2026-12-18T1030";
 (function(){
 try{
 var seen="";
@@ -28663,7 +28663,7 @@ host.innerHTML='<div class="rq-head">كويزات جاهزة — كاملة مش
 return '<button type="button" class="rq-card" onclick="window.__rqOpen('+i+')">'+
 '<span class="rq-sub">'+esc(q.subject)+'</span>'+
 '<span class="rq-title">'+esc(q.title)+'</span>'+
-'<span class="rq-meta">'+ar((q.questions||[]).length)+' سؤال · '+esc(q.level||"متنوع")+'</span></button>';
+'<span class="rq-meta">'+ar((q.questions||[]).length)+' سؤال · '+esc((q.level==="mixed"||!q.level)?"متنوع":q.level)+'</span></button>';
 }).join("");
 }
 function load(){
