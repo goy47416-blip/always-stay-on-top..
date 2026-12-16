@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1930";
+window.__BUILD_STAMP="2026-12-18T1940";
 (function(){
 try{
 var seen="";
@@ -29841,6 +29841,43 @@ main.container{padding-bottom:96px!important}
 section.page{padding-bottom:0!important}
 footer.site-footer{margin-top:8px!important;padding-top:6px!important;padding-bottom:6px!important}
 </style>
+<style id="exam-pad-css-20261218">
+#speedtest,#miniexam,#exams,#challenge,#testhub,#quiz,#review{padding-bottom:96px!important}
+#speedtest.pad-fixed,#miniexam.pad-fixed,#exams.pad-fixed,#challenge.pad-fixed,#testhub.pad-fixed,#quiz.pad-fixed,#review.pad-fixed{padding-bottom:calc(220px + env(safe-area-inset-bottom))!important}
+</style>
+<script id="exam-pad-js-20261218">
+(function(){
+var IDS=["speedtest","miniexam","exams","challenge","testhub","quiz","review"];
+function hasFixed(sec){
+var els=sec.querySelectorAll("*");
+for(var i=0;i<els.length;i++){
+var el=els[i];
+var s=getComputedStyle(el);
+if(s.position==="fixed"&&s.display!=="none"&&s.visibility!=="hidden"&&el.getBoundingClientRect().height>0)return true;
+}
+return false;
+}
+function tune(){
+IDS.forEach(function(id){
+var sec=document.getElementById(id);
+if(!sec)return;
+if(getComputedStyle(sec).display==="none")return;
+if(hasFixed(sec))sec.classList.add("pad-fixed");
+else sec.classList.remove("pad-fixed");
+});
+}
+window.examPadTune=tune;
+var op=window.openPage;
+if(typeof op==="function"&&!op.__epad){
+var w=function(){var r=op.apply(this,arguments);setTimeout(tune,200);setTimeout(tune,900);return r;};
+w.__epad=1;window.openPage=w;
+}
+document.addEventListener("DOMContentLoaded",function(){setTimeout(tune,700);});
+setInterval(function(){
+IDS.forEach(function(id){var sec=document.getElementById(id);if(sec&&getComputedStyle(sec).display!=="none")tune();});
+},1500);
+})();
+</script>
 </body>
 
 </html>  
