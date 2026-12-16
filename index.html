@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1350";
+window.__BUILD_STAMP="2026-12-18T1400";
 (function(){
 try{
 var seen="";
@@ -29216,7 +29216,12 @@ try{if(localStorage.getItem(prefetchKey()))return;}catch(e){}
 var urls=["data/quizzes.json"];
 try{
 if(typeof BANK_SUBJECTS!=="undefined"&&BANK_SUBJECTS&&BANK_SUBJECTS.length){
-BANK_SUBJECTS.forEach(function(row){urls.push("bank/"+row[0]+".json");});
+BANK_SUBJECTS.forEach(function(row){
+var key=row[0];
+if(key==="ar")return;
+try{if(typeof window.trackKeyAllowed==="function"&&!window.trackKeyAllowed(key))return;}catch(error){}
+urls.push("bank/"+key+".json");
+});
 }
 }catch(e){}
 var index=0;
