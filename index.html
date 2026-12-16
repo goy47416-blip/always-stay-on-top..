@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1205";
+window.__BUILD_STAMP="2026-12-18T1210";
 (function(){
 try{
 var seen="";
@@ -49,10 +49,10 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218e">
+<link rel="stylesheet" href="app-1.css?v=20261218f">
 
 
-<link rel="stylesheet" href="app-2.css?v=20261218e">
+<link rel="stylesheet" href="app-2.css?v=20261218f">
 
 </head>
 
@@ -2299,6 +2299,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <section id="missions" class="page">
 <button class="back" onclick="openPage('home')">← الرئيسية</button>
 <div class="page-title"><h2>المهام</h2><p>اختار مهمة وابدأ، وكل مهمة بتفتح الشغل الحقيقي بتاعها.</p></div>
+<div id="tasksWeek"></div>
 <div id="missionHub"></div>
 </section>
 
@@ -26568,6 +26569,7 @@ html+='<button type="button" class="mh-card'+(status==="locked"?" is-locked":"")
 html+='</div><p id="missionNote" class="mh-note" style="display:none"></p>';
 box.innerHTML=html;
 }
+try{tasksWeekRender();}catch(error){}
 
 function missionShortcut(go){
 if(go==="quiz"){try{qbExamOpen();return;}catch(error){}}
@@ -28427,6 +28429,7 @@ window.smartStudyEdit=function(){
  else{var e=el('ssEditor');if(e)e.innerHTML='';}
 };
 window.smartStudyLessons=function(){closeSmartStudy();try{openPage('lessons');}catch(e){}}
+window.ssAPI={load:load,save:save,subById:subById,icoOf:icoOf,today:today,render:render,DAYS:DAYS,SLOTS:SLOTS,SUBS:SUBS,PAL:PAL};
 window.smartStudyMenu=function(){try{closeSmartStudy();openPage('hub',{hub:'menu'});}catch(e){}}
 function navActive(on){
  var all=document.querySelectorAll('button,a,li,div'),items=[],cls=null;
@@ -28867,6 +28870,104 @@ setInterval(function(){if(!document.getElementById("featureCards"))load();},3000
 <style id="no-crown-anywhere-20261218">img[src*="crown"]{display:none!important}</style>
 <style id="hero-no-crown-20261218">
 </style>
+<script id="tasks-week-js-20261218">
+function tasksWeekRender(){
+var box=document.getElementById("tasksWeek");
+if(!box)
+return;
+var api=window.ssAPI;
+if(!api||!api.load){
+box.innerHTML="";
+return;
+}
+var st=api.load();
+var tdy=api.today();
+var html='<div class="tw-wrap"><div class="tw-head"><div class="tw-day">اليوم</div>';
+api.SLOTS.forEach(function(slot,index){
+html+='<div class="tw-h">'+slot+'<small>'+api.SUBS[index]+'</small></div>';
+});
+html+='</div>';
+api.DAYS.forEach(function(day){
+html+='<div class="tw-row'+(day===tdy?" is-today":"")+'"><div class="tw-day">'+day+'</div>';
+if(day==="الجمعة"){
+html+='<div class="tw-rest">يوم راحة</div>';
+}else{
+for(var slot=0;slot<3;slot++){
+var id=(st.plan[day]||{})[slot];
+var sub=api.subById(st,id);
+if(!sub){
+html+='<button type="button" class="tw-cell empty" onclick="tasksWeekPick(\''+day+'\','+slot+')">فاضي</button>';
+}else{
+var done=!!st.done[day+"-"+slot];
+html+='<button type="button" class="tw-cell'+(done?" done":"")+'" style="background:'+sub.color+'55;border-color:'+sub.color+'" onclick="tasksWeekToggle(\''+day+'\','+slot+')" oncontextmenu="return tasksWeekPick(\''+day+'\','+slot+')">'+(done?'<span class="tw-tick">✓</span>':'')+api.icoOf(sub.name)+'<span>'+sub.name+'</span></button>';
+}
+}
+}
+html+='</div>';
+});
+html+='</div>';
+box.innerHTML=html;
+}
+
+function tasksWeekToggle(day,slot){
+var api=window.ssAPI;
+if(!api||!api.load)
+return;
+var st=api.load();
+var key=day+"-"+slot;
+if(st.done[key])
+delete st.done[key];
+else
+st.done[key]=true;
+api.save(st);
+tasksWeekRender();
+try{api.render();}catch(error){}
+}
+
+function tasksWeekPick(day,slot){
+var api=window.ssAPI;
+if(!api||!api.load)
+return;
+var st=api.load();
+var box=document.getElementById("tasksWeek");
+if(!box)
+return;
+var old=document.getElementById("twSheet");
+if(old)
+old.remove();
+var sheet=document.createElement("div");
+sheet.className="tw-sheet";
+sheet.id="twSheet";
+var html='<div class="tw-sheet-in"><h4>'+day+' — '+api.SLOTS[slot]+'</h4><div class="tw-opts">';
+st.subjects.forEach(function(sub){
+html+='<button type="button" onclick="tasksWeekSet(\''+day+'\','+slot+',\''+sub.id+'\')" style="border-color:'+sub.color+'">'+api.icoOf(sub.name)+'<span>'+sub.name+'</span></button>';
+});
+html+='<button type="button" onclick="tasksWeekSet(\''+day+'\','+slot+',\'\')">فاضي</button>';
+html+='</div><button type="button" class="tw-sheet-x" onclick="document.getElementById(\'twSheet\').remove()">إلغاء</button></div>';
+sheet.innerHTML=html;
+box.appendChild(sheet);
+}
+
+function tasksWeekSet(day,slot,id){
+var api=window.ssAPI;
+if(!api||!api.load)
+return;
+var st=api.load();
+if(!st.plan[day])
+st.plan[day]={};
+if(id)
+st.plan[day][slot]=id;
+else
+delete st.plan[day][slot];
+delete st.done[day+"-"+slot];
+api.save(st);
+var sheet=document.getElementById("twSheet");
+if(sheet)
+sheet.remove();
+tasksWeekRender();
+try{api.render();}catch(error){}
+}
+</script>
 </body>
 
 </html>  

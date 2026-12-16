@@ -1022,3 +1022,28 @@ html body #hubItems .hblock.inner:nth-child(6n+6)::after{content:none!important;
 #motdCard .motd-now{margin:10px 0 0;padding:9px 11px;border-radius:12px;background:rgba(var(--gold-rgb),.10);border:1px solid rgba(var(--gold-rgb),.22);font-size:12.5px;line-height:1.85;color:#d5e8da;text-align:right}
 #motdCard .motd-tag{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:rgba(var(--gold-rgb),.16);color:#F7E3A1;font-size:11px;font-weight:800;white-space:nowrap}
 #motdCard #motdNowText{display:block}
+
+/* صفحة المهام: جدول الأسبوع */
+#tasksWeek{margin:0 0 14px}
+#tasksWeek .tw-wrap{background:linear-gradient(168deg,#101a26,#0b1219);border:1px solid rgba(var(--gold-rgb),.26);border-radius:18px;padding:10px 10px 12px;box-shadow:var(--ink-shadow)}
+#tasksWeek .tw-head{display:grid;grid-template-columns:50px repeat(3,1fr);gap:6px;align-items:end;margin:0 0 6px}
+#tasksWeek .tw-head .tw-h{font-size:11px;font-weight:800;color:#f6f1e2;text-align:center;line-height:1.45}
+#tasksWeek .tw-head .tw-h small{display:block;font-size:9.5px;font-weight:600;color:#9fb8a8}
+#tasksWeek .tw-head .tw-day{font-size:11px;font-weight:800;color:#f6f1e2;text-align:center;padding-bottom:2px}
+#tasksWeek .tw-row{display:grid;grid-template-columns:50px repeat(3,1fr);gap:6px;align-items:stretch;padding:5px 0;border-top:1px solid rgba(255,255,255,.07)}
+#tasksWeek .tw-row:nth-of-type(2){border-top:0}
+#tasksWeek .tw-day{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#e6f0e9}
+#tasksWeek .tw-row.is-today .tw-day{color:#F7E3A1}
+#tasksWeek .tw-cell{position:relative;min-height:58px;border-radius:14px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:11px;font-weight:800;line-height:1.2;cursor:pointer}
+#tasksWeek .tw-cell svg{width:18px;height:18px}
+#tasksWeek .tw-cell.empty{background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.2);color:#8fa79a;font-weight:700}
+#tasksWeek .tw-cell.done{box-shadow:inset 0 0 0 2px rgba(53,208,127,.6)}
+#tasksWeek .tw-tick{position:absolute;top:-6px;inset-inline-start:-6px;width:20px;height:20px;border-radius:50%;background:#2bb673;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+#tasksWeek .tw-rest{grid-column:2 / span 3;min-height:46px;border-radius:14px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#9fb8a8}
+#tasksWeek .tw-sheet{position:fixed;inset:0;z-index:60;background:rgba(3,8,6,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+#tasksWeek .tw-sheet-in{width:100%;max-width:380px;background:#101a26;border:1px solid rgba(var(--gold-rgb),.3);border-radius:18px;padding:14px}
+#tasksWeek .tw-sheet-in h4{margin:0 0 10px;font-size:13px;color:#F7E3A1;text-align:right}
+#tasksWeek .tw-opts{display:flex;flex-wrap:wrap;gap:8px}
+#tasksWeek .tw-opts button{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:12px;font-weight:800;padding:8px 10px}
+#tasksWeek .tw-opts button svg{width:15px;height:15px}
+#tasksWeek .tw-sheet-x{margin-top:12px;width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#dfe9e2;font:inherit;font-size:12.5px;font-weight:800;padding:10px}
