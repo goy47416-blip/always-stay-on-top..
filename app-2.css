@@ -1093,3 +1093,5 @@ html body #hubItems .hblock.inner:nth-child(6n+6)::after{content:none!important;
 #challenge .qr-option.wrong{background:#F3D2CE!important;border:2px solid #B3261E!important}
 #challenge .qr-option.right .ch-tick{background:#2E7D32!important}
 #challenge .qr-option.wrong .ch-tick{background:#B3261E!important}
+#challenge{padding-bottom:calc(200px + env(safe-area-inset-bottom))!important}
+#challenge .mini-card{padding-bottom:18px!important}
