@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1400";
+window.__BUILD_STAMP="2026-12-18T1415";
 (function(){
 try{
 var seen="";
@@ -8260,6 +8260,42 @@ stats.sort(
 const best=
 stats[0];
 
+let quizResults=[];
+
+try{
+quizResults=JSON.parse(
+localStorage.getItem("readyQuizResults-v1")||"[]"
+);
+}catch(error){
+quizResults=[];
+}
+
+if(!Array.isArray(quizResults))
+quizResults=[];
+
+const quizCount=
+quizResults.length;
+
+const quizAvg=
+quizCount
+?
+Math.round(
+quizResults.reduce(
+(a,r)=>a+(Number(r.pct)||0),0
+)/quizCount
+)
+:0;
+
+const quizBest=
+quizCount
+?
+Math.max.apply(
+null,
+quizResults.map(r=>Number(r.pct)||0)
+)
+:0;
+
+
 
 box.innerHTML=`
 
@@ -8430,6 +8466,32 @@ ${diaryTotal}
 <p class="achievement-small">
 يوم مكتوب في يومياتك
 </p>
+
+</div>
+
+
+<div class="achievement-card">
+
+<h3>
+الكويزات
+</h3>
+
+<div class="achievement-number">
+${quizAvg}%
+</div>
+
+<p class="achievement-small">
+${quizCount} كويز — أحسن نتيجة ${quizBest}%
+</p>
+
+<div class="achievement-progress">
+
+<div
+class="achievement-progress-bar"
+style="width:${quizAvg}%">
+</div>
+
+</div>
 
 </div>
 
@@ -29191,12 +29253,11 @@ store.push({id:CUR.id,right:right,total:total,pct:pct,at:Date.now()});
 try{if(String(CUR.id).indexOf("secret-")===0)secretSave({day:secretDay(),done:true,right:right,total:total,at:Date.now()});}catch(e){}
 localStorage.setItem("readyQuizResults-v1",JSON.stringify(store.slice(-100)));}catch(e){}
 try{if(window.__cheer)window.__cheer(passed?"abovePass":"belowPass");}catch(e){}
-try{if(typeof xpAward==="function"){xpAward(passed?40:15,"كويز جاهز",CUR.title,"ready-"+CUR.id+"-"+new Date().toISOString().slice(0,10));}}catch(e){}
 var o=overlay();
 var sub=o.querySelector(".rq-submit");if(sub)sub.remove();
 var done=document.createElement("div");done.className="rq-done";
 done.innerHTML=(passed?'<div class="rq-cup">🏆</div>':'')+
-'<div class="rq-score">'+ar(right)+' من '+ar(total)+'</div>'+
+'<div class="rq-score">'+ar(right)+' من '+ar(total)+' — '+ar(pct)+'%</div>'+
 '<p>'+(passed?"عدّيت النص — شغل نضيف، كمّل بنفس النفس.":"عاش على المحاولة، اللي بيحاول بيكسب في الآخر.")+'</p>'+
 '<button type="button" class="primary" onclick="window.__rqAgain()">أعد الكويز</button>'+
 '<button type="button" onclick="window.__rqHome()">رجوع للرئيسية</button>';
