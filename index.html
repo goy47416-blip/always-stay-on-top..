@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2320";
+window.__BUILD_STAMP="2026-12-18T2330";
 (function(){
 try{
 var seen="";
@@ -26419,6 +26419,21 @@ if(hint)hint.textContent="الدرس ده مفيهوش أسئلة كفاية د�
 });
 }
 var SPEED={key:"",pool:[],i:0,score:0,timer:null,left:0,total:0,locked:false,stage:"speedStage",mode:"speed",lesson:""};
+
+(function(){
+var lastPg=null;
+setInterval(function(){
+try{
+if(!document.body)return;
+var pg=document.body.getAttribute("data-pg");
+if(pg!=="miniexam"){lastPg=null;return;}
+if(lastPg==="miniexam")return;
+lastPg="miniexam";
+var pick=document.getElementById("miniPick");
+if(pick&&!pick.children.length&&typeof miniPaintSubjects==="function")miniPaintSubjects();
+}catch(error){}
+},900);
+})();
 
 function speedSubjectName(key){
 var row=BANK_SUBJECTS.filter(function(r){return r[0]===key;})[0];
