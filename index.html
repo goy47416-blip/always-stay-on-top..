@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1730";
+window.__BUILD_STAMP="2026-12-18T1740";
 (function(){
 try{
 var seen="";
@@ -11539,7 +11539,13 @@ err=document.createElement("p");
 
 err.id="authErr";
 
+const submitBtn=form.querySelector(".start-btn");
+
+if(submitBtn){
+form.insertBefore(err,submitBtn);
+}else{
 form.appendChild(err);
+}
 
 }
 
@@ -29631,7 +29637,7 @@ color:#ffb4b4!important;
 font-weight:800!important;
 font-size:13px!important;
 text-align:center!important;
-margin:8px 0 0!important;
+margin:2px 0 10px!important;
 }
 /* زرار القلم العايم مش محتاجينه في صفحة الدروس وبيغطي المحتوى */
 body[data-pg="lessons"] #wbFab{display:none!important}
