@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1512";
+window.__BUILD_STAMP="2026-12-18T1515";
 (function(){
 try{
 var seen="";
@@ -16012,6 +16012,9 @@ return '<div class="lib-point">• '+escText(point)+'</div>';
 '<button class="secondary-btn" onclick="summaryRemove('+item.id+')">حذف</button></div></div>';
 
 }).join("")+'</div>';
+
+box.innerHTML+='<div class="page-fill-empty pfe-compact"><p class="pfe-text">عايز ملخص جديد؟ من بنك الأسئلة اعمل ملخص ودوس «احفظها في المكتبة».</p><button type="button" class="add-btn" onclick="openPage(\'qbank\')">افتح بنك الأسئلة</button></div>';
+try{setTimeout(fillEmptyBlocks,60);}catch(error){}
 
 }
 
