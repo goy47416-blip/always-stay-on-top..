@@ -1072,3 +1072,15 @@ html body #hubItems .hblock.inner:nth-child(6n+6)::after{content:none!important;
 .ch-progress{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 4px}
 .ch-progress i{display:block;height:100%;background:linear-gradient(90deg,#F0D060,#35d07f);border-radius:999px;transition:width .25s}
 .ch-timer{font-size:13px;font-weight:900;color:#F7E3A1;background:rgba(240,208,96,.14);border:1px solid rgba(240,208,96,.35);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* تحدي اليوم: تباين الحروف، مساحة علوية، زرار بعرض الشاشة */
+#challenge{padding-top:40px!important}
+#challenge .page-title{margin-top:6px!important}
+#challenge .qr-option{background:#EDE4D2!important;color:#1B1408!important;border:1px solid rgba(27,20,8,.22)!important;gap:12px!important}
+#challenge .qr-option .qr-letter{flex:0 0 30px!important;width:30px!important;height:30px!important;border-radius:50%!important;background:#6C5BA7!important;color:#fff!important;font-weight:900!important;font-size:13.5px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#challenge .qr-option .qr-opt-text{color:#1B1408!important;font-weight:700!important}
+#challenge .qr-option.picked{background:#EDE7F8!important;border:2px solid #6C5BA7!important}
+#challenge .qr-option.right{background:#CFE8C9!important;border:2px solid #2E7D32!important}
+#challenge .qr-option.wrong{background:#F3D2CE!important;border:2px solid #B3261E!important}
+#challenge .ch-next-row{margin-top:14px}
+#challenge .ch-next{display:block;width:100%;border:0;border-radius:16px;padding:15px 18px;font:inherit;font-size:15px;font-weight:900;color:#20180a;background:linear-gradient(160deg,#F0D060,#D9A93C);box-shadow:0 10px 24px rgba(0,0,0,.35)}

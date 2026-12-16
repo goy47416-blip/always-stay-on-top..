@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1305";
+window.__BUILD_STAMP="2026-12-18T1310";
 (function(){
 try{
 var seen="";
@@ -49,10 +49,10 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218l">
+<link rel="stylesheet" href="app-1.css?v=20261218m">
 
 
-<link rel="stylesheet" href="app-2.css?v=20261218l">
+<link rel="stylesheet" href="app-2.css?v=20261218m">
 
 </head>
 
@@ -23540,7 +23540,7 @@ return '<button class="qr-option" id="chOpt'+oi+'" onclick="challengePick('+oi+'
 }else{
 html+='<textarea class="qr-text" rows="3" id="chText" placeholder="اكتب إجابتك" oninput="challengeType(this.value)"></textarea>';
 }
-html+='<div class="plan-row" style="margin-top:12px"><button class="plan-btn" onclick="challengeNext()">'+(index+1>=total?"خلّص وشوف نتيجتك":"التالي")+'</button></div></div>';
+html+='<div class="ch-next-row"><button type="button" class="ch-next" onclick="challengeNext()">'+(index+1>=total?"خلّص وشوف نتيجتك":"التالي")+'</button></div></div>';
 host.innerHTML=html;
 challengeStartTimer();
 }
@@ -23569,6 +23569,8 @@ function challengePick(oi){
 if(!challengeRun)
 return;
 challengeRun.answers[challengeRun.index]={picked:oi};
+try{if(window.__chTimer)clearInterval(window.__chTimer);window.__chTimer=null;}catch(error){}
+setTimeout(function(){try{challengeNext();}catch(error){}},500);
 for(let i=0;i<8;i++){
 const btn=document.getElementById("chOpt"+i);
 if(btn)btn.classList.toggle("picked",i===oi);
