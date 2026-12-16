@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1610";
+window.__BUILD_STAMP="2026-12-18T1620";
 (function(){
 try{
 var seen="";
@@ -5838,15 +5838,19 @@ box.innerHTML=`
 <div class="subject-box">
 
 <p class="empty">
-لسه مفيش مواد.
+لسه مفيش مواد. اكتب اسم المادة تحت واضغط «+ إضافة مادة»، وبعدها ضيف الدروس جواها.
 </p>
 
 </div>
 `;
 
+const planEmpty=document.getElementById("planBlock");
+if(planEmpty)planEmpty.style.display="none";
 return;
 
 }
+const planFilled=document.getElementById("planBlock");
+if(planFilled)planFilled.style.display="";
 
 const dayOptions=
 scheduleDays.map(function(name,index){
