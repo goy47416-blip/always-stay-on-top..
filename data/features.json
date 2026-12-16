@@ -58,10 +58,10 @@
     "مكافآت على قد صعوبة التحدي",
     "أسئلة من دروس سابقة، ومفيش تكرار قبل ما الدورة تخلص"
    ],
-   "icon": "crown",
+   "icon": "key",
    "page": "missions",
    "status": "planned",
-   "icon_file": "assets/icons3d/crown.png"
+   "icon_file": "assets/icons3d/key.png"
   }
  ]
 }
