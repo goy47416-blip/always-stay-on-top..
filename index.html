@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1345";
+window.__BUILD_STAMP="2026-12-18T1350";
 (function(){
 try{
 var seen="";
@@ -28771,7 +28771,8 @@ setTimeout(fill,600);setTimeout(fill,1500);
 #speedtest .sp-top .sp-count{unicode-bidi:isolate!important;direction:rtl!important;display:inline-block!important;font-size:13px!important;color:#F0D060!important}
 #speedtest .sp-q[dir="ltr"]{direction:ltr!important;text-align:left!important;unicode-bidi:isolate!important;font-family:"Segoe UI",system-ui,sans-serif!important}
 #speedtest .sp-opt{text-align:right!important}
-#speedtest #speedStage{min-height:calc(100vh - 250px)!important;display:flex!important;flex-direction:column!important}
+#speedtest.sp-running #speedStage{min-height:calc(100vh - 250px)!important;display:flex!important;flex-direction:column!important}
+#speedtest #speedStage:empty{display:none!important;min-height:0!important}
 #speedtest #speedStage .sp-opts{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:10px!important}
 #speedtest #speedWhy{margin-top:auto!important;padding-bottom:8px!important}
 #speedtest .sp-done{min-height:60vh!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
