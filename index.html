@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0840";
+window.__BUILD_STAMP="2026-12-18T0850";
 (function(){
 try{
 var seen="";
@@ -4113,6 +4113,7 @@ return '<button class="hblock inner" style="--inner-bg:'+tint+';--item-wash:'+it
 }
 
 function openPage(page,options){
+try{if(typeof quizState!=="undefined"&&quizState){closeQuizRunner();}}catch(error){}
 setTimeout(function(){if(page==="pdf"||page==="summaries"){try{shelfRender();}catch(error){}}
 if(page==="settings"){try{displayNamePaint();}catch(error){}try{teacherStorePaint();}catch(error){}}
 if(page==="lessons"){try{planRender();}catch(error){}}
