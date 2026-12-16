@@ -21,3 +21,9 @@
 - PDF.js (pdf.min.js + pdf.worker.min.js + cmaps + standard_fonts) — Mozilla — رخصة Apache 2.0 — https://github.com/mozilla/pdf.js
   - مستضاف جوّه الريبو في `assets/pdfjs/` (مفيش أي طلب لسيرفر خارجي وقت التشغيل).
   - الترخيص: https://www.apache.org/licenses/LICENSE-2.0
+
+## قراءة نص الصور (OCR)
+- Tesseract.js v5 (tesseract.min.js) — رخصة Apache 2.0 — https://github.com/naptha/tesseract.js
+  - بيتحمّل من CDN وقت الحاجة: `https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js`
+  - بيستخدم في «استخراج النص من صورة الواجب»: بيقرا الصورة بالعربي والإنجليزي وبيحط النص في خانة الواجب.
+  - الترخيص: https://www.apache.org/licenses/LICENSE-2.0
