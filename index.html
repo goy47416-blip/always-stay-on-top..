@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1250";
+window.__BUILD_STAMP="2026-12-18T1255";
 (function(){
 try{
 var seen="";
@@ -26056,7 +26056,8 @@ page.style.paddingBottom="0";
 }
 var picker=document.getElementById("speedLessonPick");
 if(picker){
-picker.style.flex=running?"0 0 auto":"1 1 auto";
+picker.style.flex=running?"0 0 auto":"1 1 0";
+picker.style.minHeight="0";
 picker.style.maxHeight=running?"150px":"none";
 picker.style.overflowY="auto";
 }
