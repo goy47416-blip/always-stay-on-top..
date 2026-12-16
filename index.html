@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2330";
+window.__BUILD_STAMP="2026-12-18T2340";
 (function(){
 try{
 var seen="";
@@ -15089,7 +15089,7 @@ qbGet();
 
 if(!list.length){
 
-box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش أسئلة. ضيف أول سؤال من فوق.</p></div>';
+box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش أسئلة محفوظة. الأسئلة بتتضاف من «بنك الأسئلة»، وأي سؤال تسأله هنا بيتحفظ مع الجواب.</p><button type="button" class="add-btn" onclick="openPage(\'qbank\')">افتح بنك الأسئلة</button></div>';
 
 return;
 
@@ -20419,7 +20419,7 @@ return '<div class="arch-lesson"><div class="arch-title">'+(lesson.done?"✅ ":"
 
 if(!found){
 
-html='<div class="home-block"><p class="hint-text">'+(term?"مفيش درس فيه «"+escText(term)+"».":"لسه مفيش دروس مسجلة. ضيفها من «دروسي».")+'</p></div>';
+html='<div class="home-block"><p class="hint-text">'+(term?"مفيش درس فيه «"+escText(term)+"».":"لسه مفيش دروس مسجلة عندك. الدروس بتتسجل من صفحة «دروسي».")+'</p>'+(term?'':'<button type="button" class="add-btn" onclick="openPage(\'lessons\')">افتح دروسي</button>')+'</div>';
 
 }
 
@@ -27885,6 +27885,54 @@ VID_INDEX_P=fetch("teachers/search-index.json",{cache:"force-cache"}).then(funct
 return VID_INDEX_P;
 }
 
+function videosSuggest(){
+var box=document.getElementById("vidSearchAllResults");
+if(!box)return;
+if(box.getAttribute("data-sugg")==="1")return;
+var hint=document.getElementById("vidSearchAllHint");
+var input=document.getElementById("vidSearchAllInput");
+if(input&&input.value.trim())return;
+if(hint)hint.textContent="بجيب فيديوهات من مدرسين موادك...";
+vidIndexLoad().then(function(data){
+var teachers=data.t||[],videos=data.v||[];
+var grade=(typeof gradeGet==="function")?gradeGet():"أولى ثانوي";
+var rows=[];
+videos.forEach(function(raw){
+var t=teachers[raw[2]]||[];
+if(!t.length)return;
+try{if(typeof trackSubjectAllowed==="function"&&!trackSubjectAllowed(t[2]))return;}catch(error){}
+var obj={videoId:raw[0],title:raw[1],grade:raw[4],duration:raw[3]||"",channel:t[1]||""};
+try{if(typeof videoFitsGrade==="function"&&!videoFitsGrade(obj,grade))return;}catch(error){}
+rows.push(obj);
+});
+rows=rows.slice(0,12);
+if(!rows.length){
+if(hint)hint.textContent="";
+box.innerHTML='<p class="hint-text">مفيش فيديوهات لصفك في الفهرس دلوقتي — اكتب اسم الدرس ودوّر.</p>';
+return;
+}
+box.setAttribute("data-sugg","1");
+if(hint)hint.textContent=rows.length+" فيديو من موادك";
+videoRows(box,rows,"فيديوهات من مدرسين موادك · "+grade,function(row){return [row.channel,row.duration].filter(Boolean).join(" · ");});
+}).catch(function(){
+if(hint)hint.textContent="";
+box.innerHTML='<p class="hint-text">مش قادر أجيب الفهرس دلوقتي. اكتب اسم الدرس ودوّر.</p>';
+});
+}
+
+(function(){
+var lastPg=null;
+setInterval(function(){
+try{
+if(!document.body)return;
+if(document.body.getAttribute("data-pg")!=="videos"){lastPg=null;return;}
+if(lastPg==="videos")return;
+lastPg="videos";
+if(typeof videosSuggest==="function")videosSuggest();
+}catch(error){}
+},900);
+})();
+
 function vidSearchAllReset(){
 var box=document.getElementById("vidSearchAllResults");
 if(box)box.innerHTML="";
@@ -27900,6 +27948,7 @@ var box=document.getElementById("vidSearchAllResults");
 var hint=document.getElementById("vidSearchAllHint");
 if(!input||!box)
 return;
+box.removeAttribute("data-sugg");
 var query=input.value.trim();
 if(vidNorm(query).length<2){
 box.innerHTML="";
