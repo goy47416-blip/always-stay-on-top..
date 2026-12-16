@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1312";
+window.__BUILD_STAMP="2026-12-18T1315";
 (function(){
 try{
 var seen="";
@@ -49,10 +49,10 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218n">
+<link rel="stylesheet" href="app-1.css?v=20261218o">
 
 
-<link rel="stylesheet" href="app-2.css?v=20261218n">
+<link rel="stylesheet" href="app-2.css?v=20261218o">
 
 </head>
 
@@ -23450,7 +23450,7 @@ function challengeDayNum(){
 const now=new Date();
 return Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
 }
-function challengeDailyKey(){return "challenge-set-v1-"+todayKey();}
+function challengeDailyKey(){return "challenge-set-v2-"+todayKey();}
 function challengeSeedShuffle(list,seed){
 let state=seed||1;
 const rnd=function(){state=(state*9301+49297)%233280;return state/233280;};
@@ -23462,7 +23462,7 @@ const day=challengeDayNum();
 try{
 const cached=JSON.parse(localStorage.getItem(challengeDailyKey())||"null");
 if(cached&&cached.day===day&&cached.questions&&cached.questions.length){
-challengeRun={questions:cached.questions,index:0,answers:{},score:0,subject:"",startedAt:Date.now()};
+challengeRun={questions:cached.questions,index:0,answers:{},score:0,subject:"",locked:false,startedAt:Date.now()};
 challengeRenderOne();
 return;
 }
@@ -23470,8 +23470,19 @@ return;
 const host=document.getElementById("challengeBody");
 if(host)host.innerHTML='<p class="sp-hint">بجهّز أسئلة النهاردة…</p>';
 const keys=(typeof bankSubjectsForTrack==="function")?bankSubjectsForTrack().map(function(row){return row[0];}):["ar"];
-Promise.all(keys.map(function(key){return bankFetch(key).catch(function(){return null;});})).then(function(list){
+fetch("data/quizzes.json?t="+Date.now(),{cache:"no-store"}).then(function(response){return response.ok?response.json():null;}).catch(function(){return null;}).then(function(ready){
 const pool=[];
+if(ready&&ready.quizzes){
+ready.quizzes.forEach(function(quiz){
+try{if(typeof trackSubjectAllowed==="function"&&!trackSubjectAllowed(quiz.subject))return;}catch(error){}
+(quiz.questions||[]).forEach(function(item){
+if(item&&item.q&&item.options&&item.options.length>=2)
+pool.push({q:item.q,options:item.options.slice(0,4),a:item.answer,explain:item.explain||"",subject:quiz.subject});
+});
+});
+}
+if(pool.length>=10)return pool;
+return Promise.all(keys.map(function(key){return bankFetch(key).catch(function(){return null;});})).then(function(list){
 list.forEach(function(data){
 if(!data)return;
 const lessons=bankLessons(data);
@@ -23482,15 +23493,18 @@ if(item&&item.q&&item.options&&item.options.length>=2)pool.push(item);
 });
 });
 });
-if(pool.length<10)throw new Error("few");
+return pool;
+});
+}).then(function(pool){
+if(!pool||pool.length<10)throw new Error("few");
 challengeSeedShuffle(pool,day*7+3);
 const picked=pool.slice(0,10).map(function(item){
 let ci=(typeof item.ci==="number")?item.ci:item.options.indexOf(item.a);
 if(ci<0)ci=0;
-return {q:item.q,options:item.options.slice(0,4),a:item.a,ci:ci};
+return {q:item.q,options:item.options.slice(0,4),a:item.a,ci:ci,explain:item.explain||""};
 });
 try{localStorage.setItem(challengeDailyKey(),JSON.stringify({day:day,questions:picked}));}catch(error){}
-challengeRun={questions:picked,index:0,answers:{},score:0,subject:"",startedAt:Date.now()};
+challengeRun={questions:picked,index:0,answers:{},score:0,subject:"",locked:false,startedAt:Date.now()};
 challengeRenderOne();
 }).catch(function(){
 challengeBeginLegacy();
@@ -23540,6 +23554,7 @@ return '<button class="qr-option" id="chOpt'+oi+'" onclick="challengePick('+oi+'
 }else{
 html+='<textarea class="qr-text" rows="3" id="chText" placeholder="اكتب إجابتك" oninput="challengeType(this.value)"></textarea>';
 }
+html+='<p class="ch-explain" id="chExplain" hidden></p>';
 html+='<div class="ch-next-row"><button type="button" class="ch-next" onclick="challengeNext()">'+(index+1>=total?"خلّص وشوف نتيجتك":"التالي")+'</button></div></div>';
 host.innerHTML=html;
 challengeStartTimer();
@@ -23568,9 +23583,35 @@ try{challengeNext();}catch(error){}
 function challengePick(oi){
 if(!challengeRun)
 return;
+if(challengeRun.locked)return;
+challengeRun.locked=true;
 challengeRun.answers[challengeRun.index]={picked:oi};
 try{if(window.__chTimer)clearInterval(window.__chTimer);window.__chTimer=null;}catch(error){}
-setTimeout(function(){try{challengeNext();}catch(error){}},500);
+const question=challengeRun.questions[challengeRun.index]||{};
+const right=(typeof question.ci==="number")?question.ci:-1;
+for(let i=0;i<8;i++){
+const btn=document.getElementById("chOpt"+i);
+if(!btn)continue;
+btn.disabled=true;
+btn.style.pointerEvents="none";
+btn.classList.remove("picked");
+if(i===oi)btn.classList.add("picked");
+if(i===right)btn.classList.add("right");
+else if(i===oi)btn.classList.add("wrong");
+if(i===oi){
+const tick=document.createElement("span");
+tick.className="ch-tick";
+tick.textContent="✓";
+btn.appendChild(tick);
+}
+}
+const card=document.getElementById("chExplain");
+if(card){
+const answerText=(question.options&&typeof right==="number"&&question.options[right])?question.options[right]:(question.a||"");
+card.textContent=question.explain?("الصح: "+answerText+" — "+question.explain):("الصح: "+answerText);
+card.hidden=false;
+}
+setTimeout(function(){try{challengeNext();}catch(error){}},question.explain?1400:600);
 for(let i=0;i<8;i++){
 const btn=document.getElementById("chOpt"+i);
 if(btn)btn.classList.toggle("picked",i===oi);
@@ -23594,6 +23635,7 @@ challengeFinish();
 return;
 }
 challengeRun.index++;
+challengeRun.locked=false;
 challengeRenderOne();
 }
 
