@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1800";
+window.__BUILD_STAMP="2026-12-18T1810";
 (function(){
 try{
 var seen="";
@@ -93,7 +93,7 @@ Always Stay on Top
 <p class="gate-dhikr">وَٱلَّذِينَ جَآءُو مِنۢ بَعْدِهِمْ يَقُولُونَ رَبَّنَا ٱغْفِرْ لَنَا وَلِإِخْوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلْإِيمَٰنِ وَلَا تَجْعَلْ فِى قُلُوبِنَا غِلًّۭا لِّلَّذِينَ ءَامَنُوا۟ رَبَّنَآ إِنَّكَ رَءُوفٌۭ رَّحِيمٌ<span class="gate-ref">سورة الحَشۡرِ، الآية ١٠</span></p>
 </div>
 
-<button class="start-btn gate-btn" onclick="startPlatform()">
+<button class="start-btn gate-btn" id="gateStartBtn" onclick="startPlatform()">
 ابدأ
 </button>
 
@@ -3795,6 +3795,17 @@ home.insertBefore(card,home.firstElementChild);
 }
 
 function startPlatform(){
+
+const authCheck=authData();
+
+if(authCheck&&authCheck.hash&&!authSessionValid(authCheck)){
+
+authInit();
+
+return;
+
+}
+
 try{poolEnsure();}catch(error){}
 
 
@@ -11072,6 +11083,11 @@ screen.classList.add("gate-mode");
 if(box)
 box.style.display="none";
 
+const gateBtnOn=document.getElementById("gateStartBtn");
+
+if(gateBtnOn)
+gateBtnOn.style.display="";
+
 const pitch=
 document.getElementById("startPitch");
 
@@ -11105,6 +11121,11 @@ if(!box)
 return;
 
 box.style.display="";
+
+const gateBtn=document.getElementById("gateStartBtn");
+
+if(gateBtn)
+gateBtn.style.display="none";
 
 const data=
 authData();
@@ -11382,6 +11403,11 @@ document.getElementById("authArea");
 if(!box)
 return;
 
+const gateBtnRec=document.getElementById("gateStartBtn");
+
+if(gateBtnRec)
+gateBtnRec.style.display="none";
+
 box.innerHTML=`
 
 <div class="auth-form">
@@ -11433,6 +11459,8 @@ authData();
 
 if(!data){
 notify("مفيش حساب محفوظ على الجهاز ده.");
+
+authErrShow("مفيش حساب محفوظ على الجهاز ده.");
 return;
 }
 
@@ -11453,11 +11481,15 @@ document.getElementById("recPass2").value;
 
 if(pass.length<4){
 notify("الباسورد لازم 4 حروف على الأقل.");
+
+authErrShow("الباسورد لازم 4 حروف على الأقل.");
 return;
 }
 
 if(pass!==pass2){
 notify("الباسوردين مش زي بعض.");
+
+authErrShow("الباسوردين مش زي بعض.");
 return;
 }
 
@@ -11479,6 +11511,8 @@ if(codeHash===data.codeHash){
 applyNew();
 }else{
 notify("الكود مش مظبوط.");
+
+authErrShow("الكود مش مظبوط — راجع الكود أو اكتب اليوزر والرقم صح.");
 }
 });
 return;
@@ -11494,10 +11528,47 @@ authContactNorm(contact);
 
 if(!user||!contact||!okUser||!okContact){
 notify("اليوزر والرقم أو الإيميل مش مظبوطين.");
+
+authErrShow("اليوزر والرقم أو الإيميل مش مظبوطين.");
 return;
 }
 
 applyNew();
+
+}
+
+function authErrShow(message){
+
+try{
+
+const box=document.getElementById("authArea");
+
+const form=box?box.querySelector(".auth-form"):null;
+
+if(!form)
+return;
+
+let err=document.getElementById("authErr");
+
+if(!err){
+
+err=document.createElement("p");
+
+err.id="authErr";
+
+const submitBtn=form.querySelector(".start-btn");
+
+if(submitBtn){
+form.insertBefore(err,submitBtn);
+}else{
+form.appendChild(err);
+}
+
+}
+
+err.textContent=message;
+
+}catch(error){}
 
 }
 
