@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2380";
+window.__BUILD_STAMP="2026-12-18T2390";
 (function(){
 try{
 var seen="";
@@ -562,6 +562,7 @@ Always Stay on Top
 </div>
 
 <div class="home-block" id="hubSearchWrap" style="display:none">
+<div id="hubRecent"></div>
 <input id="hubSearch" placeholder="دوّر على صفحة — اكتب اسم الحاجة" autocomplete="off" oninput="hubFilter(this.value)">
 <p class="hint-text" id="hubSearchNote"></p>
 <div id="hubSearchResults"></div>
@@ -4136,6 +4137,52 @@ box.innerHTML='<div class="dash-head"><div class="tile3d">'+'<span class="i3d"><
 '<button type="button" class="menu-badges" onclick="openPage(\'closet\')"><span class="i3d"><img src="assets/icons3d/medal.png" alt=""></span><b>الشارات</b><small>'+(badges?badges+" مفتوحة":"شوف شاراتك")+'</small></button>';
 }
 
+var HUB_RECENT_KEY="astot-recent-pages-v1";
+function hubRecentPush(page){
+if(!page||page==="home"||page==="hub")return;
+try{
+var list=JSON.parse(localStorage.getItem(HUB_RECENT_KEY)||"[]")||[];
+list=list.filter(function(item){return item&&item.page&&item.page!==page;});
+list.unshift({page:page,at:Date.now()});
+localStorage.setItem(HUB_RECENT_KEY,JSON.stringify(list.slice(0,3)));
+}catch(error){}
+}
+function hubPageTitle(page){
+try{
+var sec=document.getElementById(page);
+if(!sec)return "";
+var head=sec.querySelector(".page-title h2")||sec.querySelector("h2");
+return head?(head.textContent||"").replace(/\s+/g," ").trim():"";
+}catch(error){return "";}
+}
+function hubRecentRender(){
+var box=document.getElementById("hubRecent");
+if(!box)return;
+var list=[];
+try{list=JSON.parse(localStorage.getItem(HUB_RECENT_KEY)||"[]")||[];}catch(error){list=[];}
+var rows=list.map(function(item){
+return {page:item.page,title:hubPageTitle(item.page)};
+}).filter(function(row){return row.title;});
+if(!rows.length){box.innerHTML="";return;}
+box.innerHTML='<div class="hr-wrap"><span class="hr-lbl">آخر اللي فتحته</span>'+rows.map(function(row){
+return '<button type="button" class="hr-chip" onclick="openPage(\''+row.page+'\')">'+escText(row.title)+'</button>';
+}).join("")+'</div>';
+}
+(function(){
+try{
+document.addEventListener("click",function(event){
+try{
+var el=event.target;
+while(el&&el!==document.body&&!el.getAttribute){el=el.parentNode;}
+if(!el||!el.getAttribute)return;
+var code=el.getAttribute("onclick")||"";
+var match=/openPage\(['"]([a-zA-Z0-9_-]+)['"]/.exec(code);
+if(match&&match[1])hubRecentPush(match[1]);
+}catch(error){}
+},true);
+}catch(error){}
+})();
+
 function hubFilter(term){
 var box=document.getElementById("hubItems");
 var res=document.getElementById("hubSearchResults");
@@ -4208,6 +4255,7 @@ var sn=document.getElementById("hubSearchNote");
 if(sn)sn.textContent="";
 var sr=document.getElementById("hubSearchResults");
 if(sr)sr.innerHTML="";
+try{if(typeof hubRecentRender==="function")hubRecentRender();}catch(error){}
 var top=document.getElementById("hubTop");
 var robot=document.getElementById("hubRobot");
 if(top)top.style.display=(hubKey==="menu")?"block":"none";
@@ -29327,6 +29375,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #hubSearchResults .hs-row b{color:#F0D060;font-size:14px}
 #hubSearchResults .hs-row span{color:#EAF7EF;font-size:12px}
 #hubSearchResults .hs-row em{color:#9FD3B4;font-size:11px;font-style:normal}
+</style>
+<style id="hub-recent-20261218">
+#hubRecent .hr-wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+#hubRecent .hr-lbl{font-size:11px;color:#9FD3B4}
+#hubRecent .hr-chip{background:rgba(240,208,96,.14);border:1px solid rgba(240,208,96,.45);color:#FFE9A8;border-radius:11px;padding:5px 10px;font-size:12px}
 </style>
 <style id="buildtag-20261218">#buildTag{position:static;display:block;width:max-content;margin:16px auto calc(104px + env(safe-area-inset-bottom));font-size:10px;letter-spacing:.3px;color:rgba(240,208,96,.75);background:rgba(6,20,15,.55);border:1px solid rgba(240,208,96,.25);border-radius:9px;padding:3px 7px;pointer-events:none;direction:ltr}
 </style>
