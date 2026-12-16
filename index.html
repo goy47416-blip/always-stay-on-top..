@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1325";
+window.__BUILD_STAMP="2026-12-18T1335";
 (function(){
 try{
 var seen="";
@@ -49,10 +49,10 @@ location.replace(u.toString());
 <meta name="twitter:title" content="Always Stay on Top">
 <meta name="twitter:image" content="https://goy47416-blip.github.io/always-stay-on-top../assets/app/og-image.png">
 
-<link rel="stylesheet" href="app-1.css?v=20261218p">
+<link rel="stylesheet" href="app-1.css?v=20261218q">
 
 
-<link rel="stylesheet" href="app-2.css?v=20261218p">
+<link rel="stylesheet" href="app-2.css?v=20261218q">
 
 </head>
 
@@ -2107,6 +2107,8 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <p class="sp-hint" id="speedHint">اختار المادة الأول</p>
 
 <div id="speedStage"></div>
+
+<div class="sp-last" id="speedLast" hidden></div>
 
 </section>
 
@@ -26161,6 +26163,7 @@ SPEED.mode="speed";SPEED.stage="speedStage";SPEED.lesson="";
 try{openPage("speedtest");}catch(error){}
 speedPaintSubjects();
 speedPaintLessons();
+speedPaintLast();
 var hint=document.getElementById("speedHint");
 if(hint&&!SPEED.key)hint.textContent="اختار المادة الأول";
 var btn=document.getElementById("speedStartBtn");
@@ -26210,6 +26213,25 @@ var stage=document.getElementById("speedStage");
 if(stage)stage.innerHTML="";
 speedSetRunning(false);
 }
+function speedPaintLast(){
+var box=document.getElementById("speedLast");
+if(!box)return;
+var last=null;
+try{last=JSON.parse(localStorage.getItem("astot-speed-last-v1")||"null");}catch(error){}
+if(!last||typeof last.score!=="number"){
+box.innerHTML='<div class="sp-last-head">إزاي التحدي بيمشي</div>'+
+'<ul class="sp-last-list"><li>١٠ أسئلة من المادة أو الدرس اللي تختاره.</li><li>كل سؤال ليه وقته، والوقت اللي بيفضل بيقل.</li><li>النتيجة بتتسجل في إنجازاتك ونقاطك.</li></ul>';
+box.hidden=false;
+return;
+}
+var days=Math.floor((Date.now()-Number(last.at||0))/86400000);
+var when=days<=0?"النهاردة":(days===1?"امبارح":"من "+days+" يوم");
+var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});};
+box.innerHTML='<div class="sp-last-head">آخر تحدي سرعة</div>'+
+'<div class="sp-last-row"><b>'+ar(Number(last.score)||0)+' / ١٠</b><span>'+escText(last.subject||"")+(last.lesson?" — "+escText(last.lesson):"")+'</span><em>'+when+'</em></div>';
+box.hidden=false;
+}
+
 function speedPaintLessons(){
 var box=document.getElementById("speedLessonPick");
 if(!box)return;
@@ -26272,6 +26294,7 @@ function speedSetRunning(on){
 var page=document.getElementById("speedtest");
 if(!page)return;
 speedFillHeight();
+try{speedPaintLast();}catch(error){}
 if(on)page.classList.add("sp-running");else page.classList.remove("sp-running");
 }
 function speedCorrectIndex(q){
@@ -26386,6 +26409,9 @@ else award=xpAward(45,"تحدي السرعة","خلصت تحدي السرعة �
 }
 var isWit=SPEED.mode==="wit";
 var isStreak=SPEED.mode==="streak";
+if(!isMini&&SPEED.mode==="speed"){
+try{localStorage.setItem("astot-speed-last-v1",JSON.stringify({subject:speedSubjectName(SPEED.key),lesson:SPEED.lesson||"",score:SPEED.score,total:10,at:Date.now()}));}catch(error){}
+}
 var label=isKnow?"مهمة المعرفة":(isWit?"اختبار ذكائك":(isStreak?"تحدي الاستمرارية":speedSubjectName(SPEED.key)));
 var arDigits=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});};
 var msg=isMini?"امتحان تدريبي — النتيجة من ١٠":(award?('+'+award+' نقطة خبرة'):'النقاط بتتاخد مرة واحدة في اليوم');
