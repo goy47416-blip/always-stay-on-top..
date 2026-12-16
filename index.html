@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1740";
+window.__BUILD_STAMP="2026-12-18T1750";
 (function(){
 try{
 var seen="";
@@ -11069,6 +11069,9 @@ document.getElementById("startScreen");
 if(screen)
 screen.classList.add("gate-mode");
 
+if(box)
+box.style.display="none";
+
 const pitch=
 document.getElementById("startPitch");
 
@@ -11100,6 +11103,8 @@ document.getElementById("authArea");
 
 if(!box)
 return;
+
+box.style.display="";
 
 const data=
 authData();
