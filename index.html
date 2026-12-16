@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1245";
+window.__BUILD_STAMP="2026-12-18T1250";
 (function(){
 try{
 var seen="";
@@ -26046,8 +26046,14 @@ if(!page)return;
 var running=page.classList.contains("sp-running");
 page.style.display="flex";
 page.style.flexDirection="column";
-page.style.minHeight="calc(100vh - 92px)";
+page.style.boxSizing="border-box";
+if(running){
+page.style.minHeight="auto";
 page.style.paddingBottom="calc(220px + env(safe-area-inset-bottom))";
+}else{
+page.style.minHeight="calc(100vh - 92px)";
+page.style.paddingBottom="0";
+}
 var picker=document.getElementById("speedLessonPick");
 if(picker){
 picker.style.flex=running?"0 0 auto":"1 1 auto";
