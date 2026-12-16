@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2482";
+window.__BUILD_STAMP="2026-12-18T2490";
 window.__jsonOnce=function(name){window.__jsonCache=window.__jsonCache||{};if(!window.__jsonCache[name]){window.__jsonCache[name]=fetch("data/"+name+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("json "+name);return r.json();});}return window.__jsonCache[name];};
 (function(){
 try{
@@ -3789,8 +3789,20 @@ Always Stay on Top
 </div>
 
 
-<!-- OCR -->
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<!-- OCR: the library loads on first use, not on every page load -->
+<script id="ocr-lazy-20261219">
+window.__ocrLib=function(){
+window.__ocrLibP=window.__ocrLibP||new Promise(function(resolve,reject){
+if(window.Tesseract)return resolve(window.Tesseract);
+var s=document.createElement("script");
+s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+s.onload=function(){window.Tesseract?resolve(window.Tesseract):reject(new Error("tesseract missing"));};
+s.onerror=function(){reject(new Error("tesseract load failed"));};
+document.head.appendChild(s);
+});
+return window.__ocrLibP;
+};
+</script>
 
 
 <script>
@@ -6675,8 +6687,10 @@ languageSelect?languageSelect.value:"ara+eng";
 status.innerHTML=
 `<span class="ocr-loading">⏳ بقرا الصورة... أول مرة بتنزل بيانات اللغة وممكن تاخد وقت.</span>`;
 
+const OCR=
+await window.__ocrLib();
 const result=
-await Tesseract.recognize(
+await OCR.recognize(
 prepared,
 language,
 {
