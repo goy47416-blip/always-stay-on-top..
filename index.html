@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1430";
+window.__BUILD_STAMP="2026-12-18T1435";
 (function(){
 try{
 var seen="";
@@ -29387,14 +29387,18 @@ if(!box)
 return;
 var api=window.ssAPI;
 if(!api||!api.load){
-var tries=Number(box.getAttribute("data-tw-tries")||0);
-if(tries<25){
-box.setAttribute("data-tw-tries",String(tries+1));
-setTimeout(tasksWeekRender,300);
+if(!box.__twWait){
+box.__twWait=setInterval(function(){
+if(window.ssAPI&&window.ssAPI.load){
+clearInterval(box.__twWait);
+box.__twWait=null;
+try{tasksWeekRender();}catch(error){}
+}
+},400);
+setTimeout(function(){if(box.__twWait){clearInterval(box.__twWait);box.__twWait=null;}},60000);
 }
 return;
 }
-box.removeAttribute("data-tw-tries");
 var st=api.load();
 var tdy=api.today();
 var html='<div class="tw-wrap"><div class="tw-head"><div class="tw-day">اليوم</div>';
