@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1820";
+window.__BUILD_STAMP="2026-12-18T1830";
 (function(){
 try{
 var seen="";
@@ -11441,15 +11441,11 @@ box.innerHTML=`
 }
 
 function authRecoverCancel(){
-const data=authData();
-if(data){
-const screen=document.getElementById("startScreen");
-if(screen)screen.style.display="none";
-const platform=document.getElementById("platform");
-if(platform)platform.classList.remove("hidden");
-return;
-}
-showStartGate();
+
+/* الرجوع من شاشة الاسترجاع لازم يعدي على بوابة الدخول، مش يفتح التطبيق */
+
+authInit();
+
 }
 
 function authRecoverSubmit(){
