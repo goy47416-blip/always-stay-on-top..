@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2130";
+window.__BUILD_STAMP="2026-12-18T2140";
 (function(){
 try{
 var seen="";
@@ -29968,6 +29968,25 @@ var ch=false;Object.keys(RM).forEach(function(id){if(seen.indexOf(id)<0){seen.pu
 if(ch)localStorage.setItem("inboxSeen-v1",JSON.stringify(seen));
 window.__quizMergeCleanup={before:before,after:l.length,mergedQuestions:MERGED.questions.length};
 }catch(e){}
+})();
+</script>
+<script id="mission-today-fix-20261216">
+(function(){
+function dayOf(ts){var d=new Date(Number(ts));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function todayKey(){
+try{if(typeof todayString==="function")return todayString();}catch(e){}
+var d=new Date();
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+window.missionQuizzesToday=function(){
+var out=[];
+var today=todayKey();
+try{
+var res=JSON.parse(localStorage.getItem("quiz-results-v1")||"[]");
+if(Array.isArray(res))res.forEach(function(r){if(r&&r.at&&dayOf(r.at)===today)out.push(r);});
+}catch(e){}
+return out;
+};
 })();
 </script>
 </body>
