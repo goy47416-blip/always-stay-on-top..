@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1700";
+window.__BUILD_STAMP="2026-12-18T1710";
 (function(){
 try{
 var seen="";
@@ -11499,6 +11499,32 @@ showStartGate();
 }else{
 
 notify("اليوزر أو الباسورد غلط.");
+
+try{
+
+const box=document.getElementById("authArea");
+
+const form=box?box.querySelector(".auth-form"):null;
+
+if(form){
+
+let err=document.getElementById("authErr");
+
+if(!err){
+
+err=document.createElement("p");
+
+err.id="authErr";
+
+form.appendChild(err);
+
+}
+
+err.textContent="اليوزر أو الباسورد غلط — جرب تاني.";
+
+}
+
+}catch(error){}
 
 }
 
@@ -29566,6 +29592,13 @@ opacity:1!important;
 }
 #lessons .schedule-form input[type="time"]::-webkit-calendar-picker-indicator{
 filter:invert(1) brightness(1.6);
+}
+#authErr{
+color:#ffb4b4!important;
+font-weight:800!important;
+font-size:13px!important;
+text-align:center!important;
+margin:8px 0 0!important;
 }
 /* زرار القلم العايم مش محتاجينه في صفحة الدروس وبيغطي المحتوى */
 body[data-pg="lessons"] #wbFab{display:none!important}
