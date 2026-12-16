@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2390";
+window.__BUILD_STAMP="2026-12-18T2400";
 (function(){
 try{
 var seen="";
@@ -4177,7 +4177,8 @@ while(el&&el!==document.body&&!el.getAttribute){el=el.parentNode;}
 if(!el||!el.getAttribute)return;
 var code=el.getAttribute("onclick")||"";
 var match=/openPage\(['"]([a-zA-Z0-9_-]+)['"]/.exec(code);
-if(match&&match[1])hubRecentPush(match[1]);
+if(!match)match=/barOpen\(['"]([a-zA-Z0-9_-]+)['"]/.exec(code);
+if(match&&match[1]&&match[1].indexOf(":")<0)hubRecentPush(match[1]);
 }catch(error){}
 },true);
 }catch(error){}
