@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T0915";
+window.__BUILD_STAMP="2026-12-18T0925";
 (function(){
 try{
 var seen="";
@@ -3489,7 +3489,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <div class="dw" id="dayWelcome" aria-hidden="true">
 <div class="dw-card">
-<h2 class="dw-hi">نورت يا <span id="dwName">يوسف</span> 👑</h2>
+<h2 class="dw-hi">نورت يا <span id="dwName">يوسف</span></h2>
 <p class="dw-sub">وحشتنا! مستعد ليوم جديد؟</p>
 <p class="dw-line">رحلتك نحو القمة مستمرة.. وكل يوم فرصة لإنجاز جديد.</p>
 <div class="dw-div"></div>
@@ -28115,11 +28115,6 @@ img=document.createElement("img");
 img.className="prof-photo";
 img.alt="";
 a.appendChild(img);
-var crown=document.createElement("span");
-crown.className="hero-crown";
-crown.setAttribute("aria-hidden","true");
-crown.innerHTML='<img src="assets/icons3d/crown.png" alt="">';
-a.appendChild(crown);
 a.classList.add("has-photo");
 }
 if(img.getAttribute("src")!==src)img.src=src;
@@ -28299,7 +28294,7 @@ function render(){
  '</div>';
  html+='<button type="button" class="ss-edit" onclick="smartStudyEdit()">'+(root.classList.contains('edit')?'خلّصت التعديل':'تعديل الجدول ✏️')+'</button>';
  html+='<button type="button" class="ss-edit" style="background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(140,160,255,.35)" onclick="smartStudyLessons()">قائمة الدروس</button>';
- html+='<div class="ss-foot">أنت على الطريق الصحيح .. استمر 👑</div>';
+ html+='<div class="ss-foot">أنت على الطريق الصحيح .. استمر</div>';
  root.innerHTML=html;
  if(root.classList.contains('edit'))renderEditor();
 }
@@ -28541,6 +28536,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){function go(){if(document.getElementById('buildTag'))return;var d=document.createElement('div');d.id='buildTag';d.textContent='v '+String(window.__BUILD_STAMP||'');document.body.appendChild(d);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1200);})();
 </script>
+<style id="no-crown-20261218">
+.hero-crown{display:none!important}
+#heroAvatar .hero-crown{display:none!important}
+</style>
 </body>
 
 </html>  
