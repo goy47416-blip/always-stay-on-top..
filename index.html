@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1450";
+window.__BUILD_STAMP="2026-12-18T1455";
 (function(){
 try{
 var seen="";
@@ -13202,7 +13202,7 @@ return b.created-a.created;
 if(!list.length){
 
 box.innerHTML=
-`<div class="note-item"><p class="today-empty">لسه مفيش ملاحظات.</p></div>`;
+`<div class="page-fill-empty pfe-short"><p class="pfe-title">مفيش ملاحظات لسه</p><p class="pfe-text">اكتب اللي عايزه في الخانة اللي فوق ودوس «إضافة ملاحظة»، وهتلاقيها هنا.</p></div>`;
 
 return;
 
@@ -15988,7 +15988,9 @@ const list=summariesGet();
 
 if(!list.length){
 
-box.innerHTML='<div class="home-block"><p class="hint-text">لسه مفيش ملخصات محفوظة. من بنك الأسئلة اعمل ملخص ودوس «احفظها في المكتبة».</p></div>';
+box.innerHTML='<div class="page-fill-empty"><p class="pfe-title">مفيش ملخصات محفوظة</p>'+
+'<p class="pfe-text">أي ملخص تعمله من بنك الأسئلة وتحفظه هيتجمع هنا، وترجعله في أي وقت.</p>'+
+'<button type="button" class="add-btn" onclick="openPage(\'qbank\')">افتح بنك الأسئلة</button></div>';
 
 return;
 
@@ -16029,7 +16031,7 @@ const pool=qbGet();
 if(!pool.length){
 
 wrap.innerHTML='<div class="page-fill-empty"><p class="pfe-title">مفيش كروت لسه</p>'+
-'<p class="pfe-text">الكروت بتتكوّن من أسئلة بنك الأسئلة بتاعك. ضيف أول سؤال وهتلاقيه هنا كارت جاهز.</p>'+
+'<p class="pfe-text">الكروت بتتعمل من أسئلتك اللي في بنك الأسئلة. ضيف أول سؤال وهتلاقيه هنا كارت جاهز.</p>'+
 '<button type="button" class="add-btn" onclick="openPage(\'myquestions\')">افتح أسئلتي وضيف سؤال</button></div>';
 
 return;
@@ -29316,6 +29318,7 @@ setInterval(function(){if(!document.getElementById("readyQuizList"))load();},300
 .page-fill-empty{min-height:calc(100vh - 250px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:24px 18px}
 .page-fill-empty .pfe-title{font-size:16px;font-weight:900;color:#F0D060;margin:0}
 .page-fill-empty .pfe-text{font-size:13px;line-height:1.9;color:#A9C9B9;margin:0;max-width:300px}
+.page-fill-empty.pfe-short{min-height:calc(100vh - 560px)}
 </style>
 <style id="feature-cards-css-20261218">
 #featureCards{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
