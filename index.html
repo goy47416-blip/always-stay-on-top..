@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T1210";
+window.__BUILD_STAMP="2026-12-18T1215";
 (function(){
 try{
 var seen="";
@@ -26517,6 +26517,7 @@ if(key==="knowledge"){knowledgeOpen();return;}
 if(key==="memory"){memoryOpen();return;}
 if(key==="wit"){witOpen();return;}
 if(key==="streak"){streakChalOpen();return;}
+if(key==="secret"&&typeof window.__rqSecretOpen==="function"){try{window.__rqSecretOpen();}catch(error){try{qbExamOpen();}catch(e2){}}return;}
 var status=missionStatus(key);
 if(status==="locked"){missionLockedWhy(key);return;}
 try{
@@ -28746,9 +28747,9 @@ var o=document.getElementById("readyQuiz");
 if(!o){o=document.createElement("div");o.id="readyQuiz";document.body.appendChild(o);}
 return o;
 }
-window.__rqOpen=function(i){
-if(!DATA||!DATA.quizzes[i])return;
-CUR=DATA.quizzes[i];ANS={};ORDER={};SUBMITTED=false;
+function openQuiz(quiz){
+if(!quiz)return;
+CUR=quiz;ANS={};ORDER={};SUBMITTED=false;
 var o=overlay();
 o.innerHTML='<div class="rq-bar"><b>'+esc(CUR.title)+'</b><button type="button" onclick="window.__rqClose()">إغلاق</button></div>'+
 CUR.questions.map(function(q,qi){
@@ -28763,7 +28764,65 @@ return '<button type="button" class="rq-opt" data-q="'+qi+'" data-o="'+oi+'" onc
 o.classList.add("on");
 try{document.body.style.overflow="hidden";}catch(e){}
 try{window.scrollTo({top:0,behavior:"auto"});o.scrollTop=0;}catch(e){}
+}
+window.__rqOpen=function(i){
+if(!DATA||!DATA.quizzes[i])return;
+openQuiz(DATA.quizzes[i]);
 };
+
+var SECRET_KEY="astot-secret-v1";
+function secretDay(){
+var d=new Date();
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function secretState(){
+try{return JSON.parse(localStorage.getItem(SECRET_KEY)||"{}")||{};}catch(e){return {};}
+}
+function secretSave(obj){
+try{localStorage.setItem(SECRET_KEY,JSON.stringify(obj));}catch(e){}
+}
+window.__rqSecretDone=function(){
+var st=secretState();
+return st.day===secretDay()&&!!st.done;
+};
+window.__rqSecretState=function(){return secretState();};
+window.__rqSecretOpen=function(){
+if(!DATA||!DATA.quizzes||!DATA.quizzes.length){
+try{instinctFlash("لسه مفيش أسئلة جاهزة، أول ما تنزل هتلاقيها هنا.");}catch(e){}
+return;
+}
+var st=secretState();
+if(st.day===secretDay()&&st.done){
+try{instinctFlash("المهمة السرية بتاعت النهاردة خلصت — "+(Number(st.right)||0)+" من "+(Number(st.total)||0)+". هتلاقي واحدة جديدة بكرة.");}catch(e){}
+return;
+}
+var pool=[];
+DATA.quizzes.forEach(function(quiz){
+(quiz.questions||[]).forEach(function(item){
+pool.push({quiz:quiz,item:item});
+});
+});
+var finished=[];
+try{finished=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]");}catch(e){finished=[];}
+var finishedIds={};
+finished.forEach(function(row){if(row&&row.id)finishedIds[row.id]=true;});
+var old=pool.filter(function(row){return finishedIds[row.quiz.id];});
+var source=old.length?old:pool;
+var seed=0;
+secretDay().split("-").forEach(function(part){seed+=Number(part)||0;});
+var picks=[],used={};
+for(var k=0;k<3&&k<source.length;k++){
+var idx=(seed*7+k*13+old.length)%source.length;
+var guard=0;
+while(used[idx]&&guard<source.length){idx=(idx+1)%source.length;guard++;}
+used[idx]=true;
+picks.push(source[idx]);
+}
+if(!picks.length)
+return;
+openQuiz({id:"secret-"+secretDay(),title:"المهمة السرية",subject:(picks[0].quiz.subject||""),questions:picks.map(function(row){return row.item;})});
+};
+
 window.__rqClose=function(){
 var o=overlay();o.classList.remove("on");o.innerHTML="";
 try{document.body.style.overflow="";}catch(e){}
@@ -28802,6 +28861,7 @@ var pct=total?Math.round((right/total)*100):0;
 var passed=pct>50;
 try{var store=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]");
 store.push({id:CUR.id,right:right,total:total,pct:pct,at:Date.now()});
+try{if(String(CUR.id).indexOf("secret-")===0)secretSave({day:secretDay(),done:true,right:right,total:total,at:Date.now()});}catch(e){}
 localStorage.setItem("readyQuizResults-v1",JSON.stringify(store.slice(-100)));}catch(e){}
 try{if(window.__cheer)window.__cheer(passed?"abovePass":"belowPass");}catch(e){}
 try{if(typeof xpAward==="function"){xpAward(passed?40:15,"كويز جاهز",CUR.title,"ready-"+CUR.id+"-"+new Date().toISOString().slice(0,10));}}catch(e){}
