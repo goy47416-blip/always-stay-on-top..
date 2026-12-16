@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2470";
+window.__BUILD_STAMP="2026-12-18T2480";
+window.__jsonOnce=function(name){window.__jsonCache=window.__jsonCache||{};if(!window.__jsonCache[name]){window.__jsonCache[name]=fetch("data/"+name+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("json "+name);return r.json();});}return window.__jsonCache[name];};
 (function(){
 try{
 var seen="";
@@ -155,9 +156,9 @@ Always Stay on Top
 <div class="welcome home-hero" id="homeHero">
 
 <div class="hero-top">
-<div class="hero-avatar" id="heroAvatar">🧑<span class="hero-crown" id="heroCrown" aria-hidden="true"><img src="assets/icons3d/crown.png" alt=""></span></div>
+<div class="hero-avatar" id="heroAvatar">🧑<span class="hero-crown" id="heroCrown" aria-hidden="true"><img src="assets/icons3d/crown.webp" alt=""></span></div>
 <p class="hero-date" id="heroDate"></p>
-<button type="button" class="hero-bell" onclick="openPage('settings')" aria-label="التنبيهات"><span class="i3d"><img src="assets/icons3d/bell.png" alt=""></span></button>
+<button type="button" class="hero-bell" onclick="openPage('settings')" aria-label="التنبيهات"><span class="i3d"><img src="assets/icons3d/bell.webp" alt=""></span></button>
 </div>
 
 <div class="hero-info">
@@ -176,7 +177,7 @@ Always Stay on Top
 
 <div class="dash-card" id="motdCard" hidden>
 <div class="dash-head">
-<div class="tile3d sm"><span class="i3d"><img src="assets/icons3d/brain.png" alt=""></span></div>
+<div class="tile3d sm"><span class="i3d"><img src="assets/icons3d/brain.webp" alt=""></span></div>
 <div class="dash-head-text"><strong>عبارة اليوم</strong><small id="motdSlotLabel">كل يوم عبارة جديدة</small></div>
 </div>
 <p class="motd-text" id="motdText"></p>
@@ -185,7 +186,7 @@ Always Stay on Top
 
 <div class="dash-card" id="secretCard" hidden>
 <div class="dash-head">
-<div class="tile3d sm"><span class="i3d"><img src="assets/icons3d/key.png" alt=""></span></div>
+<div class="tile3d sm"><span class="i3d"><img src="assets/icons3d/key.webp" alt=""></span></div>
 <div class="dash-head-text"><strong>المهمة السرية</strong><small id="secretMeta">٣ أسئلة من موادك، مرة كل يوم</small></div>
 </div>
 <p class="motd-text" id="secretText">مهمة النهاردة جاهزة — أسئلة من دروسك اللي خلصتها.</p>
@@ -206,7 +207,7 @@ Always Stay on Top
 
 <div class="dash-card dash-today">
 <div class="dash-head">
-<div class="tile3d"><span class="i3d"><img src="assets/icons3d/trophy-day.png" alt=""></span></div>
+<div class="tile3d"><span class="i3d"><img src="assets/icons3d/trophy-day.webp" alt=""></span></div>
 <div class="dash-head-text"><strong>إنجاز اليوم</strong></div>
 </div>
 <div class="dash-today-body">
@@ -236,9 +237,9 @@ Always Stay on Top
 <div class="dash-head-text"><strong>اختصارات سريعة</strong></div>
 </div>
 <div class="dash-shortcuts">
-<button class="dash-sc" onclick="openPage('lessons')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/book.png" alt=""></span></span><small>دروسي</small></button>
-<button class="dash-sc" onclick="openPage('exhub')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/brain.png" alt=""></span></span><small>اختبرني</small></button>
-<button class="dash-sc" onclick="openPage('goals')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/target.png" alt=""></span></span><small>أهدافي</small></button>
+<button class="dash-sc" onclick="openPage('lessons')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/book.webp" alt=""></span></span><small>دروسي</small></button>
+<button class="dash-sc" onclick="openPage('exhub')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/brain.webp" alt=""></span></span><small>اختبرني</small></button>
+<button class="dash-sc" onclick="openPage('goals')"><span class="tile3d sm"><span class="i3d"><img src="assets/icons3d/target.webp" alt=""></span></span><small>أهدافي</small></button>
 
 </div>
 </div>
@@ -263,7 +264,7 @@ Always Stay on Top
 
 <div class="dash-card" id="dashSubjectCard" style="display:none">
 <div class="dash-head">
-<div class="tile3d"><span class="i3d"><img src="assets/icons3d/chart.png" alt=""></span></div>
+<div class="tile3d"><span class="i3d"><img src="assets/icons3d/chart.webp" alt=""></span></div>
 <div class="dash-head-text"><strong>نسبة الإنجاز لكل مادة</strong></div>
 </div>
 <div id="dashSubjectRows"></div>
@@ -279,7 +280,7 @@ Always Stay on Top
 <small id="homeTopLessonNext">مفيش دروس النهاردة</small>
 </button>
 <button type="button" class="home-top-tile home-top-asst" onclick="asstOpen()" aria-label="مساعدك الذكي">
-<span class="i3d"><img src="assets/icons3d/robot.png" alt=""></span>
+<span class="i3d"><img src="assets/icons3d/robot.webp" alt=""></span>
 </button>
 </div>
 
@@ -554,9 +555,9 @@ Always Stay on Top
 
 <div id="hubTop" style="display:none">
 <div class="menu-head">
-<button type="button" class="menu-head-btn" onclick="openPage('settings')" aria-label="خروج"><span class="i3d"><img src="assets/icons3d/logout.png" alt=""></span></button>
-<div class="menu-head-title"><img src="assets/icons3d/crown.png" alt=""><b>Always Stay on Top</b><small>أكبر من مجرد موقع .. إنها رحلتك نحو النجاح</small></div>
-<button type="button" class="menu-head-btn" onclick="openPage('settings')" aria-label="الإعدادات"><span class="i3d"><img src="assets/icons3d/gear.png" alt=""></span></button>
+<button type="button" class="menu-head-btn" onclick="openPage('settings')" aria-label="خروج"><span class="i3d"><img src="assets/icons3d/logout.webp" alt=""></span></button>
+<div class="menu-head-title"><img src="assets/icons3d/crown.webp" alt=""><b>Always Stay on Top</b><small>أكبر من مجرد موقع .. إنها رحلتك نحو النجاح</small></div>
+<button type="button" class="menu-head-btn" onclick="openPage('settings')" aria-label="الإعدادات"><span class="i3d"><img src="assets/icons3d/gear.webp" alt=""></span></button>
 </div>
 <div class="dash-card" id="menuTopCard"></div>
 </div>
@@ -571,7 +572,7 @@ Always Stay on Top
 
 <div id="hubRobot" style="display:none">
 <button type="button" class="menu-robot" onclick="asstOpen()">
-<span class="mr-bot"><img src="assets/icons3d/robot.png" alt=""></span>
+<span class="mr-bot"><img src="assets/icons3d/robot.webp" alt=""></span>
 <span class="mr-body"><b>محادثتي الذكية</b><small>اسألني أي شيء .. وأنا معك دائمًا</small><span class="mr-btn">ابدأ المحادثة 💬</span></span>
 </button>
 </div>
@@ -3560,32 +3561,32 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 <nav id="bottomBar">
 
 <button class="bar-tab" data-tab="life" onclick="barOpen('hub:routine')">
-<span class="i3d"><img src="assets/icons3d/mosque.png" alt=""></span>
+<span class="i3d"><img src="assets/icons3d/mosque.webp" alt=""></span>
 حياتي
 </button>
 
 <button class="bar-tab" data-tab="missions" onclick="barOpen('missions')">
-<span class="i3d"><img src="assets/icons3d/checklist.png" alt=""></span>
+<span class="i3d"><img src="assets/icons3d/checklist.webp" alt=""></span>
 المهام
 </button>
 
 <button class="bar-tab" data-tab="lessons" onclick="barOpen('lessons')">
-<span class="i3d"><img src="assets/icons3d/book.png" alt=""></span>
+<span class="i3d"><img src="assets/icons3d/book.webp" alt=""></span>
 المذاكرة
 </button>
 
 <button class="bar-tab" data-tab="home" onclick="barOpen('home')">
-<span class="i3d"><img src="assets/icons3d/crown.png" alt=""></span>
+<span class="i3d"><img src="assets/icons3d/crown.webp" alt=""></span>
 الرئيسية
 </button>
 
 <button class="bar-tab" data-tab="pdf" onclick="barOpen('pdf')">
-<span class="i3d"><img src="assets/icons3d/books.png" alt=""></span>
+<span class="i3d"><img src="assets/icons3d/books.webp" alt=""></span>
 المكتبة
 </button>
 
 <button class="bar-tab" data-tab="qbank" onclick="barOpen('testhub')">
-<span class="i3d"><img src="assets/icons3d/brain.png" alt=""></span>
+<span class="i3d"><img src="assets/icons3d/brain.webp" alt=""></span>
 الاختبارات
 </button>
 
@@ -4130,11 +4131,11 @@ if(!box)return;
 var info=xpLevelInfo();
 var badges=0;
 try{badges=(closetUnlockedCount?closetUnlockedCount():0);}catch(error){badges=0;}
-box.innerHTML='<div class="dash-head"><div class="tile3d">'+'<span class="i3d"><img src="assets/icons3d/shield.png" alt=""></span>'+'</div>'+
+box.innerHTML='<div class="dash-head"><div class="tile3d">'+'<span class="i3d"><img src="assets/icons3d/shield.webp" alt=""></span>'+'</div>'+
 '<div class="dash-head-text"><strong>المستوى '+info.level+'</strong><small>'+info.total+' XP</small></div></div>'+
 '<div class="ss-bar"><i style="width:'+Math.max(3,info.pct)+'%"></i></div>'+
 '<p class="ss-note">فاضل '+info.left+' XP للمستوى '+(info.level+1)+'</p>'+
-'<button type="button" class="menu-badges" onclick="openPage(\'closet\')"><span class="i3d"><img src="assets/icons3d/medal.png" alt=""></span><b>الشارات</b><small>'+(badges?badges+" مفتوحة":"شوف شاراتك")+'</small></button>';
+'<button type="button" class="menu-badges" onclick="openPage(\'closet\')"><span class="i3d"><img src="assets/icons3d/medal.webp" alt=""></span><b>الشارات</b><small>'+(badges?badges+" مفتوحة":"شوف شاراتك")+'</small></button>';
 }
 
 var HUB_RECENT_KEY="astot-recent-pages-v1";
@@ -23856,7 +23857,7 @@ return;
 const host=document.getElementById("challengeBody");
 if(host)host.innerHTML='<p class="sp-hint">بجهّز أسئلة النهاردة…</p>';
 const keys=(typeof bankSubjectsForTrack==="function")?bankSubjectsForTrack().map(function(row){return row[0];}):["ar"];
-fetch("data/quizzes.json?t="+Date.now(),{cache:"no-store"}).then(function(response){return response.ok?response.json():null;}).catch(function(){return null;}).then(function(ready){
+window.__jsonOnce("quizzes.json").catch(function(){return null;}).then(function(ready){
 const pool=[];
 if(ready&&ready.quizzes){
 ready.quizzes.forEach(function(quiz){
@@ -26330,25 +26331,25 @@ knowledge:50,streak:30,save:40,weekly:100,main:60,side:25,secret:35,boss:120,wit
 };
 
 var M_ICONS={
-target:'<img class="ic3d" src="assets/icons3d/target.png" alt="">',
-brain:'<img class="ic3d" src="assets/icons3d/brain.png" alt="">',
-book:'<img class="ic3d" src="assets/icons3d/books.png" alt="">',
-bolt:'<img class="ic3d" src="assets/icons3d/bolt.png" alt="">',
-shield:'<img class="ic3d" src="assets/icons3d/shield.png" alt="">',
-chart:'<img class="ic3d" src="assets/icons3d/trophy.png" alt="">',
-flag:'<img class="ic3d" src="assets/icons3d/scroll.png" alt="">',
-layers:'<img class="ic3d" src="assets/icons3d/books.png" alt="">',
-eye:'<img class="ic3d" src="assets/icons3d/gem.png" alt="">',
-clock:'<img class="ic3d" src="assets/icons3d/hourglass.png" alt="">',
-crown:'<img class="ic3d" src="assets/icons3d/medal.png" alt="">',
-repeat:'<img class="ic3d" src="assets/icons3d/target.png" alt="">',
-grid4:'<img class="ic3d" src="assets/icons3d/medal.png" alt="">'
+target:'<img class="ic3d" src="assets/icons3d/target.webp" alt="">',
+brain:'<img class="ic3d" src="assets/icons3d/brain.webp" alt="">',
+book:'<img class="ic3d" src="assets/icons3d/books.webp" alt="">',
+bolt:'<img class="ic3d" src="assets/icons3d/bolt.webp" alt="">',
+shield:'<img class="ic3d" src="assets/icons3d/shield.webp" alt="">',
+chart:'<img class="ic3d" src="assets/icons3d/trophy.webp" alt="">',
+flag:'<img class="ic3d" src="assets/icons3d/scroll.webp" alt="">',
+layers:'<img class="ic3d" src="assets/icons3d/books.webp" alt="">',
+eye:'<img class="ic3d" src="assets/icons3d/gem.webp" alt="">',
+clock:'<img class="ic3d" src="assets/icons3d/hourglass.webp" alt="">',
+crown:'<img class="ic3d" src="assets/icons3d/medal.webp" alt="">',
+repeat:'<img class="ic3d" src="assets/icons3d/target.webp" alt="">',
+grid4:'<img class="ic3d" src="assets/icons3d/medal.webp" alt="">'
 ,
-crossed:'<img class="ic3d" src="assets/icons3d/crossed.png" alt="">'
+crossed:'<img class="ic3d" src="assets/icons3d/crossed.webp" alt="">'
 ,
-key:'<img class="ic3d" src="assets/icons3d/key.png" alt="">'
+key:'<img class="ic3d" src="assets/icons3d/key.webp" alt="">'
 ,
-medal:'<img class="ic3d" src="assets/icons3d/medal.png" alt="">'
+medal:'<img class="ic3d" src="assets/icons3d/medal.webp" alt="">'
 };
 
 function missionQuizzesToday(){
@@ -28654,9 +28655,9 @@ var total=Number(info.total||0),left=Number(info.left||0);
 var next=total+left;
 var pct=Math.max(3,Math.min(100,Number(info.pct||0)));
 box.innerHTML='<div class="lvl3">'+
-'<button type="button" class="lvl3-badges" onclick="openPage(\'closet\')"><img src="assets/icons3d/medal.png" alt=""><b>شاراتي</b></button>'+
+'<button type="button" class="lvl3-badges" onclick="openPage(\'closet\')"><img src="assets/icons3d/medal.webp" alt=""><b>شاراتي</b></button>'+
 '<div class="lvl3-mid"><strong>مستواك الحالي</strong><div class="ss-bar"><i style="width:'+pct+'%"></i></div><small dir="ltr" style="direction:ltr;unicode-bidi:isolate">'+total+' / '+next+' XP</small></div>'+
-'<div class="lvl3-shield"><img src="assets/icons3d/shield.png" alt=""><b>Lv. '+Number(info.level||1)+'</b></div>'+
+'<div class="lvl3-shield"><img src="assets/icons3d/shield.webp" alt=""><b>Lv. '+Number(info.level||1)+'</b></div>'+
 '</div>';
 };
 var _op=window.openPage;
@@ -28708,10 +28709,10 @@ setTimeout(apply,400);
 var ROWS=[
 ["assets/hub-thumbs/t1.jpg","","اختبار سريع","5 أو 10 أو 20 سؤالًا في دقائق.","openPage('testhub')","مهم جدًا"],
 ["assets/hub-thumbs/t2.jpg","","امتحان شامل","امتحان بوقت محدد ودرجات ونتيجة نهائية.","openPage('mockpage')",""],
-["","assets/icons3d/trophy-day.png","تحدي اليوم","١٠ أسئلة على السريع كل يوم، ونتايج بتتحسب.","openPage('challenge')",""],
+["","assets/icons3d/trophy-day.webp","تحدي اليوم","١٠ أسئلة على السريع كل يوم، ونتايج بتتحسب.","openPage('challenge')",""],
 ["assets/hub-thumbs/t4.jpg","","مراجعة النهاردة","الأسئلة اللي محتاجة مراجعة من دروسك.","openPage('review')",""],
-["","assets/icons3d/books.png","بنك الأسئلة","أسئلة المنهج الحقيقية.","openPage('qbank')",""],
-["","assets/icons3d/checklist.png","سجل الأسئلة","كل كويز طلبته، والأرشيف.","openPage('quizlog')",""]
+["","assets/icons3d/books.webp","بنك الأسئلة","أسئلة المنهج الحقيقية.","openPage('qbank')",""],
+["","assets/icons3d/checklist.webp","سجل الأسئلة","كل كويز طلبته، والأرشيف.","openPage('quizlog')",""]
 ];
 function apply(){
 var hub=document.getElementById('hub');if(!hub)return;
@@ -28744,7 +28745,7 @@ var pane=document.getElementById("qbBookPane");
 if(!pane||document.getElementById("qbTopWrap"))return;
 var wrap=document.createElement("div");
 wrap.id="qbTopWrap";
-wrap.innerHTML='<button type="button" class="qb-daily" onclick="openPage(\'challenge\')"><span class="qbd-txt"><b>تحدي يومي</b><small>مجموعة أسئلة جديدة كل يوم، ونقاط بتحسبها لنفسك.</small></span><span class="qbd-ico"><img src="assets/icons3d/trophy-day.png" alt=""></span></button>'+
+wrap.innerHTML='<button type="button" class="qb-daily" onclick="openPage(\'challenge\')"><span class="qbd-txt"><b>تحدي يومي</b><small>مجموعة أسئلة جديدة كل يوم، ونقاط بتحسبها لنفسك.</small></span><span class="qbd-ico"><img src="assets/icons3d/trophy-day.webp" alt=""></span></button>'+
 '<div class="qb-types"><h3>أنواع الأسئلة</h3><ul>'+TYPES.map(function(t){return '<li><i></i><span>'+t[0]+'<small>'+t[1]+'</small></span></li>';}).join('')+'</ul></div>';
 pane.parentNode.insertBefore(wrap,pane);
 }
@@ -28763,8 +28764,8 @@ try{n=(typeof mistakesGet==="function")?mistakesGet().length:0;}catch(e){n=0;}
 var sub=n?(("عندك "+n+" سؤال غلطت فيهم، اختبر نفسك فيهم تاني.")):"لسه مفيش أسئلة غلطت فيها. أول ما تغلط في سؤال هيتجمع هنا.";
 var wrap=document.createElement("div");
 wrap.id="mkTopWrap";
-wrap.innerHTML='<button type="button" class="mk-card" onclick="openPage(\'review\')"><span class="mk-txt"><b>اختبرني في نقاط ضعفي</b><small>'+sub+'</small></span><span class="mk-ico"><img src="assets/icons3d/target.png" alt=""></span></button>'+
-'<button type="button" class="mk-card" style="margin-top:12px" onclick="openPage(\'analysis\')"><span class="mk-txt"><b>تحليل مستوايا</b><small>نسبتك في كل كويز، الموضوعات اللي محتاجة مراجعة، ومقارنة بآخر 5 نتايج.</small></span><span class="mk-ico"><img src="assets/icons3d/chart.png" alt=""></span></button>';
+wrap.innerHTML='<button type="button" class="mk-card" onclick="openPage(\'review\')"><span class="mk-txt"><b>اختبرني في نقاط ضعفي</b><small>'+sub+'</small></span><span class="mk-ico"><img src="assets/icons3d/target.webp" alt=""></span></button>'+
+'<button type="button" class="mk-card" style="margin-top:12px" onclick="openPage(\'analysis\')"><span class="mk-txt"><b>تحليل مستوايا</b><small>نسبتك في كل كويز، الموضوعات اللي محتاجة مراجعة، ومقارنة بآخر 5 نتايج.</small></span><span class="mk-ico"><img src="assets/icons3d/chart.webp" alt=""></span></button>';
 list.parentNode.insertBefore(wrap,list);
 }
 document.addEventListener("DOMContentLoaded",function(){setTimeout(build,200);});
@@ -29618,7 +29619,7 @@ for(var i=0;i<list.length;i++){if(String(list[i].id)===String(id)){openQuiz(list
 };
 window.__rqRefilter=paintList;
 function load(){
-fetch("data/quizzes.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){DATA=d;paintList();}).catch(function(){DATA={quizzes:[]};paintList();});
+window.__jsonOnce("quizzes.json").then(function(d){DATA=d;paintList();}).catch(function(){DATA={quizzes:[]};paintList();});
 }
 function overlay(){
 var o=document.getElementById("readyQuiz");
@@ -29801,7 +29802,8 @@ try{if(typeof instinctFlash==="function")instinctFlash("الأسئلة بقت ج
 return;
 }
 var url=urls[index++];
-fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(){setTimeout(next,250);});
+var __p=/quizzes\.json$/.test(url)?window.__jsonOnce("quizzes.json"):fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+__p.then(function(){setTimeout(next,250);});
 }
 next();
 }
@@ -29867,14 +29869,14 @@ if(!DATA||!DATA.items||!DATA.items.length){h.innerHTML='<div class="fc-head">م�
 h.innerHTML='<div class="fc-head">مميزات المنصة</div>'+DATA.items.map(function(it){
 var live=it.status==="live";
 return '<button type="button" class="fc-card" '+(live?'onclick="try{openPage(\''+esc(it.page||"")+'\')}catch(e){}"':'')+'>'+
-'<span class="fc-ico"><img src="'+esc(it.icon_file||("assets/icons3d/"+(it.icon||"brain")+".png"))+'" alt="" loading="lazy" decoding="async" style="width:26px;height:26px;object-fit:contain"></span>'+
+'<span class="fc-ico"><img src="'+esc(it.icon_file||("assets/icons3d/"+(it.icon||"brain")+".webp"))+'" alt="" loading="lazy" decoding="async" style="width:26px;height:26px;object-fit:contain"></span>'+
 '<span class="fc-body"><span class="fc-name">'+esc(it.name)+'</span>'+
 '<span class="fc-desc">'+esc(it.description)+'</span>'+
 '<ul class="fc-bullets">'+(it.bullets||[]).map(function(b){return '<li>'+esc(b)+'</li>';}).join("")+'</ul>'+
 '<span class="fc-pill">'+(live?"متاحة دلوقتي":"قريب")+'</span></span></button>';
 }).join("");
 }
-function load(){fetch("data/features.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){DATA=d;paint();}).catch(function(){DATA={items:[]};paint();});}
+function load(){window.__jsonOnce("features.json").then(function(d){DATA=d;paint();}).catch(function(){DATA={items:[]};paint();});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 setTimeout(load,1500);
 setInterval(function(){if(!document.getElementById("featureCards"))load();},3000);

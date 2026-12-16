@@ -688,7 +688,7 @@ html body #home .hblocks .hblock .hblock-count{font-family:var(--font-ar)!import
 
 /* home-mockup2-20261215 */
 #dashTaskCard{position:relative;min-height:148px;padding:14px 96px 58px 16px!important;text-align:right!important}
-#dashTaskCard::after{content:"";position:absolute;right:6px;left:auto;top:50%;transform:translateY(-50%);width:82px;height:82px;background:url('assets/icons3d/flask.png') center/contain no-repeat;mix-blend-mode:screen;opacity:.95;pointer-events:none;border-radius:14px}
+#dashTaskCard::after{content:"";position:absolute;right:6px;left:auto;top:50%;transform:translateY(-50%);width:82px;height:82px;background:url('assets/icons3d/flask.webp') center/contain no-repeat;mix-blend-mode:screen;opacity:.95;pointer-events:none;border-radius:14px}
 #dashTaskCard .mission-start{position:absolute!important;left:16px;bottom:14px;margin:0!important;padding:11px 22px!important;font-size:14px!important;border-radius:14px!important}
 #dashTaskCard .mission-start::after{content:"←";margin-right:9px;font-weight:800}
 /* shortcut tiles as dark cards like the mockup */

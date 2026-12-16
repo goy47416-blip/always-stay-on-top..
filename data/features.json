@@ -16,7 +16,7 @@
    "page": "assistant",
    "status": "planned",
    "note": "محتاج ربط فعلي بنموذج — من غير مفتاح API في صفحة عامة",
-   "icon_file": "assets/icons3d/brain.png"
+   "icon_file": "assets/icons3d/brain.webp"
   },
   {
    "id": "mini-exam",
@@ -31,7 +31,7 @@
    "icon": "target",
    "page": "miniexam",
    "status": "live",
-   "icon_file": "assets/icons3d/target.png"
+   "icon_file": "assets/icons3d/target.webp"
   },
   {
    "id": "rescue-mission",
@@ -46,7 +46,7 @@
    "icon": "shield",
    "page": "missions",
    "status": "planned",
-   "icon_file": "assets/icons3d/shield.png"
+   "icon_file": "assets/icons3d/shield.webp"
   },
   {
    "id": "secret-mission",
@@ -61,7 +61,7 @@
    "icon": "key",
    "page": "missions",
    "status": "planned",
-   "icon_file": "assets/icons3d/key.png"
+   "icon_file": "assets/icons3d/key.webp"
   }
  ]
 }
