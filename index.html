@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-18T2510";
+window.__BUILD_STAMP="2026-12-18T2511";
 window.__jsonOnce=function(name){window.__jsonCache=window.__jsonCache||{};if(!window.__jsonCache[name]){window.__jsonCache[name]=fetch("data/"+name+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("json "+name);return r.json();});}return window.__jsonCache[name];};
 (function(){
 try{
@@ -29,7 +29,6 @@ location.replace(u.toString());
 <meta name="build" content="2026-12-15-1255">
 
 <title>Always Stay on Top..</title>
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a1d2b">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/app/favicon-96.png">
@@ -139,6 +138,7 @@ if(btn)btn.disabled=true;
 var hint=document.getElementById("bootHint");
 if(hint)hint.style.display="block";
 try{css("app-2.css?v=20261218q");}catch(e){}
+try{var mk=document.createElement("link");mk.rel="manifest";mk.href="manifest.json";document.head.appendChild(mk);}catch(e){}
 fetch("app-shell.html",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("shell "+r.status);return r.text();}).then(function(html){
 var root=document.getElementById("appRoot");
 root.innerHTML=html;
