@@ -1,0 +1,123 @@
+<script id="pdf-reader-js-20261215">
+function pdfMissingShow(title,note){
+var box=document.getElementById("pdfMissing");
+if(!box)return;
+document.getElementById("pdfMissingTitle").textContent=title||"الملف مش موجود";
+if(note)document.getElementById("pdfMissingNote").textContent=note;
+box.classList.add("show");
+box.setAttribute("aria-hidden","false");
+}
+function pdfMissingHide(){
+var box=document.getElementById("pdfMissing");
+if(!box)return;
+box.classList.remove("show");
+box.setAttribute("aria-hidden","true");
+}
+function pdfNightToggle(){
+var on=document.body.classList.toggle("pdf-night");
+var btn=document.getElementById("pdfNightBtn");
+var lab=document.getElementById("pdfNightLabel");
+if(btn)btn.classList.toggle("on",on);
+if(lab)lab.textContent=on?"نهاري":"ليلي";
+try{localStorage.setItem("astot-pdf-night-v1",on?"1":"0");}catch(e){}
+}
+function pdfSearchToggle(open){
+var sheet=document.getElementById("pdfSearchSheet");
+if(!sheet)return;
+if(open){
+pdfMissingHide();
+sheet.classList.add("show");
+sheet.setAttribute("aria-hidden","false");
+setTimeout(function(){var i=document.getElementById("pdfSearchInput");if(i)i.focus();},120);
+}else{
+sheet.classList.remove("show");
+sheet.setAttribute("aria-hidden","true");
+}
+}
+function pdfArNorm(t){
+return String(t||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();
+}
+function pdfSearchRun(){
+var box=document.getElementById("pdfSearchResults");
+var q=String((document.getElementById("pdfSearchInput")||{}).value||"").trim();
+if(!box)return;
+if(!pdfDoc){box.innerHTML='<p class="pss-hint">افتح ملف الأول.</p>';return;}
+if(q.length<2){box.innerHTML='<p class="pss-hint">اكتب حرفين على الأقل.</p>';return;}
+box.innerHTML='<p class="pss-hint">ببحث في '+pdfDoc.numPages+' صفحة…</p>';
+var nq=pdfArNorm(q);
+var hits=[];
+var chain=Promise.resolve();
+for(var p=1;p<=pdfDoc.numPages;p++){
+(function(pageNo){
+chain=chain.then(function(){
+return pdfDoc.getPage(pageNo).then(function(page){return page.getTextContent();}).then(function(tc){
+var raw=tc.items.map(function(it){return it.str;}).join(" ");
+var norm=pdfArNorm(raw);
+var at=norm.indexOf(nq);
+if(at>-1){
+var start=Math.max(0,Math.min(raw.length-1,Math.round(at*raw.length/Math.max(1,norm.length))-45));
+hits.push({page:pageNo,snippet:raw.slice(start,start+120)});
+}
+}).catch(function(){});
+});
+})(p);
+}
+chain.then(function(){
+if(!hits.length){box.innerHTML='<p class="pss-hint">مفيش نتيجة لـ «'+q.replace(/[<>&]/g,"")+'» في الملف ده.</p>';return;}
+box.innerHTML='<p class="pss-hint">لقيت '+hits.length+' نتيجة'+(hits.length>=40?" (أول ٤٠)":"")+':</p>'+hits.slice(0,40).map(function(h){
+return '<button type="button" class="pss-hit" onclick="pdfJump('+h.page+');pdfSearchToggle(false);"><b>صفحة '+h.page+'</b>'+h.snippet.replace(/[<>&]/g,"")+'</button>';
+}).join("");
+});
+}
+try{
+if(localStorage.getItem("astot-pdf-night-v1")==="1"){document.body.classList.add("pdf-night");var b=document.getElementById("pdfNightBtn");if(b)b.classList.add("on");var l=document.getElementById("pdfNightLabel");if(l)l.textContent="نهاري";}
+}catch(e){}
+</script><script id="pdf-worker-port-20261215">
+(function(){
+var ABS=null;
+try{ABS=new URL("assets/pdfjs/pdf.worker.min.js",location.href).href;}catch(e){}
+function portFix(){
+try{
+var L=window.pdfjsLib;
+if(!L||!ABS)return;
+var G=L.GlobalWorkerOptions;
+if(!G||G.workerPort)return;
+var src="importScripts("+JSON.stringify(ABS)+");";
+var w=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+G.workerPort=w;
+}catch(e){}
+}
+window.__pdfPortFix=portFix;
+function wrap(){
+var f=window.pdfLoadLib;
+if(typeof f==="function"&&!f.__pf){
+var wf=function(){var r=f.apply(this,arguments);return Promise.resolve(r).then(function(v){portFix();return v;});};
+wf.__pf=1;
+window.pdfLoadLib=wf;
+}
+return !!(window.pdfLoadLib&&window.pdfLoadLib.__pf);
+}
+var n=0;
+(function tick(){if(wrap()||n++>120)return;setTimeout(tick,50);})();
+if(window.pdfjsLib)portFix();
+})();
+</script><script id="pdf-chip-20261215">
+(function(){
+function paint(){
+try{
+if(window.pdfDoc&&!PDF_SCROLL.on)pdfScrollChip(pdfPage,pdfDoc.numPages);
+}catch(e){}
+}
+function wrap(){
+var f=window.pdfRender;
+if(typeof f==="function"&&!f.__chip){
+var wf=function(){var r=f.apply(this,arguments);paint();return r;};
+wf.__chip=1;
+window.pdfRender=wf;
+}
+return !!(window.pdfRender&&window.pdfRender.__chip);
+}
+var n=0;
+(function tick(){if(wrap()||n++>120)return;setTimeout(tick,50);})();
+})();
+</script>

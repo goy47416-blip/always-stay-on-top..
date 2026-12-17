@@ -1,0 +1,243 @@
+<script id="tasks-week-js-20261218">
+function secretCardPaint(){
+var card=document.getElementById("secretCard");
+if(!card)
+return;
+var ready=typeof window.__rqSecretOpen==="function";
+var done=ready&&typeof window.__rqSecretDone==="function"&&window.__rqSecretDone();
+if(!ready||done){
+card.hidden=true;
+return;
+}
+var state=(typeof window.__rqSecretState==="function")?window.__rqSecretState():{};
+var meta=document.getElementById("secretMeta");
+var text=document.getElementById("secretText");
+if(state&&state.day&&state.day!==new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0")&&meta)
+meta.textContent="٣ أسئلة من موادك، مرة كل يوم";
+if(text){
+var src="أسئلة عامة من بنك الأسئلة.";
+try{if(typeof window.__rqSecretSource==="function"&&window.__rqSecretSource()==="old")src="أسئلة من دروسك اللي خلصتها.";}catch(error){}
+text.textContent="مهمة النهاردة جاهزة — "+src;
+}
+card.hidden=false;
+}
+
+function secretCardOpen(){
+if(typeof window.__rqSecretOpen==="function")
+window.__rqSecretOpen();
+}
+
+function missionsAddGo(){
+var card=document.getElementById("missionsAddCard");
+if(!card)return;
+var open=card.style.display!=="none";
+card.style.display=open?"none":"block";
+if(!open){
+setTimeout(function(){
+var f=document.getElementById("mAddTask");
+if(f&&f.focus)f.focus();
+try{if(f&&f.scrollIntoView)f.scrollIntoView({block:"center"});}catch(error){}
+},120);
+}
+}
+
+function missionsTasksRender(){
+var box=document.getElementById("missionsTasks");
+if(!box)return;
+var arr=[];
+try{arr=JSON.parse(localStorage.getItem("studies-v3")||"[]")||[];}catch(error){arr=[];}
+var d=new Date();
+var tds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+var rows=arr.filter(function(r){return r&&r.date&&r.date>=tds;}).sort(function(a,b){
+if(a.date!==b.date)return a.date<b.date?-1:1;
+return String(a.time||"").localeCompare(String(b.time||""));
+}).slice(0,8);
+var days=["الأحد","الاتنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function label(ds){
+if(ds===tds)return "النهاردة";
+try{var p=ds.split("-");var dd=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+return days[dd.getDay()]+" "+Number(p[2])+"/"+Number(p[1]);}catch(error){return ds;}
+}
+var html='<div class="mh-block"><div class="mh-head"><span>مهامك الجاية</span><i></i></div>';
+if(!rows.length){
+html+='<p class="mh-note" style="display:block">لسه مفيش مهام محفوظة — اضغط «+ ضيف مهمة» فوق.</p>';
+}else{
+html+='<div class="mt-list">';
+rows.forEach(function(r){
+html+='<div class="mt-row"><b>'+escText(r.subject||"")+'</b><span>'+escText(r.task||"")+'</span><em>'+label(r.date)+(r.time?" · "+escText(r.time):"")+(r.dur?" · "+escText(r.dur):"")+'</em></div>';
+});
+html+='</div>';
+}
+html+='</div>';
+box.innerHTML=html;
+}
+
+function missionsAddSave(){
+var sub=(document.getElementById("mAddSubject")||{}).value||"";
+var task=(document.getElementById("mAddTask")||{}).value||"";
+var dur=(document.getElementById("mAddDur")||{}).value||"";
+var time=(document.getElementById("mAddTime")||{}).value||"";
+sub=sub.trim();task=task.trim();dur=dur.trim();
+if(!sub||!task||!dur){
+try{notify("اكتب المادة وهتذاكر إيه والمدة.");}catch(error){}
+return;
+}
+var d=new Date();
+var ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+var row={id:Date.now(),date:ds,subject:sub,task:task,dur:dur,time:time,video:"",done:false};
+var ok=false;
+try{
+if(typeof studies!=="undefined"&&studies&&studies.push){
+studies.push(row);
+if(typeof saveStudies==="function")saveStudies();
+ok=true;
+}
+}catch(error){}
+if(!ok){
+try{
+var arr=JSON.parse(localStorage.getItem("studies-v3")||"[]");
+arr.push(row);
+localStorage.setItem("studies-v3",JSON.stringify(arr));
+ok=true;
+}catch(error2){}
+}
+if(!ok){
+try{notify("مقدرتش أحفظ المهمة، جرّب تاني.");}catch(error){}
+return;
+}
+document.getElementById("mAddSubject").value="";
+document.getElementById("mAddTask").value="";
+document.getElementById("mAddDur").value="";
+document.getElementById("mAddTime").value="";
+document.getElementById("missionsAddCard").style.display="none";
+try{if(typeof tasksWeekRender==="function")tasksWeekRender();}catch(error){}
+try{if(typeof missionsTasksRender==="function")missionsTasksRender();}catch(error){}
+try{if(typeof showStudy==="function")showStudy();}catch(error){}
+try{if(typeof dashRender==="function")dashRender();}catch(error){}
+try{notify("المهمة اتضافت: "+sub+" — "+task);}catch(error){}
+}
+try{missionsTasksRender();}catch(error){}
+(function(){
+var last=null;
+setInterval(function(){
+try{
+if(!document.body||document.body.dataset.pg!=="missions")return;
+var raw=localStorage.getItem("studies-v3")||"[]";
+if(raw===last)return;
+last=raw;
+missionsTasksRender();
+}catch(error){}
+},900);
+})();
+
+function tasksWeekRender(){
+var box=document.getElementById("tasksWeek");
+if(!box)
+return;
+var api=window.ssAPI;
+if(!api||!api.load){
+if(!box.__twWait){
+box.__twWait=setInterval(function(){
+if(window.ssAPI&&window.ssAPI.load){
+try{tasksWeekRender();}catch(error){}
+if(box.children.length){
+clearInterval(box.__twWait);
+box.__twWait=null;
+}
+}
+},400);
+setTimeout(function(){if(box.__twWait){clearInterval(box.__twWait);box.__twWait=null;}},60000);
+}
+return;
+}
+var st=api.load();
+var tdy=api.today();
+var html='<div class="tw-wrap"><div class="tw-head"><div class="tw-day">اليوم</div>';
+api.SLOTS.forEach(function(slot,index){
+html+='<div class="tw-h">'+slot+'<small>'+api.SUBS[index]+'</small></div>';
+});
+html+='</div>';
+api.DAYS.forEach(function(day){
+html+='<div class="tw-row'+(day===tdy?" is-today":"")+'"><div class="tw-day">'+day+'</div>';
+if(day==="الجمعة"){
+html+='<div class="tw-rest">يوم راحة</div>';
+}else{
+for(var slot=0;slot<3;slot++){
+var id=(st.plan[day]||{})[slot];
+var sub=api.subById(st,id);
+if(sub&&typeof trackSubjectAllowed==="function"&&!trackSubjectAllowed(sub.name))sub=null;
+if(!sub){
+html+='<button type="button" class="tw-cell empty" onclick="tasksWeekPick(\''+day+'\','+slot+')">فاضي</button>';
+}else{
+var done=!!st.done[day+"-"+slot];
+html+='<button type="button" class="tw-cell'+(done?" done":"")+'" style="background:'+sub.color+'55;border-color:'+sub.color+'" onclick="tasksWeekToggle(\''+day+'\','+slot+')" oncontextmenu="return tasksWeekPick(\''+day+'\','+slot+')">'+(done?'<span class="tw-tick">✓</span>':'')+api.icoOf(sub.name)+'<span>'+sub.name+'</span></button>';
+}
+}
+}
+html+='</div>';
+});
+html+='</div>';
+box.innerHTML=html;
+}
+
+try{tasksWeekRender();}catch(error){}
+
+function tasksWeekToggle(day,slot){
+var api=window.ssAPI;
+if(!api||!api.load)
+return;
+var st=api.load();
+var key=day+"-"+slot;
+if(st.done[key])
+delete st.done[key];
+else
+st.done[key]=true;
+api.save(st);
+tasksWeekRender();
+try{api.render();}catch(error){}
+}
+
+function tasksWeekPick(day,slot){
+var api=window.ssAPI;
+if(!api||!api.load)
+return;
+var st=api.load();
+var box=document.getElementById("tasksWeek");
+if(!box)
+return;
+var old=document.getElementById("twSheet");
+if(old)
+old.remove();
+var sheet=document.createElement("div");
+sheet.className="tw-sheet";
+sheet.id="twSheet";
+var html='<div class="tw-sheet-in"><h4>'+day+' — '+api.SLOTS[slot]+'</h4><div class="tw-opts">';
+st.subjects.filter(function(sub){try{if(typeof trackSubjectAllowed==="function")return trackSubjectAllowed(sub.name);}catch(error){}return true;}).forEach(function(sub){
+html+='<button type="button" onclick="tasksWeekSet(\''+day+'\','+slot+',\''+sub.id+'\')" style="border-color:'+sub.color+'">'+api.icoOf(sub.name)+'<span>'+sub.name+'</span></button>';
+});
+html+='<button type="button" onclick="tasksWeekSet(\''+day+'\','+slot+',\'\')">فاضي</button>';
+html+='</div><button type="button" class="tw-sheet-x" onclick="document.getElementById(\'twSheet\').remove()">إلغاء</button></div>';
+sheet.innerHTML=html;
+box.appendChild(sheet);
+}
+
+function tasksWeekSet(day,slot,id){
+var api=window.ssAPI;
+if(!api||!api.load)
+return;
+var st=api.load();
+if(!st.plan[day])
+st.plan[day]={};
+if(id)
+st.plan[day][slot]=id;
+else
+delete st.plan[day][slot];
+delete st.done[day+"-"+slot];
+api.save(st);
+var sheet=document.getElementById("twSheet");
+if(sheet)
+sheet.remove();
+tasksWeekRender();
+try{api.render();}catch(error){}
+}
+</script>

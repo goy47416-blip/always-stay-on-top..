@@ -1,0 +1,263 @@
+<script id="smart-study-js-20261218">
+(function(){
+var KEY='study-plan-v1';
+var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+var SLOTS=['الجلسة الأولى','الجلسة الثانية','الجلسة الثالثة'];
+var SUBS=['صباحًا','ظهرًا','مساءً'];
+var PAL=['#7c3aed','#12724a','#1d4ed8','#c2410c','#be123c','#0e7490','#a16207'];
+var SVG={
+ flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V3"/><path d="M7.5 14h9"/></svg>',
+ dumbbell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>',
+ atom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-60 12 12)"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>',
+ aa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 17l4-10 4 10M4.6 13.5h4.8"/><path d="M14 17l3-7 3 7M15.2 14.6h3.6"/></svg>',
+ dna:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3c0 6 8 6 8 12M16 3c0 6-8 6-8 12M6 21c0-3 2-4 6-4s6 1 6 4"/></svg>',
+ div:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 8h14M12 8v9M8 17h8"/><circle cx="12" cy="4.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/></svg>'
+};
+var ICO={'كيمياء':'flask','رياضة':'dumbbell','فيزياء':'atom','عربي':'book','إنجليزي':'aa','أحياء':'dna','ماث':'div','رياضيات':'div'};
+var TD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function icoKey(name){for(var k in ICO){if(String(name).indexOf(k)>=0)return ICO[k];}return 'book';}
+function icoOf(name){return SVG[icoKey(name)]||SVG.book;}
+function today(){try{return TD[new Date().getDay()];}catch(e){return DAYS[0];}}
+function backupOnce(){
+ try{
+  var cur=localStorage.getItem(KEY);
+  if(cur&&!localStorage.getItem(KEY+"-backup"))localStorage.setItem(KEY+"-backup",cur);
+ }catch(e){}
+}
+function realSubjects(){
+ try{var arr=JSON.parse(localStorage.getItem('mySubjects-v3')||'[]');return Array.isArray(arr)?arr:[];}catch(e){return [];}
+}
+function load(){
+ backupOnce();
+ var subs=realSubjects();
+ var stored=null;
+ try{stored=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+ var st={subjects:[],plan:{},done:{}};
+ subs.forEach(function(s,i){st.subjects.push({id:String(s.id),name:String(s.name||''),color:PAL[i%PAL.length]});});
+ var known={};st.subjects.forEach(function(s){known[s.id]=true;});
+ if(stored&&stored.plan){
+  Object.keys(stored.plan).forEach(function(day){
+   var row=stored.plan[day]||{};
+   Object.keys(row).forEach(function(slot){
+    var id=String(row[slot]);
+    if(!known[id])return;
+    if(!st.plan[day])st.plan[day]={};
+    st.plan[day][slot]=id;
+   });
+  });
+ }
+ if(stored&&stored.done){Object.keys(stored.done).forEach(function(k){if(stored.done[k])st.done[k]=true;});}
+ if(!Object.keys(st.plan).length){
+  var dayNames=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var slotOf=function(t){var h=parseInt(String(t||'0').split(':')[0],10);if(isNaN(h))h=0;return h<12?0:(h<16?1:2);};
+  subs.forEach(function(s){
+   (s.lessons||[]).forEach(function(l){
+    if(!l||l.done===true)return;
+    var d=dayNames[Number(l.day)];
+    if(!d||d==='الجمعة')return;
+    if(!st.plan[d])st.plan[d]={};
+    var slot=slotOf(l.time);
+    if(st.plan[d][slot])return;
+    st.plan[d][slot]=String(s.id);
+   });
+  });
+ }
+ return st;
+}
+function save(st){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function seed(){
+ var subs=[{id:'s1',name:'إنجليزي',color:'#be123c'},{id:'s2',name:'عربي',color:'#c2410c'},{id:'s3',name:'فيزياء',color:'#1d4ed8'},{id:'s4',name:'كيمياء',color:'#7c3aed'},{id:'s5',name:'رياضة',color:'#12724a'}];
+ var st={subjects:subs,plan:{},done:{}};
+ for(var d=0;d<6;d++){var day=DAYS[d];st.plan[day]={};for(var s=0;s<3;s++){st.plan[day][s]=subs[(d*3+s)%subs.length].id;}}
+ return st;
+}
+function subById(st,id){for(var i=0;i<st.subjects.length;i++)if(st.subjects[i].id===id)return st.subjects[i];return null;}
+function counts(st){
+ var total=0,done=0,tdy=today(),tdyTotal=0,tdyDone=0;
+ DAYS.forEach(function(day){for(var s=0;s<3;s++){var id=(st.plan[day]||{})[s];if(!id)continue;total++;if(st.done[day+'-'+s])done++;if(day===tdy){tdyTotal++;if(st.done[day+'-'+s])tdyDone++;}}});
+ return {total:total,done:done,tdy:tdy,tdyTotal:tdyTotal,tdyDone:tdyDone,pct:total?Math.round(done/total*100):0};
+}
+function el(id){return document.getElementById(id);}
+function avatarHtml(){
+ var src='';try{src=localStorage.getItem('profile-photo-v1')||'';}catch(e){}
+ if(src)return '<div class="ss-av"><img src="'+src+'" alt=""><i></i></div>';
+ var letter='ي';try{var n=(document.querySelector('#heroAvatar')||{}).textContent;if(n&&n.trim())letter=n.trim().slice(0,1);}catch(e){}
+ return '<div class="ss-av">'+letter+'<i></i></div>';
+}
+function render(){
+ var st=load();save(st);
+ var root0=el('smartStudy');
+ if(root0&&root0.children.length){
+  var sig='';
+  try{sig=JSON.stringify(st);}catch(e){sig='';}
+  if(sig&&root0.dataset.sig===sig){return;}
+  try{root0.dataset.sig=sig;}catch(e){}
+ }
+ var c=counts(st);
+ var root=el('smartStudy');if(!root)return;
+ if(!st.subjects.length){
+  root.innerHTML='<div class="ss-empty"><div class="ss-empty-ic">📚</div><h2>لسه مفيش جدول</h2><p>ضيف موادك ودروسها من «دروسي»، وهنبنيلك الجدول هنا من مواعيدك الحقيقية.</p><button type="button" class="ss-gen" onclick="smartStudyLessons()">ضيف موادك من دروسي</button></div>';
+  return;
+ }
+ var week=c.pct>=80?'ممتاز ⭐':(c.pct>=50?'ماشي حالك':'بداية كويسة');
+ var html='';
+ html+='<div class="ss-top">'+
+  avatarHtml()+
+  '<div class="ss-brand"><span class="ss-logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="34" height="34" fill="none"><path d="M16 4 3 9l13 5 13-5-13-5Z" fill="#F4D06F"/><path d="M8 13v6c0 2 3.6 3.6 8 3.6s8-1.6 8-3.6v-6" stroke="#F4D06F" stroke-width="2" stroke-linejoin="round"/><path d="M27 11v7" stroke="#F4D06F" stroke-width="2" stroke-linecap="round"/><path d="M10 24h12" stroke="#9FB6A8" stroke-width="2" stroke-linecap="round"/></svg></span><b>Always<br>Stay on Top</b></div>'+
+  '<button type="button" class="ss-menu" onclick="smartStudyMenu()" aria-label="القائمة">☰</button></div>';
+ html+='<div class="ss-hero"><img src="assets/study/hero-boy.webp" alt=""><div class="txt"><h1>جدول مذاكرتك الذكي</h1><p>خطط .. ذاكر .. وحقق أهدافك 🚀</p></div></div>';
+ html+='<div class="ss-cards">'+
+  '<div class="ss-c a"><small>هدف اليوم</small><b>'+(c.tdyTotal?c.tdyTotal+' جلسات':'—')+'</b></div>'+
+  '<div class="ss-c b"><small>المكتمل حتى الآن</small><b>'+(c.tdyTotal?c.tdyDone+' من '+c.tdyTotal:'—')+'</b></div>'+
+  '<div class="ss-c c"><small>أسبوعك القادم</small><b>'+week+'</b></div></div>';
+ html+='<div class="ss-head"><h2>جدول الأسبوع</h2><button type="button" class="ss-gen" onclick="smartStudyGenerate()">إنشاء جدولي تلقائيًا</button></div>';
+ html+='<div class="ss-editor" id="ssEditor"></div>';
+ html+='<div class="ss-tbl"><table><tr><th style="width:56px">اليوم</th><th>'+SLOTS[0]+'<br><span style="font-weight:600;opacity:.8">'+SUBS[0]+'</span></th><th>'+SLOTS[1]+'<br><span style="font-weight:600;opacity:.8">'+SUBS[1]+'</span></th><th>'+SLOTS[2]+'<br><span style="font-weight:600;opacity:.8">'+SUBS[2]+'</span></th></tr>';
+ DAYS.forEach(function(day){
+  html+='<tr><td class="dy">'+day+'</td>';
+  if(day==='الجمعة'){html+='<td class="rest" colspan="3">يوم راحة 🌴</td>';}
+  else{
+   for(var s=0;s<3;s++){
+    var id=(st.plan[day]||{})[s],sub=subById(st,id);
+    if(!sub){html+='<td><div class="cell empty" onclick="smartStudyPick(\''+day+'\','+s+')">فاضي</div></td>';}
+    else{
+     var isDone=!!st.done[day+'-'+s];
+     html+='<td><div class="cell'+(isDone?' done':'')+'" style="background:'+sub.color+'66;border-color:'+sub.color+';color:#fff" onclick="smartStudyCell(\''+day+'\','+s+')"><span class="ic">'+icoOf(sub.name)+'</span>'+sub.name+'<span class="pen" onclick="event.stopPropagation();smartStudyPick(&#39;'+day+'&#39;,'+s+')">✎</span></div></td>';
+    }
+   }
+  }
+  html+='</tr>';
+ });
+ html+='</table></div>';
+ html+='<div class="ss-stats">'+
+  '<div class="ss-card"><h3>إحصائياتك الأسبوعية</h3>'+
+   '<div class="ring" style="background:conic-gradient(#35d07f '+(c.pct*3.6)+'deg,rgba(255,255,255,.10) 0)"><div style="width:66px;height:66px;border-radius:50%;background:#121834;display:flex;flex-direction:column;align-items:center;justify-content:center">'+c.pct+'%<small>من الخطة</small></div></div>'+
+   '<div class="st-row"><span>جلسة مكتملة</span><b>'+c.done+'</b></div>'+
+   '<div class="st-row"><span>جلسة متبقية</span><b>'+Math.max(0,c.total-c.done)+'</b></div>'+
+   '<div class="st-row"><span>مواد مسجلة</span><b>'+st.subjects.length+'</b></div></div>'+
+  '<div class="ss-card"><h3>نصائح لك</h3><div class="tip"><span style="font-size:20px">💡</span><p>الالتزام ولو بجزء بسيط يصنع فرقًا كبيرًا. خد جلسة واحدة النهاردة وعلّم عليها.</p></div></div>'+
+ '</div>';
+ html+='<button type="button" class="ss-edit" onclick="smartStudyEdit()">'+(root.classList.contains('edit')?'خلّصت التعديل':'تعديل الجدول ✏️')+'</button>';
+ html+='<button type="button" class="ss-edit" style="background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(140,160,255,.35)" onclick="smartStudyLessons()">قائمة الدروس</button>';
+ html+='<div class="ss-foot">أنت على الطريق الصحيح .. استمر</div>';
+ root.innerHTML=html;
+ if(root.classList.contains('edit'))renderEditor();
+}
+function renderEditor(){
+ var st=load(),box=el('ssEditor');if(!box)return;
+ var h='<h4 style="margin:0 0 8px;font-size:12px;color:#F4D06F">موادك</h4><div class="sub-chips">';
+ st.subjects.forEach(function(s){h+='<span class="sub-chip" style="background:'+s.color+'"><span>'+icoOf(s.name)+'</span>'+s.name+'<button type="button" onclick="smartStudyDelSub(\''+s.id+'\')" aria-label="حذف">✕</button></span>';});
+ h+='</div><input class="inp" id="ssNewName" placeholder="اسم مادة جديدة"><div class="pal" id="ssPal">';
+ PAL.forEach(function(col,i){h+='<button type="button" style="background:'+col+'" data-col="'+col+'" class="'+(i===0?'sel':'')+'" onclick="smartStudyPal(this)"></button>';});
+ h+='</div><button type="button" class="ss-gen" style="width:100%" onclick="smartStudyAddSub()">أضف المادة</button>';
+ box.innerHTML=h;
+}
+window.smartStudyPal=function(b){var p=b.parentNode.querySelectorAll('button');for(var i=0;i<p.length;i++)p[i].classList.remove('sel');b.classList.add('sel');};
+window.smartStudyAddSub=function(){
+ var st=load();var n=(el('ssNewName')||{}).value||'';n=n.trim();if(!n){try{instinctFlash('اكتب اسم المادة الأول.');}catch(e){}return;}
+ var sel=document.querySelector('#ssPal button.sel');var col=sel?sel.getAttribute('data-col'):PAL[0];
+ st.subjects.push({id:'s'+(Date.now()%100000),name:n,color:col});save(st);render();
+};
+window.smartStudyDelSub=function(id){
+ var st=load();st.subjects=st.subjects.filter(function(s){return s.id!==id;});
+ DAYS.forEach(function(d){for(var s=0;s<3;s++){if((st.plan[d]||{})[s]===id)delete st.plan[d][s];}});
+ save(st);render();
+};
+window.smartStudyPick=function(day,slot){
+ var st=load();var h='<h4>'+day+' — '+SLOTS[slot]+'</h4><div class="opt-row">';
+ st.subjects.forEach(function(s){h+='<button type="button" class="opt-b" style="border-color:'+s.color+'" onclick="smartStudySet(\''+day+'\','+slot+',\''+s.id+'\')"><span style="display:inline-flex;width:14px;height:14px;vertical-align:-2px;margin-left:4px">'+icoOf(s.name)+'</span>'+s.name+'</button>';});
+ h+='<button type="button" class="opt-b" onclick="smartStudySet(\''+day+'\','+slot+',\'\')">فاضي</button></div>';
+ var sh=document.createElement('div');sh.className='ss-sheet on';sh.id='ssSheet';sh.innerHTML=h;
+ var old=el('ssSheet');if(old)old.remove();
+ el('smartStudy').appendChild(sh);
+};
+window.smartStudySet=function(day,slot,id){
+ var st=load();if(!st.plan[day])st.plan[day]={};
+ if(id)st.plan[day][slot]=id;else delete st.plan[day][slot];
+ delete st.done[day+'-'+slot];
+ save(st);var sh=el('ssSheet');if(sh)sh.remove();render();
+};
+window.smartStudyCell=function(day,slot){
+ var root=el('smartStudy');
+ if(root&&root.classList.contains('edit')){window.smartStudyPick(day,slot);return;}
+ var st=load();var k=day+'-'+slot;
+ if(st.done[k])delete st.done[k];else st.done[k]=true;
+ save(st);render();
+};
+window.smartStudyGenerate=function(){
+ var st=load();if(!st.subjects.length){try{instinctFlash('ضيف مادة الأول عشان أوزّعها.');}catch(e){}return;}
+ st.plan={};st.done={};
+ var n=0;
+ for(var d=0;d<6;d++){var day=DAYS[d];st.plan[day]={};for(var s=0;s<3;s++){st.plan[day][s]=st.subjects[n%st.subjects.length].id;n++;}}
+ save(st);render();
+ try{instinctFlash('عملتلك جدول مبدئي — عدّله زي ما تحب.');}catch(e){}
+};
+window.smartStudyEdit=function(){
+ var root=el('smartStudy');if(!root)return;
+ root.classList.toggle('edit');
+ var b=root.querySelector('.ss-edit');
+ if(b)b.textContent=root.classList.contains('edit')?'خلّصت التعديل':'تعديل الجدول ✏️';
+ if(root.classList.contains('edit'))renderEditor();
+ else{var e=el('ssEditor');if(e)e.innerHTML='';}
+};
+window.smartStudyLessons=function(){closeSmartStudy();try{openPage('lessons');}catch(e){}}
+window.ssAPI={load:load,save:save,subById:subById,icoOf:icoOf,today:today,render:render,DAYS:DAYS,SLOTS:SLOTS,SUBS:SUBS,PAL:PAL};
+try{if(typeof tasksWeekRender==="function")tasksWeekRender();}catch(error){}
+window.smartStudyMenu=function(){try{closeSmartStudy();openPage('hub',{hub:'menu'});}catch(e){}}
+function navActive(on){
+ var all=document.querySelectorAll('button,a,li,div'),items=[],cls=null;
+ for(var i=0;i<all.length;i++){
+  var n=all[i],t=(n.textContent||'').trim();
+  if(t==='المذاكرة'&&n.closest('[class*=nav],[class*=tab],[class*=bottom]'))items.push(n);
+  if(!cls&&n.closest('[class*=nav],[class*=tab],[class*=bottom]')&&/(^|\s)(active|is-active|current)(\s|$)/.test(String(n.className||'')))cls=(String(n.className).match(/(active|is-active|current)/)||[])[0];
+ }
+ if(!cls||!items.length)return;
+ for(var i=0;i<all.length;i++){if(all[i].classList&&all[i].classList.contains(cls))all[i].classList.remove(cls);}
+ for(var i=0;i<all.length;i++){var n2=all[i];if(!n2.closest('[class*=nav],[class*=tab],[class*=bottom]'))continue;var keep=String(n2.className||'').split(/\s+/).filter(function(c){return c&&!/^(active|is-active|current|on|sel|selected|tab-on)$/.test(c);});n2.className=keep.join(' ');}
+ if(on)items.forEach(function(n){n.classList.add(cls);});
+}
+window.smartStudyNavActive=navActive;
+window.openSmartStudy=function(){var root=el('smartStudy');if(!root)return;root.classList.add('on');try{navActive(true);}catch(e){};try{document.body.style.overflow='hidden';}catch(e){}render();};
+window.closeSmartStudy=function(){var root=el('smartStudy');if(!root)return;root.classList.remove('on');root.classList.remove('edit');try{document.body.style.overflow='';}catch(e){}}
+window.smartStudyBoot=function(){
+ if(el('smartStudy'))return;
+ var root=document.createElement('div');root.id='smartStudy';document.body.appendChild(root);
+ render();
+};
+function wireNav(){
+ var all=document.querySelectorAll('button,a,li,div[data-page]');
+ for(var i=0;i<all.length;i++){var n=all[i];if(n.dataset.ssNav)continue;var t=(n.textContent||'').trim();if(t!=='المذاكرة')continue;if(n.querySelector('*')&&n.querySelectorAll('*').length>6)continue;n.dataset.ssNav='1';n.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();window.openSmartStudy();},true);}
+}
+window.smartStudyWireNav=wireNav;
+setTimeout(wireNav,1200);setTimeout(wireNav,2500);
+window.smartStudyPick=function(day,slot){
+ var st=load();
+ var h='<h4>'+day+' — '+SLOTS[slot]+'</h4><div class="opt-row">';
+ st.subjects.forEach(function(s){
+  var cur=(st.plan[day]||{})[slot]===s.id;
+  h+='<button type="button" class="opt-b'+(cur?' sel':'')+'" style="border-color:'+s.color+'" onclick="smartStudySet(&#39;'+day+'&#39;,'+slot+',&#39;'+s.id+'&#39;)"><span style="display:inline-flex;width:14px;height:14px;vertical-align:-2px;margin-left:4px">'+icoOf(s.name)+'</span>'+s.name+'</button>';
+ });
+ h+='<button type="button" class="opt-b" onclick="smartStudySet(&#39;'+day+'&#39;,'+slot+',&#39;&#39;)">امسح الخانة</button></div>';
+ h+='<input class="inp" id="ssNewName2" placeholder="اسم مادة جديدة"><div class="pal" id="ssPal2">';
+ PAL.forEach(function(col,i){h+='<button type="button" style="background:'+col+'" data-col="'+col+'" class="'+(i===0?'sel':'')+'" onclick="smartStudyPal(this)"></button>';});
+ h+='</div><button type="button" class="ss-gen" style="width:100%" onclick="smartStudyAddHere(&#39;'+day+'&#39;,'+slot+')">أضف مادة جديدة</button>';
+ var sh=document.createElement('div');sh.className='ss-sheet on';sh.id='ssSheet';sh.innerHTML=h;
+ var old=el('ssSheet');if(old)old.remove();
+ el('smartStudy').appendChild(sh);
+};
+window.smartStudyAddHere=function(day,slot){
+ var st=load();var inp=el('ssNewName2');var n=inp?(inp.value||'').trim():'';
+ if(!n){try{instinctFlash('اكتب اسم المادة الأول.');}catch(e){}return;}
+ var sel=document.querySelector('#ssPal2 button.sel');var col=sel?sel.getAttribute('data-col'):PAL[0];
+ var id='s'+(Date.now()%100000);
+ st.subjects.push({id:id,name:n,color:col});
+ if(!st.plan[day])st.plan[day]={};
+ st.plan[day][slot]=id;
+ save(st);var sh=el('ssSheet');if(sh)sh.remove();render();
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(window.smartStudyBoot,300);});
+else setTimeout(window.smartStudyBoot,300);
+})();
+
+</script>
