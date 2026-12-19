@@ -29728,6 +29728,24 @@ if(typeof window.__rqSecretOpen==="function")
 window.__rqSecretOpen();
 }
 </script>
+<script id="chunk-guard-20261219">
+(function(){
+var MAP={missionsAddGo:"missions",missionsAddSave:"missions",tasksWeekRender:"missions",pdfSearchToggle:"pdf",pdfSearchRun:"pdf",pdfMissingHide:"pdf",pdfMissingShow:"pdf",pdfNightToggle:"pdf"};
+Object.keys(MAP).forEach(function(name){
+if(typeof window[name]==="function")return;
+var page=MAP[name];
+var guard=function(){
+var self=this,args=arguments;
+var p=(window.__loadChunk?window.__loadChunk(page):Promise.resolve());
+return Promise.resolve(p).then(function(){
+var fn=window[name];
+if(typeof fn==="function"&&fn!==guard)return fn.apply(self,args);
+});
+};
+window[name]=guard;
+});
+})();
+</script>
 <script id="chunk-loader-20261220">
 (function(){
 var MAP={plan:["chunk-plan.html"],pdf:["chunk-pdf.html"],summaries:["chunk-pdf.html"],lessons:["chunk-lessons.html"],missions:["chunk-missions.html"],qbank:["chunk-quizbank.html"],sumtool:["chunk-quizbank.html"],txexam:["chunk-quizbank.html"],mockpage:["chunk-quizbank.html"],miniexam:["chunk-quizbank.html"],askquiz:["chunk-quizbank.html"],testhub:["chunk-quizbank.html"]};
