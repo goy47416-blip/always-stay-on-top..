@@ -1,32 +1,4 @@
 <script id="tasks-week-js-20261218">
-function secretCardPaint(){
-var card=document.getElementById("secretCard");
-if(!card)
-return;
-var ready=typeof window.__rqSecretOpen==="function";
-var done=ready&&typeof window.__rqSecretDone==="function"&&window.__rqSecretDone();
-if(!ready||done){
-card.hidden=true;
-return;
-}
-var state=(typeof window.__rqSecretState==="function")?window.__rqSecretState():{};
-var meta=document.getElementById("secretMeta");
-var text=document.getElementById("secretText");
-if(state&&state.day&&state.day!==new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0")&&meta)
-meta.textContent="٣ أسئلة من موادك، مرة كل يوم";
-if(text){
-var src="أسئلة عامة من بنك الأسئلة.";
-try{if(typeof window.__rqSecretSource==="function"&&window.__rqSecretSource()==="old")src="أسئلة من دروسك اللي خلصتها.";}catch(error){}
-text.textContent="مهمة النهاردة جاهزة — "+src;
-}
-card.hidden=false;
-}
-
-function secretCardOpen(){
-if(typeof window.__rqSecretOpen==="function")
-window.__rqSecretOpen();
-}
-
 function missionsAddGo(){
 var card=document.getElementById("missionsAddCard");
 if(!card)return;

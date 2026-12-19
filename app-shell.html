@@ -29699,6 +29699,35 @@ return out;
 #plan .pln-empty{padding:24px 12px;text-align:center;color:#93a89c;font-weight:800;font-size:13px}
 </style>
 
+<script id="secret-card-js-20261219">
+function secretCardPaint(){
+var card=document.getElementById("secretCard");
+if(!card)
+return;
+var ready=typeof window.__rqSecretOpen==="function";
+var done=ready&&typeof window.__rqSecretDone==="function"&&window.__rqSecretDone();
+if(!ready||done){
+card.hidden=true;
+return;
+}
+var state=(typeof window.__rqSecretState==="function")?window.__rqSecretState():{};
+var meta=document.getElementById("secretMeta");
+var text=document.getElementById("secretText");
+if(state&&state.day&&state.day!==new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0")&&meta)
+meta.textContent="٣ أسئلة من موادك، مرة كل يوم";
+if(text){
+var src="أسئلة عامة من بنك الأسئلة.";
+try{if(typeof window.__rqSecretSource==="function"&&window.__rqSecretSource()==="old")src="أسئلة من دروسك اللي خلصتها.";}catch(error){}
+text.textContent="مهمة النهاردة جاهزة — "+src;
+}
+card.hidden=false;
+}
+
+function secretCardOpen(){
+if(typeof window.__rqSecretOpen==="function")
+window.__rqSecretOpen();
+}
+</script>
 <script id="chunk-loader-20261220">
 (function(){
 var MAP={plan:["chunk-plan.html"],pdf:["chunk-pdf.html"],summaries:["chunk-pdf.html"],lessons:["chunk-lessons.html"],missions:["chunk-missions.html"],qbank:["chunk-quizbank.html"],sumtool:["chunk-quizbank.html"],txexam:["chunk-quizbank.html"],mockpage:["chunk-quizbank.html"],miniexam:["chunk-quizbank.html"],askquiz:["chunk-quizbank.html"],testhub:["chunk-quizbank.html"]};
