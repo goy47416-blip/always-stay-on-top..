@@ -17192,8 +17192,7 @@ cpPending=false;
 const fromPage=String(document.body.getAttribute("data-pg")||"home");
 watchFrom=(fromPage==="channel"||fromPage==="videos")?fromPage:"home";
 const backBtn=document.getElementById("watchBack");
-if(backBtn)
-backBtn.textContent=watchFrom==="channel"?"← رجوع للقناة":"← رجوع للفيديوهات";
+if(backBtn)backBtn.textContent="← الرئيسية";
 const stored=vidQsAll()[videoId];
 if(Array.isArray(stored)&&stored.length){
 if(stored[0]&&Array.isArray(stored[0].questions))

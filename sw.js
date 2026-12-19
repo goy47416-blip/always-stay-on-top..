@@ -1,4 +1,4 @@
-var SW_V='2026-12-19T2550';
+var SW_V='2026-12-19T2551';
 var CACHE='astot-'+SW_V;
 var PRECACHE=['./','index.html','app-1.css','theme.css','bg/gate-desk.webp','version.json','manifest.json'];
 self.addEventListener('install',function(e){
