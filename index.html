@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.__BUILD_STAMP="2026-12-19T2540";
+window.__BUILD_STAMP="2026-12-19T2541";
 window.__jsonOnce=function(name){window.__jsonCache=window.__jsonCache||{};if(!window.__jsonCache[name]){window.__jsonCache[name]=fetch("data/"+name+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("json "+name);return r.json();});}return window.__jsonCache[name];};
 (function(){
 try{
@@ -131,7 +131,7 @@ if(!old.getAttribute("src"))res();
 });
 return chain;
 }
-window.__shellPrefetch=fetch("app-shell.html",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("shell "+r.status);return r.text();});
+window.__shellPrefetch=fetch("app-shell.html?v="+(window.__BUILD_STAMP||"1"),{cache:"default"}).then(function(r){if(!r.ok)throw new Error("shell "+r.status);return r.text();});
 window.__shellPrefetch.catch(function(){});
 window.__bootLoad=function(){
 if(started)return;started=true;
