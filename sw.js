@@ -1,4 +1,4 @@
-var SW_V='2026-12-19T2551';
+var SW_V='2026-12-19T2560';
 var CACHE='astot-'+SW_V;
 var PRECACHE=['./','index.html','app-1.css','theme.css','bg/gate-desk.webp','version.json','manifest.json'];
 self.addEventListener('install',function(e){
@@ -36,7 +36,7 @@ self.addEventListener('fetch',function(e){
   }
   e.respondWith((async function(){
     var c=await caches.open(CACHE);
-    var hit=await c.match(req,{ignoreSearch:true});
+    var hit=await c.match(req);
     if(hit){
       fetch(req).then(function(r){if(r&&r.ok)c.put(req,r.clone()).catch(function(){});}).catch(function(){});
       return hit;
