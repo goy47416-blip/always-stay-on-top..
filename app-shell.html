@@ -1986,7 +1986,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <section id="speedtest" class="page">
 
-<button class="back" onclick="openPage('exhub')">
+<button class="back" onclick="openPage('home')">
 ← اختبرني
 </button>
 
@@ -2018,7 +2018,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <section id="closet" class="page">
 
-<button class="back" onclick="openPage('missions')">
+<button class="back" onclick="openPage('home')">
 ← المهام
 </button>
 
@@ -2041,7 +2041,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <section id="miniexam" class="page">
 
-<button class="back" onclick="openPage('missions')">
+<button class="back" onclick="openPage('home')">
 ← المهام
 </button>
 
@@ -2311,7 +2311,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <section id="sumtool" class="page">
 
-<button class="back" onclick="openPage('exhub')">
+<button class="back" onclick="openPage('home')">
 ← الاختبارات
 </button>
 
@@ -3061,7 +3061,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <section id="asksum" class="page">
 
-<button class="back" onclick="openPage('summaries')">
+<button class="back" onclick="openPage('home')">
 ← الملخصات
 </button>
 
@@ -3243,7 +3243,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <section id="channel" class="page">
 
-<button class="back" onclick="openPage('teachers')">
+<button class="back" onclick="openPage('home')">
 ← المدرسين
 </button>
 
@@ -3276,7 +3276,7 @@ placeholder="اكتب ملاحظتك هنا..."></textarea>
 
 <section id="watch" class="page">
 
-<button class="back" id="watchBack" onclick="watchBackGo()">
+<button class="back" id="watchBack" onclick="openPage('home')">
 ← رجوع
 </button>
 
@@ -4524,16 +4524,12 @@ const key=page==="hub"?"hub:"+hubKey:page;
 const y=navScroll.get(key)||0;
 window.scrollTo({top:y,behavior:"instant"});
 }
-const back=target?.querySelector('.back[onclick="openPage(\'home\')"],.back[data-nav-hub]');
-if(back&&navHubReturns[page]&&page!=="home"&&page!=="hub"){
-back.dataset.navHub=navHubReturns[page];
-back.textContent="← رجوع للقسم";
-back.onclick=function(){openPage("hub",{hub:back.dataset.navHub});};
-}else if(back&&back.hasAttribute("data-nav-hub")){
-delete back.dataset.navHub;
+var backs=target?target.querySelectorAll(".back"):[];
+Array.prototype.forEach.call(backs,function(back){
+if(back.hasAttribute("data-nav-hub"))delete back.dataset.navHub;
 back.textContent="← الرئيسية";
 back.onclick=function(){openPage("home");};
-}
+});
 
 }
 
@@ -28678,7 +28674,7 @@ if(!anchor||!anchor.parentNode)return;
 var sec=document.createElement("section");
 sec.id="analysis";
 sec.className="page";
-sec.innerHTML='<button class="back" onclick="openPage(\'mistakes\')">← رجوع</button><div class="page-title"><h2>تحليل مستوايا</h2><p>نسبتك، الموضوعات اللي محتاجة مراجعة، ووقتك</p></div><div id="analysisBody"></div>';
+sec.innerHTML='<button class="back" onclick="openPage(\'home\')">← رجوع</button><div class="page-title"><h2>تحليل مستوايا</h2><p>نسبتك، الموضوعات اللي محتاجة مراجعة، ووقتك</p></div><div id="analysisBody"></div>';
 anchor.parentNode.insertBefore(sec,anchor.nextSibling);
 }
 var _op=window.openPage;
