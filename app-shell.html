@@ -18573,8 +18573,11 @@ try{
 const runner=document.getElementById("quizRunner");
 if(runner)runner.setAttribute("data-subject",qSubjectKey(quiz.subject||quiz.lesson||""));
 }catch(error){}
+window.__qrFrom=document.body.getAttribute("data-pg")||"home";
 quizState.minutes=Number(quiz.minutes)||0;
-quizState.deadline=(quizState.exam&&quizState.minutes)?(Date.now()+quizState.minutes*60000):0;
+var __qrSaved=null;
+try{var __all=JSON.parse(localStorage.getItem("quiz-progress-v1")||"{}");__qrSaved=__all["qr:"+quiz.id]||null;}catch(error){}
+quizState.deadline=(quizState.exam&&quizState.minutes)?((__qrSaved&&__qrSaved.deadline&&__qrSaved.deadline>Date.now())?__qrSaved.deadline:Date.now()+quizState.minutes*60000):0;
 quizState.forceSubmit=false;
 
 const overlay=document.getElementById("quizRunner");
@@ -18610,7 +18613,7 @@ if(strip){strip.hidden=false;strip.querySelector("button")?.focus({preventScroll
 return;
 }
 closeQuizRunner();
-openPage("home");
+openPage(window.__qrFrom||"home");
 }
 
 function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});}
@@ -18630,6 +18633,7 @@ document.body.appendChild(fb);
 function closeQuizRunner(){
 quizSubmitFab(false);
 quizAnsSave();
+try{if(quizState&&quizState.quiz){var __a=JSON.parse(localStorage.getItem("quiz-progress-v1")||"{}");__a["qr:"+quizState.quiz.id]={deadline:quizState.deadline||0,at:Date.now()};localStorage.setItem("quiz-progress-v1",JSON.stringify(__a));}}catch(error){}
 quizLeaveHide();
 
 const overlay=document.getElementById("quizRunner");
@@ -19460,6 +19464,7 @@ function quizSubmit(){
 
 if(!quizState||quizState.submitted)
 return;
+try{var __a=JSON.parse(localStorage.getItem("quiz-progress-v1")||"{}");delete __a["qr:"+quizState.quiz.id];localStorage.setItem("quiz-progress-v1",JSON.stringify(__a));}catch(error){}
 
 const missing=quizUnanswered();
 if(missing.length&&!quizState.forceSubmit){
@@ -29121,6 +29126,11 @@ setTimeout(function(){try{trackPaint();}catch(error){}},1500);
 <script id="ready-quiz-js-20261218">
 (function(){
 var DATA=null,CUR=null,ANS={},ORDER={},SUBMITTED=false;
+var PROG_KEY="quiz-progress-v1";
+function progAll(){try{var o=JSON.parse(localStorage.getItem(PROG_KEY)||"{}");return (o&&typeof o==="object"&&!Array.isArray(o))?o:{};}catch(e){return {};}}
+function progGet(id){try{return progAll()[String(id)]||null;}catch(e){return null;}}
+function progSave(){try{if(!CUR||SUBMITTED)return;var all=progAll();all[String(CUR.id)]={answers:ANS,order:ORDER,at:Date.now()};localStorage.setItem(PROG_KEY,JSON.stringify(all));}catch(e){}}
+function progClear(id){try{var all=progAll();delete all[String(id)];localStorage.setItem(PROG_KEY,JSON.stringify(all));}catch(e){}}
 function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(Number(d));});}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -29174,10 +29184,13 @@ return o;
 function openQuiz(quiz){
 if(!quiz)return;
 CUR=quiz;ANS={};ORDER={};SUBMITTED=false;
+window.__rqFrom=document.body.getAttribute("data-pg")||"home";
+var __saved=progGet(quiz.id);
+if(__saved){ANS=(__saved.answers&&typeof __saved.answers==="object")?__saved.answers:{};ORDER=(__saved.order&&typeof __saved.order==="object")?__saved.order:{};}
 var o=overlay();
 o.innerHTML='<div class="rq-bar"><b>'+esc(CUR.title)+'</b><button type="button" onclick="window.__rqClose()">إغلاق</button></div>'+
 CUR.questions.map(function(q,qi){
-ORDER[qi]=shuffle((q.options||[]).slice(0,4));
+ORDER[qi]=(__saved&&__saved.order&&__saved.order[qi])?__saved.order[qi]:shuffle((q.options||[]).slice(0,4));
 return '<div class="rq-q" data-q="'+qi+'">'+
 '<span class="rq-qn">'+ar(qi+1)+'</span><span class="rq-qt">'+esc(q.q)+'</span>'+
 ORDER[qi].map(function(opt,oi){
@@ -29188,6 +29201,24 @@ return '<button type="button" class="rq-opt" data-q="'+qi+'" data-o="'+oi+'" onc
 o.classList.add("on");
 try{document.body.style.overflow="hidden";}catch(e){}
 try{window.scrollTo({top:0,behavior:"auto"});o.scrollTop=0;}catch(e){}
+try{
+Object.keys(ANS||{}).forEach(function(qi){
+var card=o.querySelector('.rq-q[data-q="'+qi+'"]');
+if(!card||!ORDER[qi])return;
+Array.prototype.forEach.call(card.querySelectorAll(".rq-opt"),function(b){
+var oi=Number(b.getAttribute("data-o"));
+if(String(ORDER[qi][oi])===String(ANS[qi]))b.classList.add("picked");
+});
+});
+if(__saved&&__saved.at){
+var firstEmpty=-1;
+for(var qi=0;qi<CUR.questions.length;qi++){if(!ANS[qi]){firstEmpty=qi;break;}}
+var target=firstEmpty>-1?firstEmpty:0;
+var card2=o.querySelector('.rq-q[data-q="'+target+'"]');
+if(card2&&card2.scrollIntoView){try{card2.scrollIntoView({block:"start"});}catch(e){}}
+try{if(typeof instinctFlash==="function")instinctFlash("رجعت من حيث ما وقفت — إجاباتك محفوظة.");}catch(e){}
+}
+}catch(e){}
 }
 window.__rqOpen=function(i){
 if(!DATA||!DATA.quizzes[i])return;
@@ -29264,9 +29295,14 @@ return;
 openQuiz({id:"secret-"+secretDay(),title:"المهمة السرية",subject:(picks[0].quiz.subject||""),questions:picks.map(function(row){return row.item;})});
 };
 
-window.__rqClose=function(){
+window.__rqClose=function(stay){
+progSave();
 var o=overlay();o.classList.remove("on");o.innerHTML="";
 try{document.body.style.overflow="";}catch(e){}
+if(stay)return;
+var back=window.__rqFrom||"home";
+window.__rqFrom=null;
+try{openPage(back);}catch(e){}
 };
 window.__rqPick=function(qi,oi){
 if(SUBMITTED)return;
@@ -29276,6 +29312,7 @@ if(!card)return;
 Array.prototype.forEach.call(card.querySelectorAll(".rq-opt"),function(b){b.classList.remove("picked");});
 var btn=card.querySelector('.rq-opt[data-o="'+oi+'"]');
 if(btn)btn.classList.add("picked");
+progSave();
 };
 window.__rqSubmit=function(){
 if(SUBMITTED||!CUR)return;
@@ -29304,6 +29341,7 @@ try{var store=JSON.parse(localStorage.getItem("readyQuizResults-v1")||"[]");
 store.push({id:CUR.id,right:right,total:total,pct:pct,at:Date.now()});
 try{if(String(CUR.id).indexOf("secret-")===0)secretSave({day:secretDay(),done:true,right:right,total:total,at:Date.now()});}catch(e){}
 localStorage.setItem("readyQuizResults-v1",JSON.stringify(store.slice(-100)));}catch(e){}
+progClear(CUR.id);
 try{if(window.__cheer)window.__cheer(passed?"abovePass":"belowPass");}catch(e){}
 var o=overlay();
 var sub=o.querySelector(".rq-submit");if(sub)sub.remove();
@@ -29319,7 +29357,8 @@ else o.appendChild(done);
 try{window.scrollTo({top:0,behavior:"auto"});o.scrollTop=0;}catch(e){}
 };
 window.__rqAgain=function(){if(CUR)window.__rqOpen(DATA.quizzes.indexOf(CUR));};
-window.__rqHome=function(){window.__rqClose();try{openPage("home");}catch(e){}};
+try{window.addEventListener("beforeunload",function(){progSave();});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")progSave();});}catch(e){}
+window.__rqHome=function(){window.__rqClose(true);try{openPage("home");}catch(e){}};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load);else load();
 setTimeout(load,1500);
 function prefetchKey(){
